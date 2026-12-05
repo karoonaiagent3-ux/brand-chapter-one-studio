@@ -166,27 +166,23 @@ def check_speech(video, manifest, model_name, issues, workdir: Path):
                           "-f", "s16le", "-"], capture_output=True, check=True).stdout
     audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0   # avoid PyAV decoding quirks
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(audio, language="th", vad_filter=False, word_timestamps=False, beam_size=1)
-    heard = [(sg.start, sg.end, sg.text) for sg in segs]
     script_segs = json.loads((Path(manifest["_cdir"]) / "script.json").read_text(encoding="utf-8"))["segments"]
-    # Global alignment: ASR segment boundaries never line up with ours, so align the whole
-    # transcript to the whole script and measure how much of each script segment was heard.
-    spans, full = [], ""
-    for sseg in script_segs:
-        t = norm(sseg["narration"])
-        spans.append((sseg["id"], len(full), len(full) + len(t)))
-        full += t
-    heard_txt = norm("".join(h[2] for h in heard))
-    sm = difflib.SequenceMatcher(None, full, heard_txt, autojunk=False)
-    hit = bytearray(len(full))
-    for a, b, n in sm.get_matching_blocks():
-        hit[a:a + n] = b"\x01" * n
-    starts = {sg["id"]: sg["start"] for sg in manifest["segments"]}
-    results = []
-    for sid, a, b in spans:
-        cov = sum(hit[a:b]) / max(1, b - a)
-        results.append({"segment": sid, "start": starts.get(sid, 0), "similarity": round(cov, 3)})
-    avg = sum(hit) / max(1, len(full))
+    text_of = {sg["id"]: norm(sg["narration"]) for sg in script_segs}
+    # Listen segment by segment, using the render's own timing: long-form Whisper drops whole
+    # 30-second windows on Thai narration over music, which looked like missing speech.
+    results, heard_all, hit_total, len_total = [], [], 0, 0
+    for sg in manifest["segments"]:
+        a0, a1 = max(0, int((sg["start"] - 0.2) * 16000)), int((sg["end"] + 0.3) * 16000)
+        parts, _ = model.transcribe(audio[a0:a1], language="th", vad_filter=False, beam_size=5,
+                                    condition_on_previous_text=False, initial_prompt=None)
+        txt = " ".join(x.text.strip() for x in parts)
+        heard_all.append(txt)
+        want = text_of.get(sg["id"], "")
+        sm = difflib.SequenceMatcher(None, want, norm(txt), autojunk=False)
+        hit = sum(n for _, _, n in sm.get_matching_blocks())
+        hit_total += hit; len_total += len(want)
+        results.append({"segment": sg["id"], "start": sg["start"], "similarity": round(hit / max(1, len(want)), 3), "heard": txt})
+    avg = hit_total / max(1, len_total)
     for r in results:
         # Thai ASR misspells names and numbers; flag only segments clearly not heard
         if r["similarity"] < 0.6:
@@ -194,7 +190,7 @@ def check_speech(video, manifest, model_name, issues, workdir: Path):
     if avg < 0.75:
         issues.append(("REVISE", 0, f"เสียงทั้งคลิปตรงบทเพียง {avg * 100:.0f}% (เกณฑ์ 75%)"))
     return {"checked": True, "model": model_name, "avg_similarity": round(avg, 3), "segments": results,
-            "transcript": " ".join(h[2].strip() for h in heard)}
+            "transcript": " ".join(heard_all), "method": "per-segment"}
 
 
 def check_onscreen(manifest, script, issues):

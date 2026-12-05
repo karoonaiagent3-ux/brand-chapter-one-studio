@@ -1,4 +1,4 @@
-# งานรายวัน 14:00 (Asia/Bangkok): Fact-check ไฟล์สุดท้าย → Final QC → EP อนุมัติ
+# งานรายวัน 10:30 (Asia/Bangkok): Fact-check ไฟล์สุดท้าย → Final QC → EP อนุมัติ
 
 1. ดึง repo ล่าสุด หาใบงานที่ `edit` เสร็จแล้วแต่ `final_qc` ยังไม่เสร็จ
 2. **Final QC:** อ่าน `renders/<ID>-long-vN-qc.json` (ผลอัตโนมัติ) แล้ว**เปิดดูภาพจริง**: contact sheet, ปกทั้ง 2 แบบ และไฟล์ -phone

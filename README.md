@@ -6,7 +6,7 @@
 ## ระบบบน Cloud (ฟรีทั้งหมด)
 | ส่วน | ทำงานบน | หน้าที่ |
 |---|---|---|
-| ทีมบรรณาธิการ (EP, Research, Story, Script, Fact-check, Art, Final QC) | งานตั้งเวลาของ Claude บน Cloud 08:00 และ 14:00 | อ่าน `agents/*.md` + `TEAM.md` แล้วทำงานตามบทบาท บันทึกลงใบงาน |
+| ทีมบรรณาธิการ (EP, Research, Story, Script, Fact-check, Art, Final QC) | งานตั้งเวลาของ Claude บน Cloud 03:30 และ 10:30 (เวลากรุงเทพฯ) | อ่าน `agents/*.md` + `TEAM.md` แล้วทำงานตามบทบาท บันทึกลงใบงาน |
 | เสียง + เรนเดอร์ + QC อัตโนมัติ | GitHub Actions `produce.yml` | Edge TTS (Niwat) → กราฟิก Blueprint → ffmpeg → QC ไฟล์จริง + Whisper ฟังเทียบบท |
 | เก็บไฟล์ | GitHub repo ส่วนตัว (ใบงาน, รายงาน, ปก) + GitHub Releases (ไฟล์วิดีโอ) | สถานะถาวร กู้งานต่อได้หลังรีสตาร์ต |
 | คุมงานจากมือถือ | Cloudflare Workers + D1 (`dashboard/`) | สถานะทีม/คลิป ปุ่มพัก ส่งกลับ อนุมัติ เปิด-ปิด Auto Publish |

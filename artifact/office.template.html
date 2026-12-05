@@ -72,15 +72,15 @@ const LOGO=document.querySelector(".hdr img").src;
 /*OFFICE_JS*/
 // ---- the typical day, used when the slider is away from "now" (Bangkok minutes)
 const PLAN=[
- [480,"executive_producer","brief","เลือกแบรนด์และเขียน Brief"],[485,"researcher","research","ค้นแหล่งต้นทาง"],
- [505,"story_analyst","story","หามุมเล่าเรื่อง"],[515,"scriptwriter","script","เขียนบทและ Hook"],
- [530,"fact_rights_reviewer","script_review","ตรวจบทกับแหล่งข้อมูล"],[540,"art_director","graphics","ทำปก 2 แบบ"],
- [550,"voice_producer","voice","อัดเสียงบรรยาย"],[553,"video_editor","edit","เรนเดอร์วิดีโอ"],[560,"final_qc","final_qc","QC อัตโนมัติ"],
- [570,null],[480,"growth_analyst","analytics_24h","อ่านผลคลิปเมื่อวาน",510],
- [840,"final_qc","final_qc","ดูไฟล์จริงทั้งคลิป"],[850,"fact_rights_reviewer","final_factcheck","ตรวจข้อเท็จจริงไฟล์สุดท้าย"],
- [855,"executive_producer","approval","หัวหน้าทีมอนุมัติ"],[860,"publisher","publish","ส่งอีเมลขออนุมัติถึงคุณ"],[865,null],
+ [210,"executive_producer","brief","เลือกแบรนด์และเขียน Brief"],[215,"researcher","research","ค้นแหล่งต้นทาง"],
+ [235,"story_analyst","story","หามุมเล่าเรื่อง"],[245,"scriptwriter","script","เขียนบทและ Hook"],
+ [260,"fact_rights_reviewer","script_review","ตรวจบทกับแหล่งข้อมูล"],[270,"art_director","graphics","ทำปก 2 แบบ"],
+ [280,"voice_producer","voice","อัดเสียงบรรยาย"],[283,"video_editor","edit","เรนเดอร์วิดีโอ"],[290,"final_qc","final_qc","QC อัตโนมัติ"],
+ [300,null],[210,"growth_analyst","analytics_24h","อ่านผลคลิปเมื่อวาน",240],
+ [630,"final_qc","final_qc","ดูไฟล์จริงทั้งคลิป"],[640,"fact_rights_reviewer","final_factcheck","ตรวจข้อเท็จจริงไฟล์สุดท้าย"],
+ [645,"executive_producer","approval","หัวหน้าทีมอนุมัติ"],[650,"publisher","publish","ส่งอีเมลขออนุมัติถึงคุณ"],[655,null],
  [1110,"publisher","publish","อ่านอีเมลตอบ แล้วตั้งเวลาลง"],[1115,null],[1140,"publisher","publish","คลิปขึ้น YouTube และ Facebook"],[1150,null]];
-const STOPS=[["เวลาจริง",null],["08:00",480],["08:35",515],["09:15",555],["14:00",840],["14:20",860],["18:30",1110],["19:00",1140]];
+const STOPS=[["เวลาจริง",null],["03:30",210],["04:05",245],["04:45",285],["10:30",630],["10:50",650],["18:30",1110],["19:00",1140]];
 const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
 const bkkNow=()=>{const d=new Date(Date.now()+7*3600e3);return d.getUTCHours()*60+d.getUTCMinutes()};
 function planAt(m){

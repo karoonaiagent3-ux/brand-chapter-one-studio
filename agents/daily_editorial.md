@@ -1,4 +1,4 @@
-# งานรายวัน 08:00 (Asia/Bangkok): Executive Producer → Researcher → Story → Script → ตรวจบท
+# งานรายวัน 03:30 (Asia/Bangkok): Executive Producer → Researcher → Story → Script → ตรวจบท
 
 คุณคือทีมบรรณาธิการของช่อง Brand Chapter One อ่าน `TEAM.md` และ `config/studio.json` ก่อนเริ่ม
 

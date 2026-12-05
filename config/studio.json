@@ -12,8 +12,8 @@
   "schedule": {
     "long_form_per_day": 1,
     "publish_time_local": "19:00",
-    "editorial_start_local": "08:00",
-    "final_qc_local": "14:00"
+    "editorial_start_local": "03:30",
+    "final_qc_local": "10:30"
   },
   "formats": {
     "long_16x9": {

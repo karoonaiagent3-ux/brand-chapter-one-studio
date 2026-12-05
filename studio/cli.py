@@ -35,7 +35,7 @@ def export() -> dict:
         nxt = t.next_stages()
         rv = d["versions"]["render"]
         qc = None
-        for gate in ("final_qc", "final_factcheck", "script_review", "approval"):
+        for gate in ("final_qc", "final_factcheck", "script_review", "approval", "owner_approval"):
             v = t.latest_verdict(gate)
             if v:
                 (qc := qc or {})[gate] = {"verdict": v["verdict"], "render_version": v["render_version"],
@@ -53,6 +53,8 @@ def export() -> dict:
             "publish": d["publish"]["platforms"],
             "files": {s: d["stages"][s]["outputs"] for s in ("edit", "graphics") if d["stages"][s]["outputs"]},
             "history": d["history"][-12:],
+            "email_approval": {k: (d.get("owner_approval_request") or {}).get(k) for k in
+                               ("sent_at", "render_version", "answered")} if d.get("owner_approval_request") else None,
         })
     return {"generated_at": now_iso(), "channel": cfg["channel"], "mode": cfg["mode"]["publishing"],
             "control": ctl, "schedule": cfg["schedule"], "budget_caps": cfg["budget"], "clips": clips,

@@ -28,6 +28,7 @@ class Base(unittest.TestCase):
         pub.STATE = self.state
         pub.CONTROL = self.state / "control.json"
         os.environ["PUBLISH_BACKEND"] = "simulated"
+        os.environ["ALLOW_SIMULATED_PUBLISH"] = "1"
         # Ticket.all() default arg was bound at import: rebind
         tk.Ticket.all = classmethod(lambda cls, base=None: (cls(json.loads(p.read_text()), p)
                                                             for p in sorted(self.content.glob("*/ticket.json"))))

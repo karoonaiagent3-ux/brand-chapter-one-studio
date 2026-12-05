@@ -62,12 +62,12 @@
   "mode": {
     "publishing": "draft",
     "auto_publish": false,
-    "note": "เปิด Auto Publish ได้จากมือถือ (Dashboard) โดยเจ้าของเท่านั้น"
+    "note": "อนุมัติทีละคลิปด้วยการตอบอีเมล 'อนุมัติ' ระบบตั้งเวลาลง 19:00 น. เอง"
   },
   "notifications": {
     "email": "karoonaiagent3@gmail.com",
-    "channel": "make_webhook",
-    "pending_note": "ส่งอีเมลผ่าน Make (ต้องตั้ง MAKE_NOTIFY_WEBHOOK) ระหว่างนี้แจ้งเตือนใน Dashboard",
+    "channel": "gmail",
+    "pending_note": "ส่งและอ่านอีเมลผ่าน Gmail (ต้องตั้ง GMAIL_APP_PASSWORD) อนุมัติด้วยการตอบอีเมลจาก karoonaiagent3@gmail.com เท่านั้น",
     "notify_on": [
       "approval_needed",
       "new_account_connection",

@@ -1,9 +1,11 @@
-# Applies owner commands from the dashboard (pause, send back, approve, Auto Publish on/off),
+# Applies owner commands from the office (pause, send back), reads email approvals,
 # then publishes anything that is due. Runs every 3 hours (to stay inside the free
 # 2,000 Actions minutes) and immediately when the dashboard dispatches it.
 name: control
 on:
   workflow_dispatch:
+    inputs:
+      mail_test: {description: "Send a test email to the owner", type: boolean, default: false}
   schedule:
     - cron: "15 */3 * * *"
     - cron: "30 11 * * *"   # 18:30 Asia/Bangkok: queue tonight's 19:00 clip
@@ -19,6 +21,7 @@ jobs:
       PUBLISH_BACKEND: ${{ vars.PUBLISH_BACKEND || 'simulated' }}
       MAKE_PUBLISHER_WEBHOOK: ${{ secrets.MAKE_PUBLISHER_WEBHOOK }}
       MAKE_WEBHOOK_KEY: ${{ secrets.MAKE_WEBHOOK_KEY }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,6 +35,10 @@ jobs:
           curl -fsS -H "Authorization: Bearer $SYNC_TOKEN" "$DASHBOARD_URL/api/sync/commands" > /tmp/cmds.json
           python -m studio.cli apply-commands /tmp/cmds.json | tee /tmp/results.json
           curl -fsS -X POST -H "Authorization: Bearer $SYNC_TOKEN" -H "content-type: application/json" --data-binary @/tmp/results.json "$DASHBOARD_URL/api/sync/commands"
+      - name: Email approvals (read the owner's replies, then ask about newly ready clips)
+        run: |
+          [ "${{ inputs.mail_test }}" = "true" ] && python -m studio.mailer test
+          python -m studio.mailer run
       - name: Publish approved clips (Auto Publish only; Draft waits for the owner)
         run: |
           for f in content/*/ticket.json; do id=$(basename $(dirname $f)); python -m studio.cli publish $id; done

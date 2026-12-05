@@ -172,8 +172,15 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
     if ctl["queue_paused"]:
         result["problems"].append("คิวเผยแพร่ถูกพักโดยเจ้าของ")
         return result
+    ov = t.latest_verdict("owner_approval")
+    if ov and ov["verdict"] == "APPROVE" and ov["script_version"] == t.data["versions"]["script"] \
+            and ov["render_version"] == t.data["versions"]["render"]:
+        owner_override = True   # the owner approved this exact version by email; retries keep that approval
     if not (ctl["auto_publish"] or owner_override):
-        result["problems"].append("โหมด Draft: รอเจ้าของอนุมัติจากมือถือ (Auto Publish ปิดอยู่)")
+        result["problems"].append("โหมด Draft: รอเจ้าของตอบอีเมลอนุมัติ")
+        return result
+    if os.environ.get("PUBLISH_BACKEND", "simulated") == "simulated" and not os.environ.get("ALLOW_SIMULATED_PUBLISH"):
+        result["problems"].append("ยังไม่ได้เชื่อม YouTube/Facebook ใน Make: เก็บการอนุมัติไว้ จะลงเมื่อเชื่อมเสร็จ")
         return result
     script = json.loads((t.dir / "script.json").read_text(encoding="utf-8"))
     rv = t.data["versions"]["render"]

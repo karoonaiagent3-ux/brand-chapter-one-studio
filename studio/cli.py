@@ -57,7 +57,8 @@ def export() -> dict:
                                ("sent_at", "render_version", "answered")} if d.get("owner_approval_request") else None,
         })
     return {"generated_at": now_iso(), "channel": cfg["channel"], "mode": cfg["mode"]["publishing"],
-            "control": ctl, "schedule": cfg["schedule"], "budget_caps": cfg["budget"], "clips": clips,
+            "control": ctl, "schedule": cfg["schedule"],
+            "posts_per_day": cfg["schedule"]["long_form_per_day"] * sum(1 for x in cfg["platforms"].values() if x["enabled"]), "budget_caps": cfg["budget"], "clips": clips,
             "notifications": cfg["notifications"]}
 
 

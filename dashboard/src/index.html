@@ -23,12 +23,15 @@ header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:
 header img{width:42px;height:42px;border-radius:50%;background:#fff;flex:none}
 header h1{font:600 18px/1.1 Kanit,sans-serif;margin:0}
 header .sub{font-size:12px;color:#bdb7ad}
-header .mode{margin-left:auto;font:600 12px Kanit,sans-serif;border:1.5px solid #fff;border-radius:99px;padding:4px 10px;white-space:nowrap}
+header .posts{margin-left:auto;font:600 12px Kanit,sans-serif;border:1.5px solid var(--o);border-radius:99px;padding:3px 10px;white-space:nowrap}
+header .posts b{font:700 17px Kanit,sans-serif;color:var(--o);font-variant-numeric:tabular-nums;margin-left:2px}
+header .posts.full{background:var(--o)}header .posts.full b{color:#fff}
+header .mode{font:600 12px Kanit,sans-serif;border:1.5px solid #fff;border-radius:99px;padding:4px 10px;white-space:nowrap}
 header .mode.on{background:var(--o);border-color:var(--o)}
 header .refresh{display:inline-flex;align-items:center;gap:6px;background:transparent;color:#fff;border:1.5px solid #fff;border-radius:99px;min-height:36px;padding:4px 12px;font-size:13px;flex:none}
 header .refresh.spin svg{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:420px){header .refresh span{display:none}header .refresh{padding:4px 9px}header h1{font-size:16px}}
+@media(max-width:420px){header .mode{display:none}header .refresh span{display:none}header .refresh{padding:4px 9px}header h1{font-size:16px}}
 .who{transform-box:fill-box;transform-origin:50% 100%}
 .who.busy{animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
@@ -88,6 +91,7 @@ details summary{cursor:pointer;font-weight:600;margin-top:8px}
 <header>
   <img alt="Brand Chapter One" src="__LOGO__">
   <div><h1>Brand Chapter One Office</h1><div class="sub" id="gen">กำลังโหลด…</div></div>
+  <span class="posts" id="posts" title="">โพสต์วันนี้ <b>– / –</b></span>
   <span class="mode" id="mode">อนุมัติทางอีเมล</span>
   <button class="refresh" id="refresh" aria-label="รีเฟรช"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>รีเฟรช</span></button>
 </header>
@@ -301,6 +305,20 @@ function floor(){
   document.querySelectorAll(".desk").forEach(g=>{const go=()=>{SEL=g.dataset.k;render();if(innerWidth<980)$("#side").scrollIntoView({behavior:"smooth"})};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
   return st;
 }
+// today's posts across platforms (Bangkok date): a clip on YouTube + Facebook counts as 2
+function todayPosts(S){
+  const day=d=>new Date(new Date(d).getTime()+7*3600e3).toISOString().slice(0,10), today=day(Date.now());
+  const items=[];
+  (S&&S.clips||[]).forEach(cl=>Object.entries(cl.publish||{}).forEach(([pf,r])=>{
+    if(r.simulated)return;
+    const when=r.publish_at||r.confirmed_at||r.waiting_for_slot;
+    if(!when||day(when)!==today)return;
+    items.push({pf,id:cl.content_id,st:r.status||(r.waiting_for_slot?"waiting":"sending")});
+  }));
+  const PF={youtube:"YouTube",facebook:"Facebook"},ST={public:"ลงแล้ว",scheduled:"ตั้งเวลาแล้ว",waiting:"รอ 19:00",sending:"กำลังส่ง"};
+  return {done:items.filter(i=>i.st==="public").length,target:(S&&S.posts_per_day)||2,items,
+          detail:items.length?items.map(i=>`${PF[i.pf]||i.pf} ${ST[i.st]||i.st}`).join(" · "):"วันนี้ยังไม่มีคลิปที่อนุมัติ"};
+}
 function clipCard(cl,auto){
   const [t,c]=STATUS_TH[cl.status]||[cl.status,"idle"], v=cl.verdicts||{};
   const thumbs=(cl.files.graphics?.thumbnails||[]).map(p=>`<img loading="lazy" alt="ปก" src="${esc(window.__ASSET__?window.__ASSET__(p):"/files/"+p)}">`).join("");
@@ -325,6 +343,7 @@ function render(){
   const c=S.control||{}, auto=!!c.auto_publish;
   $("#gen").textContent=`อัปเดต ${new Date(S.generated_at).toLocaleString("th-TH",{timeZone:"Asia/Bangkok",dateStyle:"medium",timeStyle:"short"})} · ลงคลิป ${S.schedule.publish_time_local} น.`;
   const m=$("#mode");m.textContent=auto?"ลงอัตโนมัติ":"อนุมัติทางอีเมล";m.classList.toggle("on",auto);
+  const tp=todayPosts(S),pe=$("#posts");pe.innerHTML=`โพสต์วันนี้ <b>${tp.done} / ${tp.target}</b>`;pe.title=tp.detail;pe.classList.toggle("full",tp.done>=tp.target);
   const st=floor(), r=R[SEL], d=st[SEL];
   const alerts=[];(S.clips||[]).forEach(cl=>{if(cl.status==="hold")alerts.push(`${cl.content_id}: ${cl.hold_reason?.reason||"พักไว้"}`)});
   if(!S.notifications?.email)alerts.push("ยังไม่ได้ตั้งอีเมลแจ้งเตือน");

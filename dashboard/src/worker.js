@@ -3,6 +3,7 @@
 // state and pulls owner commands with SYNC_TOKEN. Files (thumbnails, previews)
 // are proxied from the private GitHub repo with a read token.
 import PAGE from "./index.html";
+import ICON from "./icon.js";
 
 const enc = new TextEncoder();
 async function hmac(secret, msg) {
@@ -20,7 +21,7 @@ async function isOwner(req, env) {
 // Machine token: SYNC_TOKEN if set, otherwise derived from OWNER_PASSWORD so the owner only manages one secret.
 async function syncToken(env) { return env.SYNC_TOKEN || (env.OWNER_PASSWORD ? await hmac(env.OWNER_PASSWORD, "bco-sync") : null); }
 async function isSync(req, env) { const t = await syncToken(env); return !!t && req.headers.get("authorization") === "Bearer " + t; }
-const LOGIN = `<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><body style="font-family:system-ui;background:#F6F3EC;display:grid;place-items:center;height:100vh;margin:0"><form method=post style="background:#fff;border:1.5px solid #121212;padding:24px;border-radius:4px;width:280px"><h3 style="margin-top:0">Brand Chapter One Studio</h3><input name=p type=password placeholder="รหัสผ่าน" style="width:100%;padding:12px;font-size:16px"><button style="margin-top:12px;width:100%;padding:12px;background:#FF5100;color:#fff;border:0;font-size:16px">เข้าสู่ระบบ</button></form>`;
+const LOGIN = `<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><body style="font-family:system-ui;background:#F6F3EC;display:grid;place-items:center;height:100vh;margin:0"><form method=post style="background:#fff;border:1.5px solid #121212;padding:24px;border-radius:4px;width:280px"><h3 style="margin-top:0">Brand Chapter One Studio</h3><p style="margin:0 0 10px;color:#666;font-size:14px">ใส่ครั้งเดียวต่อเครื่อง ระบบจะจำไว้ 1 ปี</p><input name=p type=password autocomplete=current-password placeholder="รหัสผ่าน" style="width:100%;padding:12px;font-size:16px"><button style="margin-top:12px;width:100%;padding:12px;background:#FF5100;color:#fff;border:0;font-size:16px">เข้าสู่ระบบ</button></form>`;
 
 export default {
   async fetch(req, env) {
@@ -31,8 +32,8 @@ export default {
       if (req.method === "POST") {
         const f = await req.formData();
         if (f.get("p") !== env.OWNER_PASSWORD) return new Response(LOGIN, { status: 401, headers: { "content-type": "text/html; charset=utf-8" } });
-        const exp = Date.now() + 30 * 864e5;
-        return new Response(null, { status: 302, headers: { location: "/", "set-cookie": `bco=${exp}.${await hmac(env.OWNER_PASSWORD, "owner:" + exp)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=2592000` } });
+        const exp = Date.now() + 365 * 864e5;
+        return new Response(null, { status: 302, headers: { location: "/", "set-cookie": `bco=${exp}.${await hmac(env.OWNER_PASSWORD, "owner:" + exp)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000` } });
       }
       return new Response(LOGIN, { headers: { "content-type": "text/html; charset=utf-8" } });
     }
@@ -52,10 +53,17 @@ export default {
       for (const r of results) await env.DB.prepare("UPDATE commands SET status=?, result=?, done_at=datetime('now') WHERE id=?").bind(r.ok ? "done" : "failed", JSON.stringify(r), r.id).run();
       return json({ ok: true });
     }
+    if (p === "/manifest.webmanifest" || p === "/icon.png") {
+      if (p === "/icon.png") return new Response(Uint8Array.from(atob(ICON), c => c.charCodeAt(0)), { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } });
+      if (false) { const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/contents/brand/logo.png`, { headers: { authorization: "Bearer " + env.GH_READ_TOKEN, accept: "application/vnd.github.raw", "user-agent": "bco-office" } }); return new Response(r.body, { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } }); }
+      if (p === "/manifest.webmanifest") return new Response(JSON.stringify({ name: "Brand Chapter One Office", short_name: "BCO Office", start_url: "/", display: "standalone", background_color: "#F6F3EC", theme_color: "#121212", icons: [{ src: "/icon.png", sizes: "512x512", type: "image/png" }] }), { headers: { "content-type": "application/manifest+json" } });
+    }
     // ---- owner endpoints
     if (!(await isOwner(req, env))) return p.startsWith("/api") ? json({ error: "login" }, 401) : Response.redirect(url.origin + "/login", 302);
     if (p === "/" || p === "/index.html") {
-      return new Response(PAGE.replace("__LOGO__", "/files/brand/logo.png"), { headers: { "content-type": "text/html; charset=utf-8" } });
+      const exp = Date.now() + 365 * 864e5;
+      return new Response(PAGE.replaceAll("__LOGO__", "/icon.png"), { headers: { "content-type": "text/html; charset=utf-8",
+        "set-cookie": `bco=${exp}.${await hmac(env.OWNER_PASSWORD, "owner:" + exp)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000` } });
     }
     if (p === "/api/state") {
       const r = await env.DB.prepare("SELECT v FROM kv WHERE k='state'").first();

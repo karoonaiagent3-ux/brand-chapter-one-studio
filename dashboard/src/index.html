@@ -4,131 +4,279 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>Brand Chapter One Studio</title>
+<title>Brand Chapter One Office</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--o:#FF5100;--ink:#121212;--paper:#F6F3EC;--grid:#E4DFD3;--muted:#7d776d;--ok:#1f7a4d;--warn:#b25b00;--bad:#b3261e;--card:#fffdf8}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif}
-body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
-header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:14px 16px calc(12px) 16px;display:flex;align-items:center;gap:12px;border-bottom:4px solid var(--o)}
-header img{width:40px;height:40px;border-radius:50%;background:#fff}
-header h1{font:700 18px/1.1 Kanit,sans-serif;margin:0;letter-spacing:.2px}
-header .sub{font:500 11px "IBM Plex Mono",monospace;color:#bbb;letter-spacing:.6px}
-main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
-.mono{font-family:"IBM Plex Mono","IBM Plex Sans Thai",monospace;font-size:11px;letter-spacing:.6px;color:var(--muted);text-transform:uppercase}
-.card{background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:14px;margin:12px 0;position:relative}
-.card h2{font:600 17px/1.3 Kanit,sans-serif;margin:2px 0 8px}
+/* VOICE: a calm studio floor you glance at from a phone; precise, warm, never noisy.
+   IDEA: the office is an architect's floor plan drawn on the channel's graph paper.
+   PICTURE: 11 desks seen from above, wired by cable trays; orange pulses carry work between desks.
+   COLOUR+TYPE: paper #F6F3EC, ink #121212, one orange #FF5100; Kanit for names, Plex Thai for text.
+   LAYOUT: logo wall + floor plan first, then the selected desk, then clips and controls. */
+:root{color-scheme:light;--o:#FF5100;--ink:#121212;--paper:#F6F3EC;--grid:#E4DFD3;--grid2:#D8D1C2;--muted:#7d776d;--ok:#1f7a4d;--bad:#c0281c;--card:#fffdf8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);background-size:24px 24px,24px 24px,120px 120px,120px 120px}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:12px;border-bottom:4px solid var(--o)}
+header img{width:42px;height:42px;border-radius:50%;background:#fff;flex:none}
+header h1{font:600 18px/1.1 Kanit,sans-serif;margin:0}
+header .sub{font-size:12px;color:#bdb7ad}
+header .mode{margin-left:auto;font:600 12px Kanit,sans-serif;border:1.5px solid #fff;border-radius:99px;padding:4px 10px;white-space:nowrap}
+header .mode.on{background:var(--o);border-color:var(--o)}
+main{max-width:1100px;margin:0 auto;padding:12px 12px 80px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.side{position:sticky;top:76px}}
+.floor{position:relative;background:rgba(246,243,236,.55);border:2px solid var(--ink);border-radius:3px;padding:6px}
+.floor svg{display:block;width:100%;height:auto}
+.desk{cursor:pointer}
+.desk:focus{outline:none}.desk:focus-visible .top,.desk.sel .top{stroke:var(--o);stroke-width:3.5}
+.lbl{font:600 19px Kanit,sans-serif;fill:var(--ink)}
+.sublbl{font:500 14px "IBM Plex Sans Thai",sans-serif;fill:var(--muted)}
+.task{font:600 13px "IBM Plex Mono","IBM Plex Sans Thai",monospace;fill:var(--o)}
+.cable{fill:none;stroke:#121212;stroke-width:2.5;opacity:.42;stroke-linecap:round;stroke-linejoin:round}
+.cable.live{opacity:1;stroke:var(--ink);stroke-width:3.2}
+.pulse{fill:var(--o)}
+.glow{fill:var(--o);opacity:.25}
+@keyframes breathe{0%,100%{opacity:.25}50%{opacity:.85}}
+.busy-halo{animation:breathe 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.busy-halo{animation:none}.pulsegrp{display:none}}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:3px;padding:14px}
+.card h2{font:600 19px/1.25 Kanit,sans-serif;margin:0 0 6px}
+.card h3{font:600 15px Kanit,sans-serif;margin:14px 0 6px}
+.k{font-size:12.5px;color:var(--muted)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid currentColor;border-radius:99px;padding:2px 10px;font-weight:600;font-size:13px}
-.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}.pill.idle{color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid currentColor;border-radius:99px;padding:1px 10px;font-weight:600;font-size:13px;white-space:nowrap}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--o)}.pill.bad{color:var(--bad)}.pill.idle{color:var(--muted)}
 .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
-.switch{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.big{font:700 15px Kanit,sans-serif}
-button{font:600 14px "IBM Plex Sans Thai",sans-serif;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:4px;padding:10px 14px;min-height:44px;cursor:pointer}
+button{font:600 14px "IBM Plex Sans Thai",sans-serif;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:3px;padding:9px 14px;min-height:44px;cursor:pointer}
 button.primary{background:var(--o);border-color:var(--o);color:#fff}
 button.dark{background:var(--ink);color:#fff}
-button:disabled{opacity:.45;cursor:not-allowed}
-.stages{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:10px 0 4px}
-.stages i{height:8px;border-radius:2px;background:var(--grid)}
-.stages i.done{background:var(--ink)}.stages i.in_progress{background:var(--o)}.stages i.revise,.stages i.hold{background:var(--bad)}
-table{width:100%;border-collapse:collapse;font-size:13px}
+button:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
 td{padding:6px 4px;border-top:1px solid var(--grid);vertical-align:top}
-td:first-child{color:var(--muted);width:42%}
+td:first-child{color:var(--muted);width:44%}
 .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.thumbs img{width:100%;border:1px solid var(--grid);border-radius:3px;display:block}
-video{width:100%;border-radius:3px;margin-top:8px;background:#000}
-.issues li{margin:4px 0}
-.note{background:#fff3ea;border-left:4px solid var(--o);padding:10px 12px;border-radius:2px;font-size:14px}
-.agents{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.agent{border:1px solid var(--grid);border-radius:3px;padding:8px;background:#fff}
-.agent b{display:block;font-weight:600;font-size:13px}
-.agent span{font-size:12px;color:var(--muted)}
-.agent.busy{border-color:var(--o);box-shadow:inset 3px 0 0 var(--o)}
-.agent.blocked{border-color:var(--bad);box-shadow:inset 3px 0 0 var(--bad)}
+.thumbs img{width:100%;border:1px solid var(--grid2);border-radius:2px;display:block}
+video{width:100%;margin-top:8px;background:#000;border-radius:2px}
+.note{background:#fff2e9;border-left:4px solid var(--o);padding:9px 12px;font-size:14px;margin-top:8px}
+.bar{height:8px;background:var(--grid);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
 details summary{cursor:pointer;font-weight:600;margin-top:8px}
-.foot{position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:#ddd;font-size:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center}
-.toast{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:4px;display:none;max-width:90%}
+.switch{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.sheet{display:none;position:fixed;inset:0;background:rgba(18,18,18,.45);z-index:9;align-items:center;justify-content:center;padding:16px}
+.sheet.open{display:flex}
+.sheet .card{width:min(420px,100%)}
+.sheet select,.sheet textarea{width:100%;font:16px "IBM Plex Sans Thai",sans-serif;padding:10px;border:1.5px solid var(--ink);border-radius:3px;margin:6px 0 12px;background:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:3px;display:none;max-width:90%;z-index:10}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:6px 4px 2px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 </style>
 </head>
 <body>
 <header>
-  <img id="logo" alt="" src="__LOGO__">
-  <div><h1>Brand Chapter One Studio</h1><div class="sub" id="gen">—</div></div>
+  <img alt="Brand Chapter One" src="__LOGO__">
+  <div><h1>Brand Chapter One Office</h1><div class="sub" id="gen">กำลังโหลด…</div></div>
+  <span class="mode" id="mode">DRAFT</span>
 </header>
-<main id="app"></main>
-<div class="foot" id="foot">—</div>
+<main>
+  <section>
+    <div class="floor" id="floor" aria-label="ผังออฟฟิศ 11 ตำแหน่ง"></div>
+    <div class="legend"><span><b style="background:var(--o)"></b>กำลังทำงาน</span><span><b style="background:var(--bad)"></b>ติดปัญหา</span><span><b style="background:#c9c2b3"></b>ว่าง</span><span>แตะโต๊ะเพื่อดูงาน</span></div>
+  </section>
+  <section class="side" id="side"></section>
+</main>
+<div class="sheet" id="sheet"><div class="card" id="sheetBody"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const ask=(q,d="")=>{try{const v=prompt(q,d);return v}catch(e){return null}};
-const STAGES=[["brief","Brief"],["research","Research"],["story","Story"],["script","บท"],["script_review","ตรวจบท"],["graphics","กราฟิก"],["voice","เสียง"],["edit","ตัดต่อ"],["final_factcheck","ตรวจข้อเท็จจริง"],["final_qc","QC"],["approval","อนุมัติ"],["publish","เผยแพร่"],["analytics_24h","ผล 24 ชม."],["analytics_7d","ผล 7 วัน"]];
-const ROLES={executive_producer:"Executive Producer",researcher:"Researcher",story_analyst:"Story Analyst",scriptwriter:"Creative & Script",art_director:"Art Director",voice_producer:"Voice & Sound",video_editor:"Editor & Motion",fact_rights_reviewer:"Fact-check & Rights",final_qc:"Final QC",publisher:"Publisher",growth_analyst:"Growth Analyst"};
+const ask=()=>null;
+{
+const LOGO=document.querySelector("header img").src;
+const ROLES=[
+ {k:"executive_producer",n:"Executive Producer",th:"หัวหน้าทีม วางคิว อนุมัติ",x:450,y:250,lead:true,g:"star"},
+ {k:"researcher",n:"Researcher",th:"ค้นแหล่งต้นทาง",x:170,y:520,g:"lens"},
+ {k:"story_analyst",n:"Story Analyst",th:"หามุมเรื่อง",x:450,y:520,g:"spark"},
+ {k:"scriptwriter",n:"Creative & Script",th:"Hook และบทพูด",x:730,y:520,g:"pen"},
+ {k:"fact_rights_reviewer",n:"Fact-check & Rights",th:"ตรวจข้อเท็จจริง สิทธิ์",x:730,y:790,g:"check"},
+ {k:"voice_producer",n:"Voice & Sound",th:"เสียงบรรยาย ดนตรี",x:450,y:790,g:"wave"},
+ {k:"art_director",n:"Art Director",th:"ปก กราฟิก",x:170,y:790,g:"brush"},
+ {k:"video_editor",n:"Editor & Motion",th:"ตัดต่อ โมชั่น",x:170,y:1060,g:"film"},
+ {k:"final_qc",n:"Final QC",th:"ตรวจไฟล์จริง",x:450,y:1060,g:"eye"},
+ {k:"publisher",n:"Publisher",th:"คิวและเผยแพร่",x:730,y:1060,g:"send"},
+ {k:"growth_analyst",n:"Growth Analyst",th:"อ่านผล 24 ชม. / 7 วัน",x:450,y:1320,g:"chart"}];
+const R=Object.fromEntries(ROLES.map(r=>[r.k,r]));
+// two floor plans: wide (3 desks a row) and phone (2 desks a row, larger text)
+const WIDE={W:900,H:1470,pos:Object.fromEntries(ROLES.map(r=>[r.k,[r.x,r.y]])),logo:[300,40],
+  loops:{approval:"M450 1004V1000H880V200H565",growth:"M350 1320H40V250H335"},door:450};
+const PHONE={W:600,H:1600,pos:{executive_producer:[300,240],researcher:[160,480],story_analyst:[440,480],scriptwriter:[440,720],fact_rights_reviewer:[160,720],
+  voice_producer:[160,960],art_director:[440,960],video_editor:[440,1200],final_qc:[160,1200],publisher:[160,1440],growth_analyst:[440,1440]},logo:[150,40],
+  loops:{approval:"M120 1148V1140H33V240H170",growth:"M480 1388V1380H567V240H430"},door:300};
+let L=WIDE;
+// production line, desk to desk; [from, to, stages that light the cable, optional wall route]
+const CABLES=[["executive_producer","researcher",["brief","research"]],["researcher","story_analyst",["story"]],["story_analyst","scriptwriter",["script"]],
+ ["scriptwriter","fact_rights_reviewer",["script_review"]],["fact_rights_reviewer","voice_producer",["voice"]],["voice_producer","art_director",["graphics"]],
+ ["art_director","video_editor",["edit"]],["video_editor","final_qc",["final_qc","final_factcheck"]],["final_qc","publisher",["publish"]],
+ ["publisher","growth_analyst",["analytics_24h","analytics_7d"]],
+ ["final_qc","executive_producer",["approval"],"approval"],
+ ["growth_analyst","executive_producer",["analytics_7d"],"growth"]];
+const STAGE_TH={brief:"Brief",research:"Research",story:"Story",script:"เขียนบท",script_review:"ตรวจบท",graphics:"กราฟิก/ปก",voice:"เสียงบรรยาย",edit:"ตัดต่อ",final_factcheck:"ตรวจข้อเท็จจริงไฟล์สุดท้าย",final_qc:"Final QC",approval:"อนุมัติ",publish:"เผยแพร่",analytics_24h:"ผล 24 ชม.",analytics_7d:"ผล 7 วัน"};
 const STATUS_TH={active:["กำลังผลิต","warn"],hold:["พักไว้","bad"],revise:["ส่งกลับแก้","bad"],approved:["อนุมัติแล้ว","ok"],queued:["ตั้งเวลาแล้ว","ok"],published:["เผยแพร่สำเร็จ","ok"],archived:["เก็บแล้ว","idle"]};
-const LIVE = !window.__STATE__;   // embedded snapshot = read-only preview
-let S = window.__STATE__ || null;
+const LIVE=!window.__STATE__;
+let S=window.__STATE__||null, SEL="executive_producer";
 const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",3200)}
-async function load(){ if(LIVE){const r=await fetch("/api/state");if(r.status===401){location.href="/login";return}S=await r.json()} render() }
-async function cmd(body,confirmText){
-  if(!LIVE){toast("หน้านี้เป็นภาพสถานะ (อ่านอย่างเดียว) ปุ่มจะใช้ได้เมื่อย้ายไป Cloudflare");return}
-  if(confirmText){let ok=true;try{ok=confirm(confirmText)}catch(e){}if(!ok)return}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",3400)};
+const pill=(t,c)=>`<span class="pill ${c}"><span class="dot"></span>${esc(t)}</span>`;
+const vp=v=>!v?pill("ยังไม่ตรวจ","idle"):pill(`${v.verdict} · r${v.render_version}`,{PASS:"ok",APPROVE:"ok",REVISE:"warn",HOLD:"bad"}[v.verdict]||"idle");
+
+async function load(){
+  if(LIVE){try{const r=await fetch("/api/state",{credentials:"same-origin"});if(r.status===401){location.href="/login";return}S=await r.json()}catch(e){toast("โหลดสถานะไม่สำเร็จ");return}}
+  if(!S||!S.clips){$("#gen").textContent="ยังไม่มีข้อมูลจากระบบ";return}
+  render();
+}
+async function send(body){
+  if(!LIVE){toast("หน้านี้เป็นภาพสถานะ ปุ่มสั่งงานใช้ได้ในออฟฟิศบน Cloudflare");return}
   const r=await fetch("/api/commands",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
-  const j=await r.json(); toast(j.ok?"ส่งคำสั่งแล้ว ระบบจะทำภายใน 1-2 นาที":"ไม่สำเร็จ: "+(j.error||r.status)); setTimeout(load,2500)
+  const j=await r.json().catch(()=>({}));toast(j.ok?"ส่งคำสั่งแล้ว ทีมจะรับงานภายใน 1–2 นาที":"ไม่สำเร็จ: "+(j.error||r.status));setTimeout(load,3000);
 }
-function pill(txt,cls){return `<span class="pill ${cls}"><span class="dot"></span>${esc(txt)}</span>`}
-function verdictPill(v){if(!v)return pill("ยังไม่ตรวจ","idle");const c={PASS:"ok",APPROVE:"ok",REVISE:"warn",HOLD:"bad"}[v.verdict]||"idle";return pill(`${v.verdict} · r${v.render_version}`,c)}
-function render(){
-  const c=S.control||{}; const auto=!!c.auto_publish;
-  $("#gen").textContent=`อัปเดต ${new Date(S.generated_at).toLocaleString("th-TH",{timeZone:"Asia/Bangkok"})} · ${LIVE?"LIVE":"SNAPSHOT"}`;
-  $("#foot").textContent=`โหมด ${auto?"AUTO PUBLISH":"DRAFT"} · ลงคลิป ${S.schedule.publish_time_local} น. (Asia/Bangkok) · งบ ${S.budget_caps.per_month_cap} บาท/เดือน`;
-  const busy={}; const blocked={};
-  (S.clips||[]).forEach(cl=>cl.working_now.forEach(w=>{(cl.status==="hold"||cl.status==="revise"?blocked:busy)[w.owner]=`${cl.content_id}: ${(STAGES.find(s=>s[0]===w.stage)||[w.stage,w.stage])[1]}${w.waiting?" (รอเริ่ม)":""}`}));
-  let h="";
-  const alerts=[];
-  if(!S.notifications.email) alerts.push("ยังไม่ได้ตั้งอีเมลแจ้งเตือน: ระหว่างนี้ดูแจ้งเตือนที่หน้านี้");
-  (S.clips||[]).forEach(cl=>{ if(cl.status==="hold") alerts.push(`${cl.content_id} พักไว้: ${cl.hold_reason?.reason||""}`) });
-  if(alerts.length) h+=`<div class="card"><div class="mono">ต้องการการตัดสินใจ</div>${alerts.map(a=>`<div class="note" style="margin-top:8px">${esc(a)}</div>`).join("")}</div>`;
-  h+=`<div class="card"><div class="mono">การเผยแพร่</div>
-   <div class="switch" style="margin-top:6px"><div><div class="big">Auto Publish ${auto?"เปิดอยู่":"ปิดอยู่ (Draft)"}</div>
-   <div style="color:var(--muted);font-size:13px">${auto?"คลิปที่ผ่านครบทุกด่านจะลงเองตามเวลา":"ทุกคลิปรอคุณกดอนุมัติจากหน้านี้"}${c.queue_paused?" · คิวถูกพักไว้":""}</div></div>
-   ${auto?`<button class="dark" onclick="cmd({action:'auto-publish',on:false},'หยุด Auto Publish และพยายามยกเลิกคลิปที่ตั้งเวลาไว้บนแพลตฟอร์มทั้งหมด?')">หยุด</button>`
-         :`<button class="primary" onclick="cmd({action:'auto-publish',on:true},'เปิด Auto Publish? คลิปที่ผ่าน QC ครบจะลงเองโดยไม่ต้องถามทีละคลิป')">เปิด</button>`}</div>
-   ${(c.last_stop_report||[]).length?`<details open><summary>รายการที่ตั้งเวลาไว้บนแพลตฟอร์ม (หลังกดหยุดล่าสุด)</summary><table>${c.last_stop_report.map(r=>`<tr><td>${esc(r.content_id)} · ${esc(r.platform)}</td><td>${r.cancelled?"ยกเลิกแล้ว":"ยกเลิกไม่ได้"} (สถานะจริง: ${esc(r.status_now)})</td></tr>`).join("")}</table></details>`:""}
-  </div>`;
-  h+=`<div class="card"><div class="mono">ทีม 11 ตำแหน่ง</div><div class="agents" style="margin-top:8px">${Object.entries(ROLES).map(([k,v])=>`<div class="agent ${blocked[k]?"blocked":busy[k]?"busy":""}"><b>${v}</b><span>${esc(blocked[k]||busy[k]||"ว่าง")}</span></div>`).join("")}</div></div>`;
-  (S.clips||[]).slice().reverse().forEach(cl=>{
-    const [st,cls]=STATUS_TH[cl.status]||[cl.status,"idle"];
-    const v=cl.verdicts||{}; const pubs=cl.publish||{};
-    const thumbs=(cl.files.graphics?.thumbnails||[]).map(p=>`<img loading="lazy" src="${esc(window.__ASSET__?window.__ASSET__(p):"/files/"+p)}">`).join("");
-    const vid=cl.files.edit?.video;
-    h+=`<div class="card"><div class="row" style="justify-content:space-between"><span class="mono">${esc(cl.content_id)} · script v${cl.versions.script} · render v${cl.versions.render}</span>${pill(st,cls)}</div>
-    <h2>${esc(cl.title)}</h2>
-    <div class="stages">${STAGES.map(s=>`<i class="${cl.stages[s[0]].status}" title="${s[1]}"></i>`).join("")}</div>
-    <div style="font-size:13px;color:var(--muted)">${cl.working_now.map(w=>`${w.waiting?"รอ":"กำลังทำ"}: <b style="color:var(--ink)">${(STAGES.find(s=>s[0]===w.stage)||[0,w.stage])[1]}</b> → ${ROLES[w.owner]||w.owner}`).join(" · ")||"—"}</div>
-    ${thumbs?`<div class="thumbs">${thumbs}</div>`:""}
-    ${vid&&LIVE?`<video controls preload="none" src="/files/${esc(vid)}"></video>`:""}
-    <table style="margin-top:8px">
-     <tr><td>ตรวจบทก่อนผลิต</td><td>${verdictPill(v.script_review)}</td></tr>
-     <tr><td>Fact-check ไฟล์สุดท้าย</td><td>${verdictPill(v.final_factcheck)}</td></tr>
-     <tr><td>Final QC</td><td>${verdictPill(v.final_qc)}</td></tr>
-     <tr><td>หัวหน้าทีมอนุมัติ</td><td>${verdictPill(v.approval)}</td></tr>
-     <tr><td>ค่าใช้จ่าย</td><td>${cl.budget.spent_thb} / ${cl.budget.cap_thb} บาท</td></tr>
-     ${Object.entries(pubs).map(([p,r])=>`<tr><td>${p}</td><td>${r.url&&!r.simulated?`<a href="${esc(r.url)}">${esc(r.status)}</a>`:esc(r.status||"-")}${r.simulated?" (จำลอง)":""}</td></tr>`).join("")}
-    </table>
-    ${cl.publish_gate.ok?"":`<details><summary>ทำไมยังเผยแพร่ไม่ได้</summary><ul class="issues">${cl.publish_gate.problems.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></details>`}
-    <details><summary>ประวัติล่าสุด</summary><table>${cl.history.slice().reverse().map(e=>`<tr><td>${esc(e.at.slice(5,16).replace("T"," "))} · ${esc(ROLES[e.actor]||e.actor)}</td><td>${esc(e.event)} ${esc(e.detail||"")}</td></tr>`).join("")}</table></details>
-    <div class="row" style="margin-top:10px">
-      ${cl.status==="hold"?`<button onclick="cmd({action:'resume',content_id:'${cl.content_id}'})">ทำต่อ</button>`:`<button onclick="cmd({action:'pause',content_id:'${cl.content_id}',reason:ask('เหตุผลที่พัก')||'เจ้าของสั่งพัก'})">พักคลิป</button>`}
-      <button onclick="(()=>{const s=ask('ส่งกลับไปขั้นไหน? (script, graphics, voice, edit)','edit');if(s)cmd({action:'send-back',content_id:'${cl.content_id}',stage:s,note:ask('สิ่งที่ต้องแก้')||''})})()">ส่งกลับแก้</button>
-      ${cl.publish_gate.ok&&!auto?`<button class="primary" onclick="cmd({action:'approve-publish',content_id:'${cl.content_id}'},'อนุมัติให้ตั้งเวลาเผยแพร่คลิปนี้?')">อนุมัติเผยแพร่</button>`:""}
-      <button onclick="cmd({action:'exception',content_id:'${cl.content_id}',reason:ask('เหตุผลกรณีพิเศษ')||''},'บันทึกการอนุมัติกรณีพิเศษ?')">กรณีพิเศษ</button>
-    </div></div>`;
+function dialog(title,fields,ok){
+  const b=$("#sheetBody");
+  b.innerHTML=`<h2>${esc(title)}</h2>${fields.map((f,i)=>f.type==="select"?`<label class="k">${esc(f.label)}<select id="f${i}">${f.options.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join("")}</select></label>`:f.type==="text"?`<label class="k">${esc(f.label)}<textarea id="f${i}" rows="2"></textarea></label>`:`<p>${esc(f.label)}</p>`).join("")}
+   <div class="row"><button class="primary" id="dok">ยืนยัน</button><button id="dno">ยกเลิก</button></div>`;
+  $("#sheet").classList.add("open");
+  $("#dno").onclick=()=>$("#sheet").classList.remove("open");
+  $("#dok").onclick=()=>{const v=fields.map((f,i)=>{const el=$("#f"+i);return el?el.value:null});$("#sheet").classList.remove("open");ok(v)};
+}
+function deskState(){
+  const st={};ROLES.forEach(r=>st[r.k]={state:"idle",items:[]});
+  const live=new Set();
+  (S.clips||[]).forEach(cl=>{
+    cl.working_now.forEach(w=>{
+      const blocked=cl.status==="hold"||cl.status==="revise"||["hold","revise"].includes(cl.stages[w.stage]?.status);
+      const d=st[w.owner];if(!d)return;
+      d.items.push({id:cl.content_id,stage:w.stage,waiting:!!w.waiting,blocked,title:cl.title});
+      d.state=blocked?"blocked":(d.state==="blocked"?"blocked":"busy");
+      live.add(w.stage);
+    });
   });
-  $("#app").innerHTML=h;
+  return {st,live};
 }
+function glyph(g,x,y){
+  const s='stroke="#121212" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const m={star:`<path ${s} d="M${x} ${y-7}l2 5 5 .5-4 3.5 1.2 5-4.2-2.7-4.2 2.7 1.2-5-4-3.5 5-.5z"/>`,
+   lens:`<circle ${s} cx="${x-2}" cy="${y-2}" r="5"/><path ${s} d="M${x+2} ${y+2}l5 5"/>`,
+   spark:`<path ${s} d="M${x} ${y-8}v16M${x-8} ${y}h16M${x-5} ${y-5}l10 10M${x+5} ${y-5}l-10 10"/>`,
+   pen:`<path ${s} d="M${x-6} ${y+7}l2-6 9-9 4 4-9 9z"/>`,
+   check:`<path ${s} d="M${x-7} ${y}l4 5 10-11"/>`,
+   wave:`<path ${s} d="M${x-9} ${y}h3l2-6 3 12 3-9 2 3h4"/>`,
+   brush:`<path ${s} d="M${x+7} ${y-8}l-8 9M${x-1} ${y+1}c-3 0-5 2-5 6 3 0 6-1 6-4"/>`,
+   film:`<rect ${s} x="${x-8}" y="${y-6}" width="16" height="12" rx="1"/><path ${s} d="M${x-3} ${y-6}v12M${x+3} ${y-6}v12"/>`,
+   eye:`<path ${s} d="M${x-9} ${y}c4-6 14-6 18 0-4 6-14 6-18 0z"/><circle cx="${x}" cy="${y}" r="2.2" fill="#121212"/>`,
+   send:`<path ${s} d="M${x-8} ${y}l16-7-6 15-3-6z"/>`,
+   chart:`<path ${s} d="M${x-8} ${y+7}h16M${x-5} ${y+4}v-4M${x} ${y+4}v-9M${x+5} ${y+4}v-6"/>`};
+  return m[g]||"";
+}
+// cables run in floor trays between desks: out of the desk side, along a corridor, into the next desk
+function cablePath(a,b){
+  const A=R[a],B=R[b];
+  const hw=L===PHONE?113:100;
+  if(A.y===B.y){const dir=B.x>A.x?1:-1, x1=A.x+dir*hw, x2=B.x-dir*hw;return `M${x1} ${A.y}H${x2}`}
+  if(A.x===B.x){const s=B.y>A.y?1:-1, off=A.x<L.W/2?-70:70;return `M${A.x+off} ${A.y+s*56}V${B.y-s*56}`}
+  const s=B.y>A.y?1:-1, y1=A.y+s*56, cy=(A.y+B.y)/2+(s>0?18:-18), y2=B.y-s*56, dx=B.x>A.x?1:-1, r=14;
+  return `M${A.x+dx*40} ${y1}V${cy-s*r}q0 ${s*r} ${dx*r} ${s*r}H${B.x-dx*40-dx*r}q${dx*r} 0 ${dx*r} ${s*r}V${y2}`;
+}
+function floor(){
+  L=$("#floor").clientWidth<640?PHONE:WIDE;
+  ROLES.forEach(r=>{[r.x,r.y]=L.pos[r.k]});
+  const {st,live}=deskState();
+  const W=L.W,H=L.H,[lx,ly]=L.logo,dx=L.door;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ออฟฟิศ Brand Chapter One">
+  <defs><radialGradient id="halo"><stop offset="0" stop-color="#FF5100" stop-opacity=".5"/><stop offset="1" stop-color="#FF5100" stop-opacity="0"/></radialGradient>
+  <radialGradient id="haloR"><stop offset="0" stop-color="#c0281c" stop-opacity=".45"/><stop offset="1" stop-color="#c0281c" stop-opacity="0"/></radialGradient>
+  <filter id="soft"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#121212" flood-opacity=".18"/></filter></defs>
+  <rect x="14" y="14" width="${W-28}" height="${H-28}" fill="none" stroke="#121212" stroke-width="6"/>
+  <rect x="24" y="24" width="${W-48}" height="${H-48}" fill="none" stroke="#121212" stroke-width="1"/>
+  <path d="M${dx-60} ${H-14}h120" stroke="#F6F3EC" stroke-width="10"/><path d="M${dx-60} ${H-14}a60 60 0 0 1 60-60" fill="none" stroke="#121212" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="${dx+72}" y="${H-30}" class="sublbl">ทางเข้า</text>
+  <g filter="url(#soft)"><rect x="${lx}" y="${ly}" width="300" height="116" fill="#fffdf8" stroke="#121212" stroke-width="1.6"/></g>
+  <image href="${LOGO}" x="${lx+12}" y="${ly+10}" width="96" height="96"/>
+  <text x="${lx+124}" y="${ly+46}" class="lbl" style="font-size:20px">BRAND</text><text x="${lx+124}" y="${ly+70}" class="lbl" style="font-size:20px">CHAPTER ONE</text><text x="${lx+124}" y="${ly+94}" class="sublbl">Studio Office · ชั้น 1</text>
+  ${L===WIDE?`<text x="42" y="58" class="sublbl" style="font-family:'IBM Plex Mono'">FLOOR PLAN 1:50</text><path d="M42 70h120M42 64v12M162 64v12" stroke="#121212" stroke-width="1.5"/><path d="M800 50v40M780 70h40" stroke="#121212" stroke-width="1.5"/><text x="800" y="108" text-anchor="middle" class="sublbl">N</text>`:""}`;
+  CABLES.forEach(([a,b,stages,route],i)=>{
+    const d=route?L.loops[route]:cablePath(a,b), on=stages.some(x=>live.has(x));
+    svg+=`<path id="c${i}" class="cable ${on?"live":""}" d="${d}"/>`;
+    const n=on?3:1, dur=on?2.2:7;
+    svg+=`<g class="pulsegrp">${Array.from({length:n},(_,j)=>`<circle class="${on?"pulse":"glow"}" r="${on?5.5:3.5}"><animateMotion dur="${dur}s" begin="${(j*dur/n+i*.41).toFixed(2)}s" repeatCount="indefinite"><mpath href="#c${i}"/></animateMotion></circle>`).join("")}</g>`;
+  });
+  ROLES.forEach(r=>{
+    const d=st[r.k], w=L===PHONE?(r.lead?260:226):(r.lead?230:200), h=r.lead?112:104, x=r.x-w/2, y=r.y-h/2;
+    const lamp=d.state==="busy"?"#FF5100":d.state==="blocked"?"#c0281c":"#c9c2b3", item=d.items[0];
+    svg+=`<g class="desk ${SEL===r.k?"sel":""}" tabindex="0" role="button" data-k="${r.k}" aria-label="${esc(r.n)}">
+    ${d.state!=="idle"?`<circle class="busy-halo" cx="${r.x}" cy="${r.y}" r="${w*.64}" fill="url(#${d.state==="blocked"?"haloR":"halo"})"/>`:""}
+    <rect x="${x-10}" y="${y-10}" width="${w+20}" height="${h+60}" fill="transparent"/>
+    <circle cx="${r.x}" cy="${y+h+24}" r="18" fill="#F6F3EC" stroke="#121212" stroke-width="2"/>
+    <path d="M${r.x-16} ${y+h+38}q16-13 32 0" fill="none" stroke="#121212" stroke-width="2"/>
+    <circle cx="${r.x}" cy="${y+h+18}" r="9" fill="#fffdf8" stroke="#121212" stroke-width="2"/>
+    <g filter="url(#soft)"><rect class="top" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fffdf8" stroke="#121212" stroke-width="2"/></g>
+    <rect x="${r.x-40}" y="${y+9}" width="80" height="9" rx="2" fill="#121212"/>${d.state!=="idle"?`<rect x="${r.x-36}" y="${y+11}" width="72" height="5" rx="1" fill="${lamp}"/>`:""}
+    <circle cx="${x+w-14}" cy="${y+14}" r="6" fill="${lamp}" stroke="#121212" stroke-width="1.2"/>
+    ${glyph(r.g,x+20,y+18)}
+    <text x="${r.x}" y="${y+48}" text-anchor="middle" class="lbl">${esc(r.n)}</text>
+    <text x="${r.x}" y="${y+68}" text-anchor="middle" class="sublbl">${esc(r.th)}</text>
+    ${item?`<rect x="${r.x-72}" y="${y+76}" width="144" height="20" rx="2" fill="${d.state==="blocked"?"#fde9e6":"#fff2e9"}" stroke="${lamp}"/><text x="${r.x}" y="${y+91.5}" text-anchor="middle" class="task" ${d.state==="blocked"?'style="fill:#c0281c"':""}>${esc(item.id)} · ${d.state==="blocked"?"ติดอยู่":item.waiting?"รอเริ่ม":"ทำอยู่"}</text>`:`<text x="${r.x}" y="${y+92}" text-anchor="middle" class="sublbl">ว่าง</text>`}
+    </g>`;
+  });
+  $("#floor").innerHTML=svg+`</svg>`;
+  document.querySelectorAll(".desk").forEach(g=>{const go=()=>{SEL=g.dataset.k;render();if(innerWidth<980)$("#side").scrollIntoView({behavior:"smooth"})};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+  return st;
+}
+function clipCard(cl,auto){
+  const [t,c]=STATUS_TH[cl.status]||[cl.status,"idle"], v=cl.verdicts||{};
+  const thumbs=(cl.files.graphics?.thumbnails||[]).map(p=>`<img loading="lazy" alt="ปก" src="${esc(window.__ASSET__?window.__ASSET__(p):"/files/"+p)}">`).join("");
+  const vid=cl.files.edit?.video, done=Object.values(cl.stages).filter(s=>s.status==="done").length;
+  return `<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><span class="k">${esc(cl.content_id)} · บท v${cl.versions.script} · ไฟล์ v${cl.versions.render}</span>${pill(t,c)}</div>
+   <h2>${esc(cl.title)}</h2><div class="bar"><i style="width:${done/14*100}%"></i></div><div class="k" style="margin-top:4px">${done} จาก 14 ขั้น</div>
+   ${cl.hold_reason?`<div class="note">พักไว้: ${esc(cl.hold_reason.reason)}${(cl.hold_reason.options||[]).length?"<br>ทางเลือก: "+cl.hold_reason.options.map(esc).join(" · "):""}</div>`:""}
+   ${thumbs?`<div class="thumbs">${thumbs}</div>`:""}${vid&&LIVE?`<video controls preload="none" src="/files/${esc(vid)}"></video>`:""}
+   <table style="margin-top:8px"><tr><td>ตรวจบทก่อนผลิต</td><td>${vp(v.script_review)}</td></tr><tr><td>Fact-check ไฟล์สุดท้าย</td><td>${vp(v.final_factcheck)}</td></tr>
+   <tr><td>Final QC</td><td>${vp(v.final_qc)}</td></tr><tr><td>หัวหน้าทีมอนุมัติ</td><td>${vp(v.approval)}</td></tr>
+   <tr><td>ค่าใช้จ่าย</td><td>${esc(cl.budget.spent_thb)} / ${esc(cl.budget.cap_thb)} บาท</td></tr>
+   ${Object.entries(cl.publish||{}).map(([p,r])=>`<tr><td>${esc(p)}</td><td>${r.url&&!r.simulated&&["public","scheduled"].includes(r.status)?`<a href="${esc(r.url)}">${esc(r.status)}</a>`:esc(r.status||"-")}${r.simulated?" (จำลอง)":""}</td></tr>`).join("")}</table>
+   ${cl.publish_gate.ok?"":`<details><summary>ทำไมยังเผยแพร่ไม่ได้</summary><ul>${cl.publish_gate.problems.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></details>`}
+   <details><summary>ประวัติใบงาน</summary><table>${cl.history.slice().reverse().map(e=>`<tr><td>${esc(String(e.at).slice(5,16).replace("T"," "))} · ${esc(R[e.actor]?.n||e.actor)}</td><td>${esc(e.event)} ${esc(e.detail||"")}</td></tr>`).join("")}</table></details>
+   <div class="row" style="margin-top:10px">
+    ${cl.status==="hold"?`<button data-a="resume" data-id="${esc(cl.content_id)}">ทำต่อ</button>`:`<button data-a="pause" data-id="${esc(cl.content_id)}">พักคลิป</button>`}
+    <button data-a="send-back" data-id="${esc(cl.content_id)}">ส่งกลับแก้</button>
+    ${cl.publish_gate.ok&&!auto?`<button class="primary" data-a="approve-publish" data-id="${esc(cl.content_id)}">อนุมัติเผยแพร่</button>`:""}
+    <button data-a="exception" data-id="${esc(cl.content_id)}">กรณีพิเศษ</button></div></div>`;
+}
+function render(){
+  const c=S.control||{}, auto=!!c.auto_publish;
+  $("#gen").textContent=`อัปเดต ${new Date(S.generated_at).toLocaleString("th-TH",{timeZone:"Asia/Bangkok",dateStyle:"medium",timeStyle:"short"})} · ลงคลิป ${S.schedule.publish_time_local} น.`;
+  const m=$("#mode");m.textContent=auto?"AUTO PUBLISH":"DRAFT";m.classList.toggle("on",auto);
+  const st=floor(), r=R[SEL], d=st[SEL];
+  const alerts=[];(S.clips||[]).forEach(cl=>{if(cl.status==="hold")alerts.push(`${cl.content_id}: ${cl.hold_reason?.reason||"พักไว้"}`)});
+  if(!S.notifications?.email)alerts.push("ยังไม่ได้ตั้งอีเมลแจ้งเตือน");
+  let h=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(r.n)}</h2>${pill(d.state==="busy"?"กำลังทำงาน":d.state==="blocked"?"ติดปัญหา":"ว่าง",d.state==="busy"?"warn":d.state==="blocked"?"bad":"idle")}</div>
+   <div class="k">${esc(r.th)}</div>
+   ${d.items.length?d.items.map(it=>`<div class="note" style="${it.blocked?"border-color:var(--bad)":""}"><b>${esc(it.id)}</b> · ${esc(STAGE_TH[it.stage]||it.stage)} ${it.waiting?"(รอเริ่ม)":""}<br><span class="k">${esc(it.title)}</span></div>`).join(""):`<p class="k">ตอนนี้ไม่มีงานบนโต๊ะนี้</p>`}</div>`;
+  if(alerts.length)h+=`<div class="card" style="margin-top:12px"><h3 style="margin-top:0">รอคุณตัดสินใจ</h3>${alerts.map(a=>`<div class="note">${esc(a)}</div>`).join("")}</div>`;
+  h+=`<div class="card" style="margin-top:12px"><div class="switch"><div><div style="font:600 16px Kanit">Auto Publish ${auto?"เปิดอยู่":"ปิดอยู่ (Draft)"}</div><div class="k">${auto?"คลิปที่ผ่านครบทุกด่านจะลงเองตามเวลา":"ทุกคลิปรอคุณอนุมัติจากหน้านี้"}${c.queue_paused?" · คิวถูกพักไว้":""}</div></div>
+   <button class="${auto?"dark":"primary"}" id="autoBtn">${auto?"หยุด":"เปิด"}</button></div>
+   ${(c.last_stop_report||[]).length?`<details open><summary>คลิปที่ตั้งเวลาไว้บนแพลตฟอร์ม (หลังกดหยุดล่าสุด)</summary><table>${c.last_stop_report.map(x=>`<tr><td>${esc(x.content_id)} · ${esc(x.platform)}</td><td>${x.cancelled?"ยกเลิกแล้ว":"ยกเลิกไม่ได้"} · สถานะจริง ${esc(x.status_now)}</td></tr>`).join("")}</table></details>`:""}</div>`;
+  h+=(S.clips||[]).slice().reverse().map(cl=>clipCard(cl,auto)).join("");
+  $("#side").innerHTML=h;
+  $("#autoBtn").onclick=()=>dialog(auto?"หยุด Auto Publish?":"เปิด Auto Publish?",[{label:auto?"ระบบจะพักคิว และพยายามยกเลิกคลิปที่ตั้งเวลาไว้บนแพลตฟอร์มทั้งหมด แล้วแสดงผลการยกเลิกจริง":"คลิปที่ผ่าน Fact-check, QC และหัวหน้าทีมอนุมัติ จะลงเองตามเวลาโดยไม่ถามทีละคลิป"}],()=>send({action:"auto-publish",on:!auto}));
+  document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
+    const a=b.dataset.a,id=b.dataset.id;
+    if(a==="pause")dialog(`พัก ${id}`,[{type:"text",label:"เหตุผล"}],v=>send({action:"pause",content_id:id,reason:v[0]||"เจ้าของสั่งพัก"}));
+    else if(a==="resume")send({action:"resume",content_id:id});
+    else if(a==="send-back")dialog(`ส่ง ${id} กลับไปแก้`,[{type:"select",label:"ส่งกลับไปที่",options:[["script","บท"],["graphics","กราฟิก/ปก"],["voice","เสียง"],["edit","ตัดต่อ"]]},{type:"text",label:"สิ่งที่ต้องแก้"}],v=>send({action:"send-back",content_id:id,stage:v[0],note:v[1]||""}));
+    else if(a==="approve-publish")dialog(`อนุมัติเผยแพร่ ${id}?`,[{label:"ระบบจะตั้งเวลาลง YouTube และ Facebook ตามเวลาที่กำหนด"}],()=>send({action:"approve-publish",content_id:id}));
+    else if(a==="exception")dialog(`อนุมัติกรณีพิเศษ ${id}`,[{type:"text",label:"เหตุผล (บันทึกในใบงาน)"}],v=>send({action:"exception",content_id:id,reason:v[0]||""}));
+  });
+}
+$("#sheet").onclick=e=>{if(e.target.id==="sheet")$("#sheet").classList.remove("open")};
 load(); if(LIVE) setInterval(load,60000);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S&&S.clips)render()},200)});
+}
 </script>
 </body>
 </html>

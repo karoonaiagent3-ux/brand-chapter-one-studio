@@ -19,8 +19,10 @@ jobs:
         working-directory: dashboard
         run: |
           npm i -g wrangler@4 >/dev/null
-          ID=$(wrangler d1 list --json | python3 -c "import sys,json;print(next((d['uuid'] for d in json.load(sys.stdin) if d['name']=='bco-studio'),''))")
-          [ -z "$ID" ] && ID=$(wrangler d1 create bco-studio --json 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin)['uuid'])" || wrangler d1 list --json | python3 -c "import sys,json;print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='bco-studio'))")
+          api() { curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "content-type: application/json" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/$@"; }
+          ID=$(api "d1/database?name=bco-studio" | python3 -c "import sys,json;r=json.load(sys.stdin)['result'];print(r[0]['uuid'] if r else '')")
+          [ -z "$ID" ] && ID=$(api d1/database -X POST -d '{"name":"bco-studio"}' | python3 -c "import sys,json;print(json.load(sys.stdin)['result']['uuid'])")
+          echo "D1 id: $ID"
           sed -i "s/__D1_ID__/$ID/" wrangler.toml
           wrangler d1 execute bco-studio --remote --file schema.sql
           wrangler deploy | tee /tmp/deploy.txt

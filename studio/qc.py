@@ -129,7 +129,8 @@ def check_music_under_voice(manifest, cdir, issues):
 
 
 def norm(s: str) -> str:
-    return re.sub(r"[\s\.,!?\"'“”:·\-–—()]", "", s).lower()
+    s = re.sub(r"(?<=\d),(?=\d{3})", "", s)  # 1,958 -> 1958
+    return re.sub(r"[\s\.,!?\"'“”:·\-–—()ๆ]", "", s).lower()
 
 
 def check_captions(manifest, script, srt_path, issues):
@@ -166,19 +167,34 @@ def check_speech(video, manifest, model_name, issues, workdir: Path):
     audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0   # avoid PyAV decoding quirks
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
     segs, _ = model.transcribe(audio, language="th", vad_filter=False, word_timestamps=False, beam_size=1)
-    heard = [(s.start, s.end, s.text) for s in segs]
+    heard = [(sg.start, sg.end, sg.text) for sg in segs]
+    script_segs = json.loads((Path(manifest["_cdir"]) / "script.json").read_text(encoding="utf-8"))["segments"]
+    # Global alignment: ASR segment boundaries never line up with ours, so align the whole
+    # transcript to the whole script and measure how much of each script segment was heard.
+    spans, full = [], ""
+    for sseg in script_segs:
+        t = norm(sseg["narration"])
+        spans.append((sseg["id"], len(full), len(full) + len(t)))
+        full += t
+    heard_txt = norm("".join(h[2] for h in heard))
+    sm = difflib.SequenceMatcher(None, full, heard_txt, autojunk=False)
+    hit = bytearray(len(full))
+    for a, b, n in sm.get_matching_blocks():
+        hit[a:a + n] = b"\x01" * n
+    starts = {sg["id"]: sg["start"] for sg in manifest["segments"]}
     results = []
-    for seg in manifest["segments"]:
-        txt = "".join(h[2] for h in heard if h[1] > seg["start"] - 0.3 and h[0] < seg["end"] + 0.3)
-        expected = next(s["narration"] for s in json.loads((Path(manifest["_cdir"]) / "script.json").read_text(encoding="utf-8"))["segments"] if s["id"] == seg["id"])
-        ratio = difflib.SequenceMatcher(None, norm(txt), norm(expected)).ratio()
-        results.append({"segment": seg["id"], "start": seg["start"], "similarity": round(ratio, 3), "heard": txt})
-    avg = sum(r["similarity"] for r in results) / max(1, len(results))
+    for sid, a, b in spans:
+        cov = sum(hit[a:b]) / max(1, b - a)
+        results.append({"segment": sid, "start": starts.get(sid, 0), "similarity": round(cov, 3)})
+    avg = sum(hit) / max(1, len(full))
     for r in results:
-        # Thai ASR on proper nouns is imperfect: flag only clear mismatches
-        if r["similarity"] < 0.55:
-            issues.append(("REVISE", r["start"], f"เสียงที่ได้ยินไม่ตรงบท segment {r['segment']} (คล้าย {r['similarity'] * 100:.0f}%) ที่ {tc(r['start'])}"))
-    return {"checked": True, "model": model_name, "avg_similarity": round(avg, 3), "segments": results}
+        # Thai ASR misspells names and numbers; flag only segments clearly not heard
+        if r["similarity"] < 0.6:
+            issues.append(("REVISE", r["start"], f"ได้ยินไม่ตรงบท segment {r['segment']} (ตรง {r['similarity'] * 100:.0f}%) ที่ {tc(r['start'])}"))
+    if avg < 0.75:
+        issues.append(("REVISE", 0, f"เสียงทั้งคลิปตรงบทเพียง {avg * 100:.0f}% (เกณฑ์ 75%)"))
+    return {"checked": True, "model": model_name, "avg_similarity": round(avg, 3), "segments": results,
+            "transcript": " ".join(h[2].strip() for h in heard)}
 
 
 def check_onscreen(manifest, script, issues):

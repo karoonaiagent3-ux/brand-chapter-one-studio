@@ -27,7 +27,7 @@ jobs:
         with: {python-version: "3.12", cache: pip}
       - run: pip install -q -r requirements.txt
       - uses: actions/cache@v4
-        with: {path: ~/.cache/huggingface, key: whisper-small-v1}
+        with: {path: ~/.cache/huggingface, key: whisper-medium-v1}
       - name: Render + QC
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
@@ -38,7 +38,7 @@ jobs:
               rv=$(python -c "import json;print(json.load(open('content/$id/ticket.json'))['versions']['render'])")
               gh release download "content-$id" -p "$id-long-v$rv.mp4" -D content/$id/renders --clobber
             else python -m studio.render content/$id || { echo "::error::render stopped for $id"; failed=1; echo "::endgroup::"; continue; }; fi
-            python -m studio.qc content/$id --whisper small || true
+            python -m studio.qc content/$id --whisper medium || true
             echo "::endgroup::"
           done
           echo "failed=$failed" >> $GITHUB_ENV

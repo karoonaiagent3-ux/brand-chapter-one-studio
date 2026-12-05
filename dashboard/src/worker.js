@@ -26,6 +26,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const p = url.pathname;
+    if (!env.OWNER_PASSWORD && !p.startsWith("/api/sync")) return new Response("<meta name=viewport content='width=device-width'><p style='font-family:system-ui;padding:24px'>ออฟฟิศพร้อมแล้ว แต่ยังไม่ได้ตั้ง OWNER_PASSWORD ใน GitHub Secrets</p>", { status: 503, headers: { "content-type": "text/html; charset=utf-8" } });
     if (p === "/login") {
       if (req.method === "POST") {
         const f = await req.formData();

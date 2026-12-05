@@ -1,4 +1,4 @@
-name = "bco-studio-dashboard"
+name = "bco-office"
 main = "src/worker.js"
 compatibility_date = "2026-11-01"
 

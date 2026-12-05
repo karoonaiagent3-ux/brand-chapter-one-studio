@@ -42,7 +42,7 @@ jobs:
       - name: Email approvals (read the owner's replies, then ask about newly ready clips)
         run: |
           [ "${{ inputs.mail_test }}" = "true" ] && python -m studio.mailer test
-          [ "${{ inputs.resend_approval }}" = "true" ] && python -m studio.mailer resend
+          if [ "${{ inputs.resend_approval }}" = "true" ]; then if [ -f /tmp/media_ok ]; then python -m studio.mailer resend; else echo "::warning::preview link check failed: approval email not resent"; fi; fi
           python -m studio.mailer run
       - name: Publish approved clips (Auto Publish only; Draft waits for the owner)
         run: |

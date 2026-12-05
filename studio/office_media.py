@@ -83,7 +83,27 @@ def sync() -> list:
     return out
 
 
+def verify() -> dict:
+    """Open each clip's signed link the way a phone would (range request) and report what came back."""
+    res = {}
+    for t in Ticket.all():
+        video = (t.stage("edit")["outputs"] or {}).get("video")
+        if not video:
+            continue
+        url = signed_url(video, "check", days=1)
+        page = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30)
+        murl = url.replace("/v/", "/m/", 1)
+        r = urllib.request.urlopen(urllib.request.Request(murl, headers={"Range": "bytes=0-1023", "User-Agent": "Mozilla/5.0"}), timeout=30)
+        body = r.read()
+        res[t.id] = {"page": page.status, "video": r.status, "content_range": r.headers.get("content-range"),
+                     "bytes": len(body), "mp4": body[4:8] == b"ftyp"}
+    return res
+
+
 if __name__ == "__main__":
     if not os.environ.get("OWNER_PASSWORD"):
         print("OWNER_PASSWORD not set: media sync skipped"); sys.exit(0)
-    print(json.dumps({"uploaded": sync()}, ensure_ascii=False))
+    out = {"uploaded": sync(), "check": verify()}
+    print(json.dumps(out, ensure_ascii=False))
+    if out["check"] and all(v["video"] == 206 and v["mp4"] for v in out["check"].values()):
+        Path("/tmp/media_ok").write_text("1")

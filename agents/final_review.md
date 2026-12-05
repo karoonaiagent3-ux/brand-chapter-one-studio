@@ -7,4 +7,5 @@
    ถ้าผลอัตโนมัติ HOLD เพราะตรวจบางส่วนไม่ได้ → HOLD และบอกส่วนที่ตรวจไม่ได้ ห้ามเปลี่ยนเป็น PASS เอง
 3. **Fact-check ไฟล์สุดท้าย:** เทียบข้อความบนจอ (manifest scenes.onscreen) + ซับ กับ research.md → `final_factcheck.md`
 4. บันทึกผลทั้งสองด้วย `studio.cli verdict ... --complete` แล้ว **EP:** `python -m studio.cli approve BCO-xxx`
-5. Draft mode: ไม่เผยแพร่ แจ้งเจ้าของผ่าน Dashboard/อีเมลว่าคลิปพร้อมให้อนุมัติ
+5. ไม่เผยแพร่เอง: commit + push แล้วสั่งรอบควบคุมทันที `gh api -X POST repos/{repo}/actions/workflows/control.yml/dispatches -f ref=main`
+   รอบนั้นจะส่งอีเมลขออนุมัติถึงเจ้าของ (studio.mailer) เจ้าของตอบ "อนุมัติ" แล้วระบบตั้งเวลาลง 19:00 น.

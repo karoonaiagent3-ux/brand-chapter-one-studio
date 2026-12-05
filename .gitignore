@@ -9,3 +9,4 @@ dashboard/snapshot.html
 dashboard/state.json
 .wrangler/
 node_modules/
+artifact/office.html

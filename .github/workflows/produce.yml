@@ -59,7 +59,8 @@ jobs:
         if: ${{ env.failed == '1' }}
         run: exit 1
       - name: Sync dashboard
-        if: ${{ always() && vars.DASHBOARD_URL != '' }}
-        env: {DASHBOARD_URL: "${{ vars.DASHBOARD_URL }}", OWNER_PASSWORD: "${{ secrets.OWNER_PASSWORD }}"}
+        if: ${{ always() }}
+        env: {DASHBOARD_URL: "${{ vars.DASHBOARD_URL || 'https://bco-office.karoonaiagent3.workers.dev' }}", OWNER_PASSWORD: "${{ secrets.OWNER_PASSWORD }}"}
         run: |
+          [ -z "$OWNER_PASSWORD" ] && { echo "::notice::OWNER_PASSWORD not set: office sync skipped"; exit 0; }
           SYNC_TOKEN=$(python3 -c "import hmac,hashlib,os;print(hmac.new(os.environ['OWNER_PASSWORD'].encode(),b'bco-sync',hashlib.sha256).hexdigest())") && python -m studio.dashboard state && curl -fsS -X POST -H "Authorization: Bearer $SYNC_TOKEN" --data-binary @dashboard/state.json "$DASHBOARD_URL/api/sync/state"

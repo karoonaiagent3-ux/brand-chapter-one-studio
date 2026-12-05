@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+      DASHBOARD_URL: ${{ vars.DASHBOARD_URL || 'https://bco-office.karoonaiagent3.workers.dev' }}
       OWNER_PASSWORD: ${{ secrets.OWNER_PASSWORD }}
       PUBLISH_BACKEND: ${{ vars.PUBLISH_BACKEND || 'simulated' }}
       MAKE_PUBLISHER_WEBHOOK: ${{ secrets.MAKE_PUBLISHER_WEBHOOK }}
@@ -25,8 +25,9 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -q pillow numpy
       - name: Pull and apply owner commands
-        if: ${{ env.DASHBOARD_URL != '' }}
+        if: ${{ always() }}
         run: |
+          [ -z "$OWNER_PASSWORD" ] && { echo "::notice::OWNER_PASSWORD not set: office sync skipped"; exit 0; }
           SYNC_TOKEN=$(python3 -c "import hmac,hashlib,os;print(hmac.new(os.environ['OWNER_PASSWORD'].encode(),b'bco-sync',hashlib.sha256).hexdigest())")
           curl -fsS -H "Authorization: Bearer $SYNC_TOKEN" "$DASHBOARD_URL/api/sync/commands" > /tmp/cmds.json
           python -m studio.cli apply-commands /tmp/cmds.json | tee /tmp/results.json
@@ -40,6 +41,7 @@ jobs:
           git add -A content; [ -d state ] && git add -A state; git commit -m "control run [skip ci]" || exit 0
           git pull --rebase -q && git push -q
       - name: Sync dashboard
-        if: ${{ env.DASHBOARD_URL != '' }}
+        if: ${{ always() }}
         run: |
+          [ -z "$OWNER_PASSWORD" ] && { echo "::notice::OWNER_PASSWORD not set: office sync skipped"; exit 0; }
           SYNC_TOKEN=$(python3 -c "import hmac,hashlib,os;print(hmac.new(os.environ['OWNER_PASSWORD'].encode(),b'bco-sync',hashlib.sha256).hexdigest())") && python -m studio.dashboard state && curl -fsS -X POST -H "Authorization: Bearer $SYNC_TOKEN" --data-binary @dashboard/state.json "$DASHBOARD_URL/api/sync/state"

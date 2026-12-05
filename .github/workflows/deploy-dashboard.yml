@@ -27,8 +27,17 @@ jobs:
           wrangler d1 execute bco-studio --remote --file schema.sql
           wrangler deploy | tee /tmp/deploy.txt
           grep -o "https://[^ ]*workers.dev" /tmp/deploy.txt | head -1 > /tmp/url.txt; echo "Dashboard: $(cat /tmp/url.txt)" >> $GITHUB_STEP_SUMMARY
-          for s in OWNER_PASSWORD GH_DISPATCH_TOKEN GH_READ_TOKEN; do v="${!s}"; [ -n "$v" ] && echo "$v" | wrangler secret put $s; done
+          for s in OWNER_PASSWORD GH_DISPATCH_TOKEN GH_READ_TOKEN; do v="${!s}"; if [ -n "$v" ]; then echo "$v" | wrangler secret put $s; else echo "::notice::$s not set"; fi; done
         env:
           OWNER_PASSWORD: ${{ secrets.OWNER_PASSWORD || vars.OWNER_PASSWORD }}
           GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
           GH_READ_TOKEN: ${{ secrets.GH_READ_TOKEN }}
+      - name: Smoke test the live office
+        if: steps.ready.outputs.ok
+        run: |
+          URL=https://bco-office.karoonaiagent3.workers.dev
+          sleep 5
+          code=$(curl -s -o /tmp/home.html -w '%{http_code}' $URL/); echo "GET / -> $code"; head -c 300 /tmp/home.html; echo
+          echo "GET /login -> $(curl -s -o /dev/null -w '%{http_code}' $URL/login)"
+          echo "GET /api/state (no login) -> $(curl -s -o /dev/null -w '%{http_code}' $URL/api/state)"
+          echo "POST /api/sync/state (bad token) -> $(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Authorization: Bearer nope' $URL/api/sync/state)"

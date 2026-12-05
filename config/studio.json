@@ -25,7 +25,15 @@
       "max_seconds": 240,
       "platforms": [
         "youtube"
-      ]
+      ],
+      "upload_copy": {
+        "key": "video_youtube_upload",
+        "stem_suffix": "yt",
+        "max_bytes": 4600000,
+        "audio_kbps": 96,
+        "min_ssim": 0.985,
+        "why": "Make free plan moves files up to 5 MB"
+      }
     },
     "short_9x16": {
       "enabled": false,
@@ -52,12 +60,16 @@
   "platforms": {
     "youtube": {
       "enabled": true,
-      "connected": false
+      "connected": false,
+      "video_key": "video_youtube_upload",
+      "note": "5 MB copy for Make's free plan; scheduled on YouTube for 19:00"
     },
     "facebook": {
       "enabled": true,
       "connected": false,
-      "video_key": "video_vertical"
+      "video_key": "video_vertical",
+      "post_at_slot": true,
+      "note": "the 19:00 job posts the 9:16 file by link; no scheduling in the free scenario"
     }
   },
   "voice": {

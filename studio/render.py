@@ -104,6 +104,26 @@ def mix_audio(narr: Path, bed: Path, out: Path):
     pre.unlink(missing_ok=True)
 
 
+def upload_copy(src: Path, dst: Path, seconds: float, spec: dict, work: Path) -> dict:
+    """A copy small enough for Make's free plan (5 MB per file). The graphics are flat
+    paper-and-ink, so a two-pass encode at this size looks the same (QC measures SSIM)."""
+    kb = (spec["max_bytes"] * 8 * 0.97 / seconds / 1000) - spec["audio_kbps"] - 4
+    for _ in range(4):
+        vk = max(40, int(kb))
+        log = str(work / "x264pass")
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-c:v", "libx264", "-preset", "slow", "-b:v", f"{vk}k",
+             "-pass", "1", "-passlogfile", log, "-an", "-f", "null", "-"])
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-c:v", "libx264", "-preset", "slow", "-b:v", f"{vk}k",
+             "-pass", "2", "-passlogfile", log, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", f"{spec['audio_kbps']}k",
+             "-movflags", "+faststart", "-map_metadata", "0", str(dst)])
+        if dst.stat().st_size <= spec["max_bytes"]:
+            break
+        kb *= 0.88
+    for f in work.glob("x264pass*"):
+        f.unlink()
+    return {"video_kbps": vk, "bytes": dst.stat().st_size}
+
+
 def render_video(scenes, captions, total, W, H, fps, label, out: Path, preview_every: float = 0):
     objs = [make_scene(s["spec"], W, H, label) for s in scenes]
     cap_cache = {}
@@ -143,12 +163,45 @@ def render_video(scenes, captions, total, W, H, fps, label, out: Path, preview_e
         raise RuntimeError("ffmpeg video encode failed")
 
 
+def add_upload_copy(t: Ticket, cdir: Path, fmt: dict):
+    """Same picture and sound as the approved master, re-encoded small; QC'd here."""
+    from .qc import check_upload_copy
+    rv = t.data["versions"]["render"]
+    stem = f"{t.id}-long-v{rv}"
+    rdir = cdir / "renders"
+    mp4, mpath = rdir / f"{stem}.mp4", rdir / f"{stem}.json"
+    manifest = json.loads(mpath.read_text(encoding="utf-8"))
+    uc = fmt["upload_copy"]
+    upath = rdir / f"{stem}-{uc['stem_suffix']}.mp4"
+    work = cdir / "work"
+    work.mkdir(exist_ok=True)
+    manifest["upload_copy"] = {"key": uc["key"], "video": str(upath.relative_to(ROOT)),
+                               **upload_copy(mp4, upath, duration(mp4), uc, work)}
+    manifest["files"][uc["key"]] = manifest["upload_copy"]["video"]
+    issues = []
+    check = check_upload_copy(manifest, mp4, fmt, issues)
+    if issues:
+        raise SystemExit(f"ไฟล์ส่ง YouTube ไม่ผ่าน: {issues}")
+    mpath.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    qpath = rdir / f"{stem}-qc.json"
+    if qpath.exists():
+        q = json.loads(qpath.read_text(encoding="utf-8"))
+        q["youtube_upload_copy"] = check
+        qpath.write_text(json.dumps(q, ensure_ascii=False, indent=2), encoding="utf-8")
+    t.stage("edit")["outputs"][uc["key"]] = manifest["upload_copy"]["video"]
+    t.log("editor", "upload_copy", f"ไฟล์ส่ง YouTube ผ่าน Make {check['bytes'] / 1e6:.2f} MB SSIM {check['ssim_vs_master']}")
+    t.save()
+    print(json.dumps(check, ensure_ascii=False))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("content_dir")
     ap.add_argument("--placeholder-voice", action="store_true",
                     help="local preview without network TTS; QC will HOLD such renders")
     ap.add_argument("--format", default="long_16x9")
+    ap.add_argument("--upload-copy-only", action="store_true",
+                    help="make the small Make/YouTube copy of the CURRENT render version from its master (no new version)")
     ap.add_argument("--max-seconds", type=float, default=0, help="debug: render only the first N seconds")
     a = ap.parse_args()
 
@@ -158,6 +211,8 @@ def main():
     script = json.loads((cdir / "script.json").read_text(encoding="utf-8"))
     t = Ticket.load(cdir.name, cdir.parent)
     W, H, fps = fmt["width"], fmt["height"], fmt["fps"]
+    if a.upload_copy_only:
+        return add_upload_copy(t, cdir, fmt)
 
     preview = a.placeholder_voice
     if not preview:
@@ -200,6 +255,11 @@ def main():
     run(["ffmpeg", "-y", "-i", str(silent), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
          "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", "-movflags", "+faststart",
          "-metadata", f"comment={t.id} render v{rv} script v{script['script_version']}", str(mp4)])
+    up = None
+    if fmt.get("upload_copy"):
+        uc = fmt["upload_copy"]
+        upath = rdir / f"{stem}-{uc['stem_suffix']}.mp4"
+        up = {"key": uc["key"], "video": str(upath.relative_to(ROOT)), **upload_copy(mp4, upath, duration(mp4), uc, work)}
     # same picture story reframed for 9:16 (Facebook): its own layouts, the same audio track
     variants = {}
     for vname, vf in cfg["formats"].items():
@@ -230,7 +290,9 @@ def main():
                    for s in scenes],
         "captions": captions,
         "files": {"video": str(mp4.relative_to(ROOT)), "srt": str(srt.relative_to(ROOT)),
-                  **{f"video_{v.split('_')[0]}": x["video"] for v, x in variants.items()}},
+                  **{f"video_{v.split('_')[0]}": x["video"] for v, x in variants.items()},
+                  **({up["key"]: up["video"]} if up else {})},
+        "upload_copy": up,
         "variants": variants,
         "music": {"source": "studio.music (generated in-house)", "license": "owned by channel"},
         "fonts": ["Kanit (OFL-1.1)", "IBM Plex Sans Thai (OFL-1.1)", "IBM Plex Mono (OFL-1.1)"],

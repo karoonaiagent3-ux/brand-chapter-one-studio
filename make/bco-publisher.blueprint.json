@@ -1,0 +1,326 @@
+{
+  "name": "BCO publisher (YouTube + Facebook)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": null,
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 3,
+              "module": "http:DownloadFile",
+              "version": 4,
+              "filter": {
+                "name": "YouTube: upload",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.action}}",
+                      "b": "yt_upload",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "parameters": {
+                "authenticationType": "noAuth"
+              },
+              "mapper": {
+                "url": "{{1.video_url}}",
+                "stopOnHttpError": true,
+                "shareCookies": false
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": -300
+                }
+              }
+            },
+            {
+              "id": 4,
+              "module": "youtube:uploadVideo",
+              "version": 4,
+              "parameters": {
+                "__IMTCONN__": 13673089
+              },
+              "mapper": {
+                "title": "{{1.title}}",
+                "fileName": "{{1.file_name}}",
+                "data": "{{3.data}}",
+                "categoryId": "27",
+                "privacyStatus": "private",
+                "publishAt": "{{1.publish_at}}",
+                "description": "{{1.description}}",
+                "selfDeclaredMadeForKids": false,
+                "containsSyntheticMedia": false,
+                "tags": "{{1.tags}}",
+                "notifySubscribers": true
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -300
+                }
+              }
+            },
+            {
+              "id": 5,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": "200",
+                "body": "{\"ok\":true,\"post\":{\"id\":\"{{4.id}}\",\"privacy\":\"{{4.status.privacyStatus}}\",\"publish_at\":\"{{4.status.publishAt}}\",\"upload_status\":\"{{4.status.uploadStatus}}\"}}",
+                "headers": [
+                  {
+                    "key": "content-type",
+                    "value": "application/json"
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "youtube:universal",
+              "version": 4,
+              "filter": {
+                "name": "YouTube: API (find/status/delete)",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.action}}",
+                      "b": "yt_api",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "parameters": {
+                "__IMTCONN__": 13673089
+              },
+              "mapper": {
+                "url": "{{1.path}}",
+                "method": "{{1.method}}",
+                "qs": "{{1.qs}}",
+                "headers": [],
+                "body": "{{1.body}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 12,
+              "module": "json:TransformToJSON",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "object": "{{6.body}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "id": 7,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": "200",
+                "body": "{\"ok\":true,\"status\":{{6.statusCode}},\"body\":{{12.json}}}",
+                "headers": [
+                  {
+                    "key": "content-type",
+                    "value": "application/json"
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 8,
+              "module": "facebook-pages:ActionUploadVideo",
+              "version": 5,
+              "filter": {
+                "name": "Facebook: upload",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.action}}",
+                      "b": "fb_upload",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "parameters": {
+                "account": 13673102,
+                "behalfOfPage": true
+              },
+              "mapper": {
+                "pageId": "61596801767989",
+                "source": "link",
+                "fileUrl": "{{1.video_url}}",
+                "title": "{{1.title}}",
+                "description": "{{1.description}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 300
+                }
+              }
+            },
+            {
+              "id": 9,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": "200",
+                "body": "{\"ok\":true,\"post\":{\"id\":\"{{8.id}}\"}}",
+                "headers": [
+                  {
+                    "key": "content-type",
+                    "value": "application/json"
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 10,
+              "module": "facebook-pages:ActionGetPageInfo",
+              "version": 5,
+              "filter": {
+                "name": "Facebook: check page",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.action}}",
+                      "b": "fb_info",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "parameters": {
+                "account": 13673102,
+                "pageSource": "myPages",
+                "pageId": "61596801767989"
+              },
+              "mapper": {},
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 600
+                }
+              }
+            },
+            {
+              "id": 11,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": "200",
+                "body": "{\"ok\":true,\"page\":{\"id\":\"{{10.id}}\",\"name\":\"{{10.name}}\",\"link\":\"{{10.link}}\"}}",
+                "headers": [
+                  {
+                    "key": "content-type",
+                    "value": "application/json"
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": true,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

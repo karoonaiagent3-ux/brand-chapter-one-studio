@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -50,6 +51,8 @@ class PlatformTimeout(Exception):
 class SimulatedPlatform:
     """Stand-in for YouTube/Facebook while accounts aren't connected in Make.
     Can be told to 'time out after committing' to test check-before-retry."""
+
+    can_find = True
 
     def __init__(self, name: str, store: Path | None = None):
         self.name = name
@@ -92,9 +95,44 @@ class SimulatedPlatform:
         return {"cancelled": False, "status": st["status"] if st else "not_found"}
 
 
+REPO = os.environ.get("GITHUB_REPOSITORY", "karoonaiagent3-ux/brand-chapter-one-studio")
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def release_url(path: str) -> str:
+    """A short-lived (about 5 minutes) direct download link for a video stored in the
+    private GitHub release, made right before Make fetches it. Nothing permanent is shared."""
+    name = Path(path).name
+    tid = Path(path).parts[1] if Path(path).parts[0] == "content" else name.split("-")[0] + "-" + name.split("-")[1]
+    tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not tok:
+        raise RuntimeError("ไม่มี GH_TOKEN สำหรับสร้างลิงก์ไฟล์ให้ Make")
+    h = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", "User-Agent": "bco-studio"}
+    rel = json.loads(urllib.request.urlopen(urllib.request.Request(
+        f"https://api.github.com/repos/{REPO}/releases/tags/content-{tid}", headers=h), timeout=30).read())
+    asset = next((a for a in rel["assets"] if a["name"] == name), None)
+    if not asset:
+        raise RuntimeError(f"ไม่พบไฟล์ {name} ใน release content-{tid}")
+    req = urllib.request.Request(asset["url"], headers={**h, "Accept": "application/octet-stream"})
+    try:
+        urllib.request.build_opener(_NoRedirect).open(req, timeout=30)
+    except urllib.error.HTTPError as e:
+        if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
+            return e.headers["Location"]
+        raise
+    raise RuntimeError("GitHub ไม่ได้ให้ลิงก์ดาวน์โหลดชั่วคราว")
+
+
 class MakePlatform:
-    """Calls a Make scenario through its webhook. The scenario answers with a
-    Webhook Response module: {"ok":true,"post":{id,status,url,publish_at}}."""
+    """One Make scenario (free plan, started by a Custom Webhook) holds the YouTube and
+    Facebook connections. Actions: yt_upload, yt_api (find/status/delete), fb_upload, fb_info.
+    The scenario answers through a Webhook Response module. Blueprint: make/bco-publisher.blueprint.json"""
+
+    can_find = True
 
     def __init__(self, name: str):
         self.name = name
@@ -102,28 +140,84 @@ class MakePlatform:
         self.key = os.environ.get("MAKE_WEBHOOK_KEY", "")
         if not self.url:
             raise RuntimeError("ยังไม่ได้ตั้ง MAKE_PUBLISHER_WEBHOOK (ต้องเชื่อม YouTube/Facebook ใน Make ก่อน)")
+        self.can_find = name == "youtube"   # Facebook has no lookup in the free scenario: never resend blindly
 
     def _call(self, payload: dict, timeout=90):
-        req = urllib.request.Request(self.url, data=json.dumps({**payload, "platform": self.name}).encode(),
-                                     headers={"Content-Type": "application/json", "x-make-apikey": self.key})
+        h = {"Content-Type": "application/json"}
+        if self.key:
+            h["x-make-apikey"] = self.key
+        req = urllib.request.Request(self.url, data=json.dumps(payload, ensure_ascii=False).encode(), headers=h)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return json.loads(r.read().decode())
+                body = r.read().decode()
         except TimeoutError as e:
             raise PlatformTimeout(str(e))
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"Make ตอบ {e.code}: {e.read().decode(errors='replace')[:300]}")
+        try:
+            return json.loads(body)
+        except ValueError:
+            raise RuntimeError(f"Make ตอบไม่ใช่ JSON: {body[:200]}")
+
+    def yt_api(self, method: str, path: str, qs: dict, body=None):
+        r = self._call({"action": "yt_api", "method": method, "path": path,
+                        "qs": [{"key": k, "value": str(v)} for k, v in qs.items()], "body": body or {}})
+        return r.get("status"), r.get("body")
+
+    @staticmethod
+    def _yt_status(st: dict) -> str:
+        if st.get("uploadStatus") in ("failed", "rejected", "deleted"):
+            return st["uploadStatus"]
+        if st.get("privacyStatus") == "private":
+            return "scheduled" if st.get("publishAt") else "private"
+        return st.get("privacyStatus", "unknown")
 
     def find(self, marker):
-        return self._call({"action": "find", "marker": marker}).get("post")
+        if self.name != "youtube":
+            return None
+        _, ch = self.yt_api("GET", "/v3/channels", {"part": "contentDetails", "mine": "true"})
+        uploads = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        _, pl = self.yt_api("GET", "/v3/playlistItems", {"part": "snippet,status", "playlistId": uploads, "maxResults": 25})
+        for it in pl.get("items", []):
+            if marker in it["snippet"].get("description", ""):
+                vid = it["snippet"]["resourceId"]["videoId"]
+                return self.status(vid)
+        return None
 
     def upload(self, video, meta, publish_at):
-        return self._call({"action": "upload", "video_url": video, "meta": meta, "publish_at": publish_at},
-                          timeout=600)["post"]
+        url = release_url(video)
+        if self.name == "youtube":
+            r = self._call({"action": "yt_upload", "video_url": url, "file_name": Path(video).name,
+                            "title": meta["title"], "description": meta["description"], "tags": meta.get("tags", []),
+                            "publish_at": publish_at or ""}, timeout=600)
+            p = r["post"]
+            st = self._yt_status({"privacyStatus": p.get("privacy"), "publishAt": p.get("publish_at"),
+                                  "uploadStatus": p.get("upload_status")})
+            return {"id": p["id"], "status": st, "url": f"https://youtu.be/{p['id']}", "publish_at": p.get("publish_at") or None}
+        r = self._call({"action": "fb_upload", "video_url": url, "title": meta["title"],
+                        "description": meta["description"]}, timeout=600)
+        pid = r["post"]["id"]
+        return {"id": pid, "status": "public", "url": f"https://www.facebook.com/{pid}", "publish_at": None}
 
     def status(self, post_id):
-        return self._call({"action": "status", "post_id": post_id}).get("post")
+        if self.name != "youtube":
+            return {"id": post_id, "status": "public", "url": f"https://www.facebook.com/{post_id}"}
+        code, b = self.yt_api("GET", "/v3/videos", {"part": "status", "id": post_id})
+        items = (b or {}).get("items", [])
+        if not items:
+            return None
+        st = items[0]["status"]
+        return {"id": post_id, "status": self._yt_status(st), "url": f"https://youtu.be/{post_id}",
+                "publish_at": st.get("publishAt")}
 
     def cancel(self, post_id):
-        return self._call({"action": "cancel", "post_id": post_id})
+        if self.name != "youtube":
+            return {"cancelled": False, "status": "public", "note": "Facebook ลงทันทีตอน 19:00 ยกเลิกย้อนหลังจากระบบไม่ได้"}
+        st = self.status(post_id)
+        if not st or st["status"] != "scheduled":
+            return {"cancelled": False, "status": st["status"] if st else "not_found"}
+        code, _ = self.yt_api("DELETE", "/v3/videos", {"id": post_id})
+        return {"cancelled": code in (200, 204), "status": "cancelled" if code in (200, 204) else st["status"]}
 
 
 def platform(name: str):
@@ -150,6 +244,10 @@ def build_meta(t: Ticket, script: dict, platform_name: str) -> dict:
     return {"title": title[:100], "description": desc, "marker": marker,
             "tags": script.get("tags", []), "language": "th",
             "made_for_kids": False, "synthetic_content_label": False}
+
+
+def _now() -> datetime:
+    return datetime.now(BKK)
 
 
 def next_slot(cfg: dict) -> str:
@@ -185,7 +283,13 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
     script = json.loads((t.dir / "script.json").read_text(encoding="utf-8"))
     rv = t.data["versions"]["render"]
     eo = t.stage("edit")["outputs"]
-    publish_at = next_slot(cfg)
+    pub = t.data["publish"]
+    # the slot is fixed the first time this version is sent, so a late run never moves it to tomorrow
+    if pub.get("slot_render_version") != rv or not pub.get("slot"):
+        pub.update(slot=next_slot(cfg), slot_render_version=rv)
+    publish_at = pub["slot"]
+    now = _now()
+    slot_dt = datetime.fromisoformat(publish_at)
     t.start("publish")
     for name, pc in cfg["platforms"].items():
         if not pc["enabled"]:
@@ -197,13 +301,28 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
         if pc.get("video_key") and not eo.get(pc["video_key"]):
             result["problems"].append(f"{name}: ไม่มีไฟล์ {pc['video_key']} ในไฟล์ v{rv}")
             continue
+        if rec.get("post_id") is None and pc.get("post_at_slot") and now < slot_dt - timedelta(minutes=2):
+            # Facebook has no scheduling in the free Make scenario: the 19:00 job posts it then
+            rec["waiting_for_slot"] = publish_at
+            result["platforms"][name] = rec
+            continue
         plat = platform(name)
         if rec.get("post_id") and rec.get("render_version") == rv:
+            if rec.get("status") in ("scheduled", "public") and now < slot_dt + timedelta(minutes=5):
+                result["platforms"][name] = rec        # nothing to learn before the slot: save Make operations
+                continue
             st = plat.status(rec["post_id"])
             rec.update(status=st["status"] if st else "not_found", checked_at=now_iso())
             result["platforms"][name] = rec
             continue
         # an earlier attempt that never got a clear answer: look before sending again
+        if rec["attempts"] and rec["attempts"][-1]["outcome"] in ("sent", "timeout", "error") \
+                and rec["attempts"][-1].get("render_version") == rv and not getattr(plat, "can_find", True):
+            # no way to look the post up: never risk a double post, ask the owner to check the page
+            result["problems"].append(f"{name}: ส่งไปแล้วแต่ไม่ได้คำตอบชัดเจน ({rec['attempts'][-1].get('error', '')[:120]}) "
+                                      f"ตรวจหน้าเพจก่อน แล้วสั่งส่งใหม่เองถ้ายังไม่มีคลิป")
+            result["platforms"][name] = rec
+            continue
         if rec["attempts"] and rec["attempts"][-1]["outcome"] in ("sent", "timeout", "error"):
             found = plat.find(meta["marker"])
             rec["attempts"][-1]["checked_before_retry"] = {"at": now_iso(), "found": bool(found)}
@@ -215,11 +334,12 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
                 t.save()
                 result["platforms"][name] = rec
                 continue
+        rec.pop("waiting_for_slot", None)
         attempt = {"at": now_iso(), "render_version": rv, "marker": meta["marker"], "outcome": "sent"}
         rec["attempts"].append(attempt)
         t.save()  # write intent first: a crash after this point is recovered by the check above
         try:
-            post = plat.upload(video, meta, publish_at)
+            post = plat.upload(video, meta, None if pc.get("post_at_slot") else publish_at)
             attempt["outcome"] = "accepted"
             rec.update(post_id=post["id"], status=post["status"], url=post["url"], publish_at=post.get("publish_at"),
                        render_version=rv, simulated=post.get("simulated", False), confirmed_at=now_iso())

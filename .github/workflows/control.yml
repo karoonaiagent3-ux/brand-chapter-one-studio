@@ -7,6 +7,7 @@ on:
     inputs:
       mail_test: {description: "Send a test email to the owner", type: boolean, default: false}
       resend_approval: {description: "Send the open approval email again", type: boolean, default: false}
+      make_test: {description: "Private test of the Make scenario (YouTube private upload then delete; Facebook page check only)", type: boolean, default: false}
   schedule:
     - cron: "15 */3 * * *"
     - cron: "30 11 * * *"   # 18:30 Asia/Bangkok: queue tonight's 19:00 clip
@@ -44,7 +45,12 @@ jobs:
           [ "${{ inputs.mail_test }}" = "true" ] && python -m studio.mailer test
           if [ "${{ inputs.resend_approval }}" = "true" ]; then if [ -f /tmp/media_ok ]; then python -m studio.mailer resend; else echo "::warning::preview link check failed: approval email not resent"; fi; fi
           python -m studio.mailer run
+      - name: Private test of the Make scenario
+        if: ${{ inputs.make_test }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: python -m studio.make_check | tee state/make_check.json
       - name: Publish approved clips (Auto Publish only; Draft waits for the owner)
+        env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           for f in content/*/ticket.json; do id=$(basename $(dirname $f)); python -m studio.cli publish $id; done
       - name: Save state

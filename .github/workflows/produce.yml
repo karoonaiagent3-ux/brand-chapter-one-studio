@@ -6,6 +6,7 @@ on:
     inputs:
       content_id: {description: "Content ID เช่น BCO-001", required: true}
       qc_only: {description: "ตรวจ QC ไฟล์ล่าสุดอีกครั้งโดยไม่เรนเดอร์ใหม่", type: boolean, default: false}
+      upload_copy_only: {description: "ทำไฟล์เล็กสำหรับส่ง YouTube ผ่าน Make จากไฟล์ล่าสุด (ไม่เปลี่ยนเวอร์ชัน)", type: boolean, default: false}
   push:
     branches: [main]
     paths: ["content/*/script.json"]
@@ -34,9 +35,15 @@ jobs:
           failed=0
           for id in ${{ steps.pick.outputs.ids }}; do
             echo "::group::$id"
+            if [ "${{ github.event.inputs.upload_copy_only }}" = "true" ]; then
+              rv=$(python -c "import json;print(json.load(open('content/$id/ticket.json'))['versions']['render'])")
+              gh release download "content-$id" -p "$id-long-v$rv.mp4" -D content/$id/renders --clobber
+              python -m studio.render content/$id --upload-copy-only || failed=1
+              echo "::endgroup::"; continue
+            fi
             if [ "${{ github.event.inputs.qc_only }}" = "true" ]; then
               rv=$(python -c "import json;print(json.load(open('content/$id/ticket.json'))['versions']['render'])")
-              gh release download "content-$id" -p "$id-long-v$rv.mp4" -p "$id-vertical-v$rv.mp4" -D content/$id/renders --clobber
+              gh release download "content-$id" -p "$id-long-v$rv.mp4" -p "$id-vertical-v$rv.mp4" -p "$id-long-v$rv-yt.mp4" -D content/$id/renders --clobber
             else python -m studio.render content/$id || { echo "::error::render stopped for $id"; failed=1; echo "::endgroup::"; continue; }; fi
             python -m studio.qc content/$id --whisper medium || true
             echo "::endgroup::"

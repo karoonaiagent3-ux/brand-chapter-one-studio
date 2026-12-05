@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from studio import ticket as tk, publisher as pub  # noqa: E402
+from studio.ticket import BKK  # noqa: E402
+from datetime import datetime, timedelta  # noqa: E402
 
 
 class Base(unittest.TestCase):
@@ -29,6 +31,8 @@ class Base(unittest.TestCase):
         pub.CONTROL = self.state / "control.json"
         os.environ["PUBLISH_BACKEND"] = "simulated"
         os.environ["ALLOW_SIMULATED_PUBLISH"] = "1"
+        self._now = pub._now
+        pub._now = lambda: datetime.now(BKK) + timedelta(days=3)   # past tonight's slot unless a test says otherwise
         # Ticket.all() default arg was bound at import: rebind
         tk.Ticket.all = classmethod(lambda cls, base=None: (cls(json.loads(p.read_text()), p)
                                                             for p in sorted(self.content.glob("*/ticket.json"))))
@@ -38,6 +42,7 @@ class Base(unittest.TestCase):
 
     def tearDown(self):
         tk.CONTENT_DIR, pub.STATE, pub.CONTROL = self._orig
+        pub._now = self._now
         shutil.rmtree(self.tmp)
 
     def ready_ticket(self, cid="T-001"):
@@ -51,7 +56,7 @@ class Base(unittest.TestCase):
         t.complete("graphics")
         t.complete("voice")
         t.bump_version("render")
-        t.complete("edit", {"video": "content/x.mp4", "video_vertical": "content/x-vertical.mp4"})
+        t.complete("edit", {"video": "content/x.mp4", "video_vertical": "content/x-vertical.mp4", "video_youtube_upload": "content/x-yt.mp4"})
         (t.dir / "script.json").write_text(json.dumps({"title_options": ["ชื่อคลิป"], "brand": "X"}), encoding="utf-8")
         t.record_verdict("fact_rights_reviewer", "final_factcheck", "PASS"); t.complete("final_factcheck")
         t.record_verdict("final_qc", "final_qc", "PASS"); t.complete("final_qc")
@@ -153,7 +158,7 @@ class TestPublishing(Base):
             pub.publish(t)
             yt = json.loads((self.state / "sim_youtube.json").read_text())["posts"][0]
             fb = json.loads((self.state / "sim_facebook.json").read_text())["posts"][0]
-            self.assertEqual(yt["video"], "content/x.mp4")
+            self.assertEqual(yt["video"], "content/x-yt.mp4")
             self.assertEqual(fb["video"], "content/x-vertical.mp4")
         finally:
             pub.platform = orig_platform
@@ -171,16 +176,40 @@ class TestPublishing(Base):
         finally:
             pub.platform = orig_platform
 
+    def test_facebook_waits_for_the_slot(self):
+        pub.set_auto_publish(True)
+        t = self.ready_ticket()
+        pub._now = lambda: datetime.now(BKK)
+        orig_platform = pub.platform
+        pub.platform = lambda n: pub.SimulatedPlatform(n, self.state / f"sim_{n}.json")
+        try:
+            res = pub.publish(t)
+            self.assertEqual(res["platforms"]["youtube"]["status"], "scheduled")
+            self.assertIn("waiting_for_slot", res["platforms"]["facebook"])
+            self.assertFalse((self.state / "sim_facebook.json").exists())
+            self.assertNotEqual(t.data["status"], "queued")
+            pub._now = lambda: datetime.fromisoformat(t.data["publish"]["slot"])
+            pub.publish(t)
+            fb = json.loads((self.state / "sim_facebook.json").read_text())["posts"]
+            self.assertEqual(len(fb), 1)
+            self.assertEqual(fb[0]["status"], "public")
+        finally:
+            pub.platform = orig_platform
+
     def test_stop_auto_publish_cancels_scheduled(self):
         pub.set_auto_publish(True)
         t = self.ready_ticket()
+        pub._now = lambda: datetime.now(BKK)          # before 19:00: YouTube scheduled, Facebook waiting
         orig_platform = pub.platform
         pub.platform = lambda n: pub.SimulatedPlatform(n, self.state / f"sim_{n}.json")
         try:
             pub.publish(t)
             rep = pub.stop_auto_publish()
             self.assertTrue(rep["queue_paused"])
-            self.assertEqual({r["platform"] for r in rep["scheduled_on_platforms"]}, {"youtube", "facebook"})
+            self.assertEqual({r["platform"] for r in rep["scheduled_on_platforms"]}, {"youtube"})
+            pub._now = lambda: datetime.fromisoformat(t.data["publish"]["slot"])
+            pub.publish(t)                                   # the 19:00 job must not post after STOP
+            self.assertFalse((self.state / "sim_facebook.json").exists())
             self.assertTrue(all(r["cancelled"] and r["status_now"] == "cancelled" for r in rep["scheduled_on_platforms"]))
             t2 = self.ready_ticket("T-002")
             r = pub.publish(t2)

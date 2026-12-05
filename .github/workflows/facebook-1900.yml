@@ -1,0 +1,53 @@
+# Facebook has no scheduling in the free Make scenario, so this job posts tonight's
+# approved 9:16 clip at 19:00 Asia/Bangkok. It starts at 18:50 (cron can run late),
+# waits until 19:00:00, then runs the normal publisher (which only acts on clips the
+# owner approved by email and whose YouTube upload is already scheduled).
+name: facebook-1900
+on:
+  schedule:
+    - cron: "50 11 * * *"
+  workflow_dispatch:
+concurrency: {group: control, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PUBLISH_BACKEND: ${{ vars.PUBLISH_BACKEND || 'simulated' }}
+      MAKE_PUBLISHER_WEBHOOK: ${{ secrets.MAKE_PUBLISHER_WEBHOOK }}
+      MAKE_WEBHOOK_KEY: ${{ secrets.MAKE_WEBHOOK_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Anything approved for tonight?
+        id: due
+        run: |
+          n=$(python - <<'P'
+          import json, glob
+          n = 0
+          for f in glob.glob("content/*/ticket.json"):
+              t = json.load(open(f))
+              fb = t["publish"]["platforms"].get("facebook", {})
+              if fb.get("waiting_for_slot") and not fb.get("post_id"):
+                  n += 1
+          print(n)
+          P
+          )
+          echo "n=$n" >> $GITHUB_OUTPUT
+      - name: Wait until 19:00:00 Bangkok
+        if: steps.due.outputs.n != '0'
+        run: |
+          target=$(TZ=Asia/Bangkok date -d "19:00" +%s); now=$(date +%s)
+          [ $now -lt $target ] && sleep $((target - now)) || true
+      - name: Post
+        if: steps.due.outputs.n != '0'
+        run: for f in content/*/ticket.json; do id=$(basename $(dirname $f)); python -m studio.cli publish $id; done
+      - name: Save state
+        if: steps.due.outputs.n != '0'
+        run: |
+          git config user.name "bco-studio-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A content; [ -d state ] && git add -A state; git commit -m "facebook 19:00 [skip ci]" || exit 0
+          git pull --rebase -q && git push -q

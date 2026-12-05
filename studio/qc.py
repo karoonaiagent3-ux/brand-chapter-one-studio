@@ -224,6 +224,32 @@ def audio_md5(video: Path) -> str:
     return r.stdout.strip()
 
 
+def check_upload_copy(manifest, main_video, cfg_fmt, issues):
+    """The small copy Make carries to YouTube: under the size limit and visually the same."""
+    up = manifest.get("upload_copy")
+    spec = cfg_fmt.get("upload_copy")
+    if not spec:
+        return None
+    if not up or not (ROOT / up["video"]).exists():
+        issues.append(("HOLD", 0, "ไม่มีไฟล์ขนาดเล็กสำหรับส่ง YouTube ผ่าน Make"))
+        return {"missing": True}
+    p = ROOT / up["video"]
+    size = p.stat().st_size
+    out = {"file": up["video"], "bytes": size, "limit": spec["max_bytes"]}
+    if size > spec["max_bytes"]:
+        issues.append(("HOLD", 0, f"ไฟล์ส่ง YouTube ใหญ่ {size / 1e6:.2f} MB เกินที่ Make แพ็กเกจฟรีรับ"))
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(p), "-i", str(main_video), "-lavfi", "[0:v][1:v]ssim",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = re.search(r"All:([\d.]+)", log)
+    out["ssim_vs_master"] = float(m.group(1)) if m else None
+    if not m or float(m.group(1)) < spec["min_ssim"]:
+        issues.append(("REVISE", 0, f"ไฟล์ส่ง YouTube ภาพด้อยกว่าต้นฉบับเกินไป (SSIM {out['ssim_vs_master']})"))
+    pdur = float(probe(p)["format"]["duration"])
+    if abs(pdur - manifest["seconds"]) > 0.3:
+        issues.append(("REVISE", 0, f"ไฟล์ส่ง YouTube ยาว {pdur:.1f} วินาที ไม่เท่าต้นฉบับ"))
+    return out
+
+
 def check_layout(manifest, W, H, issues):
     """Every text block of every scene must fit inside the frame at this size."""
     from .scenes import make_scene
@@ -327,6 +353,7 @@ def main():
         report["speech"] = {"checked": False, "error": str(e)}
     report["contact_sheet"] = str(Path(contact_sheet(video, report["format"]["seconds"], rdir / f"{stem}-contact.jpg")).relative_to(ROOT))
     manifest["_specs"] = [sg["scene"] for sg in script["segments"] if sg.get("scene")]
+    report["youtube_upload_copy"] = check_upload_copy(manifest, video, cfg["formats"][manifest["format"]], issues)
     report["layout"] = check_layout(manifest, manifest["width"], manifest["height"], issues)
     report["variants"] = {n: check_variant(n, v, video, manifest, cfg, issues, rdir, stem)
                           for n, v in (manifest.get("variants") or {}).items()}

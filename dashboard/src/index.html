@@ -2,9 +2,9 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>Brand Chapter One · Studio</title>
+<title>Brand Chapter One Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +61,7 @@ details summary{cursor:pointer;font-weight:600;margin-top:8px}
 <div class="foot" id="foot">—</div>
 <div class="toast" id="toast"></div>
 <script>
+const ask=(q,d="")=>{try{const v=prompt(q,d);return v}catch(e){return null}};
 const STAGES=[["brief","Brief"],["research","Research"],["story","Story"],["script","บท"],["script_review","ตรวจบท"],["graphics","กราฟิก"],["voice","เสียง"],["edit","ตัดต่อ"],["final_factcheck","ตรวจข้อเท็จจริง"],["final_qc","QC"],["approval","อนุมัติ"],["publish","เผยแพร่"],["analytics_24h","ผล 24 ชม."],["analytics_7d","ผล 7 วัน"]];
 const ROLES={executive_producer:"Executive Producer",researcher:"Researcher",story_analyst:"Story Analyst",scriptwriter:"Creative & Script",art_director:"Art Director",voice_producer:"Voice & Sound",video_editor:"Editor & Motion",fact_rights_reviewer:"Fact-check & Rights",final_qc:"Final QC",publisher:"Publisher",growth_analyst:"Growth Analyst"};
 const STATUS_TH={active:["กำลังผลิต","warn"],hold:["พักไว้","bad"],revise:["ส่งกลับแก้","bad"],approved:["อนุมัติแล้ว","ok"],queued:["ตั้งเวลาแล้ว","ok"],published:["เผยแพร่สำเร็จ","ok"],archived:["เก็บแล้ว","idle"]};
@@ -72,7 +73,7 @@ function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";se
 async function load(){ if(LIVE){const r=await fetch("/api/state");if(r.status===401){location.href="/login";return}S=await r.json()} render() }
 async function cmd(body,confirmText){
   if(!LIVE){toast("หน้านี้เป็นภาพสถานะ (อ่านอย่างเดียว) ปุ่มจะใช้ได้เมื่อย้ายไป Cloudflare");return}
-  if(confirmText && !confirm(confirmText)) return;
+  if(confirmText){let ok=true;try{ok=confirm(confirmText)}catch(e){}if(!ok)return}
   const r=await fetch("/api/commands",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
   const j=await r.json(); toast(j.ok?"ส่งคำสั่งแล้ว ระบบจะทำภายใน 1-2 นาที":"ไม่สำเร็จ: "+(j.error||r.status)); setTimeout(load,2500)
 }
@@ -119,10 +120,10 @@ function render(){
     ${cl.publish_gate.ok?"":`<details><summary>ทำไมยังเผยแพร่ไม่ได้</summary><ul class="issues">${cl.publish_gate.problems.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></details>`}
     <details><summary>ประวัติล่าสุด</summary><table>${cl.history.slice().reverse().map(e=>`<tr><td>${esc(e.at.slice(5,16).replace("T"," "))} · ${esc(ROLES[e.actor]||e.actor)}</td><td>${esc(e.event)} ${esc(e.detail||"")}</td></tr>`).join("")}</table></details>
     <div class="row" style="margin-top:10px">
-      ${cl.status==="hold"?`<button onclick="cmd({action:'resume',content_id:'${cl.content_id}'})">ทำต่อ</button>`:`<button onclick="cmd({action:'pause',content_id:'${cl.content_id}',reason:prompt('เหตุผลที่พัก')||'เจ้าของสั่งพัก'})">พักคลิป</button>`}
-      <button onclick="(()=>{const s=prompt('ส่งกลับไปขั้นไหน? (script, graphics, voice, edit)','edit');if(s)cmd({action:'send-back',content_id:'${cl.content_id}',stage:s,note:prompt('สิ่งที่ต้องแก้')||''})})()">ส่งกลับแก้</button>
+      ${cl.status==="hold"?`<button onclick="cmd({action:'resume',content_id:'${cl.content_id}'})">ทำต่อ</button>`:`<button onclick="cmd({action:'pause',content_id:'${cl.content_id}',reason:ask('เหตุผลที่พัก')||'เจ้าของสั่งพัก'})">พักคลิป</button>`}
+      <button onclick="(()=>{const s=ask('ส่งกลับไปขั้นไหน? (script, graphics, voice, edit)','edit');if(s)cmd({action:'send-back',content_id:'${cl.content_id}',stage:s,note:ask('สิ่งที่ต้องแก้')||''})})()">ส่งกลับแก้</button>
       ${cl.publish_gate.ok&&!auto?`<button class="primary" onclick="cmd({action:'approve-publish',content_id:'${cl.content_id}'},'อนุมัติให้ตั้งเวลาเผยแพร่คลิปนี้?')">อนุมัติเผยแพร่</button>`:""}
-      <button onclick="cmd({action:'exception',content_id:'${cl.content_id}',reason:prompt('เหตุผลกรณีพิเศษ')||''},'บันทึกการอนุมัติกรณีพิเศษ?')">กรณีพิเศษ</button>
+      <button onclick="cmd({action:'exception',content_id:'${cl.content_id}',reason:ask('เหตุผลกรณีพิเศษ')||''},'บันทึกการอนุมัติกรณีพิเศษ?')">กรณีพิเศษ</button>
     </div></div>`;
   });
   $("#app").innerHTML=h;

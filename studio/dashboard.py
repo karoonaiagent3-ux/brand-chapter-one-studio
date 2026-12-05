@@ -38,7 +38,7 @@ def snapshot():
     inject = ("<script>window.__STATE__=" + json.dumps(state, ensure_ascii=False) +
               ";window.__ASSETS__=" + json.dumps(assets) +
               ";window.__ASSET__=p=>window.__ASSETS__[p]||'';</script>")
-    html = html.replace("<script>\nconst STAGES", inject + "\n<script>\nconst STAGES", 1)
+    html = html.replace("<script>\nconst ask", inject + "\n<script>\nconst ask", 1)
     out = DASH / "snapshot.html"
     out.write_text(html, encoding="utf-8")
     return out

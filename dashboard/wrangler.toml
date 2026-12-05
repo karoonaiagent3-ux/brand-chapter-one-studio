@@ -17,4 +17,4 @@ database_id = "__D1_ID__"
 #   SYNC_TOKEN      - lets GitHub Actions push state / pull commands
 #   GH_DISPATCH_TOKEN (optional) - fine-grained token to trigger the control workflow immediately
 [vars]
-GH_REPO = "karoonaiagent2-beep/brand-chapter-one-studio"
+GH_REPO = "karoonaiagent3-ux/brand-chapter-one-studio"

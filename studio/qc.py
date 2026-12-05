@@ -162,8 +162,12 @@ def check_speech(video, manifest, model_name, issues, workdir: Path):
         return {"checked": False, "reason": str(e)}
     wav = workdir / "qc_audio16k.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-ac", "1", "-ar", "16000", str(wav)], check=True)
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(video), "-ac", "1", "-ar", "16000",
+                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0   # avoid PyAV decoding quirks
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(str(wav), language="th", vad_filter=False, word_timestamps=False, beam_size=1)
+    segs, _ = model.transcribe(audio, language="th", vad_filter=False, word_timestamps=False, beam_size=1)
     heard = [(s.start, s.end, s.text) for s in segs]
     results = []
     for seg in manifest["segments"]:
@@ -264,7 +268,11 @@ def main():
     report["music_vs_voice"] = check_music_under_voice(manifest, cdir, issues)
     report["captions"] = check_captions(manifest, script, srt, issues)
     report["onscreen_text"] = check_onscreen(manifest, script, issues)
-    report["speech"] = check_speech(video, manifest, a.whisper, issues, cdir / "work")
+    try:
+        report["speech"] = check_speech(video, manifest, a.whisper, issues, cdir / "work")
+    except Exception as e:  # a broken checker must never turn into a silent PASS
+        issues.append(("HOLD", 0, f"ถอดเสียงเพื่อเทียบซับไม่สำเร็จ: {type(e).__name__}: {e}"))
+        report["speech"] = {"checked": False, "error": str(e)}
     report["contact_sheet"] = str(Path(contact_sheet(video, report["format"]["seconds"], rdir / f"{stem}-contact.jpg")).relative_to(ROOT))
     report["visual_review"] = {"status": "pending", "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"}
     order = {"HOLD": 2, "REVISE": 1}

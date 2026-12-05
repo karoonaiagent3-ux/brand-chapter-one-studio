@@ -25,6 +25,18 @@ header h1{font:600 18px/1.1 Kanit,sans-serif;margin:0}
 header .sub{font-size:12px;color:#bdb7ad}
 header .mode{margin-left:auto;font:600 12px Kanit,sans-serif;border:1.5px solid #fff;border-radius:99px;padding:4px 10px;white-space:nowrap}
 header .mode.on{background:var(--o);border-color:var(--o)}
+header .refresh{display:inline-flex;align-items:center;gap:6px;background:transparent;color:#fff;border:1.5px solid #fff;border-radius:99px;min-height:36px;padding:4px 12px;font-size:13px;flex:none}
+header .refresh.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:420px){header .refresh span{display:none}header .refresh{padding:4px 9px}header h1{font-size:16px}}
+.who{transform-box:fill-box;transform-origin:50% 100%}
+.who.busy{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.hand.busy{animation:type .32s ease-in-out infinite alternate}.hand.busy.r{animation-delay:.16s}
+@keyframes type{to{transform:translateY(-3px)}}
+.bubble{animation:pop 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.who.busy,.hand.busy,.bubble,header .refresh.spin svg{animation:none}}
 main{max-width:1100px;margin:0 auto;padding:12px 12px 80px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:980px){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.side{position:sticky;top:76px}}
 .floor{position:relative;background:rgba(246,243,236,.55);border:2px solid var(--ink);border-radius:3px;padding:6px}
@@ -77,6 +89,7 @@ details summary{cursor:pointer;font-weight:600;margin-top:8px}
   <img alt="Brand Chapter One" src="__LOGO__">
   <div><h1>Brand Chapter One Office</h1><div class="sub" id="gen">กำลังโหลด…</div></div>
   <span class="mode" id="mode">DRAFT</span>
+  <button class="refresh" id="refresh" aria-label="รีเฟรช"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>รีเฟรช</span></button>
 </header>
 <main>
   <section>
@@ -104,12 +117,71 @@ const ROLES=[
  {k:"publisher",n:"Publisher",th:"คิวและเผยแพร่",x:730,y:1060,g:"send"},
  {k:"growth_analyst",n:"Growth Analyst",th:"อ่านผล 24 ชม. / 7 วัน",x:450,y:1320,g:"chart"}];
 const R=Object.fromEntries(ROLES.map(r=>[r.k,r]));
+// the cast: one person per agent. skin, hair colour, hair style, top, accessories
+const CAST={
+ executive_producer:{nm:"พี่มายด์",skin:"#E3AE84",hair:"#1d1a18",style:"bun",top:"#121212",collar:"#FF5100",acc:["earring"]},
+ researcher:{nm:"ต้นกล้า",skin:"#F2CBA6",hair:"#2b2420",style:"side",top:"#5B6B7A",acc:["glasses"]},
+ story_analyst:{nm:"ฝน",skin:"#9A6544",hair:"#3a2418",style:"curly",top:"#E2A93B",acc:[]},
+ scriptwriter:{nm:"ภูมิ",skin:"#C98F62",hair:"#1d1a18",style:"messy",top:"#FF5100",acc:["pencil"]},
+ fact_rights_reviewer:{nm:"แพรว",skin:"#F5D6B8",hair:"#121212",style:"bob",top:"#2F5D50",acc:["glasses"]},
+ voice_producer:{nm:"บอส",skin:"#B57B52",hair:"#121212",style:"buzz",top:"#2a2a2a",acc:["headphones"]},
+ art_director:{nm:"มินท์",skin:"#F2CBA6",hair:"#6b3f22",style:"long",top:"#D9CBB3",acc:["beret"]},
+ video_editor:{nm:"เจ",skin:"#E3AE84",hair:"#2b2420",style:"short",top:"#7A4E3A",acc:["beanie"]},
+ final_qc:{nm:"ใบเตย",skin:"#C98F62",hair:"#1d1a18",style:"ponytail",top:"#FFFFFF",acc:["loupe"]},
+ publisher:{nm:"ก้อง",skin:"#F5D6B8",hair:"#3a2a1e",style:"short",top:"#3D5A80",acc:["headset"]},
+ growth_analyst:{nm:"ลุงเอก",skin:"#E3AE84",hair:"#a8a198",style:"side",top:"#FFFFFF",acc:["tie","glasses"]}};
+// a person sitting behind the desk, seen from the front; (cx,by) = middle of the desk's top edge
+function person(k,cx,by,state,i){
+  const c=CAST[k], o='stroke="#121212" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"', hy=by-40, H=c.hair;
+  const P=(d,f)=>`<path ${o} fill="${f}" d="${d}"/>`, T=(x,y)=>`translate(${cx+x} ${y})`;
+  let back="",front="",over="";
+  const cap=`M${cx-16} ${hy+1}C${cx-17} ${hy-22} ${cx+17} ${hy-22} ${cx+16} ${hy+1}C${cx+11} ${hy-8} ${cx-4} ${hy-11} ${cx-16} ${hy+1}Z`;
+  switch(c.style){
+   case "bun":front=P(cap,H)+`<circle ${o} cx="${cx}" cy="${hy-21}" r="7" fill="${H}"/>`;break;
+   case "side":front=P(`M${cx-16} ${hy+2}C${cx-18} ${hy-21} ${cx+17} ${hy-22} ${cx+16} ${hy}C${cx+10} ${hy-9} ${cx+2} ${hy-6} ${cx-4} ${hy-12}C${cx-8} ${hy-6} ${cx-13} ${hy-4} ${cx-16} ${hy+2}Z`,H);break;
+   case "curly":back=[[-15,-6],[-17,4],[15,-6],[17,4],[-9,-15],[9,-15],[0,-18]].map(([x,y])=>`<circle ${o} cx="${cx+x}" cy="${hy+y}" r="8" fill="${H}"/>`).join("");front=P(`M${cx-14} ${hy-2}C${cx-8} ${hy-14} ${cx+8} ${hy-14} ${cx+14} ${hy-2}C${cx+6} ${hy-7} ${cx-6} ${hy-7} ${cx-14} ${hy-2}Z`,H);break;
+   case "messy":front=P(`M${cx-16} ${hy+1}C${cx-19} ${hy-20} ${cx+14} ${hy-25} ${cx+16} ${hy}L${cx+11} ${hy-7}L${cx+7} ${hy-3}L${cx+3} ${hy-9}L${cx-2} ${hy-4}L${cx-6} ${hy-9}L${cx-10} ${hy-3}Z`,H);break;
+   case "bob":back=P(`M${cx-18} ${hy+14}C${cx-22} ${hy-24} ${cx+22} ${hy-24} ${cx+18} ${hy+14}Z`,H);front=P(`M${cx-16} ${hy+3}C${cx-16} ${hy-19} ${cx+16} ${hy-19} ${cx+16} ${hy+3}L${cx+15} ${hy-5}C${cx+4} ${hy-5} ${cx-6} ${hy-8} ${cx-15} ${hy-5}Z`,H);break;
+   case "buzz":front=`<path d="M${cx-15} ${hy-3}C${cx-14} ${hy-19} ${cx+14} ${hy-19} ${cx+15} ${hy-3}C${cx+8} ${hy-9} ${cx-8} ${hy-9} ${cx-15} ${hy-3}Z" fill="${H}" opacity=".85"/>`;break;
+   case "long":back=P(`M${cx-17} ${hy}C${cx-19} ${hy-24} ${cx+19} ${hy-24} ${cx+17} ${hy}L${cx+20} ${hy+30}L${cx-20} ${hy+30}Z`,H);front=P(cap,H);break;
+   case "ponytail":back=P(`M${cx+12} ${hy-12}C${cx+30} ${hy-14} ${cx+30} ${hy+14} ${cx+22} ${hy+22}C${cx+24} ${hy+8} ${cx+20} ${hy-2} ${cx+12} ${hy-4}Z`,H);front=P(cap,H);break;
+   default:front=P(cap,H);
+  }
+  const a=c.acc;
+  if(a.includes("beanie"))front=P(`M${cx-17} ${hy-4}C${cx-17} ${hy-26} ${cx+17} ${hy-26} ${cx+17} ${hy-4}Z`,"#FF5100")+P(`M${cx-18} ${hy-7}h36v6h-36z`,"#121212");
+  if(a.includes("beret"))over+=P(`M${cx-18} ${hy-10}C${cx-16} ${hy-24} ${cx+14} ${hy-26} ${cx+20} ${hy-13}C${cx+8} ${hy-8} ${cx-6} ${hy-7} ${cx-18} ${hy-10}Z`,"#FF5100")+`<path ${o} d="M${cx+2} ${hy-23}l2-5"/>`;
+  if(a.includes("headphones"))over+=`<path ${o} fill="none" stroke-width="3" d="M${cx-17} ${hy+1}C${cx-19} ${hy-27} ${cx+19} ${hy-27} ${cx+17} ${hy+1}"/><rect ${o} x="${cx-21}" y="${hy-6}" width="8" height="13" rx="3" fill="#FF5100"/><rect ${o} x="${cx+13}" y="${hy-6}" width="8" height="13" rx="3" fill="#FF5100"/>`;
+  if(a.includes("headset"))over+=`<path ${o} fill="none" d="M${cx-16} ${hy}C${cx-17} ${hy-24} ${cx+17} ${hy-24} ${cx+16} ${hy}"/><rect ${o} x="${cx-20}" y="${hy-5}" width="6" height="10" rx="2" fill="#121212"/><path ${o} fill="none" d="M${cx-17} ${hy+4}C${cx-15} ${hy+13} ${cx-8} ${hy+13} ${cx-4} ${hy+11}"/><circle cx="${cx-3}" cy="${hy+11}" r="2.2" fill="#FF5100"/>`;
+  if(a.includes("pencil"))over+=`<path d="M${cx+13} ${hy-14}l9 12" stroke="#121212" stroke-width="5" stroke-linecap="round"/><path d="M${cx+13} ${hy-14}l9 12" stroke="#E2A93B" stroke-width="2.6" stroke-linecap="round"/>`;
+  // shoulders + top
+  const blocked=state==="blocked", busy=state==="busy";
+  let body=P(`M${cx-27} ${by+2}C${cx-27} ${by-16} ${cx-19} ${by-21} ${cx-8} ${by-22}H${cx+8}C${cx+19} ${by-21} ${cx+27} ${by-16} ${cx+27} ${by+2}Z`,c.top);
+  body+=P(`M${cx-7} ${by-22}L${cx} ${by-13}L${cx+7} ${by-22}`,c.collar||c.skin);
+  if(a.includes("tie"))body+=P(`M${cx-2.5} ${by-15}h5l2 14-4.5 3-4.5-3z`,"#FF5100");
+  const neck=`<rect ${o} x="${cx-5}" y="${hy+12}" width="10" height="10" fill="${c.skin}"/>`;
+  const head=`<circle ${o} cx="${cx}" cy="${hy}" r="15" fill="${c.skin}"/><circle ${o} cx="${cx-15}" cy="${hy+2}" r="3.2" fill="${c.skin}"/><circle ${o} cx="${cx+15}" cy="${hy+2}" r="3.2" fill="${c.skin}"/>`;
+  const beg=`${(i*.61%4).toFixed(2)}s`;
+  const eye=x=>`<ellipse cx="${cx+x}" cy="${hy+1}" rx="1.9" ry="2.3" fill="#121212"><animate attributeName="ry" values="2.3;2.3;.3;2.3" keyTimes="0;.93;.96;1" dur="4.6s" begin="${beg}" repeatCount="indefinite"/></ellipse>`;
+  let face=eye(-5.5)+eye(5.5)+`<circle cx="${cx-9}" cy="${hy+6}" r="2.4" fill="#FF5100" opacity=".22"/><circle cx="${cx+9}" cy="${hy+6}" r="2.4" fill="#FF5100" opacity=".22"/>`;
+  face+=blocked?`<path d="M${cx-4} ${hy+9}q4-3 8 0" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round"/><path d="M${cx-9} ${hy-5}l5 1.5M${cx+9} ${hy-5}l-5 1.5" stroke="#121212" stroke-width="1.6" stroke-linecap="round"/>`
+       :busy?`<path d="M${cx-4} ${hy+7}q4 4 8 0" fill="#fff" stroke="#121212" stroke-width="1.8" stroke-linecap="round"/>`
+       :`<path d="M${cx-3.5} ${hy+8}q3.5 2.5 7 0" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round"/>`;
+  if(a.includes("glasses"))face+=`<circle ${o} cx="${cx-6}" cy="${hy+1}" r="4.6" fill="none" stroke-width="1.6"/><circle ${o} cx="${cx+6}" cy="${hy+1}" r="4.6" fill="none" stroke-width="1.6"/><path d="M${cx-1.4} ${hy+1}h2.8" stroke="#121212" stroke-width="1.6"/>`;
+  if(a.includes("earring"))face+=`<circle cx="${cx+15.5}" cy="${hy+8}" r="1.8" fill="#FF5100"/>`;
+  if(a.includes("loupe"))over+=`<circle ${o} cx="${cx+24}" cy="${hy+6}" r="6" fill="#fffdf8" fill-opacity=".7"/><path ${o} d="M${cx+28} ${hy+11}l5 7"/>`;
+  const bubble=blocked?`<g class="bubble"><path ${o} fill="#c0281c" d="M${cx+20} ${hy-30}h20a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-12l-6 5 1-5h-3a4 4 0 0 1-4-4v-14a4 4 0 0 1 4-4z"/><text x="${cx+30}" y="${hy-14}" text-anchor="middle" style="font:700 16px Kanit,sans-serif;fill:#fff">!</text></g>`:"";
+  return `<g class="who ${state}">${back}${body}${neck}${head}${front}${face}${over}</g>${bubble}`;
+}
+function hands(k,cx,by,state){
+  const sk=CAST[k].skin, b=state==="busy"?"busy":"";
+  return `<ellipse class="hand ${b}" cx="${cx-17}" cy="${by+3}" rx="6.5" ry="4.5" fill="${sk}" stroke="#121212" stroke-width="1.8" style="transform-box:fill-box"/><ellipse class="hand r ${b}" cx="${cx+17}" cy="${by+3}" rx="6.5" ry="4.5" fill="${sk}" stroke="#121212" stroke-width="1.8" style="transform-box:fill-box"/>`;
+}
 // two floor plans: wide (3 desks a row) and phone (2 desks a row, larger text)
-const WIDE={W:900,H:1470,pos:Object.fromEntries(ROLES.map(r=>[r.k,[r.x,r.y]])),logo:[300,40],
-  loops:{approval:"M450 1004V1000H880V200H565",growth:"M350 1320H40V250H335"},door:450};
-const PHONE={W:600,H:1600,pos:{executive_producer:[300,240],researcher:[160,480],story_analyst:[440,480],scriptwriter:[440,720],fact_rights_reviewer:[160,720],
-  voice_producer:[160,960],art_director:[440,960],video_editor:[440,1200],final_qc:[160,1200],publisher:[160,1440],growth_analyst:[440,1440]},logo:[150,40],
-  loops:{approval:"M120 1148V1140H33V240H170",growth:"M480 1388V1380H567V240H430"},door:300};
+const WIDE={W:900,H:1510,pos:Object.fromEntries(ROLES.map(r=>[r.k,[r.x,r.y+40]])),logo:[300,40],
+  loops:{approval:"M540 1152V1176H880V290H565",growth:"M350 1360H40V290H335"},door:450};
+const PHONE={W:600,H:1650,pos:{executive_producer:[300,290],researcher:[160,530],story_analyst:[440,530],scriptwriter:[440,770],fact_rights_reviewer:[160,770],
+  voice_producer:[160,1010],art_director:[440,1010],video_editor:[440,1250],final_qc:[160,1250],publisher:[160,1490],growth_analyst:[440,1490]},logo:[150,40],
+  loops:{approval:"M60 1250H33V290H170",growth:"M540 1490H567V290H430"},door:300};
 let L=WIDE;
 // production line, desk to desk; [from, to, stages that light the cable, optional wall route]
 const CABLES=[["executive_producer","researcher",["brief","research"]],["researcher","story_analyst",["story"]],["story_analyst","scriptwriter",["script"]],
@@ -181,8 +253,9 @@ function cablePath(a,b){
   const hw=L===PHONE?113:100;
   if(A.y===B.y){const dir=B.x>A.x?1:-1, x1=A.x+dir*hw, x2=B.x-dir*hw;return `M${x1} ${A.y}H${x2}`}
   if(A.x===B.x){const s=B.y>A.y?1:-1, off=A.x<L.W/2?-70:70;return `M${A.x+off} ${A.y+s*56}V${B.y-s*56}`}
-  const s=B.y>A.y?1:-1, y1=A.y+s*56, cy=(A.y+B.y)/2+(s>0?18:-18), y2=B.y-s*56, dx=B.x>A.x?1:-1, r=14;
-  return `M${A.x+dx*40} ${y1}V${cy-s*r}q0 ${s*r} ${dx*r} ${s*r}H${B.x-dx*40-dx*r}q${dx*r} 0 ${dx*r} ${s*r}V${y2}`;
+  const s=B.y>A.y?1:-1, y1=A.y+s*56, cy=(A.y+B.y)/2+(s>0?-6:6), y2=B.y-s*56, dx=B.x>A.x?1:-1, r=14;
+  const ex=s>0?40:76, en=s>0?76:40;
+  return `M${A.x+dx*ex} ${y1}V${cy-s*r}q0 ${s*r} ${dx*r} ${s*r}H${B.x-dx*en-dx*r}q${dx*r} 0 ${dx*r} ${s*r}V${y2}`;
 }
 function floor(){
   L=$("#floor").clientWidth<640?PHONE:WIDE;
@@ -212,13 +285,12 @@ function floor(){
     const lamp=d.state==="busy"?"#FF5100":d.state==="blocked"?"#c0281c":"#c9c2b3", item=d.items[0];
     svg+=`<g class="desk ${SEL===r.k?"sel":""}" tabindex="0" role="button" data-k="${r.k}" aria-label="${esc(r.n)}">
     ${d.state!=="idle"?`<circle class="busy-halo" cx="${r.x}" cy="${r.y}" r="${w*.64}" fill="url(#${d.state==="blocked"?"haloR":"halo"})"/>`:""}
-    <rect x="${x-10}" y="${y-10}" width="${w+20}" height="${h+60}" fill="transparent"/>
-    <circle cx="${r.x}" cy="${y+h+24}" r="18" fill="#F6F3EC" stroke="#121212" stroke-width="2"/>
-    <path d="M${r.x-16} ${y+h+38}q16-13 32 0" fill="none" stroke="#121212" stroke-width="2"/>
-    <circle cx="${r.x}" cy="${y+h+18}" r="9" fill="#fffdf8" stroke="#121212" stroke-width="2"/>
+    <rect x="${x-10}" y="${y-72}" width="${w+20}" height="${h+82}" fill="transparent"/>
+    ${person(r.k,r.x,y,d.state,ROLES.indexOf(r))}
     <g filter="url(#soft)"><rect class="top" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fffdf8" stroke="#121212" stroke-width="2"/></g>
-    <rect x="${r.x-40}" y="${y+9}" width="80" height="9" rx="2" fill="#121212"/>${d.state!=="idle"?`<rect x="${r.x-36}" y="${y+11}" width="72" height="5" rx="1" fill="${lamp}"/>`:""}
+    <rect x="${r.x-34}" y="${y+10}" width="68" height="8" rx="2" fill="#121212"/>${d.state!=="idle"?`<rect x="${r.x-31}" y="${y+12}" width="62" height="4" rx="1" fill="${lamp}"/>`:""}
     <circle cx="${x+w-14}" cy="${y+14}" r="6" fill="${lamp}" stroke="#121212" stroke-width="1.2"/>
+    ${hands(r.k,r.x,y,d.state)}
     ${glyph(r.g,x+20,y+18)}
     <text x="${r.x}" y="${y+48}" text-anchor="middle" class="lbl">${esc(r.n)}</text>
     <text x="${r.x}" y="${y+68}" text-anchor="middle" class="sublbl">${esc(r.th)}</text>
@@ -256,7 +328,7 @@ function render(){
   const st=floor(), r=R[SEL], d=st[SEL];
   const alerts=[];(S.clips||[]).forEach(cl=>{if(cl.status==="hold")alerts.push(`${cl.content_id}: ${cl.hold_reason?.reason||"พักไว้"}`)});
   if(!S.notifications?.email)alerts.push("ยังไม่ได้ตั้งอีเมลแจ้งเตือน");
-  let h=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(r.n)}</h2>${pill(d.state==="busy"?"กำลังทำงาน":d.state==="blocked"?"ติดปัญหา":"ว่าง",d.state==="busy"?"warn":d.state==="blocked"?"bad":"idle")}</div>
+  let h=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(CAST[SEL].nm)} · ${esc(r.n)}</h2>${pill(d.state==="busy"?"กำลังทำงาน":d.state==="blocked"?"ติดปัญหา":"ว่าง",d.state==="busy"?"warn":d.state==="blocked"?"bad":"idle")}</div>
    <div class="k">${esc(r.th)}</div>
    ${d.items.length?d.items.map(it=>`<div class="note" style="${it.blocked?"border-color:var(--bad)":""}"><b>${esc(it.id)}</b> · ${esc(STAGE_TH[it.stage]||it.stage)} ${it.waiting?"(รอเริ่ม)":""}<br><span class="k">${esc(it.title)}</span></div>`).join(""):`<p class="k">ตอนนี้ไม่มีงานบนโต๊ะนี้</p>`}</div>`;
   if(alerts.length)h+=`<div class="card" style="margin-top:12px"><h3 style="margin-top:0">รอคุณตัดสินใจ</h3>${alerts.map(a=>`<div class="note">${esc(a)}</div>`).join("")}</div>`;
@@ -276,6 +348,7 @@ function render(){
   });
 }
 $("#sheet").onclick=e=>{if(e.target.id==="sheet")$("#sheet").classList.remove("open")};
+$("#refresh").onclick=async()=>{const b=$("#refresh");b.classList.add("spin");b.disabled=true;await load();setTimeout(()=>{b.classList.remove("spin");b.disabled=false},400);if(S&&S.clips)toast("อัปเดตแล้ว")};
 load(); if(LIVE) setInterval(load,60000);
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S&&S.clips)render()},200)});
 }

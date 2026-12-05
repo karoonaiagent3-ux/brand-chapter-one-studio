@@ -21,6 +21,44 @@ async function isOwner(req, env) {
 // Machine token: SYNC_TOKEN if set, otherwise derived from OWNER_PASSWORD so the owner only manages one secret.
 async function syncToken(env) { return env.SYNC_TOKEN || (env.OWNER_PASSWORD ? await hmac(env.OWNER_PASSWORD, "bco-sync") : null); }
 async function isSync(req, env) { const t = await syncToken(env); return !!t && req.headers.get("authorization") === "Bearer " + t; }
+
+// ---- media (preview videos, thumbnails) kept in D1 as 512 KB chunks: no extra Cloudflare product needed
+const MEDIA_RE = /^content\/[\w\-.]+\/(renders|thumbnails)\/[\w\-.]+\.(mp4|jpg|png)$/;
+async function mediaSig(env, name, e) { return hmac(env.OWNER_PASSWORD, "media:" + name + ":" + e); }
+async function signedOk(env, url, name) {
+  const e = +url.searchParams.get("e"), s = url.searchParams.get("s") || "";
+  return e * 1000 > Date.now() && s === await mediaSig(env, name, e);
+}
+function bytes(d) { return d instanceof ArrayBuffer ? new Uint8Array(d) : ArrayBuffer.isView(d) ? new Uint8Array(d.buffer, d.byteOffset, d.byteLength) : Uint8Array.from(d); }
+async function serveMedia(req, env, name) {
+  const m = await env.DB.prepare("SELECT type,size,chunk,parts FROM media WHERE name=?").bind(name).first();
+  if (!m) return json({ error: "not found" }, 404);
+  const MAX = 1048576;   // at most 1 MB per response: browsers ask again for the rest (keeps Worker CPU low)
+  let start = 0, end = m.size - 1, partial = false;
+  const r = (req.headers.get("range") || "").match(/bytes=(\d*)-(\d*)/);
+  if (r) { partial = true; if (r[1] === "") { start = Math.max(0, m.size - +r[2]); } else { start = +r[1]; if (r[2] !== "") end = Math.min(+r[2], m.size - 1); } }
+  if (start >= m.size) return new Response(null, { status: 416, headers: { "content-range": `bytes */${m.size}` } });
+  if (partial || m.size > MAX) { end = Math.min(end, start + MAX - 1); partial = true; }
+  const a = Math.floor(start / m.chunk), b = Math.floor(end / m.chunk);
+  const rows = (await env.DB.prepare("SELECT idx,data FROM media_chunks WHERE name=? AND idx BETWEEN ? AND ? ORDER BY idx").bind(name, a, b).all()).results;
+  const out = new Uint8Array(end - start + 1); let pos = 0;
+  for (const row of rows) {
+    const d = bytes(row.data), base = row.idx * m.chunk;
+    const from = Math.max(start, base) - base, to = Math.min(end + 1, base + d.length) - base;
+    if (to > from) { out.set(d.subarray(from, to), pos); pos += to - from; }
+  }
+  const h = { "content-type": m.type, "accept-ranges": "bytes", "content-length": String(out.length), "cache-control": "private, max-age=3600" };
+  if (partial) h["content-range"] = `bytes ${start}-${end}/${m.size}`;
+  return new Response(out, { status: partial ? 206 : 200, headers: h });
+}
+function playerPage(name, qs, title) {
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  return `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
+<body style="margin:0;background:#121212;color:#F6F3EC;font-family:system-ui,sans-serif"><div style="max-width:960px;margin:0 auto;padding:16px">
+<p style="margin:0 0 10px;font-size:14px;color:#bdb7ad">Brand Chapter One · ตัวอย่างก่อนเผยแพร่ (ลิงก์ส่วนตัว)</p><h1 style="font-size:20px;margin:0 0 12px">${esc(title)}</h1>
+<video controls playsinline preload="metadata" style="width:100%;background:#000;border-radius:4px" src="/m/${esc(name)}?${esc(qs)}"></video>
+<p style="font-size:14px;color:#bdb7ad">ดูจบแล้ว กลับไปที่อีเมล แล้วตอบว่า <b style="color:#FF5100">อนุมัติ</b> หรือ <b>ไม่อนุมัติ ตามด้วยเหตุผล</b></p></div>`;
+}
 const LOGIN = `<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><body style="font-family:system-ui;background:#F6F3EC;display:grid;place-items:center;height:100vh;margin:0"><form method=post style="background:#fff;border:1.5px solid #121212;padding:24px;border-radius:4px;width:280px"><h3 style="margin-top:0">Brand Chapter One Studio</h3><p style="margin:0 0 10px;color:#666;font-size:14px">ใส่ครั้งเดียวต่อเครื่อง ระบบจะจำไว้ 1 ปี</p><input name=p type=password autocomplete=current-password placeholder="รหัสผ่าน" style="width:100%;padding:12px;font-size:16px"><button style="margin-top:12px;width:100%;padding:12px;background:#FF5100;color:#fff;border:0;font-size:16px">เข้าสู่ระบบ</button></form>`;
 
 export default {
@@ -53,6 +91,26 @@ export default {
       for (const r of results) await env.DB.prepare("UPDATE commands SET status=?, result=?, done_at=datetime('now') WHERE id=?").bind(r.ok ? "done" : "failed", JSON.stringify(r), r.id).run();
       return json({ ok: true });
     }
+    if (p.startsWith("/api/sync/media/")) {   // PUT ?i=N chunk bytes, POST ?done=1 {type,size,chunk,parts}
+      if (!(await isSync(req, env))) return json({ error: "unauthorized" }, 401);
+      const name = decodeURIComponent(p.slice(16));
+      if (!MEDIA_RE.test(name)) return json({ error: "bad name" }, 400);
+      if (req.method === "PUT") {
+        await env.DB.prepare("INSERT OR REPLACE INTO media_chunks(name,idx,data) VALUES(?,?,?)").bind(name, +url.searchParams.get("i"), await req.arrayBuffer()).run();
+        return json({ ok: true });
+      }
+      const m = await req.json();
+      await env.DB.prepare("DELETE FROM media_chunks WHERE name=? AND idx>=?").bind(name, m.parts).run();
+      await env.DB.prepare("INSERT OR REPLACE INTO media(name,type,size,chunk,parts,at) VALUES(?,?,?,?,?,datetime('now'))").bind(name, m.type, m.size, m.chunk, m.parts).run();
+      return json({ ok: true });
+    }
+    if (p.startsWith("/v/") || p.startsWith("/m/")) {   // signed links from the approval email: no login needed until they expire
+      const name = decodeURIComponent(p.slice(3));
+      if (!MEDIA_RE.test(name)) return json({ error: "bad name" }, 400);
+      if (!(await signedOk(env, url, name)) && !(await isOwner(req, env))) return new Response("ลิงก์หมดอายุหรือไม่ถูกต้อง เปิดดูได้จากออฟฟิศ", { status: 403, headers: { "content-type": "text/plain; charset=utf-8" } });
+      if (p.startsWith("/m/")) return serveMedia(req, env, name);
+      return new Response(playerPage(name, url.search.slice(1), url.searchParams.get("t") || name.split("/").pop()), { headers: { "content-type": "text/html; charset=utf-8", "referrer-policy": "no-referrer" } });
+    }
     if (p === "/manifest.webmanifest" || p === "/icon.png") {
       if (p === "/icon.png") return new Response(Uint8Array.from(atob(ICON), c => c.charCodeAt(0)), { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } });
       if (false) { const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/contents/brand/logo.png`, { headers: { authorization: "Bearer " + env.GH_READ_TOKEN, accept: "application/vnd.github.raw", "user-agent": "bco-office" } }); return new Response(r.body, { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } }); }
@@ -82,6 +140,7 @@ export default {
       }
       return json({ ok: true, id });
     }
+    if (p.startsWith("/files/") && MEDIA_RE.test(p.slice(7)) && await env.DB.prepare("SELECT 1 FROM media WHERE name=?").bind(p.slice(7)).first()) return serveMedia(req, env, p.slice(7));
     if (p.startsWith("/files/") && env.GH_READ_TOKEN) {   // thumbnails / preview videos from the private repo
       const path = p.slice(7);
       if (!/^(content|brand)\/[\w\-./]+$/.test(path) || path.includes("..")) return json({ error: "bad path" }, 400);

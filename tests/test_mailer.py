@@ -106,3 +106,17 @@ class MailTests(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResendTests(MailTests):
+    test_decide = test_quoted_text_does_not_approve = test_one_request_per_version = None
+    test_reply_from_other_address_ignored = test_approve_then_rerender_is_stale = test_approve_records_owner_verdict_and_publishes = None
+    def test_reply_to_first_copy_still_counts_after_resend(self):
+        t = self.ready_ticket()
+        mailer.request_approvals()
+        first = OUTBOX[0]
+        mailer.resend()
+        self.assertEqual(len(OUTBOX), 2)
+        SENT.append(reply(first, "อนุมัติ"))
+        res = mailer.check_replies()
+        self.assertTrue(res and res[0].get("approved"))

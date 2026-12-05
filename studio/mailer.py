@@ -62,6 +62,12 @@ def _approval_mail(t: Ticket, code: str) -> EmailMessage:
     fc = t.latest_verdict("final_factcheck") or {}
     script = json.loads((t.dir / "script.json").read_text(encoding="utf-8"))
     title = (script.get("titles") or [d["title"]])[0] if isinstance(script.get("titles"), list) else d["title"]
+    video = (t.stage("edit")["outputs"] or {}).get("video", "")
+    try:
+        from .office_media import signed_url
+        watch = signed_url(video, d["title"]) if video else "(ยังไม่มีไฟล์)"
+    except Exception:
+        watch = f"https://github.com/{REPO}/releases/tag/content-{t.id}"
     m = EmailMessage()
     m["From"] = email.utils.formataddr(("Brand Chapter One Studio", SENDER))
     m["To"] = OWNER
@@ -74,7 +80,8 @@ def _approval_mail(t: Ticket, code: str) -> EmailMessage:
 Fact-check ไฟล์สุดท้าย: {fc.get('verdict', '-')} · Final QC: {qc.get('verdict', '-')} · หัวหน้าทีม: APPROVE
 ค่าใช้จ่าย: {d['budget']['spent_thb']} บาท
 
-ดูคลิป: https://github.com/{REPO}/releases/tag/content-{t.id}
+ดูคลิป (เปิดบนมือถือได้ ไม่ต้องล็อกอิน ลิงก์ใช้ได้ 30 วัน):
+{watch}
 ดูในออฟฟิศ: {OFFICE}
 
 วิธีตอบ (กดตอบกลับอีเมลนี้):
@@ -104,12 +111,33 @@ def request_approvals() -> list:
         code = f"{t.id}r{rv}-{secrets.token_hex(3)}"
         m = _approval_mail(t, code)
         _send(m)
-        d["owner_approval_request"] = {"message_id": m["Message-ID"], "code": code, "script_version": sv,
+        d["owner_approval_request"] = {"message_id": m["Message-ID"], "message_ids": [m["Message-ID"]], "code": code, "script_version": sv,
                                        "render_version": rv, "sent_at": now_iso(), "to": OWNER,
                                        "answered": None}
         t.log("publisher", "approval_email_sent", f"ส่งอีเมลขออนุมัติถึง {OWNER} รหัส {code}")
         t.save()
         out.append({"content_id": t.id, "code": code})
+    return out
+
+
+def resend() -> list:
+    """Send the open request again (e.g. with a fixed link). Replies to any copy count, same code."""
+    out = []
+    for t in Ticket.all():
+        req = t.data.get("owner_approval_request")
+        if not req or req.get("answered"):
+            continue
+        if (t.data["versions"]["script"], t.data["versions"]["render"]) != (req["script_version"], req["render_version"]):
+            continue
+        m = _approval_mail(t, req["code"])
+        subj = str(m["Subject"]).replace("[BCO] ขออนุมัติ", "[BCO] ขออนุมัติ (ส่งใหม่ ลิงก์ดูคลิปแก้แล้ว)")
+        m.replace_header("Subject", subj)
+        _send(m)
+        req.setdefault("message_ids", [req["message_id"]]).append(m["Message-ID"])
+        req["message_id"] = m["Message-ID"]
+        t.log("publisher", "approval_email_resent", f"ส่งอีเมลขออนุมัติซ้ำ รหัส {req['code']}")
+        t.save()
+        out.append({"content_id": t.id, "code": req["code"]})
     return out
 
 
@@ -205,15 +233,20 @@ def act(t: Ticket, verdict: str, words: str, evidence: str) -> dict:
 
 
 def check_replies() -> list:
-    open_reqs = {t.data["owner_approval_request"]["message_id"]: t for t in Ticket.all()
-                 if t.data.get("owner_approval_request")}
+    open_reqs = {}
+    for t in Ticket.all():
+        req = t.data.get("owner_approval_request")
+        if req:
+            for mid in req.get("message_ids") or [req["message_id"]]:
+                open_reqs[mid] = t
     if not open_reqs:
         return []
     out = []
     M = imaplib.IMAP4_SSL("imap.gmail.com", 993)
     M.login(SENDER, _pw())
     M.select(_sent_folder(M), readonly=True)
-    for mid, t in open_reqs.items():
+    for mid, t0 in open_reqs.items():
+        t = Ticket.load(t0.id)   # fresh copy: an earlier reply in this run may have changed it
         req = t.data["owner_approval_request"]
         done = req.get("answered") or {}
         typ, data = M.search(None, "HEADER", "In-Reply-To", f'"{mid}"')
@@ -253,6 +286,8 @@ def main(argv=None):
         res["replies"] = check_replies()
     if cmd in ("run", "request"):
         res["requests"] = request_approvals()
+    if cmd == "resend":
+        res["resent"] = resend()
     if cmd == "test":
         notify("ทดสอบอีเมลจากสตูดิโอ", "ถ้าได้รับอีเมลนี้ แปลว่าระบบส่งอีเมลขออนุมัติพร้อมใช้งานแล้ว\n\nไม่ต้องตอบกลับ")
         res["test"] = "sent"

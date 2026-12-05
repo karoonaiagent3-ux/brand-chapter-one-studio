@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mail_test: {description: "Send a test email to the owner", type: boolean, default: false}
+      resend_approval: {description: "Send the open approval email again", type: boolean, default: false}
   schedule:
     - cron: "15 */3 * * *"
     - cron: "30 11 * * *"   # 18:30 Asia/Bangkok: queue tonight's 19:00 clip
@@ -35,9 +36,13 @@ jobs:
           curl -fsS -H "Authorization: Bearer $SYNC_TOKEN" "$DASHBOARD_URL/api/sync/commands" > /tmp/cmds.json
           python -m studio.cli apply-commands /tmp/cmds.json | tee /tmp/results.json
           curl -fsS -X POST -H "Authorization: Bearer $SYNC_TOKEN" -H "content-type: application/json" --data-binary @/tmp/results.json "$DASHBOARD_URL/api/sync/commands"
+      - name: Upload preview videos and thumbnails to the office
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: python -m studio.office_media || echo "::warning::media upload failed"
       - name: Email approvals (read the owner's replies, then ask about newly ready clips)
         run: |
           [ "${{ inputs.mail_test }}" = "true" ] && python -m studio.mailer test
+          [ "${{ inputs.resend_approval }}" = "true" ] && python -m studio.mailer resend
           python -m studio.mailer run
       - name: Publish approved clips (Auto Publish only; Draft waits for the owner)
         run: |

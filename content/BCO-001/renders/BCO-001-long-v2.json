@@ -811,7 +811,8 @@
   "files": {
     "video": "content/BCO-001/renders/BCO-001-long-v2.mp4",
     "srt": "content/BCO-001/renders/BCO-001-long-v2.srt",
-    "video_vertical": "content/BCO-001/renders/BCO-001-vertical-v2.mp4"
+    "video_vertical": "content/BCO-001/renders/BCO-001-vertical-v2.mp4",
+    "video_youtube_upload": "content/BCO-001/renders/BCO-001-long-v2-yt.mp4"
   },
   "variants": {
     "vertical_9x16": {
@@ -834,5 +835,11 @@
     "Kanit (OFL-1.1)",
     "IBM Plex Sans Thai (OFL-1.1)",
     "IBM Plex Mono (OFL-1.1)"
-  ]
+  ],
+  "upload_copy": {
+    "key": "video_youtube_upload",
+    "video": "content/BCO-001/renders/BCO-001-long-v2-yt.mp4",
+    "video_kbps": 115,
+    "bytes": 4442599
+  }
 }

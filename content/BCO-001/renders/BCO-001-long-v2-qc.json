@@ -193,5 +193,11 @@
     "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
   },
   "automated_verdict": "PASS",
-  "issues": []
+  "issues": [],
+  "youtube_upload_copy": {
+    "file": "content/BCO-001/renders/BCO-001-long-v2-yt.mp4",
+    "bytes": 4442599,
+    "limit": 4600000,
+    "ssim_vs_master": 0.996899
+  }
 }

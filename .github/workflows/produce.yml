@@ -29,12 +29,14 @@ jobs:
         with: {path: ~/.cache/huggingface, key: whisper-small-v1}
       - name: Render + QC
         run: |
+          failed=0
           for id in ${{ steps.pick.outputs.ids }}; do
             echo "::group::$id"
-            python -m studio.render content/$id || { echo "render stopped for $id"; continue; }
+            python -m studio.render content/$id || { echo "::error::render stopped for $id"; failed=1; echo "::endgroup::"; continue; }
             python -m studio.qc content/$id --whisper small || true
             echo "::endgroup::"
           done
+          echo "failed=$failed" >> $GITHUB_ENV
       - name: Store videos as release assets (private repo storage)
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
@@ -46,10 +48,13 @@ jobs:
       - name: Save tickets, QC reports and contact sheets
         run: |
           git config user.name "bco-studio-bot"; git config user.email "actions@users.noreply.github.com"
-          git add content state 2>/dev/null; git commit -m "produce: ${{ steps.pick.outputs.ids }} [skip ci]" || exit 0
+          git add -A content; [ -d state ] && git add -A state; git commit -m "produce: ${{ steps.pick.outputs.ids }} [skip ci]" || exit 0
           git pull --rebase -q && git push -q
+      - name: Fail the run if any render stopped
+        if: ${{ env.failed == '1' }}
+        run: exit 1
       - name: Sync dashboard
-        if: ${{ env.DASHBOARD_URL != '' }}
+        if: ${{ always() && vars.DASHBOARD_URL != '' }}
         env: {DASHBOARD_URL: "${{ vars.DASHBOARD_URL }}", OWNER_PASSWORD: "${{ secrets.OWNER_PASSWORD }}"}
         run: |
           SYNC_TOKEN=$(python3 -c "import hmac,hashlib,os;print(hmac.new(os.environ['OWNER_PASSWORD'].encode(),b'bco-sync',hashlib.sha256).hexdigest())") && python -m studio.dashboard state && curl -fsS -X POST -H "Authorization: Bearer $SYNC_TOKEN" --data-binary @dashboard/state.json "$DASHBOARD_URL/api/sync/state"

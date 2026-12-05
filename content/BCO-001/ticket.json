@@ -239,6 +239,16 @@
       "render_version": 2,
       "evidence": "QC และ Fact-check ผ่านครบในเวอร์ชันเดียวกัน",
       "notes": []
+    },
+    {
+      "at": "2026-12-05T22:38:32+07:00",
+      "role": "owner",
+      "gate": "owner_approval",
+      "verdict": "APPROVE",
+      "script_version": 1,
+      "render_version": 2,
+      "evidence": "email reply <1A84B6CE-7943-43D1-AE51-583EC957B0D7@gmail.com> (Sat, 5 Dec 2026 17:21:32 +0700) to BCO-001r2-f3b0de",
+      "notes": []
     }
   ],
   "budget": {
@@ -678,9 +688,17 @@
       "actor": "editor",
       "event": "upload_copy",
       "detail": "ไฟล์ส่ง YouTube ผ่าน Make 4.44 MB SSIM 0.996899"
+    },
+    {
+      "at": "2026-12-05T22:38:32+07:00",
+      "actor": "owner",
+      "event": "verdict",
+      "detail": "owner_approval: APPROVE",
+      "script_version": 1,
+      "render_version": 2
     }
   ],
-  "updated_at": "2026-12-05T16:56:27+07:00",
+  "updated_at": "2026-12-05T22:38:32+07:00",
   "owner_approval_request": {
     "message_id": "<179646376186.2211.15497891840120673068.BCO-001-r2@bco.studio>",
     "message_ids": [
@@ -691,6 +709,13 @@
     "render_version": 2,
     "sent_at": "2026-12-05T16:42:42+07:00",
     "to": "karoonaiagent3@gmail.com",
-    "answered": null
+    "answered": {
+      "at": "2026-12-05T22:38:32+07:00",
+      "decision": "approve",
+      "evidence": "email reply <1A84B6CE-7943-43D1-AE51-583EC957B0D7@gmail.com> (Sat, 5 Dec 2026 17:21:32 +0700) to BCO-001r2-f3b0de"
+    },
+    "seen_replies": [
+      "<1A84B6CE-7943-43D1-AE51-583EC957B0D7@gmail.com>"
+    ]
   }
 }

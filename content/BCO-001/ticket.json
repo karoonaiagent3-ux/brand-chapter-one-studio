@@ -121,7 +121,7 @@
     "final_qc": {
       "status": "in_progress",
       "owner": "final_qc",
-      "updated_at": "2026-12-05T11:38:38+07:00",
+      "updated_at": "2026-12-05T11:50:14+07:00",
       "note": null,
       "outputs": {
         "automated_report": "content/BCO-001/renders/BCO-001-long-v1-qc.json",
@@ -424,7 +424,13 @@
       "actor": "final_qc",
       "event": "stage_started",
       "detail": "final_qc"
+    },
+    {
+      "at": "2026-12-05T11:50:14+07:00",
+      "actor": "final_qc",
+      "event": "stage_started",
+      "detail": "final_qc"
     }
   ],
-  "updated_at": "2026-12-05T11:42:54+07:00"
+  "updated_at": "2026-12-05T11:59:20+07:00"
 }

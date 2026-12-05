@@ -28,10 +28,8 @@ class FakeIMAP:
     def login(self, *a): pass
     def list(self): return "OK", [b'(\\HasNoChildren \\Sent) "/" "[Gmail]/Sent Mail"']
     def select(self, *a, **k): return "OK", [b"1"]
-    def search(self, _c, _h, _n, mid):
-        mid = mid.strip('"')
-        hits = [str(i + 1).encode() for i, m in enumerate(SENT) if mid in m.get("In-Reply-To", "")]
-        return "OK", [b" ".join(hits)]
+    def search(self, _c, *crit):   # SINCE <date>: everything in the fake Sent folder
+        return "OK", [b" ".join(str(i + 1).encode() for i in range(len(SENT)))]
     def fetch(self, num, _what): return "OK", [(None, SENT[int(num) - 1].as_bytes())]
     def logout(self): pass
 

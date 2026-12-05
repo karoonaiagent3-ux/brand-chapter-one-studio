@@ -19,6 +19,7 @@ Secrets: GMAIL_APP_PASSWORD (a Google App Password for the studio address).
 from __future__ import annotations
 
 import email
+from datetime import datetime, timedelta
 import email.utils
 import imaplib
 import json
@@ -249,18 +250,34 @@ def check_replies() -> list:
     M = imaplib.IMAP4_SSL("imap.gmail.com", 993)
     M.login(SENDER, _pw())
     M.select(_sent_folder(M), readonly=True)
+    # Gmail's IMAP HEADER search is unreliable for In-Reply-To, so read the headers of the
+    # Sent folder since the oldest open request and match the reply chain here.
+    oldest = min(datetime.fromisoformat(t.data["owner_approval_request"]["sent_at"]) for t in open_reqs.values())
+    typ, data = M.search(None, "SINCE", (oldest - timedelta(days=1)).strftime("%d-%b-%Y"))
+    nums = data[0].split() if data and data[0] else []
+    heads = {}
+    for num in nums[-200:]:
+        typ, hd = M.fetch(num, "(BODY.PEEK[HEADER.FIELDS (IN-REPLY-TO REFERENCES FROM SUBJECT DATE)])")
+        h = email.message_from_bytes(hd[0][1])
+        heads[num] = h
+    seen_log = [{"date": h.get("Date", ""), "from": email.utils.parseaddr(h.get("From", ""))[1],
+                 "in_reply_to": (h.get("In-Reply-To") or "")[:80],
+                 "subject_code": next((c for c in [r.get("code") for r in
+                                       [tt.data["owner_approval_request"] for tt in open_reqs.values()]] if c and c in str(h.get("Subject", ""))), None)}
+                for h in heads.values()]
+    print(json.dumps({"sent_folder_since_request": seen_log[-10:]}, ensure_ascii=False), file=sys.stderr)
     for mid, t0 in open_reqs.items():
         t = Ticket.load(t0.id)   # fresh copy: an earlier reply in this run may have changed it
         req = t.data["owner_approval_request"]
         done = req.get("answered") or {}
-        typ, data = M.search(None, "HEADER", "In-Reply-To", f'"{mid}"')
-        for num in (data[0].split() if data and data[0] else []):
+        hits = [n for n, h in heads.items() if mid in (h.get("In-Reply-To") or "") + " " + (h.get("References") or "")]
+        for num in hits:
             typ, msgdata = M.fetch(num, "(RFC822)")
             raw = msgdata[0][1]
             msg = email.message_from_bytes(raw)
             frm = email.utils.parseaddr(msg.get("From", ""))[1].lower()
             reply_id = msg.get("Message-ID", "")
-            if frm != OWNER or mid not in msg.get("In-Reply-To", ""):
+            if frm != OWNER or mid not in (msg.get("In-Reply-To", "") + " " + msg.get("References", "")):
                 continue
             if reply_id in req.setdefault("seen_replies", []):
                 continue

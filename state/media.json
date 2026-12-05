@@ -10,5 +10,13 @@
   "content/BCO-001/renders/BCO-001-long-v1.mp4": {
     "size": 8157434,
     "sha": "cffda151f957049e"
+  },
+  "content/BCO-001/renders/BCO-001-long-v2.mp4": {
+    "size": 8189030,
+    "sha": "408e6146b4b19ed0"
+  },
+  "content/BCO-001/renders/BCO-001-vertical-v2.mp4": {
+    "size": 8105764,
+    "sha": "1f6caee8cd7e8f9d"
   }
 }

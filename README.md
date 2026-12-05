@@ -41,6 +41,5 @@ python -m unittest tests.test_pipeline -v
 | ชื่อ | ใช้ทำอะไร | สถานะ |
 |---|---|---|
 | CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID | deploy Dashboard | รอเจ้าของสมัคร Cloudflare |
-| OWNER_PASSWORD | รหัสเข้า Dashboard | ตั้งพร้อม Cloudflare |
-| SYNC_TOKEN | ให้ Actions ส่งสถานะ/รับคำสั่งจาก Dashboard | ตั้งพร้อม Cloudflare |
+| OWNER_PASSWORD | รหัสเข้า Dashboard (ระบบสร้าง SYNC token จากค่านี้เอง) | ตั้งพร้อม Cloudflare |
 | MAKE_PUBLISHER_WEBHOOK, MAKE_WEBHOOK_KEY + variable PUBLISH_BACKEND=make | เผยแพร่จริงผ่าน Make | รอเชื่อม YouTube/Facebook ใน Make |

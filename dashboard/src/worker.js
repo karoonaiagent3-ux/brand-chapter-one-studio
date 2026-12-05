@@ -17,7 +17,9 @@ async function isOwner(req, env) {
   const [exp, sig] = c.split("."); if (+exp < Date.now()) return false;
   return sig === await hmac(env.OWNER_PASSWORD, "owner:" + exp);
 }
-function isSync(req, env) { return env.SYNC_TOKEN && req.headers.get("authorization") === "Bearer " + env.SYNC_TOKEN; }
+// Machine token: SYNC_TOKEN if set, otherwise derived from OWNER_PASSWORD so the owner only manages one secret.
+async function syncToken(env) { return env.SYNC_TOKEN || (env.OWNER_PASSWORD ? await hmac(env.OWNER_PASSWORD, "bco-sync") : null); }
+async function isSync(req, env) { const t = await syncToken(env); return !!t && req.headers.get("authorization") === "Bearer " + t; }
 const LOGIN = `<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><body style="font-family:system-ui;background:#F6F3EC;display:grid;place-items:center;height:100vh;margin:0"><form method=post style="background:#fff;border:1.5px solid #121212;padding:24px;border-radius:4px;width:280px"><h3 style="margin-top:0">Brand Chapter One Studio</h3><input name=p type=password placeholder="รหัสผ่าน" style="width:100%;padding:12px;font-size:16px"><button style="margin-top:12px;width:100%;padding:12px;background:#FF5100;color:#fff;border:0;font-size:16px">เข้าสู่ระบบ</button></form>`;
 
 export default {
@@ -35,12 +37,12 @@ export default {
     }
     // ---- machine endpoints (GitHub Actions)
     if (p === "/api/sync/state" && req.method === "POST") {
-      if (!isSync(req, env)) return json({ error: "unauthorized" }, 401);
+      if (!(await isSync(req, env))) return json({ error: "unauthorized" }, 401);
       await env.DB.prepare("INSERT INTO kv(k,v,updated_at) VALUES('state',?,datetime('now')) ON CONFLICT(k) DO UPDATE SET v=excluded.v, updated_at=excluded.updated_at").bind(await req.text()).run();
       return json({ ok: true });
     }
     if (p === "/api/sync/commands") {
-      if (!isSync(req, env)) return json({ error: "unauthorized" }, 401);
+      if (!(await isSync(req, env))) return json({ error: "unauthorized" }, 401);
       if (req.method === "GET") {
         const r = await env.DB.prepare("SELECT id, body FROM commands WHERE status='pending' ORDER BY created_at").all();
         return json(r.results.map(x => ({ id: x.id, ...JSON.parse(x.body) })));

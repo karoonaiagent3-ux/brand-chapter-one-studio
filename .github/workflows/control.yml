@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 15
     env:
       DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
-      SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+      OWNER_PASSWORD: ${{ secrets.OWNER_PASSWORD }}
       PUBLISH_BACKEND: ${{ vars.PUBLISH_BACKEND || 'simulated' }}
       MAKE_PUBLISHER_WEBHOOK: ${{ secrets.MAKE_PUBLISHER_WEBHOOK }}
       MAKE_WEBHOOK_KEY: ${{ secrets.MAKE_WEBHOOK_KEY }}
@@ -27,6 +27,7 @@ jobs:
       - name: Pull and apply owner commands
         if: ${{ env.DASHBOARD_URL != '' }}
         run: |
+          SYNC_TOKEN=$(python3 -c "import hmac,hashlib,os;print(hmac.new(os.environ['OWNER_PASSWORD'].encode(),b'bco-sync',hashlib.sha256).hexdigest())")
           curl -fsS -H "Authorization: Bearer $SYNC_TOKEN" "$DASHBOARD_URL/api/sync/commands" > /tmp/cmds.json
           python -m studio.cli apply-commands /tmp/cmds.json | tee /tmp/results.json
           curl -fsS -X POST -H "Authorization: Bearer $SYNC_TOKEN" -H "content-type: application/json" --data-binary @/tmp/results.json "$DASHBOARD_URL/api/sync/commands"
@@ -41,4 +42,4 @@ jobs:
       - name: Sync dashboard
         if: ${{ env.DASHBOARD_URL != '' }}
         run: |
-          python -m studio.dashboard state && curl -fsS -X POST -H "Authorization: Bearer $SYNC_TOKEN" --data-binary @dashboard/state.json "$DASHBOARD_URL/api/sync/state"
+          SYNC_TOKEN=$(python3 -c "import hmac,hashlib,os;print(hmac.new(os.environ['OWNER_PASSWORD'].encode(),b'bco-sync',hashlib.sha256).hexdigest())") && python -m studio.dashboard state && curl -fsS -X POST -H "Authorization: Bearer $SYNC_TOKEN" --data-binary @dashboard/state.json "$DASHBOARD_URL/api/sync/state"

@@ -50,6 +50,6 @@ jobs:
           git pull --rebase -q && git push -q
       - name: Sync dashboard
         if: ${{ env.DASHBOARD_URL != '' }}
-        env: {DASHBOARD_URL: "${{ vars.DASHBOARD_URL }}", SYNC_TOKEN: "${{ secrets.SYNC_TOKEN }}"}
+        env: {DASHBOARD_URL: "${{ vars.DASHBOARD_URL }}", OWNER_PASSWORD: "${{ secrets.OWNER_PASSWORD }}"}
         run: |
-          python -m studio.dashboard state && curl -fsS -X POST -H "Authorization: Bearer $SYNC_TOKEN" --data-binary @dashboard/state.json "$DASHBOARD_URL/api/sync/state"
+          SYNC_TOKEN=$(python3 -c "import hmac,hashlib,os;print(hmac.new(os.environ['OWNER_PASSWORD'].encode(),b'bco-sync',hashlib.sha256).hexdigest())") && python -m studio.dashboard state && curl -fsS -X POST -H "Authorization: Bearer $SYNC_TOKEN" --data-binary @dashboard/state.json "$DASHBOARD_URL/api/sync/state"

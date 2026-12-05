@@ -23,7 +23,7 @@
   },
   "versions": {
     "script": 1,
-    "render": 0
+    "render": 1
   },
   "stages": {
     "brief": {
@@ -89,26 +89,26 @@
       }
     },
     "voice": {
-      "status": "pending",
+      "status": "done",
       "owner": "voice_producer",
-      "updated_at": "2026-12-05T10:30:33+07:00",
-      "note": "เสียงจำลอง (ไม่มีเสียงพูด) สำหรับพรีวิวในเครื่องเท่านั้น",
+      "updated_at": "2026-12-05T11:25:07+07:00",
+      "note": null,
       "outputs": {
-        "engine": "placeholder-silence",
+        "engine": "th-TH-NiwatNeural",
         "segments": 19,
-        "seconds": 164.51
+        "seconds": 146.79
       }
     },
     "edit": {
-      "status": "pending",
+      "status": "done",
       "owner": "video_editor",
-      "updated_at": "2026-12-05T10:30:33+07:00",
+      "updated_at": "2026-12-05T11:26:38+07:00",
       "note": null,
       "outputs": {
-        "render_version": 2,
-        "video": "content/BCO-001/renders/BCO-001-long-v2.mp4",
-        "srt": "content/BCO-001/renders/BCO-001-long-v2.srt",
-        "seconds": 172.4
+        "render_version": 1,
+        "video": "content/BCO-001/renders/BCO-001-long-v1.mp4",
+        "srt": "content/BCO-001/renders/BCO-001-long-v1.srt",
+        "seconds": 154.7
       }
     },
     "final_factcheck": {
@@ -119,9 +119,9 @@
       "outputs": {}
     },
     "final_qc": {
-      "status": "pending",
+      "status": "in_progress",
       "owner": "final_qc",
-      "updated_at": "2026-12-05T10:30:33+07:00",
+      "updated_at": "2026-12-05T11:26:38+07:00",
       "note": null,
       "outputs": {
         "automated_report": "content/BCO-001/renders/BCO-001-long-v2-qc.json",
@@ -371,7 +371,48 @@
         "final_qc",
         "approval"
       ]
+    },
+    {
+      "at": "2026-12-05T11:24:54+07:00",
+      "actor": "voice_producer",
+      "event": "stage_started",
+      "detail": "voice"
+    },
+    {
+      "at": "2026-12-05T11:25:07+07:00",
+      "actor": "voice_producer",
+      "event": "stage_done",
+      "detail": "voice",
+      "note": null,
+      "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-05T11:25:07+07:00",
+      "actor": "video_editor",
+      "event": "stage_started",
+      "detail": "edit"
+    },
+    {
+      "at": "2026-12-05T11:25:07+07:00",
+      "actor": "system",
+      "event": "version_bumped",
+      "detail": "render",
+      "version": 1
+    },
+    {
+      "at": "2026-12-05T11:26:38+07:00",
+      "actor": "video_editor",
+      "event": "stage_done",
+      "detail": "edit",
+      "note": null,
+      "handoff_to": "fact_rights_reviewer, final_qc"
+    },
+    {
+      "at": "2026-12-05T11:26:38+07:00",
+      "actor": "final_qc",
+      "event": "stage_started",
+      "detail": "final_qc"
     }
   ],
-  "updated_at": "2026-12-05T10:30:33+07:00"
+  "updated_at": "2026-12-05T11:26:38+07:00"
 }

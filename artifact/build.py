@@ -1,8 +1,7 @@
 """Build the Claude-app office page (artifact/office.html).
 
-It reuses the floor plan, people and cables from dashboard/src/index.html, and reads live
-state from the Make data store "BCO Office state" through the viewer's Make connector.
-A snapshot of state is embedded as a fallback.
+It reuses the floor plan, people and cables from dashboard/src/index.html and embeds a
+snapshot of team state (artifacts cannot fetch the Cloudflare office). Rebuild + republish to refresh.
 
 python -m artifact.build
 """

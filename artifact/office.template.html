@@ -147,7 +147,7 @@ $("#sl").oninput=e=>{MODE=+e.target.value;render()};
 function tick(){const t=new Date(Date.now()+7*3600e3);$("#clk").textContent=hm(t.getUTCHours()*60+t.getUTCMinutes())}
 tick();setInterval(()=>{tick();if(MODE==null)render()},30000);
 function showSrc(){const t=stamp?new Date(stamp).toLocaleString("th-TH",{timeZone:"Asia/Bangkok",dateStyle:"medium",timeStyle:"short"}):"-";
-  $("#src").textContent=(src==="make"?"ข้อมูลสดจากระบบ":"ข้อมูลชุดที่ฝังไว้ในหน้า (ยังเชื่อมข้อมูลสดไม่ได้)")+` · อัปเดตล่าสุด ${t}`}
+  $("#src").textContent=`ข้อมูลทีม ณ ${t} · สถานะสดทุกนาที ดูได้ที่ออฟฟิศบนเว็บ`}
 function parse(payload){
   let p=payload;
   if(p&&p.content&&Array.isArray(p.content))p=p.content.map(c=>c.text||"").join("");
@@ -159,16 +159,8 @@ function parse(payload){
 }
 let refresh=null;
 function apply(st,at){if(st&&st.clips){Object.assign(REAL,st);REAL.clips=st.clips;src="make";stamp=st.generated_at||at;showSrc();render()}}
-$("#rf").onclick=async()=>{const b=$("#rf");b.classList.add("spin");try{if(refresh)await refresh();else render()}catch(e){toast("รีเฟรชไม่สำเร็จ ใช้ข้อมูลเดิมไปก่อน")}setTimeout(()=>b.classList.remove("spin"),500);toast("อัปเดตแล้ว")};
+$("#rf").onclick=async()=>{const b=$("#rf");b.classList.add("spin");render()setTimeout(()=>b.classList.remove("spin"),500);toast("อัปเดตเวลาแล้ว")};
 render();showSrc();
-(async()=>{
-  const mcp=window.claude&&await window.claude.use("mcp").catch(()=>null);
-  if(!mcp)return;
-  const args=["Make","data-store-records_list",{dataStoreId:285222,limit:5}];
-  refresh=async()=>{const r=await mcp.callTool(...args);apply(parse(r.payload))};
-  try{mcp.watchTool(...args,ev=>{if(ev.type==="data")apply(parse(ev.result.payload),ev.cache&&ev.cache.storedAt)},{refetchInterval:300000})}
-  catch(e){try{await refresh()}catch(_){}}
-})();
 }
 </script>
 </body>

@@ -58,7 +58,8 @@ def export() -> dict:
         })
     return {"generated_at": now_iso(), "channel": cfg["channel"], "mode": cfg["mode"]["publishing"],
             "control": ctl, "schedule": cfg["schedule"],
-            "posts_per_day": cfg["schedule"]["long_form_per_day"] * sum(1 for x in cfg["platforms"].values() if x["enabled"]), "budget_caps": cfg["budget"], "clips": clips,
+            "posts_per_day": cfg["schedule"]["long_form_per_day"],
+            "platforms_enabled": [k for k, x in cfg["platforms"].items() if x["enabled"]], "budget_caps": cfg["budget"], "clips": clips,
             "notifications": cfg["notifications"]}
 
 

@@ -305,7 +305,7 @@ function floor(){
   document.querySelectorAll(".desk").forEach(g=>{const go=()=>{SEL=g.dataset.k;render();if(innerWidth<980)$("#side").scrollIntoView({behavior:"smooth"})};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
   return st;
 }
-// today's posts across platforms (Bangkok date): a clip on YouTube + Facebook counts as 2
+// today's clips (Bangkok date): one clip counts once, done when it is live on every platform
 function todayPosts(S){
   const day=d=>new Date(new Date(d).getTime()+7*3600e3).toISOString().slice(0,10), today=day(Date.now());
   const items=[];
@@ -316,7 +316,9 @@ function todayPosts(S){
     items.push({pf,id:cl.content_id,st:r.status||(r.waiting_for_slot?"waiting":"sending")});
   }));
   const PF={youtube:"YouTube",facebook:"Facebook"},ST={public:"ลงแล้ว",scheduled:"ตั้งเวลาแล้ว",waiting:"รอ 19:00",sending:"กำลังส่ง"};
-  return {done:items.filter(i=>i.st==="public").length,target:(S&&S.posts_per_day)||2,items,
+  const pfs=(S&&S.platforms_enabled)||["youtube","facebook"], ids=[...new Set(items.map(i=>i.id))];
+  const done=ids.filter(id=>pfs.every(pf=>items.some(i=>i.id===id&&i.pf===pf&&i.st==="public"))).length;
+  return {done,target:(S&&S.posts_per_day)||1,items,
           detail:items.length?items.map(i=>`${PF[i.pf]||i.pf} ${ST[i.st]||i.st}`).join(" · "):"วันนี้ยังไม่มีคลิปที่อนุมัติ"};
 }
 function clipCard(cl,auto){

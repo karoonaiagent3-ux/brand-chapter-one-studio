@@ -1,0 +1,52 @@
+{
+  "content_id": "BCO-001",
+  "render_version": 1,
+  "script_version": 1,
+  "file": "content/BCO-001/renders/BCO-001-long-v1.mp4",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "seconds": 154.7
+  },
+  "picture": {
+    "black_segments": [],
+    "freeze_starts": []
+  },
+  "sound": {
+    "integrated_lufs": -14.1,
+    "true_peak_dbfs": -1.1,
+    "silences": [],
+    "jump_points": []
+  },
+  "music_vs_voice": {
+    "checked": false
+  },
+  "captions": {
+    "caption_count": 85,
+    "matches_script": true
+  },
+  "onscreen_text": {
+    "strings": 53,
+    "missing_glyphs": 0
+  },
+  "speech": {
+    "checked": false,
+    "error": "Command '['ffmpeg', '-y', '-loglevel', 'error', '-i', '/home/runner/work/brand-chapter-one-studio/brand-chapter-one-studio/content/BCO-001/renders/BCO-001-long-v1.mp4', '-ac', '1', '-ar', '16000', '/home/runner/work/brand-chapter-one-studio/brand-chapter-one-studio/content/BCO-001/work/qc_audio16k.wav']' returned non-zero exit status 254."
+  },
+  "contact_sheet": "content/BCO-001/renders/BCO-001-long-v1-contact.jpg",
+  "visual_review": {
+    "status": "pending",
+    "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
+  },
+  "automated_verdict": "HOLD",
+  "issues": [
+    {
+      "severity": "HOLD",
+      "timecode": "00:00.00",
+      "detail": "ถอดเสียงเพื่อเทียบซับไม่สำเร็จ: CalledProcessError: Command '['ffmpeg', '-y', '-loglevel', 'error', '-i', '/home/runner/work/brand-chapter-one-studio/brand-chapter-one-studio/content/BCO-001/renders/BCO-001-long-v1.mp4', '-ac', '1', '-ar', '16000', '/home/runner/work/brand-chapter-one-studio/brand-chapter-one-studio/content/BCO-001/work/qc_audio16k.wav']' returned non-zero exit status 254."
+    }
+  ]
+}

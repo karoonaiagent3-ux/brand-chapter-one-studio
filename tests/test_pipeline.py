@@ -227,3 +227,50 @@ class TestPublishing(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestOfficeMediaCleanup(unittest.TestCase):
+    def test_old_version_and_week_old_clip_removed(self):
+        from studio import office_media as om
+        tmp = Path(tempfile.mkdtemp())
+        orig = (om.DONE, om.Ticket, om._req)
+        calls = []
+        now = datetime.now(BKK)
+
+        class T:
+            def __init__(self, tid, live_days):
+                self.id = tid
+                pub = {} if live_days is None else {
+                    p: {"status": "public", "publish_at": (now - timedelta(days=live_days)).isoformat()}
+                    for p in ("youtube", "facebook")}
+                self.data = {"publish": {"platforms": pub}}
+                self._o = {"edit": {"video": f"content/{tid}/renders/{tid}-long-v2.mp4",
+                                    "video_vertical": f"content/{tid}/renders/{tid}-vertical-v2.mp4"},
+                           "graphics": {"thumbnails": [f"content/{tid}/thumbnails/a.jpg"]}}
+
+            def stage(self, s):
+                return {"outputs": self._o.get(s)}
+
+        tickets = [T("A-001", None), T("B-001", 8), T("C-001", 2)]
+        done = {}
+        for t in tickets:
+            for k in ("video", "video_vertical"):
+                done[t._o["edit"][k]] = {}
+            done[t._o["graphics"]["thumbnails"][0]] = {}
+        done["content/A-001/renders/A-001-long-v1.mp4"] = {}
+        try:
+            om.DONE = tmp / "media.json"
+            om.DONE.write_text(json.dumps(done))
+            om.Ticket = type("TT", (), {"all": staticmethod(lambda: tickets)})
+            om._req = lambda m, path, d, c: calls.append((m, path))
+            gone = set(om.prune())
+            self.assertEqual(gone, {"content/A-001/renders/A-001-long-v1.mp4",
+                                    "content/B-001/renders/B-001-long-v2.mp4",
+                                    "content/B-001/renders/B-001-vertical-v2.mp4"})
+            self.assertTrue(all(m == "DELETE" for m, _ in calls))
+            left = json.loads(om.DONE.read_text())
+            self.assertIn("content/B-001/thumbnails/a.jpg", left)
+            self.assertIn("content/C-001/renders/C-001-long-v2.mp4", left)
+        finally:
+            om.DONE, om.Ticket, om._req = orig
+            shutil.rmtree(tmp)

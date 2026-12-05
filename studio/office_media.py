@@ -13,6 +13,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .ticket import Ticket, ROOT, atomic_write_json
@@ -58,15 +59,56 @@ def upload(path: Path, name: str) -> dict:
     return {"size": len(data), "sha": hashlib.sha256(data).hexdigest()[:16]}
 
 
+KEEP_DAYS_AFTER_LIVE = 7   # owner's choice (5 Dec 2026): originals stay in the GitHub release for good
+
+
+def live_since(t: Ticket):
+    """When the clip became live on every enabled platform, or None if it is not live everywhere yet."""
+    cfg = json.loads((ROOT / "config" / "studio.json").read_text(encoding="utf-8"))
+    recs = t.data["publish"]["platforms"]
+    times = []
+    for name, pc in cfg["platforms"].items():
+        if not pc["enabled"]:
+            continue
+        r = recs.get(name) or {}
+        if r.get("status") != "public" or r.get("simulated"):
+            return None
+        times.append(r.get("publish_at") or r.get("confirmed_at"))
+    times = [datetime.fromisoformat(x) for x in times if x]
+    return max(times) if times else None
+
+
+def wanted(t: Ticket) -> list:
+    """Office copies this clip still needs: the current version's videos until 7 days after it went live."""
+    files = list((t.stage("graphics")["outputs"] or {}).get("thumbnails", []))
+    ls = live_since(t)
+    if ls and datetime.now(timezone.utc) - ls > timedelta(days=KEEP_DAYS_AFTER_LIVE):
+        return files
+    eo = t.stage("edit")["outputs"] or {}
+    return files + [eo[k] for k in ("video", "video_vertical") if eo.get(k)]
+
+
+def prune() -> list:
+    """Delete office videos nobody needs any more (old versions; clips live for 7+ days)."""
+    done = json.loads(DONE.read_text()) if DONE.exists() else {}
+    keep = {n for t in Ticket.all() for n in wanted(t)}
+    gone = []
+    for name in list(done):
+        if name.endswith(".mp4") and name not in keep:
+            _req("DELETE", f"/api/sync/media/{urllib.parse.quote(name, safe='/')}", None, "application/json")
+            done.pop(name)
+            gone.append(name)
+    atomic_write_json(DONE, done)
+    return gone
+
+
 def sync() -> list:
     done = json.loads(DONE.read_text()) if DONE.exists() else {}
     out = []
     for t in Ticket.all():
         if t.data["status"] in ("archived",):
             continue
-        files = list((t.stage("graphics")["outputs"] or {}).get("thumbnails", []))
-        eo = t.stage("edit")["outputs"] or {}
-        files += [eo[k] for k in ("video", "video_vertical") if eo.get(k)]
+        files = wanted(t)
         for name in files:
             p = ROOT / name
             if name in done:
@@ -104,7 +146,7 @@ def verify() -> dict:
 if __name__ == "__main__":
     if not os.environ.get("OWNER_PASSWORD"):
         print("OWNER_PASSWORD not set: media sync skipped"); sys.exit(0)
-    out = {"uploaded": sync(), "check": verify()}
+    out = {"uploaded": sync(), "removed": prune(), "check": verify()}
     print(json.dumps(out, ensure_ascii=False))
     if out["check"] and all(v["video"] == 206 and v["mp4"] for v in out["check"].values()):
         Path("/tmp/media_ok").write_text("1")

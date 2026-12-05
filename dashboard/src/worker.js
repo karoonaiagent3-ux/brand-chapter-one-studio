@@ -95,6 +95,11 @@ export default {
       if (!(await isSync(req, env))) return json({ error: "unauthorized" }, 401);
       const name = decodeURIComponent(p.slice(16));
       if (!MEDIA_RE.test(name)) return json({ error: "bad name" }, 400);
+      if (req.method === "DELETE") {   // cleanup after a clip has been live for 7 days, or an old version
+        await env.DB.prepare("DELETE FROM media_chunks WHERE name=?").bind(name).run();
+        await env.DB.prepare("DELETE FROM media WHERE name=?").bind(name).run();
+        return json({ ok: true });
+      }
       if (req.method === "PUT") {
         await env.DB.prepare("INSERT OR REPLACE INTO media_chunks(name,idx,data) VALUES(?,?,?)").bind(name, +url.searchParams.get("i"), await req.arrayBuffer()).run();
         return json({ ok: true });

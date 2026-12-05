@@ -1,0 +1,14 @@
+{
+  "content/BCO-001/thumbnails/BCO-001-thumb-A.jpg": {
+    "size": 127121,
+    "sha": "055fb8e80341dfdf"
+  },
+  "content/BCO-001/thumbnails/BCO-001-thumb-B.jpg": {
+    "size": 111531,
+    "sha": "7f28d7f5b26299d3"
+  },
+  "content/BCO-001/renders/BCO-001-long-v1.mp4": {
+    "size": 8157434,
+    "sha": "cffda151f957049e"
+  }
+}

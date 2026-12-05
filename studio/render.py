@@ -135,7 +135,8 @@ def render_video(scenes, captions, total, W, H, fps, label, out: Path, preview_e
             if key not in cap_cache:
                 cap_cache[key] = caption_sprite(key, W, H)
             cs = cap_cache[key]
-            paste_alpha(img, cs, ((W - cs.width) // 2, int(H * 0.955) - cs.height))
+            # 9:16: bottom edge at 80% of the height, above Facebook's description and buttons
+            paste_alpha(img, cs, ((W - cs.width) // 2, int(H * (0.80 if H > W else 0.955)) - cs.height))
         proc.stdin.write(img.convert("RGB").tobytes())
     proc.stdin.close()
     if proc.wait() != 0:
@@ -199,6 +200,21 @@ def main():
     run(["ffmpeg", "-y", "-i", str(silent), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
          "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", "-movflags", "+faststart",
          "-metadata", f"comment={t.id} render v{rv} script v{script['script_version']}", str(mp4)])
+    # same picture story reframed for 9:16 (Facebook): its own layouts, the same audio track
+    variants = {}
+    for vname, vf in cfg["formats"].items():
+        if vf.get("enabled") and vf.get("render_with") == a.format:
+            vstem = f"{t.id}-{vf['stem']}-v{rv}" if not preview else f"{t.id}-preview-{vf['stem']}"
+            vsilent = work / f"video_silent_{vname}.mp4"
+            render_video(scenes, captions, total, vf["width"], vf["height"], vf["fps"], label, vsilent)
+            vmp4 = rdir / f"{vstem}.mp4"
+            run(["ffmpeg", "-y", "-i", str(vsilent), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                 "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", "-movflags", "+faststart",
+                 "-metadata", f"comment={t.id} render v{rv} {vname} script v{script['script_version']}", str(vmp4)])
+            vsilent.unlink(missing_ok=True)
+            variants[vname] = {"format": vname, "width": vf["width"], "height": vf["height"], "fps": vf["fps"],
+                               "platforms": vf.get("platforms", []), "video": str(vmp4.relative_to(ROOT)),
+                               "seconds": round(duration(vmp4), 2)}
     srt = rdir / f"{stem}.srt"
     srt.write_text("\n".join(f"{i + 1}\n{srt_time(c['start'])} --> {srt_time(c['end'])}\n{c['text']}\n"
                              for i, c in enumerate(captions)), encoding="utf-8")
@@ -213,15 +229,18 @@ def main():
                     + [str(v) for i in s["spec"].get("items", []) for v in (i.get("year"), i.get("label"))]}
                    for s in scenes],
         "captions": captions,
-        "files": {"video": str(mp4.relative_to(ROOT)), "srt": str(srt.relative_to(ROOT))},
+        "files": {"video": str(mp4.relative_to(ROOT)), "srt": str(srt.relative_to(ROOT)),
+                  **{f"video_{v.split('_')[0]}": x["video"] for v, x in variants.items()}},
+        "variants": variants,
         "music": {"source": "studio.music (generated in-house)", "license": "owned by channel"},
         "fonts": ["Kanit (OFL-1.1)", "IBM Plex Sans Thai (OFL-1.1)", "IBM Plex Mono (OFL-1.1)"],
     }
     (rdir / f"{stem}.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     if not preview:
       t.complete("edit", {"render_version": rv, "video": manifest["files"]["video"], "srt": manifest["files"]["srt"],
-                        "seconds": manifest["seconds"]})
-    print(json.dumps({"video": str(mp4), "seconds": manifest["seconds"], "render_version": rv}, ensure_ascii=False))
+                        "seconds": manifest["seconds"],
+                        **{k: v for k, v in manifest["files"].items() if k.startswith("video_")}})
+    print(json.dumps({"video": str(mp4), "variants": {k: v["video"] for k, v in variants.items()}, "seconds": manifest["seconds"], "render_version": rv}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

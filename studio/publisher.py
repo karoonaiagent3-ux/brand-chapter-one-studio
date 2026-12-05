@@ -184,7 +184,7 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
         return result
     script = json.loads((t.dir / "script.json").read_text(encoding="utf-8"))
     rv = t.data["versions"]["render"]
-    video = t.stage("edit")["outputs"]["video"]
+    eo = t.stage("edit")["outputs"]
     publish_at = next_slot(cfg)
     t.start("publish")
     for name, pc in cfg["platforms"].items():
@@ -192,6 +192,11 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
             continue
         rec = t.data["publish"]["platforms"].setdefault(name, {"attempts": []})
         meta = build_meta(t, script, name)
+        # each platform gets the file made for it: Facebook the 9:16 reframe, YouTube the 16:9 master
+        video = eo.get(pc["video_key"], eo["video"]) if pc.get("video_key") else eo["video"]
+        if pc.get("video_key") and not eo.get(pc["video_key"]):
+            result["problems"].append(f"{name}: ไม่มีไฟล์ {pc['video_key']} ในไฟล์ v{rv}")
+            continue
         plat = platform(name)
         if rec.get("post_id") and rec.get("render_version") == rv:
             st = plat.status(rec["post_id"])

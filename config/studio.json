@@ -22,7 +22,10 @@
       "height": 1080,
       "fps": 30,
       "min_seconds": 120,
-      "max_seconds": 240
+      "max_seconds": 240,
+      "platforms": [
+        "youtube"
+      ]
     },
     "short_9x16": {
       "enabled": false,
@@ -30,6 +33,20 @@
       "height": 1920,
       "fps": 30,
       "max_seconds": 60
+    },
+    "vertical_9x16": {
+      "enabled": true,
+      "render_with": "long_16x9",
+      "stem": "vertical",
+      "platforms": [
+        "facebook"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "min_seconds": 120,
+      "max_seconds": 240,
+      "note": "same story and audio as long_16x9, layouts reframed for 9:16; Facebook shows every video as a Reel"
     }
   },
   "platforms": {
@@ -39,7 +56,8 @@
     },
     "facebook": {
       "enabled": true,
-      "connected": false
+      "connected": false,
+      "video_key": "video_vertical"
     }
   },
   "voice": {

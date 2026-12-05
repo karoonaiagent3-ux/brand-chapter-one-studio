@@ -51,7 +51,7 @@ class Base(unittest.TestCase):
         t.complete("graphics")
         t.complete("voice")
         t.bump_version("render")
-        t.complete("edit", {"video": "content/x.mp4"})
+        t.complete("edit", {"video": "content/x.mp4", "video_vertical": "content/x-vertical.mp4"})
         (t.dir / "script.json").write_text(json.dumps({"title_options": ["ชื่อคลิป"], "brand": "X"}), encoding="utf-8")
         t.record_verdict("fact_rights_reviewer", "final_factcheck", "PASS"); t.complete("final_factcheck")
         t.record_verdict("final_qc", "final_qc", "PASS"); t.complete("final_qc")
@@ -141,6 +141,33 @@ class TestPublishing(Base):
             posts = json.loads((self.state / "sim_youtube.json").read_text())["posts"]
             self.assertEqual(len(posts), 1, "must not upload twice")
             self.assertEqual(yt["status"], "scheduled")
+        finally:
+            pub.platform = orig_platform
+
+    def test_each_platform_gets_its_own_frame(self):
+        pub.set_auto_publish(True)
+        t = self.ready_ticket()
+        orig_platform = pub.platform
+        pub.platform = lambda n: pub.SimulatedPlatform(n, self.state / f"sim_{n}.json")
+        try:
+            pub.publish(t)
+            yt = json.loads((self.state / "sim_youtube.json").read_text())["posts"][0]
+            fb = json.loads((self.state / "sim_facebook.json").read_text())["posts"][0]
+            self.assertEqual(yt["video"], "content/x.mp4")
+            self.assertEqual(fb["video"], "content/x-vertical.mp4")
+        finally:
+            pub.platform = orig_platform
+
+    def test_facebook_waits_without_vertical(self):
+        pub.set_auto_publish(True)
+        t = self.ready_ticket()
+        t.stage("edit")["outputs"].pop("video_vertical")
+        orig_platform = pub.platform
+        pub.platform = lambda n: pub.SimulatedPlatform(n, self.state / f"sim_{n}.json")
+        try:
+            res = pub.publish(t)
+            self.assertNotIn("facebook", res["platforms"])
+            self.assertTrue(any("video_vertical" in p for p in res["problems"]))
         finally:
             pub.platform = orig_platform
 

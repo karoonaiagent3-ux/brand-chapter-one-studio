@@ -62,12 +62,14 @@ def _approval_mail(t: Ticket, code: str) -> EmailMessage:
     fc = t.latest_verdict("final_factcheck") or {}
     script = json.loads((t.dir / "script.json").read_text(encoding="utf-8"))
     title = (script.get("titles") or [d["title"]])[0] if isinstance(script.get("titles"), list) else d["title"]
-    video = (t.stage("edit")["outputs"] or {}).get("video", "")
+    eo = t.stage("edit")["outputs"] or {}
+    video, vertical = eo.get("video", ""), eo.get("video_vertical", "")
     try:
         from .office_media import signed_url
-        watch = signed_url(video, d["title"]) if video else "(ยังไม่มีไฟล์)"
+        watch = signed_url(video, d["title"] + " (YouTube 16:9)") if video else "(ยังไม่มีไฟล์)"
+        watch_v = signed_url(vertical, d["title"] + " (Facebook 9:16)") if vertical else "(ไม่มีเวอร์ชันแนวตั้ง)"
     except Exception:
-        watch = f"https://github.com/{REPO}/releases/tag/content-{t.id}"
+        watch = watch_v = f"https://github.com/{REPO}/releases/tag/content-{t.id}"
     m = EmailMessage()
     m["From"] = email.utils.formataddr(("Brand Chapter One Studio", SENDER))
     m["To"] = OWNER
@@ -81,7 +83,9 @@ Fact-check ไฟล์สุดท้าย: {fc.get('verdict', '-')} · Final 
 ค่าใช้จ่าย: {d['budget']['spent_thb']} บาท
 
 ดูคลิป (เปิดบนมือถือได้ ไม่ต้องล็อกอิน ลิงก์ใช้ได้ 30 วัน):
-{watch}
+  YouTube แนวนอน 16:9:   {watch}
+  Facebook แนวตั้ง 9:16:  {watch_v}
+คำว่า "อนุมัติ" ครอบคลุมทั้ง 2 เวอร์ชันของไฟล์ v{rv} (เนื้อหาและเสียงเดียวกัน ต่างกันที่การจัดหน้า)
 ดูในออฟฟิศ: {OFFICE}
 
 วิธีตอบ (กดตอบกลับอีเมลนี้):

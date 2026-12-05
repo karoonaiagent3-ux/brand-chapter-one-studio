@@ -65,9 +65,8 @@ def sync() -> list:
         if t.data["status"] in ("archived",):
             continue
         files = list((t.stage("graphics")["outputs"] or {}).get("thumbnails", []))
-        video = (t.stage("edit")["outputs"] or {}).get("video")
-        if video:
-            files.append(video)
+        eo = t.stage("edit")["outputs"] or {}
+        files += [eo[k] for k in ("video", "video_vertical") if eo.get(k)]
         for name in files:
             p = ROOT / name
             if name in done:
@@ -87,16 +86,18 @@ def verify() -> dict:
     """Open each clip's signed link the way a phone would (range request) and report what came back."""
     res = {}
     for t in Ticket.all():
-        video = (t.stage("edit")["outputs"] or {}).get("video")
-        if not video:
-            continue
-        url = signed_url(video, "check", days=1)
-        page = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30)
-        murl = url.replace("/v/", "/m/", 1)
-        r = urllib.request.urlopen(urllib.request.Request(murl, headers={"Range": "bytes=0-1023", "User-Agent": "Mozilla/5.0"}), timeout=30)
-        body = r.read()
-        res[t.id] = {"page": page.status, "video": r.status, "content_range": r.headers.get("content-range"),
-                     "bytes": len(body), "mp4": body[4:8] == b"ftyp"}
+        eo = t.stage("edit")["outputs"] or {}
+        for key in ("video", "video_vertical"):
+            video = eo.get(key)
+            if not video:
+                continue
+            url = signed_url(video, "check", days=1)
+            page = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30)
+            murl = url.replace("/v/", "/m/", 1)
+            r = urllib.request.urlopen(urllib.request.Request(murl, headers={"Range": "bytes=0-1023", "User-Agent": "Mozilla/5.0"}), timeout=30)
+            body = r.read()
+            res[f"{t.id}:{key}"] = {"page": page.status, "video": r.status, "content_range": r.headers.get("content-range"),
+                                    "bytes": len(body), "mp4": body[4:8] == b"ftyp"}
     return res
 
 

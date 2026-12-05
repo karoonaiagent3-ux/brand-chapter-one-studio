@@ -218,6 +218,48 @@ def check_onscreen(manifest, script, issues):
     return {"strings": sum(len(s["onscreen"]) for s in manifest["scenes"]), "missing_glyphs": len(missing_all)}
 
 
+def audio_md5(video: Path) -> str:
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(video), "-map", "0:a", "-f", "md5", "-"],
+                       capture_output=True, text=True)
+    return r.stdout.strip()
+
+
+def check_layout(manifest, W, H, issues):
+    """Every text block of every scene must fit inside the frame at this size."""
+    from .scenes import make_scene
+    over = []
+    for sc in manifest["_specs"]:
+        o = make_scene(sc, W, H, "")
+        for k, sp in o.cache.items():
+            if sp is not None and sp.width > W - o.m:
+                over.append(sc["type"])
+                issues.append(("REVISE", 0, f"ข้อความในฉาก {sc['type']} กว้างเกินจอ {W}x{H}"))
+    return {"scenes": len(manifest["_specs"]), "overflow": over}
+
+
+def check_variant(name, var, main_video, manifest, cfg, issues, rdir, stem):
+    """A reframed version (9:16 for Facebook): its own picture and size, the very same audio."""
+    vid = ROOT / var["video"]
+    sub: list = []
+    if not vid.exists():
+        issues.append(("HOLD", 0, f"ไม่พบไฟล์เวอร์ชัน {name}"))
+        return {"file": var["video"], "missing": True}
+    out = {"file": var["video"], "platforms": var.get("platforms", [])}
+    out["format"] = check_format(probe(vid), manifest, cfg["formats"][name], sub)
+    if abs(out["format"]["seconds"] - manifest["seconds"]) > 0.5:
+        sub.append(("REVISE", 0, f"ความยาวไม่เท่าเวอร์ชันหลัก ({out['format']['seconds']} กับ {manifest['seconds']})"))
+    out["picture"] = check_picture(vid, sub)
+    same = audio_md5(vid) == audio_md5(main_video)
+    out["audio_identical_to_main"] = same
+    if not same:  # only then do the sound checks again on this file
+        out["sound"] = check_sound(vid, manifest, sub)
+    out["layout"] = check_layout(manifest, var["width"], var["height"], sub)
+    out["contact_sheet"] = str(Path(contact_sheet(vid, out["format"]["seconds"], rdir / f"{stem}-{name}-contact.jpg",
+                                                  cols=8)).relative_to(ROOT))
+    issues += [(s, at, f"[{name}] {d}") for s, at, d in sub]
+    return out
+
+
 def contact_sheet(video, seconds, out: Path, every: float = 6.0, cols: int = 5):
     frames = []
     t = 1.0
@@ -226,7 +268,7 @@ def contact_sheet(video, seconds, out: Path, every: float = 6.0, cols: int = 5):
     while t < seconds:
         p = tmp / f"{t:07.2f}.jpg"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t}", "-i", str(video), "-frames:v", "1",
-                        "-vf", "scale=480:-1", str(p)], check=True)
+                        "-vf", "scale='if(gt(iw,ih),480,270)':-2", str(p)], check=True)
         frames.append((t, p))
         t += every
     ims = [Image.open(p) for _, p in frames]
@@ -284,6 +326,13 @@ def main():
         issues.append(("HOLD", 0, f"ถอดเสียงเพื่อเทียบซับไม่สำเร็จ: {type(e).__name__}: {e}"))
         report["speech"] = {"checked": False, "error": str(e)}
     report["contact_sheet"] = str(Path(contact_sheet(video, report["format"]["seconds"], rdir / f"{stem}-contact.jpg")).relative_to(ROOT))
+    manifest["_specs"] = [sg["scene"] for sg in script["segments"] if sg.get("scene")]
+    report["layout"] = check_layout(manifest, manifest["width"], manifest["height"], issues)
+    report["variants"] = {n: check_variant(n, v, video, manifest, cfg, issues, rdir, stem)
+                          for n, v in (manifest.get("variants") or {}).items()}
+    if not a.preview and any(f.get("enabled") and f.get("render_with") == manifest["format"]
+                             for f in cfg["formats"].values()) and not report["variants"]:
+        issues.append(("HOLD", 0, "ไฟล์นี้ไม่มีเวอร์ชันแนวตั้ง 9:16 สำหรับ Facebook: ต้องเรนเดอร์ใหม่"))
     report["visual_review"] = {"status": "pending", "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"}
     order = {"HOLD": 2, "REVISE": 1}
     worst = max((order[i[0]] for i in issues), default=0)

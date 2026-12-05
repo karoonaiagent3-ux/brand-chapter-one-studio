@@ -97,18 +97,19 @@ def paste_alpha(base: Image.Image, sprite: Image.Image, xy, alpha: float = 1.0) 
 def paper(w: int, h: int, label: str = "") -> Image.Image:
     im = Image.new("RGBA", (w, h), C["paper"] + (255,))
     d = ImageDraw.Draw(im)
-    step = round(h / 18)
+    u = min(w, h)  # same grid and marks in 16:9 and 9:16
+    step = round(u / 18)
     for i, x in enumerate(range(0, w + step, step)):
         d.line([(x, 0), (x, h)], fill=C["grid"] + (255,), width=2 if i % 5 == 0 else 1)
     for i, y in enumerate(range(0, h + step, step)):
         d.line([(0, y), (w, y)], fill=C["grid"] + (255,), width=2 if i % 5 == 0 else 1)
     # registration marks in the corners
-    m = int(h * 0.055)
+    m = int(u * 0.055)
     for cx, cy in [(m, m), (w - m, m), (m, h - m), (w - m, h - m)]:
         d.line([(cx - 14, cy), (cx + 14, cy)], fill=C["ink"] + (255,), width=2)
         d.line([(cx, cy - 14), (cx, cy + 14)], fill=C["ink"] + (255,), width=2)
     if label:
-        f = font("mono", int(h * 0.018))
+        f = font("mono", int(u * 0.018))
         d.text((m + 28, m - 12), label, font=f, fill=C["muted"] + (255,))
     # subtle vignette for depth
     vig = Image.new("L", (w, h), 0)
@@ -182,16 +183,17 @@ def brick_drawing(w: int, h: int, progress: float, view: str = "top", tubes: int
 
 
 def caption_sprite(txt: str, w: int, h: int) -> Image.Image:
-    f = font("body", int(h * 0.043))
-    lines = wrap(txt, f, int(w * 0.72))[:2]
+    u, portrait = min(w, h), h > w
+    f = font("body", int(u * 0.043))
+    lines = wrap(txt, f, int(w * (0.76 if portrait else 0.72)))[:3 if portrait else 2]
     asc, desc = f.getmetrics()
     lh = int((asc + desc) * 1.12)
     tw = max(text_size(l, f)[0] for l in lines)
-    pad_x, pad_y = int(h * 0.028), int(h * 0.022)
+    pad_x, pad_y = int(u * 0.028), int(u * 0.022)
     bw, bh = tw + pad_x * 2, lh * len(lines) + pad_y * 2
     im = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, bw - 1, bh - 1], radius=int(h * 0.012), fill=C["ink"] + (228,))
+    d.rounded_rectangle([0, 0, bw - 1, bh - 1], radius=int(u * 0.012), fill=C["ink"] + (228,))
     for i, l in enumerate(lines):
         lw = text_size(l, f)[0]
         d.text(((bw - lw) / 2, pad_y + i * lh), l, font=f, fill=C["white"] + (255,))

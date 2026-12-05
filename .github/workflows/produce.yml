@@ -14,7 +14,7 @@ permissions: {contents: write}
 jobs:
   produce:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - name: Find content to produce
@@ -36,7 +36,7 @@ jobs:
             echo "::group::$id"
             if [ "${{ github.event.inputs.qc_only }}" = "true" ]; then
               rv=$(python -c "import json;print(json.load(open('content/$id/ticket.json'))['versions']['render'])")
-              gh release download "content-$id" -p "$id-long-v$rv.mp4" -D content/$id/renders --clobber
+              gh release download "content-$id" -p "$id-long-v$rv.mp4" -p "$id-vertical-v$rv.mp4" -D content/$id/renders --clobber
             else python -m studio.render content/$id || { echo "::error::render stopped for $id"; failed=1; echo "::endgroup::"; continue; }; fi
             python -m studio.qc content/$id --whisper medium || true
             echo "::endgroup::"

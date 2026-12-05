@@ -159,7 +159,7 @@ function parse(payload){
 }
 let refresh=null;
 function apply(st,at){if(st&&st.clips){Object.assign(REAL,st);REAL.clips=st.clips;src="make";stamp=st.generated_at||at;showSrc();render()}}
-$("#rf").onclick=async()=>{const b=$("#rf");b.classList.add("spin");render()setTimeout(()=>b.classList.remove("spin"),500);toast("อัปเดตเวลาแล้ว")};
+$("#rf").onclick=async()=>{const b=$("#rf");b.classList.add("spin");render();setTimeout(()=>b.classList.remove("spin"),500);toast("อัปเดตเวลาแล้ว")};
 render();showSrc();
 }
 </script>

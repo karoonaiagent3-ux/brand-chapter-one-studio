@@ -48,7 +48,7 @@ jobs:
       - name: Private test of the Make scenario
         if: ${{ inputs.make_test }}
         env: {GH_TOKEN: "${{ github.token }}"}
-        run: python -m studio.make_check | tee state/make_check.json
+        run: mkdir -p state && python -m studio.make_check | tee state/make_check.json
       - name: Publish approved clips (Auto Publish only; Draft waits for the owner)
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |

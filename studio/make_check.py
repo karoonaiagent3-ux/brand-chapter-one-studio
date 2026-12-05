@@ -45,6 +45,11 @@ def main() -> int:
         out["youtube"] = y
     ok = bool(out["facebook_page"] and out["facebook_page"].get("id")) and bool(out["youtube"].get("deleted"))
     out["ok"] = ok
+    if ok:   # from now on the publisher uses Make for real (still only for clips the owner approved)
+        from .ticket import now_iso, atomic_write_json
+        from .publisher import STATE
+        atomic_write_json(STATE / "make_ready.json", {"passed_at": now_iso(), "facebook_page": out["facebook_page"],
+                                                      "youtube_test_video_deleted": True})
     print(json.dumps(out, ensure_ascii=False, indent=1))
     return 0 if ok else 1
 

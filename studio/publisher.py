@@ -220,8 +220,19 @@ class MakePlatform:
         return {"cancelled": code in (200, 204), "status": "cancelled" if code in (200, 204) else st["status"]}
 
 
+def backend() -> str:
+    """'make' once the webhook secret exists AND the private test passed (state/make_ready.json,
+    written by studio.make_check). PUBLISH_BACKEND, if set to something else, wins."""
+    env = os.environ.get("PUBLISH_BACKEND", "simulated")
+    if env != "simulated":
+        return env
+    if os.environ.get("MAKE_PUBLISHER_WEBHOOK") and (STATE / "make_ready.json").exists():
+        return "make"
+    return "simulated"
+
+
 def platform(name: str):
-    return SimulatedPlatform(name) if os.environ.get("PUBLISH_BACKEND", "simulated") == "simulated" else MakePlatform(name)
+    return SimulatedPlatform(name) if backend() == "simulated" else MakePlatform(name)
 
 
 # ------------------------------------------------------------------ metadata
@@ -277,7 +288,7 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
     if not (ctl["auto_publish"] or owner_override):
         result["problems"].append("โหมด Draft: รอเจ้าของตอบอีเมลอนุมัติ")
         return result
-    if os.environ.get("PUBLISH_BACKEND", "simulated") == "simulated" and not os.environ.get("ALLOW_SIMULATED_PUBLISH"):
+    if backend() == "simulated" and not os.environ.get("ALLOW_SIMULATED_PUBLISH"):
         result["problems"].append("ยังไม่ได้เชื่อม YouTube/Facebook ใน Make: เก็บการอนุมัติไว้ จะลงเมื่อเชื่อมเสร็จ")
         return result
     script = json.loads((t.dir / "script.json").read_text(encoding="utf-8"))

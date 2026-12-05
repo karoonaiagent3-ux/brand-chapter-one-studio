@@ -115,16 +115,16 @@
     "final_factcheck": {
       "status": "done",
       "owner": "fact_rights_reviewer",
-      "updated_at": "2026-12-05T12:13:09+07:00",
+      "updated_at": "2026-12-05T16:42:17+07:00",
       "note": null,
       "outputs": {
         "evidence": "content/BCO-001/final_factcheck.md"
       }
     },
     "final_qc": {
-      "status": "in_progress",
+      "status": "done",
       "owner": "final_qc",
-      "updated_at": "2026-12-05T13:23:18+07:00",
+      "updated_at": "2026-12-05T16:42:17+07:00",
       "note": null,
       "outputs": {
         "automated_report": "content/BCO-001/renders/BCO-001-long-v2-qc.json",
@@ -135,10 +135,10 @@
     "approval": {
       "status": "done",
       "owner": "executive_producer",
-      "updated_at": "2026-12-05T12:17:09+07:00",
+      "updated_at": "2026-12-05T16:42:17+07:00",
       "note": null,
       "outputs": {
-        "render_version": 1
+        "render_version": 2
       }
     },
     "publish": {
@@ -204,6 +204,38 @@
       "verdict": "APPROVE",
       "script_version": 1,
       "render_version": 1,
+      "evidence": "QC และ Fact-check ผ่านครบในเวอร์ชันเดียวกัน",
+      "notes": []
+    },
+    {
+      "at": "2026-12-05T16:42:17+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "final_factcheck",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 2,
+      "evidence": "content/BCO-001/final_factcheck.md",
+      "notes": []
+    },
+    {
+      "at": "2026-12-05T16:42:17+07:00",
+      "role": "final_qc",
+      "gate": "final_qc",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 2,
+      "evidence": "content/BCO-001/final_qc.md",
+      "notes": [
+        "16:9 + 9:16 ตรวจครบ"
+      ]
+    },
+    {
+      "at": "2026-12-05T16:42:17+07:00",
+      "role": "executive_producer",
+      "gate": "approval",
+      "verdict": "APPROVE",
+      "script_version": 1,
+      "render_version": 2,
       "evidence": "QC และ Fact-check ผ่านครบในเวอร์ชันเดียวกัน",
       "notes": []
     }
@@ -579,9 +611,63 @@
       "actor": "final_qc",
       "event": "stage_started",
       "detail": "final_qc"
+    },
+    {
+      "at": "2026-12-05T16:42:17+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "final_factcheck: PASS",
+      "script_version": 1,
+      "render_version": 2
+    },
+    {
+      "at": "2026-12-05T16:42:17+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "stage_done",
+      "detail": "final_factcheck",
+      "note": null,
+      "handoff_to": "executive_producer"
+    },
+    {
+      "at": "2026-12-05T16:42:17+07:00",
+      "actor": "final_qc",
+      "event": "verdict",
+      "detail": "final_qc: PASS",
+      "script_version": 1,
+      "render_version": 2
+    },
+    {
+      "at": "2026-12-05T16:42:17+07:00",
+      "actor": "final_qc",
+      "event": "stage_done",
+      "detail": "final_qc",
+      "note": null,
+      "handoff_to": "executive_producer"
+    },
+    {
+      "at": "2026-12-05T16:42:17+07:00",
+      "actor": "executive_producer",
+      "event": "stage_started",
+      "detail": "approval"
+    },
+    {
+      "at": "2026-12-05T16:42:17+07:00",
+      "actor": "executive_producer",
+      "event": "verdict",
+      "detail": "approval: APPROVE",
+      "script_version": 1,
+      "render_version": 2
+    },
+    {
+      "at": "2026-12-05T16:42:17+07:00",
+      "actor": "executive_producer",
+      "event": "stage_done",
+      "detail": "approval",
+      "note": null,
+      "handoff_to": "publisher"
     }
   ],
-  "updated_at": "2026-12-05T13:28:40+07:00",
+  "updated_at": "2026-12-05T16:42:17+07:00",
   "owner_approval_request": {
     "message_id": "<179645068300.2227.15383417592681725385.BCO-001-r1@bco.studio>",
     "code": "BCO-001r1-a44839",

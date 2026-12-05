@@ -80,6 +80,13 @@ class MailTests(Base):
         mailer.check_replies()
         self.assertIsNone(type(t).load(t.id).latest_verdict("owner_approval"))
 
+    def test_reply_from_second_owner_address_counts(self):
+        t = self.ready_ticket()
+        mailer.request_approvals()
+        SENT.append(reply(OUTBOX[0], "อนุมัติ", frm="kakamayofficial@gmail.com"))
+        mailer.check_replies()
+        self.assertEqual(type(t).load(t.id).latest_verdict("owner_approval")["verdict"], "APPROVE")
+
     def test_approve_then_rerender_is_stale(self):
         t = self.ready_ticket()
         mailer.request_approvals()

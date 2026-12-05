@@ -36,6 +36,8 @@ from . import publisher
 
 CFG = json.loads((ROOT / "config" / "studio.json").read_text(encoding="utf-8"))
 OWNER = CFG["notifications"]["email"].lower()
+# addresses the owner replies from; a reply must also sit in this mailbox's own Sent folder
+APPROVERS = {a.lower() for a in CFG["notifications"].get("approver_addresses", [OWNER])} | {OWNER}
 SENDER = os.environ.get("GMAIL_ADDRESS", OWNER).lower()
 REPO = os.environ.get("GITHUB_REPOSITORY", "karoonaiagent3-ux/brand-chapter-one-studio")
 OFFICE = os.environ.get("DASHBOARD_URL", "https://bco-office.karoonaiagent3.workers.dev")
@@ -277,7 +279,7 @@ def check_replies() -> list:
             msg = email.message_from_bytes(raw)
             frm = email.utils.parseaddr(msg.get("From", ""))[1].lower()
             reply_id = msg.get("Message-ID", "")
-            if frm != OWNER or mid not in (msg.get("In-Reply-To", "") + " " + msg.get("References", "")):
+            if frm not in APPROVERS or mid not in (msg.get("In-Reply-To", "") + " " + msg.get("References", "")):
                 continue
             if reply_id in req.setdefault("seen_replies", []):
                 continue

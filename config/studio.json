@@ -105,6 +105,11 @@
       "rights_unclear",
       "publish_failed",
       "hold"
-    ]
+    ],
+    "approver_addresses": [
+      "karoonaiagent3@gmail.com",
+      "kakamayofficial@gmail.com"
+    ],
+    "approver_note": "replies count only from these From addresses AND only when found in karoonaiagent3's own Sent folder (owner approved 5 Dec 2026)"
   }
 }

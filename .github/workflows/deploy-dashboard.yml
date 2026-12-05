@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || '75bdaac88acd2dcf0e82ce688a64e3d0' }}
     steps:
       - uses: actions/checkout@v4
       - name: Stop politely if Cloudflare isn't set up yet
@@ -27,6 +27,6 @@ jobs:
           grep -o "https://[^ ]*workers.dev" /tmp/deploy.txt | head -1 > /tmp/url.txt; echo "Dashboard: $(cat /tmp/url.txt)" >> $GITHUB_STEP_SUMMARY
           for s in OWNER_PASSWORD GH_DISPATCH_TOKEN GH_READ_TOKEN; do v="${!s}"; [ -n "$v" ] && echo "$v" | wrangler secret put $s; done
         env:
-          OWNER_PASSWORD: ${{ secrets.OWNER_PASSWORD }}
+          OWNER_PASSWORD: ${{ secrets.OWNER_PASSWORD || vars.OWNER_PASSWORD }}
           GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
           GH_READ_TOKEN: ${{ secrets.GH_READ_TOKEN }}

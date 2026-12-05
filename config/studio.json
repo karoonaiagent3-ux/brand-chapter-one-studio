@@ -16,12 +16,31 @@
     "final_qc_local": "14:00"
   },
   "formats": {
-    "long_16x9": {"enabled": true, "width": 1920, "height": 1080, "fps": 30, "min_seconds": 120, "max_seconds": 240},
-    "short_9x16": {"enabled": false, "width": 1080, "height": 1920, "fps": 30, "max_seconds": 60}
+    "long_16x9": {
+      "enabled": true,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "min_seconds": 120,
+      "max_seconds": 240
+    },
+    "short_9x16": {
+      "enabled": false,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "max_seconds": 60
+    }
   },
   "platforms": {
-    "youtube": {"enabled": true, "connected": false},
-    "facebook": {"enabled": true, "connected": false}
+    "youtube": {
+      "enabled": true,
+      "connected": false
+    },
+    "facebook": {
+      "enabled": true,
+      "connected": false
+    }
   },
   "voice": {
     "engine": "edge-tts",
@@ -46,7 +65,16 @@
     "note": "เปิด Auto Publish ได้จากมือถือ (Dashboard) โดยเจ้าของเท่านั้น"
   },
   "notifications": {
-    "email": null,
-    "pending_note": "รอเจ้าของสร้างอีเมลก่อน ระหว่างนี้แจ้งเตือนผ่าน Dashboard"
+    "email": "karoonaiagent3@gmail.com",
+    "channel": "make_webhook",
+    "pending_note": "ส่งอีเมลผ่าน Make (ต้องตั้ง MAKE_NOTIFY_WEBHOOK) ระหว่างนี้แจ้งเตือนใน Dashboard",
+    "notify_on": [
+      "approval_needed",
+      "new_account_connection",
+      "budget_insufficient",
+      "rights_unclear",
+      "publish_failed",
+      "hold"
+    ]
   }
 }

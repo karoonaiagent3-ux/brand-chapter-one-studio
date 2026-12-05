@@ -160,8 +160,6 @@ def check_speech(video, manifest, model_name, issues, workdir: Path):
     except Exception as e:
         issues.append(("HOLD", 0, f"ไม่มีเครื่องมือถอดเสียง ({e})"))
         return {"checked": False, "reason": str(e)}
-    wav = workdir / "qc_audio16k.wav"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-ac", "1", "-ar", "16000", str(wav)], check=True)
     import numpy as np
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(video), "-ac", "1", "-ar", "16000",
                           "-f", "s16le", "-"], capture_output=True, check=True).stdout

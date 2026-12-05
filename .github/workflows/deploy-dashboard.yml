@@ -1,0 +1,32 @@
+# Deploys the mobile dashboard to Cloudflare Workers + D1 (free plan) once the
+# owner adds CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, OWNER_PASSWORD, SYNC_TOKEN.
+name: deploy-dashboard
+on:
+  workflow_dispatch:
+  push: {branches: [main], paths: ["dashboard/**"]}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stop politely if Cloudflare isn't set up yet
+        id: ready
+        run: '[ -n "$CLOUDFLARE_API_TOKEN" ] && echo ok=1 >> $GITHUB_OUTPUT || echo "::notice::ยังไม่มี Cloudflare token ข้ามการ deploy"'
+      - if: steps.ready.outputs.ok
+        working-directory: dashboard
+        run: |
+          npm i -g wrangler@4 >/dev/null
+          ID=$(wrangler d1 list --json | python3 -c "import sys,json;print(next((d['uuid'] for d in json.load(sys.stdin) if d['name']=='bco-studio'),''))")
+          [ -z "$ID" ] && ID=$(wrangler d1 create bco-studio --json 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin)['uuid'])" || wrangler d1 list --json | python3 -c "import sys,json;print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='bco-studio'))")
+          sed -i "s/__D1_ID__/$ID/" wrangler.toml
+          wrangler d1 execute bco-studio --remote --file schema.sql
+          wrangler deploy
+          for s in OWNER_PASSWORD SYNC_TOKEN GH_DISPATCH_TOKEN GH_READ_TOKEN; do v="${!s}"; [ -n "$v" ] && echo "$v" | wrangler secret put $s; done
+        env:
+          OWNER_PASSWORD: ${{ secrets.OWNER_PASSWORD }}
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+          GH_READ_TOKEN: ${{ secrets.GH_READ_TOKEN }}

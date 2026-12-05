@@ -1,0 +1,27 @@
+{
+  "name": "Brand Chapter One",
+  "concept": "Blueprint of a beginning: ทุกแบรนด์ดังเริ่มจากแบบร่างหน้าแรก เราเล่าเรื่องเหมือนกางพิมพ์เขียว",
+  "colors": {
+    "orange": "#FF5100",
+    "ink": "#121212",
+    "paper": "#F6F3EC",
+    "white": "#FFFFFF",
+    "grid": "#E4DFD3",
+    "muted": "#8A847A"
+  },
+  "fonts": {
+    "display": "Kanit-Bold.ttf",
+    "display_heavy": "Kanit-ExtraBold.ttf",
+    "heading": "Kanit-SemiBold.ttf",
+    "body": "IBMPlexSansThai-Medium.ttf",
+    "body_regular": "IBMPlexSansThai-Regular.ttf",
+    "mono": "IBMPlexMono-Medium.ttf"
+  },
+  "rules": [
+    "สีส้มใช้เป็นจุดเน้นเท่านั้น ไม่เกินราว 10-15% ของพื้นที่ภาพ",
+    "ข้อความบนจอไม่เกิน 2 บรรทัด อ่านได้บนจอมือถือ (ตัวใหญ่สุด 96px+ ที่ 1080p)",
+    "เส้น Blueprint (เส้นบอกขนาด เครื่องหมาย +) ใช้สีดำบาง 2-3px",
+    "ห้ามใช้โลโก้หรือภาพที่มีลิขสิทธิ์ของแบรนด์ที่เล่าถึง เว้นแต่ยืนยันสิทธิ์แล้ว: ใช้ชื่อแบรนด์เป็นตัวอักษรในบริบทการเล่าเรื่องได้",
+    "เว้นพื้นที่ปลอดภัย 6% ทุกด้าน และพื้นที่ซับด้านล่าง 18%"
+  ]
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<title>Brand Chapter One · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--o:#FF5100;--ink:#121212;--paper:#F6F3EC;--grid:#E4DFD3;--muted:#7d776d;--ok:#1f7a4d;--warn:#b25b00;--bad:#b3261e;--card:#fffdf8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:14px 16px calc(12px) 16px;display:flex;align-items:center;gap:12px;border-bottom:4px solid var(--o)}
+header img{width:40px;height:40px;border-radius:50%;background:#fff}
+header h1{font:700 18px/1.1 Kanit,sans-serif;margin:0;letter-spacing:.2px}
+header .sub{font:500 11px "IBM Plex Mono",monospace;color:#bbb;letter-spacing:.6px}
+main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+.mono{font-family:"IBM Plex Mono","IBM Plex Sans Thai",monospace;font-size:11px;letter-spacing:.6px;color:var(--muted);text-transform:uppercase}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:14px;margin:12px 0;position:relative}
+.card h2{font:600 17px/1.3 Kanit,sans-serif;margin:2px 0 8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid currentColor;border-radius:99px;padding:2px 10px;font-weight:600;font-size:13px}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}.pill.idle{color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.big{font:700 15px Kanit,sans-serif}
+button{font:600 14px "IBM Plex Sans Thai",sans-serif;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:4px;padding:10px 14px;min-height:44px;cursor:pointer}
+button.primary{background:var(--o);border-color:var(--o);color:#fff}
+button.dark{background:var(--ink);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.stages{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:10px 0 4px}
+.stages i{height:8px;border-radius:2px;background:var(--grid)}
+.stages i.done{background:var(--ink)}.stages i.in_progress{background:var(--o)}.stages i.revise,.stages i.hold{background:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:6px 4px;border-top:1px solid var(--grid);vertical-align:top}
+td:first-child{color:var(--muted);width:42%}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.thumbs img{width:100%;border:1px solid var(--grid);border-radius:3px;display:block}
+video{width:100%;border-radius:3px;margin-top:8px;background:#000}
+.issues li{margin:4px 0}
+.note{background:#fff3ea;border-left:4px solid var(--o);padding:10px 12px;border-radius:2px;font-size:14px}
+.agents{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.agent{border:1px solid var(--grid);border-radius:3px;padding:8px;background:#fff}
+.agent b{display:block;font-weight:600;font-size:13px}
+.agent span{font-size:12px;color:var(--muted)}
+.agent.busy{border-color:var(--o);box-shadow:inset 3px 0 0 var(--o)}
+.agent.blocked{border-color:var(--bad);box-shadow:inset 3px 0 0 var(--bad)}
+details summary{cursor:pointer;font-weight:600;margin-top:8px}
+.foot{position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:#ddd;font-size:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center}
+.toast{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:4px;display:none;max-width:90%}
+</style>
+</head>
+<body>
+<header>
+  <img id="logo" alt="" src="__LOGO__">
+  <div><h1>Brand Chapter One Studio</h1><div class="sub" id="gen">—</div></div>
+</header>
+<main id="app"></main>
+<div class="foot" id="foot">—</div>
+<div class="toast" id="toast"></div>
+<script>
+const STAGES=[["brief","Brief"],["research","Research"],["story","Story"],["script","บท"],["script_review","ตรวจบท"],["graphics","กราฟิก"],["voice","เสียง"],["edit","ตัดต่อ"],["final_factcheck","ตรวจข้อเท็จจริง"],["final_qc","QC"],["approval","อนุมัติ"],["publish","เผยแพร่"],["analytics_24h","ผล 24 ชม."],["analytics_7d","ผล 7 วัน"]];
+const ROLES={executive_producer:"Executive Producer",researcher:"Researcher",story_analyst:"Story Analyst",scriptwriter:"Creative & Script",art_director:"Art Director",voice_producer:"Voice & Sound",video_editor:"Editor & Motion",fact_rights_reviewer:"Fact-check & Rights",final_qc:"Final QC",publisher:"Publisher",growth_analyst:"Growth Analyst"};
+const STATUS_TH={active:["กำลังผลิต","warn"],hold:["พักไว้","bad"],revise:["ส่งกลับแก้","bad"],approved:["อนุมัติแล้ว","ok"],queued:["ตั้งเวลาแล้ว","ok"],published:["เผยแพร่สำเร็จ","ok"],archived:["เก็บแล้ว","idle"]};
+const LIVE = !window.__STATE__;   // embedded snapshot = read-only preview
+let S = window.__STATE__ || null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",3200)}
+async function load(){ if(LIVE){const r=await fetch("/api/state");if(r.status===401){location.href="/login";return}S=await r.json()} render() }
+async function cmd(body,confirmText){
+  if(!LIVE){toast("หน้านี้เป็นภาพสถานะ (อ่านอย่างเดียว) ปุ่มจะใช้ได้เมื่อย้ายไป Cloudflare");return}
+  if(confirmText && !confirm(confirmText)) return;
+  const r=await fetch("/api/commands",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+  const j=await r.json(); toast(j.ok?"ส่งคำสั่งแล้ว ระบบจะทำภายใน 1-2 นาที":"ไม่สำเร็จ: "+(j.error||r.status)); setTimeout(load,2500)
+}
+function pill(txt,cls){return `<span class="pill ${cls}"><span class="dot"></span>${esc(txt)}</span>`}
+function verdictPill(v){if(!v)return pill("ยังไม่ตรวจ","idle");const c={PASS:"ok",APPROVE:"ok",REVISE:"warn",HOLD:"bad"}[v.verdict]||"idle";return pill(`${v.verdict} · r${v.render_version}`,c)}
+function render(){
+  const c=S.control||{}; const auto=!!c.auto_publish;
+  $("#gen").textContent=`อัปเดต ${new Date(S.generated_at).toLocaleString("th-TH",{timeZone:"Asia/Bangkok"})} · ${LIVE?"LIVE":"SNAPSHOT"}`;
+  $("#foot").textContent=`โหมด ${auto?"AUTO PUBLISH":"DRAFT"} · ลงคลิป ${S.schedule.publish_time_local} น. (Asia/Bangkok) · งบ ${S.budget_caps.per_month_cap} บาท/เดือน`;
+  const busy={}; const blocked={};
+  (S.clips||[]).forEach(cl=>cl.working_now.forEach(w=>{(cl.status==="hold"||cl.status==="revise"?blocked:busy)[w.owner]=`${cl.content_id}: ${(STAGES.find(s=>s[0]===w.stage)||[w.stage,w.stage])[1]}${w.waiting?" (รอเริ่ม)":""}`}));
+  let h="";
+  const alerts=[];
+  if(!S.notifications.email) alerts.push("ยังไม่ได้ตั้งอีเมลแจ้งเตือน: ระหว่างนี้ดูแจ้งเตือนที่หน้านี้");
+  (S.clips||[]).forEach(cl=>{ if(cl.status==="hold") alerts.push(`${cl.content_id} พักไว้: ${cl.hold_reason?.reason||""}`) });
+  if(alerts.length) h+=`<div class="card"><div class="mono">ต้องการการตัดสินใจ</div>${alerts.map(a=>`<div class="note" style="margin-top:8px">${esc(a)}</div>`).join("")}</div>`;
+  h+=`<div class="card"><div class="mono">การเผยแพร่</div>
+   <div class="switch" style="margin-top:6px"><div><div class="big">Auto Publish ${auto?"เปิดอยู่":"ปิดอยู่ (Draft)"}</div>
+   <div style="color:var(--muted);font-size:13px">${auto?"คลิปที่ผ่านครบทุกด่านจะลงเองตามเวลา":"ทุกคลิปรอคุณกดอนุมัติจากหน้านี้"}${c.queue_paused?" · คิวถูกพักไว้":""}</div></div>
+   ${auto?`<button class="dark" onclick="cmd({action:'auto-publish',on:false},'หยุด Auto Publish และพยายามยกเลิกคลิปที่ตั้งเวลาไว้บนแพลตฟอร์มทั้งหมด?')">หยุด</button>`
+         :`<button class="primary" onclick="cmd({action:'auto-publish',on:true},'เปิด Auto Publish? คลิปที่ผ่าน QC ครบจะลงเองโดยไม่ต้องถามทีละคลิป')">เปิด</button>`}</div>
+   ${(c.last_stop_report||[]).length?`<details open><summary>รายการที่ตั้งเวลาไว้บนแพลตฟอร์ม (หลังกดหยุดล่าสุด)</summary><table>${c.last_stop_report.map(r=>`<tr><td>${esc(r.content_id)} · ${esc(r.platform)}</td><td>${r.cancelled?"ยกเลิกแล้ว":"ยกเลิกไม่ได้"} (สถานะจริง: ${esc(r.status_now)})</td></tr>`).join("")}</table></details>`:""}
+  </div>`;
+  h+=`<div class="card"><div class="mono">ทีม 11 ตำแหน่ง</div><div class="agents" style="margin-top:8px">${Object.entries(ROLES).map(([k,v])=>`<div class="agent ${blocked[k]?"blocked":busy[k]?"busy":""}"><b>${v}</b><span>${esc(blocked[k]||busy[k]||"ว่าง")}</span></div>`).join("")}</div></div>`;
+  (S.clips||[]).slice().reverse().forEach(cl=>{
+    const [st,cls]=STATUS_TH[cl.status]||[cl.status,"idle"];
+    const v=cl.verdicts||{}; const pubs=cl.publish||{};
+    const thumbs=(cl.files.graphics?.thumbnails||[]).map(p=>`<img loading="lazy" src="${esc(window.__ASSET__?window.__ASSET__(p):"/files/"+p)}">`).join("");
+    const vid=cl.files.edit?.video;
+    h+=`<div class="card"><div class="row" style="justify-content:space-between"><span class="mono">${esc(cl.content_id)} · script v${cl.versions.script} · render v${cl.versions.render}</span>${pill(st,cls)}</div>
+    <h2>${esc(cl.title)}</h2>
+    <div class="stages">${STAGES.map(s=>`<i class="${cl.stages[s[0]].status}" title="${s[1]}"></i>`).join("")}</div>
+    <div style="font-size:13px;color:var(--muted)">${cl.working_now.map(w=>`${w.waiting?"รอ":"กำลังทำ"}: <b style="color:var(--ink)">${(STAGES.find(s=>s[0]===w.stage)||[0,w.stage])[1]}</b> → ${ROLES[w.owner]||w.owner}`).join(" · ")||"—"}</div>
+    ${thumbs?`<div class="thumbs">${thumbs}</div>`:""}
+    ${vid&&LIVE?`<video controls preload="none" src="/files/${esc(vid)}"></video>`:""}
+    <table style="margin-top:8px">
+     <tr><td>ตรวจบทก่อนผลิต</td><td>${verdictPill(v.script_review)}</td></tr>
+     <tr><td>Fact-check ไฟล์สุดท้าย</td><td>${verdictPill(v.final_factcheck)}</td></tr>
+     <tr><td>Final QC</td><td>${verdictPill(v.final_qc)}</td></tr>
+     <tr><td>หัวหน้าทีมอนุมัติ</td><td>${verdictPill(v.approval)}</td></tr>
+     <tr><td>ค่าใช้จ่าย</td><td>${cl.budget.spent_thb} / ${cl.budget.cap_thb} บาท</td></tr>
+     ${Object.entries(pubs).map(([p,r])=>`<tr><td>${p}</td><td>${r.url&&!r.simulated?`<a href="${esc(r.url)}">${esc(r.status)}</a>`:esc(r.status||"-")}${r.simulated?" (จำลอง)":""}</td></tr>`).join("")}
+    </table>
+    ${cl.publish_gate.ok?"":`<details><summary>ทำไมยังเผยแพร่ไม่ได้</summary><ul class="issues">${cl.publish_gate.problems.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></details>`}
+    <details><summary>ประวัติล่าสุด</summary><table>${cl.history.slice().reverse().map(e=>`<tr><td>${esc(e.at.slice(5,16).replace("T"," "))} · ${esc(ROLES[e.actor]||e.actor)}</td><td>${esc(e.event)} ${esc(e.detail||"")}</td></tr>`).join("")}</table></details>
+    <div class="row" style="margin-top:10px">
+      ${cl.status==="hold"?`<button onclick="cmd({action:'resume',content_id:'${cl.content_id}'})">ทำต่อ</button>`:`<button onclick="cmd({action:'pause',content_id:'${cl.content_id}',reason:prompt('เหตุผลที่พัก')||'เจ้าของสั่งพัก'})">พักคลิป</button>`}
+      <button onclick="(()=>{const s=prompt('ส่งกลับไปขั้นไหน? (script, graphics, voice, edit)','edit');if(s)cmd({action:'send-back',content_id:'${cl.content_id}',stage:s,note:prompt('สิ่งที่ต้องแก้')||''})})()">ส่งกลับแก้</button>
+      ${cl.publish_gate.ok&&!auto?`<button class="primary" onclick="cmd({action:'approve-publish',content_id:'${cl.content_id}'},'อนุมัติให้ตั้งเวลาเผยแพร่คลิปนี้?')">อนุมัติเผยแพร่</button>`:""}
+      <button onclick="cmd({action:'exception',content_id:'${cl.content_id}',reason:prompt('เหตุผลกรณีพิเศษ')||''},'บันทึกการอนุมัติกรณีพิเศษ?')">กรณีพิเศษ</button>
+    </div></div>`;
+  });
+  $("#app").innerHTML=h;
+}
+load(); if(LIVE) setInterval(load,60000);
+</script>
+</body>
+</html>

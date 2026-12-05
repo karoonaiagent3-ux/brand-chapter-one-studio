@@ -1,0 +1,12 @@
+{
+  "content_id": "BCO-001",
+  "items": [
+    {"asset": "กราฟิกโมชั่นทุกฉาก + ลายเส้นตัวต่อ", "source": "สร้างด้วยโค้ด studio/design.py, studio/scenes.py", "license": "เป็นของช่อง", "used_in": ["video", "thumbnail A"]},
+    {"asset": "โลโก้ Brand Chapter One", "source": "เจ้าของช่องส่งมา (brand/logo.png)", "license": "เป็นของช่อง", "used_in": ["video outro", "thumbnails"]},
+    {"asset": "ฟอนต์ Kanit", "source": "Google Fonts / Cadson Demak", "license": "SIL OFL 1.1", "used_in": ["video", "thumbnails"]},
+    {"asset": "ฟอนต์ IBM Plex Sans Thai, IBM Plex Mono", "source": "Google Fonts / IBM", "license": "SIL OFL 1.1", "used_in": ["video captions/labels"]},
+    {"asset": "ดนตรีประกอบ", "source": "สร้างด้วยโค้ด studio/music.py", "license": "เป็นของช่อง", "used_in": ["video"]},
+    {"asset": "เสียงบรรยาย", "source": "Microsoft Edge TTS th-TH-NiwatNeural", "license": "บริการฟรี ไม่มีสัญญาเชิงพาณิชย์อย่างเป็นทางการ (บันทึกความเสี่ยงไว้)", "used_in": ["video"]},
+    {"asset": "ชื่อ/เครื่องหมาย LEGO (เป็นข้อความ)", "source": "อ้างถึงในบริบทเล่าประวัติ", "license": "nominative editorial use; ไม่ใช้โลโก้", "used_in": ["video", "thumbnails", "title"]}
+  ]
+}

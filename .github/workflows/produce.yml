@@ -1,0 +1,55 @@
+# Voice + render + automated QC for one Content ID, on GitHub's cloud runners.
+# Triggered when an approved script is pushed, or manually from the Actions tab / dashboard.
+name: produce
+on:
+  workflow_dispatch:
+    inputs:
+      content_id: {description: "Content ID เช่น BCO-001", required: true}
+  push:
+    branches: [main]
+    paths: ["content/*/script.json"]
+concurrency: {group: produce, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find content to produce
+        id: pick
+        run: |
+          if [ -n "${{ github.event.inputs.content_id }}" ]; then echo "ids=${{ github.event.inputs.content_id }}" >> $GITHUB_OUTPUT
+          else echo "ids=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} -- 'content/*/script.json' | cut -d/ -f2 | sort -u | tr '\n' ' ')" >> $GITHUB_OUTPUT; fi
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: whisper-small-v1}
+      - name: Render + QC
+        run: |
+          for id in ${{ steps.pick.outputs.ids }}; do
+            echo "::group::$id"
+            python -m studio.render content/$id || { echo "render stopped for $id"; continue; }
+            python -m studio.qc content/$id --whisper small || true
+            echo "::endgroup::"
+          done
+      - name: Store videos as release assets (private repo storage)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for id in ${{ steps.pick.outputs.ids }}; do
+            ls content/$id/renders/*.mp4 >/dev/null 2>&1 || continue
+            gh release view "content-$id" >/dev/null 2>&1 || gh release create "content-$id" --title "$id" --notes "ไฟล์ผลิตของ $id" --prerelease
+            gh release upload "content-$id" content/$id/renders/*.mp4 content/$id/renders/*.srt --clobber
+          done
+      - name: Save tickets, QC reports and contact sheets
+        run: |
+          git config user.name "bco-studio-bot"; git config user.email "actions@users.noreply.github.com"
+          git add content state 2>/dev/null; git commit -m "produce: ${{ steps.pick.outputs.ids }} [skip ci]" || exit 0
+          git pull --rebase -q && git push -q
+      - name: Sync dashboard
+        if: ${{ env.DASHBOARD_URL != '' }}
+        env: {DASHBOARD_URL: "${{ vars.DASHBOARD_URL }}", SYNC_TOKEN: "${{ secrets.SYNC_TOKEN }}"}
+        run: |
+          python -m studio.dashboard state && curl -fsS -X POST -H "Authorization: Bearer $SYNC_TOKEN" --data-binary @dashboard/state.json "$DASHBOARD_URL/api/sync/state"

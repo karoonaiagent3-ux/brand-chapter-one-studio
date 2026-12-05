@@ -1,0 +1,20 @@
+name = "bco-studio-dashboard"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bco-studio"
+database_id = "__D1_ID__"
+
+# Secrets (set by the deploy workflow from GitHub Secrets, never committed):
+#   OWNER_PASSWORD  - dashboard login for the owner
+#   SYNC_TOKEN      - lets GitHub Actions push state / pull commands
+#   GH_DISPATCH_TOKEN (optional) - fine-grained token to trigger the control workflow immediately
+[vars]
+GH_REPO = "karoonaiagent2-beep/brand-chapter-one-studio"

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+content/*/work/
+content/*/preview/
+content/*/renders/*.mp4
+content/*/renders/_frames/
+state/sim_*.json
+dashboard/snapshot.html
+dashboard/state.json
+.wrangler/
+node_modules/

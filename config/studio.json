@@ -1,0 +1,52 @@
+{
+  "channel": {
+    "name": "Brand Chapter One",
+    "niche": "จุดเริ่มต้นของแบรนด์ดัง (brand origin stories)",
+    "audience": "คนไทย อายุ 15-55 ปี",
+    "language": "th",
+    "style": "faceless: เสียงบรรยาย + กราฟิกโมชั่นสไตล์ Blueprint",
+    "youtube_url": "https://www.youtube.com/@BrandChapterOne",
+    "facebook_url": "https://www.facebook.com/profile.php?id=61596801767989"
+  },
+  "timezone": "Asia/Bangkok",
+  "schedule": {
+    "long_form_per_day": 1,
+    "publish_time_local": "19:00",
+    "editorial_start_local": "08:00",
+    "final_qc_local": "14:00"
+  },
+  "formats": {
+    "long_16x9": {"enabled": true, "width": 1920, "height": 1080, "fps": 30, "min_seconds": 120, "max_seconds": 240},
+    "short_9x16": {"enabled": false, "width": 1080, "height": 1920, "fps": 30, "max_seconds": 60}
+  },
+  "platforms": {
+    "youtube": {"enabled": true, "connected": false},
+    "facebook": {"enabled": true, "connected": false}
+  },
+  "voice": {
+    "engine": "edge-tts",
+    "voice": "th-TH-NiwatNeural",
+    "rate": "+6%",
+    "pitch": "+0Hz",
+    "style_note": "ผู้ชาย เป็นกันเองแต่ตื่นเต้น"
+  },
+  "budget": {
+    "currency": "THB",
+    "per_clip_cap": 0,
+    "per_month_cap": 0,
+    "note": "เพดานเป็น 0 บาท: ขั้นตอนใดที่มีค่าใช้จ่ายจะถูก HOLD อัตโนมัติ",
+    "free_quotas": {
+      "github_actions_minutes_per_month": 2000,
+      "make_credits_per_month": 1000
+    }
+  },
+  "mode": {
+    "publishing": "draft",
+    "auto_publish": false,
+    "note": "เปิด Auto Publish ได้จากมือถือ (Dashboard) โดยเจ้าของเท่านั้น"
+  },
+  "notifications": {
+    "email": null,
+    "pending_note": "รอเจ้าของสร้างอีเมลก่อน ระหว่างนี้แจ้งเตือนผ่าน Dashboard"
+  }
+}

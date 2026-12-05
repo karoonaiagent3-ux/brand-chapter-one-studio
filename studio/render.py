@@ -1,0 +1,228 @@
+"""Video Editor & Motion Designer: assemble narration, motion graphics, captions, music.
+
+python -m studio.render content/<ID> [--placeholder-voice] [--format long_16x9]
+
+Outputs (in content/<ID>/renders/):
+  <ID>-long-v<N>.mp4     final 16:9 master (H.264/AAC, -14 LUFS)
+  <ID>-long-v<N>.srt     Thai captions (also burned in)
+  <ID>-long-v<N>.json    render manifest: timings, scenes, on-screen text, captions
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+from .design import C, caption_sprite, paste_alpha, text_size
+from .scenes import make_scene
+from .media import run, duration
+from .music import make_bed
+from .tts import voice_segments, SR
+from .ticket import Ticket, ROOT
+
+LEAD_IN = 0.35
+DEFAULT_PAUSE = 0.32
+XFADE = 0.30
+
+
+def chunk_caption(text: str, limit: int = 34) -> list[str]:
+    words, out, cur = text.split(" "), [], ""
+    for w in words:
+        trial = (cur + " " + w).strip()
+        if cur and len(trial) > limit:
+            out.append(cur)
+            cur = w
+        else:
+            cur = trial
+    if cur:
+        out.append(cur)
+    return out
+
+
+def srt_time(s: float) -> str:
+    ms = int(round(s * 1000))
+    h, ms = divmod(ms, 3600000)
+    m, ms = divmod(ms, 60000)
+    sec, ms = divmod(ms, 1000)
+    return f"{h:02}:{m:02}:{sec:02},{ms:03}"
+
+
+def build_timeline(segments, voiced):
+    t = LEAD_IN
+    timeline, captions, scenes = [], [], []
+    for seg, v in zip(segments, voiced):
+        start, dur = t, v["seconds"]
+        timeline.append({"id": seg["id"], "start": round(start, 3), "end": round(start + dur, 3),
+                         "wav": v["wav"]})
+        chunks = chunk_caption(seg["narration"])
+        total = sum(len(c) for c in chunks)
+        ct = start
+        for c in chunks:
+            cd = dur * len(c) / total
+            captions.append({"start": round(ct, 3), "end": round(ct + cd, 3), "text": c, "segment": seg["id"]})
+            ct += cd
+        if seg.get("scene"):
+            scenes.append({"spec": seg["scene"], "start": start, "segment": seg["id"]})
+        t = start + dur + seg.get("pause_after", DEFAULT_PAUSE)
+    total = t + 0.6
+    for i, s in enumerate(scenes):
+        s["end"] = scenes[i + 1]["start"] if i + 1 < len(scenes) else total
+    if scenes:
+        scenes[0]["start"] = 0.0
+    return timeline, captions, scenes, total
+
+
+def narration_track(timeline, total, out: Path):
+    inputs, filters = [], []
+    for i, seg in enumerate(timeline):
+        inputs += ["-i", seg["wav"]]
+        ms = int(seg["start"] * 1000)
+        filters.append(f"[{i}:a]adelay={ms}|{ms},apad[a{i}]")
+    mix = "".join(f"[a{i}]" for i in range(len(timeline)))
+    fc = ";".join(filters) + f";{mix}amix=inputs={len(timeline)}:normalize=0,atrim=0:{total:.3f}[out]"
+    run(["ffmpeg", "-y", *inputs, "-filter_complex", fc, "-map", "[out]", "-ar", str(SR), "-ac", "1", str(out)])
+
+
+def mix_audio(narr: Path, bed: Path, out: Path):
+    """Duck music under the voice, then two-pass loudness normalise to -14 LUFS / -1.5 dBTP."""
+    pre = out.with_name("premix.wav")
+    fc = ("[1:a]volume=-21dB,aformat=channel_layouts=stereo[m];"
+          "[0:a]aformat=channel_layouts=stereo,asplit=2[v][sc];"
+          "[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];"
+          "[v][md]amix=inputs=2:normalize=0[o]")
+    run(["ffmpeg", "-y", "-i", str(narr), "-i", str(bed), "-filter_complex", fc, "-map", "[o]",
+         "-ar", str(SR), str(pre)])
+    p1 = subprocess.run(["ffmpeg", "-i", str(pre), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                         "-f", "null", "-"], capture_output=True, text=True).stderr
+    js = json.loads(p1[p1.rindex("{"):p1.rindex("}") + 1])
+    ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:"
+          f"measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true")
+    run(["ffmpeg", "-y", "-i", str(pre), "-af", ln, "-ar", str(SR), "-c:a", "pcm_s16le", str(out)])
+    pre.unlink(missing_ok=True)
+
+
+def render_video(scenes, captions, total, W, H, fps, label, out: Path, preview_every: float = 0):
+    objs = [make_scene(s["spec"], W, H, label) for s in scenes]
+    cap_cache = {}
+    nframes = int(total * fps)
+    proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                             "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "medium",
+                             "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)],
+                            stdin=subprocess.PIPE)
+    si, ci = 0, 0
+    for f in range(nframes):
+        t = f / fps
+        while si + 1 < len(scenes) and t >= scenes[si + 1]["start"]:
+            si += 1
+        sc = scenes[si]
+        lt = t - sc["start"]
+        img = objs[si].draw(lt, sc["end"] - sc["start"])
+        if si > 0 and lt < XFADE:
+            prev = scenes[si - 1]
+            pimg = objs[si - 1].draw(t - prev["start"], prev["end"] - prev["start"])
+            img = Image.blend(pimg, img, lt / XFADE)
+        # progress rule along the top: the chapter being "drawn"
+        d = ImageDraw.Draw(img)
+        d.rectangle([0, 0, int(W * t / total), 5], fill=C["orange"])
+        # captions (burned in for muted mobile viewing; SRT also delivered)
+        while ci < len(captions) and t >= captions[ci]["end"]:
+            ci += 1
+        if ci < len(captions) and captions[ci]["start"] <= t < captions[ci]["end"]:
+            key = captions[ci]["text"]
+            if key not in cap_cache:
+                cap_cache[key] = caption_sprite(key, W, H)
+            cs = cap_cache[key]
+            paste_alpha(img, cs, ((W - cs.width) // 2, int(H * 0.955) - cs.height))
+        proc.stdin.write(img.convert("RGB").tobytes())
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError("ffmpeg video encode failed")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("content_dir")
+    ap.add_argument("--placeholder-voice", action="store_true",
+                    help="local preview without network TTS; QC will HOLD such renders")
+    ap.add_argument("--format", default="long_16x9")
+    ap.add_argument("--max-seconds", type=float, default=0, help="debug: render only the first N seconds")
+    a = ap.parse_args()
+
+    cdir = Path(a.content_dir).resolve()
+    cfg = json.loads((ROOT / "config" / "studio.json").read_text(encoding="utf-8"))
+    fmt = cfg["formats"][a.format]
+    script = json.loads((cdir / "script.json").read_text(encoding="utf-8"))
+    t = Ticket.load(cdir.name, cdir.parent)
+    W, H, fps = fmt["width"], fmt["height"], fmt["fps"]
+
+    preview = a.placeholder_voice
+    if not preview:
+        rv_ok = t.latest_verdict("script_review")
+        if not rv_ok or rv_ok["verdict"] != "PASS" or rv_ok["script_version"] != script["script_version"] \
+                or script["script_version"] != t.data["versions"]["script"]:
+            raise SystemExit(f"บท v{script['script_version']} ยังไม่ผ่าน Fact-check ก่อนผลิต: หยุดเรนเดอร์")
+        t.start("voice")
+    voiced = voice_segments(script["segments"], cfg["voice"], cdir / "work" / "voice", a.placeholder_voice)
+    if not preview:
+        t.complete("voice", {"engine": "placeholder-silence" if a.placeholder_voice else cfg["voice"]["voice"],
+                         "segments": len(voiced), "seconds": round(sum(v["seconds"] for v in voiced), 2)},
+               note="เสียงจำลอง (ไม่มีเสียงพูด) สำหรับพรีวิวในเครื่องเท่านั้น" if a.placeholder_voice else None)
+
+    timeline, captions, scenes, total = build_timeline(script["segments"], voiced)
+    if a.max_seconds:
+        total = min(total, a.max_seconds)
+        captions = [c for c in captions if c["start"] < total]
+        scenes = [s for s in scenes if s["start"] < total]
+        scenes[-1]["end"] = total
+
+    rdir = cdir / ("preview" if preview else "renders")
+    rdir.mkdir(exist_ok=True)
+    if preview:
+        rv, stem = 0, f"{t.id}-preview"
+    else:
+        t.start("edit")
+        rv = t.bump_version("render")
+        stem = f"{t.id}-long-v{rv}"
+    work = cdir / "work"
+    narr = work / "narration.wav"
+    narration_track([x for x in timeline if x["start"] < total], total, narr)
+    bed = make_bed(total + 1, work / "music_bed.wav")
+    audio = work / "final_audio.wav"
+    mix_audio(narr, bed, audio)
+    silent = work / "video_silent.mp4"
+    label = f"BRAND CHAPTER ONE  ·  {script.get('episode_label', t.id)}"
+    render_video(scenes, captions, total, W, H, fps, label, silent)
+    mp4 = rdir / f"{stem}.mp4"
+    run(["ffmpeg", "-y", "-i", str(silent), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+         "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", "-movflags", "+faststart",
+         "-metadata", f"comment={t.id} render v{rv} script v{script['script_version']}", str(mp4)])
+    srt = rdir / f"{stem}.srt"
+    srt.write_text("\n".join(f"{i + 1}\n{srt_time(c['start'])} --> {srt_time(c['end'])}\n{c['text']}\n"
+                             for i, c in enumerate(captions)), encoding="utf-8")
+    manifest = {
+        "content_id": t.id, "render_version": rv, "script_version": script["script_version"],
+        "format": a.format, "width": W, "height": H, "fps": fps, "seconds": round(duration(mp4), 2),
+        "placeholder_voice": a.placeholder_voice,
+        "segments": [{k: v for k, v in x.items() if k != "wav"} for x in timeline],
+        "scenes": [{"start": round(s["start"], 2), "end": round(s["end"], 2), "segment": s["segment"],
+                    "type": s["spec"]["type"],
+                    "onscreen": [v for k, v in s["spec"].items() if k not in ("type", "view", "tubes", "highlight", "from_year") and isinstance(v, (str, int))]
+                    + [str(v) for i in s["spec"].get("items", []) for v in (i.get("year"), i.get("label"))]}
+                   for s in scenes],
+        "captions": captions,
+        "files": {"video": str(mp4.relative_to(ROOT)), "srt": str(srt.relative_to(ROOT))},
+        "music": {"source": "studio.music (generated in-house)", "license": "owned by channel"},
+        "fonts": ["Kanit (OFL-1.1)", "IBM Plex Sans Thai (OFL-1.1)", "IBM Plex Mono (OFL-1.1)"],
+    }
+    (rdir / f"{stem}.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not preview:
+      t.complete("edit", {"render_version": rv, "video": manifest["files"]["video"], "srt": manifest["files"]["srt"],
+                        "seconds": manifest["seconds"]})
+    print(json.dumps({"video": str(mp4), "seconds": manifest["seconds"], "render_version": rv}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

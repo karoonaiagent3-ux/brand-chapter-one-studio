@@ -1,0 +1,5 @@
+edge-tts==7.4.2
+faster-whisper==1.2.1
+pillow>=11
+numpy>=2
+fonttools>=4.50

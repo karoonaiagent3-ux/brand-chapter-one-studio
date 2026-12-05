@@ -10,11 +10,18 @@ jobs:
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       OWNER_PASSWORD: ${{ secrets.OWNER_PASSWORD }}
+      ALT1: ${{ secrets.CLOUDFLARE_ACCOUNT }}
+      ALT2: ${{ secrets.CF_ACCOUNT_ID }}
+      ALT3: ${{ secrets.ACCOUNT_ID }}
+      ALT4: ${{ secrets.CLOUDFLARE_ACCOUNTID }}
     steps:
       - name: Check
         run: |
           out() { echo "$1" | tee -a $GITHUB_STEP_SUMMARY; }
           for s in CF_TOKEN CF_ACCOUNT OWNER_PASSWORD; do [ -n "${!s}" ] && out "SECRET $s: SET" || out "SECRET $s: MISSING"; done
+          for s in ALT1 ALT2 ALT3 ALT4; do [ -n "${!s}" ] && out "ACCOUNT ID FOUND UNDER OTHER NAME: $s"; done
+          out "TOKEN_SHAPE: length=${#CF_TOKEN} whitespace=$(echo -n "$CF_TOKEN" | grep -q '[[:space:]]' && echo YES || echo no) starts=${CF_TOKEN:0:3}***"
+          out "TOKEN_VERIFY_HTTP: $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CF_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify)"
           [ -n "$CF_ACCOUNT" ] && out "ACCOUNT_ID_FORMAT: $(echo -n "$CF_ACCOUNT" | grep -Eq '^[0-9a-f]{32}$' && echo OK || echo BAD)"
           [ -n "$CF_ACCOUNT" ] && out "ACCOUNT_ID_PREFIX: ${CF_ACCOUNT:0:6}"
           api() { curl -s -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/$1"; }

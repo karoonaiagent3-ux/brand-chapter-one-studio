@@ -23,7 +23,7 @@
   },
   "versions": {
     "script": 2,
-    "render": 3
+    "render": 4
   },
   "stages": {
     "brief": {
@@ -92,7 +92,7 @@
     "voice": {
       "status": "done",
       "owner": "voice_producer",
-      "updated_at": "2026-12-06T14:57:44+07:00",
+      "updated_at": "2026-12-06T15:21:41+07:00",
       "note": null,
       "outputs": {
         "engine": "en-US-AndrewNeural",
@@ -103,15 +103,15 @@
     "edit": {
       "status": "done",
       "owner": "video_editor",
-      "updated_at": "2026-12-06T15:07:42+07:00",
+      "updated_at": "2026-12-06T15:29:30+07:00",
       "note": null,
       "outputs": {
-        "render_version": 3,
-        "video": "content/BCO-002/renders/BCO-002-long-v3.mp4",
-        "srt": "content/BCO-002/renders/BCO-002-long-v3.srt",
+        "render_version": 4,
+        "video": "content/BCO-002/renders/BCO-002-long-v4.mp4",
+        "srt": "content/BCO-002/renders/BCO-002-long-v4.srt",
         "seconds": 186.23,
-        "video_vertical": "content/BCO-002/renders/BCO-002-vertical-v3.mp4",
-        "video_youtube_upload": "content/BCO-002/renders/BCO-002-long-v3-yt.mp4"
+        "video_vertical": "content/BCO-002/renders/BCO-002-vertical-v4.mp4",
+        "video_youtube_upload": "content/BCO-002/renders/BCO-002-long-v4-yt.mp4"
       }
     },
     "final_factcheck": {
@@ -126,11 +126,11 @@
     "final_qc": {
       "status": "in_progress",
       "owner": "final_qc",
-      "updated_at": "2026-12-06T15:07:42+07:00",
+      "updated_at": "2026-12-06T15:29:31+07:00",
       "note": null,
       "outputs": {
-        "automated_report": "content/BCO-002/renders/BCO-002-long-v3-qc.json",
-        "automated_verdict": "HOLD",
+        "automated_report": "content/BCO-002/renders/BCO-002-long-v4-qc.json",
+        "automated_verdict": "REVISE",
         "evidence": "content/BCO-002/final_qc.md"
       }
     },
@@ -553,9 +553,50 @@
       "actor": "final_qc",
       "event": "stage_started",
       "detail": "final_qc"
+    },
+    {
+      "at": "2026-12-06T15:21:22+07:00",
+      "actor": "voice_producer",
+      "event": "stage_started",
+      "detail": "voice"
+    },
+    {
+      "at": "2026-12-06T15:21:41+07:00",
+      "actor": "voice_producer",
+      "event": "stage_done",
+      "detail": "voice",
+      "note": null,
+      "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-06T15:21:41+07:00",
+      "actor": "video_editor",
+      "event": "stage_started",
+      "detail": "edit"
+    },
+    {
+      "at": "2026-12-06T15:21:41+07:00",
+      "actor": "system",
+      "event": "version_bumped",
+      "detail": "render",
+      "version": 4
+    },
+    {
+      "at": "2026-12-06T15:29:30+07:00",
+      "actor": "video_editor",
+      "event": "stage_done",
+      "detail": "edit",
+      "note": null,
+      "handoff_to": "fact_rights_reviewer, final_qc"
+    },
+    {
+      "at": "2026-12-06T15:29:31+07:00",
+      "actor": "final_qc",
+      "event": "stage_started",
+      "detail": "final_qc"
     }
   ],
-  "updated_at": "2026-12-06T15:15:01+07:00",
+  "updated_at": "2026-12-06T15:32:53+07:00",
   "owner_approval_request": null,
   "chosen_title": null
 }

@@ -48,11 +48,11 @@
     "wanted": "search:Nintendo Famicom console"
   },
   "s04b": {
-    "file": "File:Pine in Hanafuda.png",
-    "page": "https://commons.wikimedia.org/wiki/File:Pine_in_Hanafuda.png",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "artist": "だ＊ぜ",
-    "wanted": "search:hanafuda"
+    "file": "File:Nintendo Hanafuda.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Hanafuda.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "artist": "fuzzcat",
+    "wanted": "File:Nintendo Hanafuda.jpg"
   }
 }

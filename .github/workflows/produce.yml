@@ -22,7 +22,18 @@ jobs:
         id: pick
         run: |
           if [ -n "${{ github.event.inputs.content_id }}" ]; then echo "ids=${{ github.event.inputs.content_id }}" >> $GITHUB_OUTPUT
-          else echo "ids=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} -- 'content/*/script.json' | cut -d/ -f2 | sort -u | tr '\n' ' ')" >> $GITHUB_OUTPUT; fi
+          else
+            # push: every clip whose approved script has no render yet (the old git-diff pick saw nothing
+            # on a shallow checkout, which left BCO-002 waiting at "voice")
+            echo "ids=$(python3 -c "
+          import json, glob
+          ids = []
+          for f in sorted(glob.glob('content/*/ticket.json')):
+              t = json.load(open(f)); st = t['stages']
+              if st['script_review']['status'] == 'done' and st['edit']['status'] != 'done' and t['status'] not in ('hold', 'archived'):
+                  ids.append(t['content_id'])
+          print(' '.join(ids))")" >> $GITHUB_OUTPUT
+          fi
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}

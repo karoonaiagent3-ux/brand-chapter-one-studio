@@ -8,6 +8,7 @@ on:
       mail_test: {description: "Send a test email to the owner", type: boolean, default: false}
       resend_approval: {description: "Send the open approval email again", type: boolean, default: false}
       cancel_clip: {description: "Content id to pull before it posts (deletes the private YouTube upload, stops the Facebook post, holds the ticket)", type: string, default: ""}
+      post_now: {description: "Owner-approved one-off: ID:RENDER:GITREF, posts that older checked version now", type: string, default: ""}
       make_test: {description: "Private test of the Make scenario (YouTube private upload then delete; Facebook page check only)", type: boolean, default: false}
   schedule:
     - cron: "15 */3 * * *"
@@ -35,6 +36,13 @@ jobs:
         if: ${{ inputs.cancel_clip != '' }}
         env: {MAKE_PUBLISHER_WEBHOOK: "${{ secrets.MAKE_PUBLISHER_WEBHOOK }}", GH_TOKEN: "${{ github.token }}", CLIP: "${{ inputs.cancel_clip }}"}
         run: python -c "import json,os;from studio.publisher import cancel_and_hold;print(json.dumps(cancel_and_hold(os.environ['CLIP'],'เปลี่ยนเป็นภาษาอังกฤษก่อนโพสต์'),ensure_ascii=False))" | tee state/cancel_report.json
+      - name: Post an older checked version now
+        if: ${{ inputs.post_now != '' }}
+        env: {GH_TOKEN: "${{ github.token }}", SPEC: "${{ inputs.post_now }}"}
+        run: |
+          IFS=: read -r ID RV REF <<< "$SPEC"
+          git fetch -q --unshallow || true
+          python -m studio.post_now "$ID" --render "$RV" --script-ref "$REF" | tee state/post_now_report.json
       - name: Pull and apply owner commands
         if: ${{ always() }}
         run: |

@@ -90,9 +90,9 @@
       "narration": "And these cards were the first product of the company that would later be called Nintendo.",
       "scene": {
         "type": "photo",
-        "search": "hanafuda",
+        "file": "File:Nintendo Hanafuda.jpg",
         "tag": "THE FIRST PRODUCT",
-        "caption": "Hanafuda: twelve months, twelve flowers"
+        "caption": "Nintendo hanafuda cards"
       }
     },
     {
@@ -213,10 +213,10 @@
       ],
       "narration": "In 1966, a toy called the Ultra Hand went on sale, and it sold very well.",
       "scene": {
-        "type": "photo",
-        "search": "ウルトラハンド",
-        "tag": "ULTRA HAND · 1966",
-        "caption": "Yokoi's extending arm, sold as a toy"
+        "type": "fact",
+        "label": "ULTRA HAND  ·  1966",
+        "headline": "A toy that sold very well",
+        "body": "Yokoi's extending arm, sold as a real product"
       }
     },
     {

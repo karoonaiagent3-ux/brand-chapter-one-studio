@@ -594,9 +594,15 @@
       "actor": "final_qc",
       "event": "stage_started",
       "detail": "final_qc"
+    },
+    {
+      "at": "2026-12-06T15:53:10+07:00",
+      "actor": "editor",
+      "event": "upload_copy",
+      "detail": "ไฟล์ส่ง YouTube ผ่าน Make 4.25 MB SSIM 0.988553"
     }
   ],
-  "updated_at": "2026-12-06T15:32:53+07:00",
+  "updated_at": "2026-12-06T15:53:10+07:00",
   "owner_approval_request": null,
   "chosen_title": null
 }

@@ -1024,8 +1024,10 @@
   "upload_copy": {
     "key": "video_youtube_upload",
     "video": "content/BCO-002/renders/BCO-002-long-v4-yt.mp4",
-    "video_kbps": 80,
-    "bytes": 4386979
+    "video_kbps": 108,
+    "bytes": 4249877,
+    "height": 720,
+    "ssim": 0.9886
   },
   "variants": {
     "vertical_9x16": {

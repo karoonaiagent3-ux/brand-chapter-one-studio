@@ -228,9 +228,10 @@
   "contact_sheet": "content/BCO-002/renders/BCO-002-long-v4-contact.jpg",
   "youtube_upload_copy": {
     "file": "content/BCO-002/renders/BCO-002-long-v4-yt.mp4",
-    "bytes": 4386979,
+    "bytes": 4249877,
     "limit": 4600000,
-    "ssim_vs_master": 0.947384
+    "ssim_vs_master": 0.988553,
+    "height": 720
   },
   "layout": {
     "scenes": 23,

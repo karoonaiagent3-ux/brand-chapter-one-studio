@@ -2,7 +2,7 @@
   "content_id": "BCO-001",
   "title": "LEGO Wasn't the First to Invent the Plastic Brick",
   "created_at": "2026-12-05T10:25:32+07:00",
-  "status": "approved",
+  "status": "published",
   "hold_reason": null,
   "brief": {
     "brand": "LEGO",
@@ -145,11 +145,26 @@
       }
     },
     "publish": {
-      "status": "in_progress",
+      "status": "done",
       "owner": "publisher",
-      "updated_at": "2026-12-06T17:09:48+07:00",
+      "updated_at": "2026-12-06T19:13:11+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "platforms": {
+          "youtube": {
+            "post_id": "tpyOEXDFu6A",
+            "status": "public",
+            "url": "https://youtu.be/tpyOEXDFu6A",
+            "simulated": false
+          },
+          "facebook": {
+            "post_id": "1649181866477973",
+            "status": "public",
+            "url": "https://www.facebook.com/1649181866477973",
+            "simulated": false
+          }
+        }
+      }
     },
     "analytics_24h": {
       "status": "pending",
@@ -339,7 +354,7 @@
           }
         ],
         "post_id": "tpyOEXDFu6A",
-        "status": "scheduled",
+        "status": "public",
         "url": "https://youtu.be/tpyOEXDFu6A",
         "publish_at": "2026-12-06T12:00:00.000Z",
         "render_version": 5,
@@ -349,12 +364,24 @@
           "cancelled": true,
           "status": "cancelled"
         },
-        "checked_at": "2026-12-06T12:38:16+07:00"
+        "checked_at": "2026-12-06T19:13:04+07:00"
       },
       "facebook": {
-        "attempts": [],
-        "waiting_for_slot": "2026-12-06T19:00:00+07:00",
-        "status": "cancelled"
+        "attempts": [
+          {
+            "at": "2026-12-06T19:13:04+07:00",
+            "render_version": 5,
+            "marker": "#BCO-001r5",
+            "outcome": "accepted"
+          }
+        ],
+        "status": "public",
+        "post_id": "1649181866477973",
+        "url": "https://www.facebook.com/1649181866477973",
+        "publish_at": null,
+        "render_version": 5,
+        "simulated": false,
+        "confirmed_at": "2026-12-06T19:13:11+07:00"
       }
     },
     "slot": "2026-12-06T19:00:00+07:00",
@@ -1076,9 +1103,23 @@
       "actor": "publisher",
       "event": "stage_started",
       "detail": "publish"
+    },
+    {
+      "at": "2026-12-06T19:13:03+07:00",
+      "actor": "publisher",
+      "event": "stage_started",
+      "detail": "publish"
+    },
+    {
+      "at": "2026-12-06T19:13:11+07:00",
+      "actor": "publisher",
+      "event": "stage_done",
+      "detail": "publish",
+      "note": null,
+      "handoff_to": "growth_analyst"
     }
   ],
-  "updated_at": "2026-12-06T17:09:48+07:00",
+  "updated_at": "2026-12-06T19:13:11+07:00",
   "owner_approval_request": {
     "message_id": "<179654258630.2247.13937905722835246530.BCO-001-r5@bco.studio>",
     "message_ids": [

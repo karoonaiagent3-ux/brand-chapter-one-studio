@@ -186,11 +186,13 @@ def check_speech(video, manifest, model_name, issues, workdir: Path):
         results.append({"segment": sg["id"], "start": sg["start"], "similarity": round(hit / max(1, len(want)), 3), "heard": txt})
     avg = hit_total / max(1, len_total)
     for r in results:
-        # Thai ASR misspells names and numbers; flag only segments clearly not heard
-        if r["similarity"] < 0.6:
+        # Thai ASR misspells names and numbers; flag only segments clearly not heard.
+        # English ASR is close to exact, so a dropped name or word shows up as a real gap.
+        if r["similarity"] < (0.85 if lang == "en" else 0.6):
             issues.append(("REVISE", r["start"], f"ได้ยินไม่ตรงบท segment {r['segment']} (ตรง {r['similarity'] * 100:.0f}%) ที่ {tc(r['start'])}"))
-    if avg < 0.75:
-        issues.append(("REVISE", 0, f"เสียงทั้งคลิปตรงบทเพียง {avg * 100:.0f}% (เกณฑ์ 75%)"))
+    floor = 0.92 if lang == "en" else 0.75
+    if avg < floor:
+        issues.append(("REVISE", 0, f"เสียงทั้งคลิปตรงบทเพียง {avg * 100:.0f}% (เกณฑ์ {floor * 100:.0f}%)"))
     return {"checked": True, "model": model_name, "avg_similarity": round(avg, 3), "segments": results,
             "transcript": " ".join(heard_all), "method": "per-segment"}
 

@@ -21,7 +21,11 @@ PRON = json.loads((ROOT / "brand" / "pronunciation.json").read_text(encoding="ut
 SR = 48000
 
 
-def spoken(text: str) -> str:
+def spoken(text: str, lang: str = "th") -> str:
+    """The Thai voice needs Thai spellings of English names; any other voice reads the script
+    as written (a non-Thai voice skips Thai letters, which silently drops the names)."""
+    if lang != "th":
+        return text
     out = text
     for k in sorted(PRON, key=len, reverse=True):
         out = re.sub(re.escape(k), PRON[k], out)
@@ -40,7 +44,7 @@ def voice_segments(segments: list[dict], voice_cfg: dict, workdir: Path, placeho
     workdir.mkdir(parents=True, exist_ok=True)
     out = []
     for seg in segments:
-        text = spoken(seg["narration"])
+        text = spoken(seg["narration"], voice_cfg.get("lang", "th"))
         key = hashlib.sha1(json.dumps([text, voice_cfg["voice"], voice_cfg["rate"], voice_cfg["pitch"],
                                        placeholder]).encode()).hexdigest()[:12]
         wav = workdir / f"{seg['id']}-{key}.wav"

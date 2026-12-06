@@ -143,9 +143,9 @@
       }
     },
     "publish": {
-      "status": "pending",
+      "status": "in_progress",
       "owner": "publisher",
-      "updated_at": null,
+      "updated_at": "2026-12-06T10:01:16+07:00",
       "note": null,
       "outputs": {}
     },
@@ -259,7 +259,31 @@
   "usage": {},
   "rights": "content/BCO-001/rights.json",
   "publish": {
-    "platforms": {}
+    "platforms": {
+      "youtube": {
+        "attempts": [
+          {
+            "at": "2026-12-06T10:01:16+07:00",
+            "render_version": 2,
+            "marker": "#BCO-001r2",
+            "outcome": "accepted"
+          }
+        ],
+        "post_id": "RX2HZSjg5Xg",
+        "status": "scheduled",
+        "url": "https://youtu.be/RX2HZSjg5Xg",
+        "publish_at": "2026-12-06T12:00:00.000Z",
+        "render_version": 2,
+        "simulated": false,
+        "confirmed_at": "2026-12-06T10:01:20+07:00"
+      },
+      "facebook": {
+        "attempts": [],
+        "waiting_for_slot": "2026-12-06T19:00:00+07:00"
+      }
+    },
+    "slot": "2026-12-06T19:00:00+07:00",
+    "slot_render_version": 2
   },
   "history": [
     {
@@ -696,9 +720,15 @@
       "detail": "owner_approval: APPROVE",
       "script_version": 1,
       "render_version": 2
+    },
+    {
+      "at": "2026-12-06T10:01:16+07:00",
+      "actor": "publisher",
+      "event": "stage_started",
+      "detail": "publish"
     }
   ],
-  "updated_at": "2026-12-05T22:38:32+07:00",
+  "updated_at": "2026-12-06T10:01:20+07:00",
   "owner_approval_request": {
     "message_id": "<179646376186.2211.15497891840120673068.BCO-001-r2@bco.studio>",
     "message_ids": [

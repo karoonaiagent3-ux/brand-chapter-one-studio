@@ -185,8 +185,8 @@
           "flow": [
             {
               "id": 8,
-              "module": "facebook-pages:ActionUploadVideo",
-              "version": 5,
+              "module": "facebook-pages:UploadVideo",
+              "version": 6,
               "filter": {
                 "name": "Facebook: upload",
                 "conditions": [
@@ -200,15 +200,13 @@
                 ]
               },
               "parameters": {
-                "account": 13673102,
-                "behalfOfPage": true
+                "__IMTCONN__": null
               },
               "mapper": {
-                "pageId": "61596801767989",
-                "source": "link",
-                "fileUrl": "{{1.video_url}}",
-                "title": "{{1.title}}",
-                "description": "{{1.description}}"
+                "page_id": "61596801767989",
+                "type": "url",
+                "url": "{{1.video_url}}",
+                "description": "{{1.title}}\n\n{{1.description}}"
               },
               "metadata": {
                 "designer": {
@@ -245,8 +243,8 @@
           "flow": [
             {
               "id": 10,
-              "module": "facebook-pages:ActionGetPageInfo",
-              "version": 5,
+              "module": "facebook-pages:GetPageInfo",
+              "version": 6,
               "filter": {
                 "name": "Facebook: check page",
                 "conditions": [
@@ -260,11 +258,11 @@
                 ]
               },
               "parameters": {
-                "account": 13673102,
-                "pageSource": "myPages",
-                "pageId": "61596801767989"
+                "__IMTCONN__": null
               },
-              "mapper": {},
+              "mapper": {
+                "page_id": "61596801767989"
+              },
               "metadata": {
                 "designer": {
                   "x": 600,

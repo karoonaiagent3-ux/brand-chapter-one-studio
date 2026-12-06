@@ -10,6 +10,7 @@ on:
       cancel_clip: {description: "Content id to pull before it posts (deletes the private YouTube upload, stops the Facebook post, holds the ticket)", type: string, default: ""}
       post_now: {description: "Owner-approved one-off: ID:RENDER:GITREF, posts that older checked version now", type: string, default: ""}
       check_extra: {description: "Read back the real status of one-off posts", type: boolean, default: false}
+      yt_fix: {description: "list, or apply JSON {private:[ids], delete:[ids]}", type: string, default: ""}
       make_test: {description: "Private test of the Make scenario (YouTube private upload then delete; Facebook page check only)", type: boolean, default: false}
   schedule:
     - cron: "15 */3 * * *"
@@ -62,6 +63,11 @@ jobs:
                       out.append({"content_id": t.id, **x})
           print(json.dumps(out, ensure_ascii=False, indent=1))
           P
+      - name: YouTube uploads check / fix
+        if: ${{ inputs.yt_fix != '' }}
+        env: {SPEC: "${{ inputs.yt_fix }}"}
+        run: |
+          if [ "$SPEC" = "list" ]; then python -m studio.yt_fix list; else python -m studio.yt_fix apply "$SPEC"; fi | tee state/yt_fix.json
       - name: Pull and apply owner commands
         if: ${{ always() }}
         run: |

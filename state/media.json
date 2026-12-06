@@ -22,5 +22,13 @@
   "content/BCO-002/thumbnails/BCO-002-thumb-B.jpg": {
     "size": 116386,
     "sha": "0f4ff7087d0a475a"
+  },
+  "content/BCO-002/renders/BCO-002-long-v2.mp4": {
+    "size": 8353156,
+    "sha": "0b740822b62980cc"
+  },
+  "content/BCO-002/renders/BCO-002-vertical-v2.mp4": {
+    "size": 8349486,
+    "sha": "ad2e5bc331c7c527"
   }
 }

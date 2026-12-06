@@ -1,0 +1,45 @@
+# Fetch the Commons photos for a clip and make a review sheet, without rendering.
+name: images
+on:
+  workflow_dispatch:
+    inputs:
+      content_id: {description: "Content ID", required: true}
+concurrency: {group: produce, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow
+      - name: Fetch photos
+        env: {ID: "${{ inputs.content_id }}"}
+        run: |
+          python -m studio.images content/$ID | tee content/$ID/images/fetch_report.json
+          python - <<'P'
+          import json, os
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+          d = Path("content") / os.environ["ID"] / "images"
+          cr = json.loads((d / "credits.json").read_text())
+          tiles = []
+          for k, c in cr.items():
+              im = Image.open(d / f"{k}.jpg"); im.thumbnail((480, 360))
+              t = Image.new("RGB", (480, 420), "white"); t.paste(im, (0, 0))
+              ImageDraw.Draw(t).text((4, 366), f"{k} {c['file'][5:60]}\n{c['license']} | {c['artist'][:60]}", fill="black")
+              tiles.append(t)
+          if tiles:
+              sheet = Image.new("RGB", (480 * 4, 420 * ((len(tiles) + 3) // 4)), "white")
+              for i, t in enumerate(tiles):
+                  sheet.paste(t, ((i % 4) * 480, (i // 4) * 420))
+              sheet.save(d / "review.jpg", quality=85)
+          P
+      - name: Save
+        run: |
+          git config user.name "bco-studio-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A content; git commit -m "images: ${{ inputs.content_id }} [skip ci]" || exit 0
+          { git pull --rebase -q || python -m studio.json_merge; } && git push -q

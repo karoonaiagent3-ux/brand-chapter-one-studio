@@ -14,14 +14,28 @@ import html, json, re, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 API = "https://commons.wikimedia.org/w/api.php"
-UA = {"User-Agent": "BrandChapterOneStudio/1.0 (automated video build; github actions)"}
+UA = {"User-Agent": "BrandChapterOneStudio/1.0 (+https://www.youtube.com/@BrandChapterOne) python-urllib"}
 OK = re.compile(r"^(public domain|pd\b|pd-|cc0|cc[ -]by(-sa)?[ -]?\d)", re.I)
+
+
+def _open(url: str, timeout=30) -> bytes:
+    """Polite to Wikimedia: one request at a time, and back off on 429/5xx."""
+    import time, urllib.error
+    for attempt in range(6):
+        time.sleep(1.0)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == 5:
+                raise
+            wait = int(e.headers.get("Retry-After") or 0) or 5 * 2 ** attempt
+            time.sleep(min(wait, 60))
 
 
 def _get(params: dict) -> dict:
     url = API + "?" + urllib.parse.urlencode({**params, "format": "json", "formatversion": 2})
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-        return json.loads(r.read())
+    return json.loads(_open(url))
 
 
 def _plain(s: str) -> str:
@@ -34,10 +48,14 @@ def info(title: str) -> dict | None:
     pages = d.get("query", {}).get("pages", [])
     if not pages or "imageinfo" not in pages[0]:
         return None
-    ii = pages[0]["imageinfo"][0]
+    return _parse(pages[0])
+
+
+def _parse(page: dict) -> dict:
+    ii = page["imageinfo"][0]
     md = ii.get("extmetadata", {})
     lic = _plain(md.get("LicenseShortName", {}).get("value", ""))
-    return {"file": pages[0]["title"], "page": ii.get("descriptionurl"), "thumb": ii.get("thumburl") or ii.get("url"),
+    return {"file": page["title"], "page": ii.get("descriptionurl"), "thumb": ii.get("thumburl") or ii.get("url"),
             "mime": ii.get("mime"), "width": ii.get("width", 0), "height": ii.get("height", 0),
             "license": lic, "license_url": _plain(md.get("LicenseUrl", {}).get("value", "")),
             "artist": _plain(md.get("Artist", {}).get("value", ""))[:120] or "Unknown author",
@@ -45,10 +63,13 @@ def info(title: str) -> dict | None:
 
 
 def search(q: str, n: int = 12) -> list[dict]:
-    d = _get({"action": "query", "list": "search", "srsearch": q + " filetype:bitmap", "srnamespace": 6, "srlimit": n})
+    # one request: search results with their image info and licence
+    d = _get({"action": "query", "generator": "search", "gsrsearch": q + " filetype:bitmap", "gsrnamespace": 6,
+              "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|extmetadata|mime|size", "iiurlwidth": 1600})
+    pages = sorted(d.get("query", {}).get("pages", []), key=lambda p: p.get("index", 99))
     out = []
-    for hit in d.get("query", {}).get("search", []):
-        i = info(hit["title"])
+    for pg in pages:
+        i = _parse(pg) if "imageinfo" in pg else None
         if i and i["usable"] and i["mime"] in ("image/jpeg", "image/png") and max(i["width"], i["height"]) >= 800:
             out.append(i)
     return out
@@ -80,9 +101,7 @@ def fetch(cdir: Path) -> dict:
             pick = hits[0] if hits else None
         if not pick:
             report.setdefault(seg["id"], "no usable image"); credits.pop(seg["id"], None); continue
-        req = urllib.request.Request(pick["thumb"], headers=UA)
-        with urllib.request.urlopen(req, timeout=60) as r:
-            raw = r.read()
+        raw = _open(pick["thumb"], timeout=60)
         from PIL import Image
         import io
         Image.open(io.BytesIO(raw)).convert("RGB").save(dst, "JPEG", quality=88)

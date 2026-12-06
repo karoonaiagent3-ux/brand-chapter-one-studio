@@ -151,7 +151,9 @@ function tick(){const t=new Date(Date.now()+7*3600e3);$("#clk").textContent=hm(t
   const tp=todayPosts(REAL);$("#pc").textContent=`${tp.done} / ${tp.target}`;$("#pd").textContent="โพสต์วันนี้ · "+tp.detail;$("#postsBox").classList.toggle("full",tp.done>=tp.target)}
 tick();setInterval(()=>{tick();if(MODE==null)render()},30000);
 function showSrc(){const t=stamp?new Date(stamp).toLocaleString("th-TH",{timeZone:"Asia/Bangkok",dateStyle:"medium",timeStyle:"short"}):"-";
-  $("#src").textContent=`ข้อมูลทีม ณ ${t} · สถานะสดทุกนาที ดูได้ที่ออฟฟิศบนเว็บ`}
+  const age=stamp?(Date.now()-new Date(stamp).getTime())/36e5:99;
+  $("#src").textContent=age>3?`⚠ ข้อมูลนี้เก่า ${age<48?Math.round(age)+" ชม.":Math.round(age/24)+" วัน"} (ณ ${t}) สถานะสดอยู่ที่ออฟฟิศบนเว็บ`:`ข้อมูลทีม ณ ${t} · สถานะสดทุกนาที ดูได้ที่ออฟฟิศบนเว็บ`;
+  $("#src").style.color=age>3?"#d1410c":"";$("#src").style.fontWeight=age>3?"700":""}
 function parse(payload){
   let p=payload;
   if(p&&p.content&&Array.isArray(p.content))p=p.content.map(c=>c.text||"").join("");

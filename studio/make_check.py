@@ -37,8 +37,9 @@ def main() -> int:
             y["uploaded"] = post
             time.sleep(5)
             y["status_read_back"] = yt.status(post["id"])
-            code, _ = yt.yt_api("DELETE", "/v3/videos", {"id": post["id"]})
-            y["deleted"] = code in (200, 204)
+            yt.yt_api("DELETE", "/v3/videos", {"id": post["id"]})
+            time.sleep(3)
+            y["deleted"] = yt.status(post["id"]) is None   # read back: gone means deleted
             y["private_only"] = post["status"] == "private"
         except Exception as e:
             y["error"] = f"{type(e).__name__}: {e}"

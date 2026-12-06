@@ -161,8 +161,14 @@ class MakePlatform:
 
     def yt_api(self, method: str, path: str, qs: dict, body=None):
         r = self._call({"action": "yt_api", "method": method, "path": path,
-                        "qs": [{"key": k, "value": str(v)} for k, v in qs.items()], "body": body or {}})
-        return r.get("status"), r.get("body")
+                        "qs": [{"key": k, "value": str(v)} for k, v in qs.items()],
+                        "body": json.dumps(body) if body else ""})
+        code, b = r.get("status"), r.get("body")
+        # On 6 Dec the Make module's Method field was fixed to GET, so a DELETE came back as a
+        # video list with 200 and was counted as deleted. A list answer to a write is a failure.
+        if method != "GET" and isinstance(b, dict) and str(b.get("kind", "")).endswith("ListResponse"):
+            raise RuntimeError(f"Make ส่ง {method} เป็น GET: ช่อง Method ในโมดูล YouTube 'Make an API Call' ต้องแมปเป็น {{{{1.method}}}}")
+        return code, b
 
     @staticmethod
     def _yt_status(st: dict) -> str:
@@ -216,8 +222,14 @@ class MakePlatform:
         st = self.status(post_id)
         if not st or st["status"] != "scheduled":
             return {"cancelled": False, "status": st["status"] if st else "not_found"}
-        code, _ = self.yt_api("DELETE", "/v3/videos", {"id": post_id})
-        return {"cancelled": code in (200, 204), "status": "cancelled" if code in (200, 204) else st["status"]}
+        try:
+            self.yt_api("DELETE", "/v3/videos", {"id": post_id})
+        except RuntimeError as e:
+            return {"cancelled": False, "status": st["status"], "error": str(e)[:300]}
+        after = self.status(post_id)     # believe YouTube, not the call's status code
+        gone = after is None
+        return {"cancelled": gone, "status": "cancelled" if gone else after["status"],
+                **({} if gone else {"error": "YouTube ยังมีวิดีโอนี้อยู่หลังสั่งลบ"})}
 
 
 def backend() -> str:

@@ -123,7 +123,9 @@ def upload_copy(src: Path, dst: Path, seconds: float, spec: dict, work: Path) ->
     measures SSIM against the master at the copy's size)."""
     best = None
     for height in (1080, 720):
-        kb = (spec["max_bytes"] * 8 * 0.97 / seconds / 1000) - spec["audio_kbps"] - 4
+        # the 720p fallback also gives the voice-and-music track 64 kbps AAC, for more picture bits
+        akb = spec["audio_kbps"] if height == 1080 else min(64, spec["audio_kbps"])
+        kb = (spec["max_bytes"] * 8 * 0.97 / seconds / 1000) - akb - 4
         vf = [] if height == 1080 else ["-vf", f"scale=-2:{height}:flags=lanczos"]
         for _ in range(4):
             vk = max(40, int(kb))
@@ -131,7 +133,7 @@ def upload_copy(src: Path, dst: Path, seconds: float, spec: dict, work: Path) ->
             run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), *vf, "-c:v", "libx264", "-preset", "slow", "-b:v", f"{vk}k",
                  "-pass", "1", "-passlogfile", log, "-an", "-f", "null", "-"])
             run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), *vf, "-c:v", "libx264", "-preset", "slow", "-b:v", f"{vk}k",
-                 "-pass", "2", "-passlogfile", log, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", f"{spec['audio_kbps']}k",
+                 "-pass", "2", "-passlogfile", log, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", f"{akb}k",
                  "-movflags", "+faststart", "-map_metadata", "0", str(dst)])
             if dst.stat().st_size <= spec["max_bytes"]:
                 break

@@ -275,11 +275,25 @@ def _now() -> datetime:
     return datetime.now(BKK)
 
 
-def next_slot(cfg: dict) -> str:
+def next_slot(cfg: dict, exclude: str | None = None) -> str:
+    """The next free daily slot: one clip per day (schedule.long_form_per_day), so a slot
+    already held by another clip is skipped, and so is one with less than 20 minutes to go."""
     hh, mm = map(int, cfg["schedule"]["publish_time_local"].split(":"))
+    per_day = int(cfg["schedule"].get("long_form_per_day", 1))
     now = datetime.now(BKK)
+    taken: dict = {}
+    for other in Ticket.all():
+        if other.id == exclude:
+            continue
+        pub = other.data.get("publish", {})
+        recs = pub.get("platforms", {}).values()
+        if pub.get("slot") and any(r.get("post_id") or r.get("waiting_for_slot") for r in recs):
+            day = pub["slot"][:10]
+            taken[day] = taken.get(day, 0) + 1
     slot = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
     if slot <= now + timedelta(minutes=20):
+        slot += timedelta(days=1)
+    while taken.get(slot.isoformat()[:10], 0) >= per_day:
         slot += timedelta(days=1)
     return slot.isoformat()
 
@@ -311,7 +325,7 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
     pub = t.data["publish"]
     # the slot is fixed the first time this version is sent, so a late run never moves it to tomorrow
     if pub.get("slot_render_version") != rv or not pub.get("slot"):
-        pub.update(slot=next_slot(cfg), slot_render_version=rv)
+        pub.update(slot=next_slot(cfg, exclude=t.id), slot_render_version=rv)
     publish_at = pub["slot"]
     now = _now()
     slot_dt = datetime.fromisoformat(publish_at)

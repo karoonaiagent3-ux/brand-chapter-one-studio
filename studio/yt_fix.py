@@ -14,6 +14,9 @@ def uploads(yt) -> list[dict]:
     pl_id = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     code, pl = yt.yt_api("GET", "/v3/playlistItems", {"part": "snippet,status", "playlistId": pl_id, "maxResults": 50})
     ids = [it["snippet"]["resourceId"]["videoId"] for it in pl.get("items", [])]
+    # private uploads can be missing from the uploads playlist: ask search for the owner's videos too
+    code, se = yt.yt_api("GET", "/v3/search", {"part": "id", "forMine": "true", "type": "video", "maxResults": 50})
+    ids += [x["id"]["videoId"] for x in (se or {}).get("items", []) if x["id"].get("videoId") not in ids]
     if not ids:
         return []
     code, vids = yt.yt_api("GET", "/v3/videos", {"part": "snippet,status", "id": ",".join(ids)})

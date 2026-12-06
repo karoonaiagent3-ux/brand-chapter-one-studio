@@ -1,0 +1,9 @@
+{
+ "facebook_page": {
+  "error": "Make ตอบไม่ใช่ JSON: Accepted"
+ },
+ "youtube": {
+  "error": "RuntimeError: Make ตอบไม่ใช่ JSON: Accepted"
+ },
+ "ok": false
+}

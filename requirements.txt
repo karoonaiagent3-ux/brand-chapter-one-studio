@@ -3,3 +3,4 @@ faster-whisper==1.2.1
 pillow>=11
 numpy>=2
 fonttools>=4.50
+pythainlp>=5.0

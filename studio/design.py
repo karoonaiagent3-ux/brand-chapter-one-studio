@@ -41,11 +41,52 @@ def text_size(txt: str, f) -> tuple[int, int]:
     return r - l, b - t
 
 
-def wrap(txt: str, f, max_w: int) -> list[str]:
-    """Wrap on spaces (Thai phrases are separated by spaces in our scripts)."""
+_NO_BREAK_BEFORE = set(chr(c) for c in [*range(0x0E30, 0x0E3B), 0x0E45, *range(0x0E47, 0x0E4F)])
+_NO_BREAK_AFTER = set(chr(c) for c in range(0x0E40, 0x0E45))   # leading vowels เ แ โ ใ ไ
+
+
+def split_long(word: str, f, max_w: int) -> list[str]:
+    """A Thai run with no spaces that is wider than the line: break it between Thai words
+    (PyThaiNLP dictionary), or, without it, between characters but never before a vowel/tone
+    mark or after a leading vowel, so no glyph is split."""
+    try:
+        from pythainlp.tokenize import word_tokenize
+        out, cur = [], ""
+        for tok in word_tokenize(word, engine="newmm"):
+            if cur and text_size(cur + tok, f)[0] > max_w:
+                out.append(cur)
+                cur = tok
+            else:
+                cur += tok
+        if cur:
+            out.append(cur)
+        if all(text_size(x, f)[0] <= max_w for x in out):
+            return out
+    except ImportError:
+        pass
+    out, cur = [], ""
+    for i, ch in enumerate(word):
+        ok = cur and ch not in _NO_BREAK_BEFORE and cur[-1] not in _NO_BREAK_AFTER
+        if ok and text_size(cur + ch, f)[0] > max_w:
+            out.append(cur)
+            cur = ch
+        else:
+            cur += ch
+    if cur:
+        out.append(cur)
+    return out
+
+
+def wrap(txt: str, f, max_w: int, split: bool = False) -> list[str]:
+    """Wrap on spaces (Thai phrases are separated by spaces in our scripts). With split=True a
+    single run wider than the line is broken between characters (captions in 9:16)."""
+    words = []   # (piece, joins_previous_without_space)
+    for w in txt.split(" "):
+        parts = split_long(w, f, max_w) if split and text_size(w, f)[0] > max_w else [w]
+        words += [(p, i > 0) for i, p in enumerate(parts)]
     lines, cur = [], ""
-    for word in txt.split(" "):
-        trial = (cur + " " + word).strip()
+    for word, glued in words:
+        trial = (cur + ("" if glued else " ") + word).strip()
         if cur and text_size(trial, f)[0] > max_w:
             lines.append(cur)
             cur = word
@@ -185,7 +226,7 @@ def brick_drawing(w: int, h: int, progress: float, view: str = "top", tubes: int
 def caption_sprite(txt: str, w: int, h: int) -> Image.Image:
     u, portrait = min(w, h), h > w
     f = font("body", int(u * 0.043))
-    lines = wrap(txt, f, int(w * (0.76 if portrait else 0.72)))[:3 if portrait else 2]
+    lines = wrap(txt, f, int(w * (0.76 if portrait else 0.72)), split=True)[:3 if portrait else 2]
     asc, desc = f.getmetrics()
     lh = int((asc + desc) * 1.12)
     tw = max(text_size(l, f)[0] for l in lines)

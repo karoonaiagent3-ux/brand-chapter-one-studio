@@ -260,7 +260,11 @@ def check_layout(manifest, W, H, issues):
             if sp is not None and sp.width > W - o.m:
                 over.append(sc["type"])
                 issues.append(("REVISE", 0, f"ข้อความในฉาก {sc['type']} กว้างเกินจอ {W}x{H}"))
-    return {"scenes": len(manifest["_specs"]), "overflow": over}
+    from .design import caption_sprite
+    wide = [c["text"] for c in manifest.get("captions", []) if caption_sprite(c["text"], W, H).width > W * 0.96]
+    for txt in wide:
+        issues.append(("REVISE", 0, f"ซับกว้างเกินจอ {W}x{H}: {txt[:40]}"))
+    return {"scenes": len(manifest["_specs"]), "overflow": over, "captions_too_wide": wide}
 
 
 def check_variant(name, var, main_video, manifest, cfg, issues, rdir, stem):

@@ -67,7 +67,7 @@ jobs:
         if: ${{ inputs.yt_fix != '' }}
         env: {SPEC: "${{ inputs.yt_fix }}"}
         run: |
-          if [ "$SPEC" = "list" ]; then python -m studio.yt_fix list; else python -m studio.yt_fix apply "$SPEC"; fi | tee state/yt_fix.json
+          if [ "$SPEC" = "probe" ]; then python -c "from studio.publisher import MakePlatform;import json;print(json.dumps(MakePlatform('youtube').yt_api('DELETE','/v3/videos',{'id':'xxxxxxxxxxx'})))"; elif [ "$SPEC" = "list" ]; then python -m studio.yt_fix list; else python -m studio.yt_fix apply "$SPEC"; fi | tee state/yt_fix.json
       - name: Pull and apply owner commands
         if: ${{ always() }}
         run: |

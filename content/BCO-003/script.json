@@ -1,0 +1,424 @@
+{
+  "content_id": "BCO-003",
+  "script_version": 1,
+  "episode_label": "EP.03 · TOYOTA",
+  "brand": "Toyota",
+  "language": "en",
+  "hooks": [
+    {
+      "id": "A",
+      "text": "One of the world's best-known car brands did not start with cars. It started with looms.",
+      "why": "Contradicts what viewers assume; backed by Toyota's own history (R4, R13, R17)",
+      "chosen": true
+    },
+    {
+      "id": "B",
+      "text": "Toyota's first big deal was not about cars. It was selling a loom patent to a British company.",
+      "why": "Money twist (R9, R10) but needs careful wording",
+      "chosen": false
+    },
+    {
+      "id": "C",
+      "text": "Why do Toyota cars say Toyota, when the family name is Toyoda?",
+      "why": "Fun question (R16), but answered too quickly to carry the whole clip",
+      "chosen": false
+    }
+  ],
+  "title_options": [
+    "Toyota Started With Looms, Not Cars",
+    "How a Loom Company Became Toyota",
+    "Toyoda With a D: The Loom Makers Who Built Toyota"
+  ],
+  "thumbnails": [
+    {
+      "id": "A",
+      "style": "year",
+      "year": 1890,
+      "big": "Toyota started with looms",
+      "small": "Not cars. Machines that weave cloth"
+    },
+    {
+      "id": "B",
+      "style": "year",
+      "year": 1929,
+      "big": "A loom patent, then cars",
+      "small": "The Toyoda patent deal"
+    }
+  ],
+  "description": "Before the cars, Toyota was a family of loom inventors. How did a carpenter's son's wooden hand loom lead to one of the world's best-known car brands? An automatic loom that never stops, a patent deal with a British loom maker, a car division inside a loom factory, and why Toyoda became Toyota.",
+  "tags": [
+    "Toyota",
+    "Toyota history",
+    "Sakichi Toyoda",
+    "Kiichiro Toyoda",
+    "Type G loom",
+    "Toyoda Model AA",
+    "brand history",
+    "Brand Chapter One"
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "sources": [
+        "R4",
+        "R13",
+        "R17"
+      ],
+      "narration": "One of the world's best-known car brands did not start with cars. It started with looms. Machines that weave cloth.",
+      "scene": {
+        "type": "cold_open",
+        "kicker": "EP.03  ·  TOYOTA",
+        "text": "Before the cars, there were looms"
+      }
+    },
+    {
+      "id": "s02",
+      "sources": [],
+      "narration": "So how does a loom company end up building cars? Today on Brand Chapter One, we open the very first page of Toyota.",
+      "scene": {
+        "type": "photo",
+        "search": "Toyoda automatic loom",
+        "tag": "THE LOOM",
+        "caption": "A Toyoda loom"
+      }
+    },
+    {
+      "id": "s03",
+      "sources": [
+        "R1"
+      ],
+      "narration": "Our story starts in Shizuoka, Japan. Sakichi Toyoda was born there in 1867. His father was a carpenter, and young Sakichi helped him with the work.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 1",
+        "title": "The carpenter's son",
+        "subtitle": "Japan, 1867"
+      }
+    },
+    {
+      "id": "s04",
+      "sources": [
+        "R2"
+      ],
+      "narration": "Sakichi wanted to build a better loom. In 1890, he made a wooden hand loom.",
+      "scene": {
+        "type": "photo",
+        "search": "Toyoda wooden hand loom",
+        "tag": "WOODEN HAND LOOM",
+        "caption": "A Toyoda wooden hand loom"
+      }
+    },
+    {
+      "id": "s04b",
+      "sources": [
+        "R2"
+      ],
+      "narration": "And in 1891, he got his very first patent. Patent number 1195. Its title was just one word. Loom.",
+      "scene": {
+        "type": "fact",
+        "label": "PATENT No. 1195  ·  1891",
+        "headline": "Title: \"Loom\"",
+        "body": "Sakichi Toyoda's first patent",
+        "note": "His wooden hand loom"
+      }
+    },
+    {
+      "id": "s05",
+      "sources": [
+        "R3"
+      ],
+      "narration": "A few years later, he built a loom that did not need human hands to push it. A power loom.",
+      "scene": {
+        "type": "photo",
+        "search": "Toyoda power loom",
+        "tag": "POWER LOOM",
+        "caption": "A Toyoda power loom"
+      }
+    },
+    {
+      "id": "s06",
+      "sources": [
+        "R4",
+        "R5"
+      ],
+      "narration": "But his biggest goal was even harder. A loom that could keep weaving without stopping, even when it was time to change the shuttle that carries the thread.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 2",
+        "title": "The loom that never stops",
+        "subtitle": "1924"
+      }
+    },
+    {
+      "id": "s07",
+      "sources": [
+        "R4",
+        "R5"
+      ],
+      "narration": "In 1924, Sakichi and his son Kiichiro got there. The Type G automatic loom.",
+      "scene": {
+        "type": "year",
+        "year": 1924,
+        "from_year": 1890,
+        "tag": "TYPE G",
+        "caption": "Non-stop shuttle change automatic loom"
+      }
+    },
+    {
+      "id": "s07b",
+      "sources": [
+        "R4",
+        "R6"
+      ],
+      "narration": "It changed shuttles on its own, without stopping. Toyota's museum says it packed in 24 automatic and safety devices.",
+      "scene": {
+        "type": "photo",
+        "search": "Toyoda Type G automatic loom",
+        "tag": "TYPE G · 1924",
+        "caption": "A Toyoda Type G automatic loom"
+      }
+    },
+    {
+      "id": "s08",
+      "sources": [
+        "R6"
+      ],
+      "narration": "Those 24 devices came from more than 50 earlier Toyoda inventions.",
+      "scene": {
+        "type": "stat",
+        "value": "24",
+        "label": "automatic and safety devices in the Type G loom"
+      }
+    },
+    {
+      "id": "s09",
+      "sources": [
+        "R7"
+      ],
+      "narration": "In 1926, the family opened a new company to make it. Toyoda Automatic Loom Works, in the city of Kariya.",
+      "scene": {
+        "type": "photo",
+        "search": "Toyota Commemorative Museum of Industry and Technology",
+        "tag": "TOYODA LOOM HISTORY",
+        "caption": "Toyota's museum of industry and technology"
+      }
+    },
+    {
+      "id": "s10",
+      "sources": [
+        "R5",
+        "R18"
+      ],
+      "narration": "Now, let's talk about the son. Kiichiro Toyoda was born in 1894. He worked with his father on the automatic loom. But Kiichiro had another dream.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 3",
+        "title": "The son with another dream",
+        "subtitle": "1929"
+      }
+    },
+    {
+      "id": "s10b",
+      "sources": [
+        "R8"
+      ],
+      "narration": "In 1929, he traveled to the United States and to Britain. He studied machines and the car industry, and he visited Ford's factories.",
+      "scene": {
+        "type": "photo",
+        "file": "File:Kiichiro Toyoda Image.jpg",
+        "search": "Kiichiro Toyoda",
+        "tag": "KIICHIRO TOYODA",
+        "caption": "Kiichiro Toyoda"
+      }
+    },
+    {
+      "id": "s11",
+      "sources": [
+        "R9"
+      ],
+      "narration": "On that trip, he signed a deal with Platt, a British loom maker. Platt agreed to pay 100,000 pounds for the patent rights to the Toyoda automatic loom.",
+      "scene": {
+        "type": "stat",
+        "value": "£100,000",
+        "label": "agreed price for the loom patent rights · 1929"
+      }
+    },
+    {
+      "id": "s12",
+      "sources": [
+        "R10"
+      ],
+      "narration": "Japan's patent office calls that money seed money for the car business. A loom invention helped pay for the first steps toward cars.",
+      "scene": {
+        "type": "fact",
+        "label": "THE PLATT MONEY",
+        "headline": "Seed money for the car business",
+        "body": "How Japan's patent office describes it",
+        "note": "A loom patent, helping start cars"
+      }
+    },
+    {
+      "id": "s13",
+      "sources": [
+        "R11",
+        "R12"
+      ],
+      "narration": "Sakichi Toyoda died in October 1930. That same year, Kiichiro began his car research.",
+      "scene": {
+        "type": "timeline",
+        "title": "1929 TO 1930",
+        "items": [
+          {
+            "year": 1929,
+            "label": "Patent deal with Platt"
+          },
+          {
+            "year": 1930,
+            "label": "Sakichi dies"
+          },
+          {
+            "year": 1930,
+            "label": "Car research begins"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14",
+      "sources": [
+        "R13"
+      ],
+      "narration": "In 1933, the loom company opened something new inside its own walls. An automotive division.",
+      "scene": {
+        "type": "year",
+        "year": 1933,
+        "from_year": 1926,
+        "tag": "AUTOMOTIVE DIVISION",
+        "caption": "Inside Toyoda Automatic Loom Works"
+      }
+    },
+    {
+      "id": "s15",
+      "sources": [
+        "R14"
+      ],
+      "narration": "Two years later, in 1935, came the first prototype passenger car, the Model A1. And a truck, the Model G1.",
+      "scene": {
+        "type": "photo",
+        "search": "Toyoda G1 truck",
+        "tag": "MODEL G1 · 1935",
+        "caption": "A Toyoda Model G1 truck"
+      }
+    },
+    {
+      "id": "s16",
+      "sources": [
+        "R15"
+      ],
+      "narration": "Then, in 1936, the Model AA passenger car. An improved version of the A1, and built in volume.",
+      "scene": {
+        "type": "photo",
+        "file": "File:Toyota Model AA.jpg",
+        "tag": "MODEL AA · 1936",
+        "caption": "A replica of the Toyoda Model AA"
+      }
+    },
+    {
+      "id": "s17",
+      "sources": [
+        "R16"
+      ],
+      "narration": "And here is a small surprise. The family name is Toyoda, with a D. So why do the cars say Toyota, with a T?",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 4",
+        "title": "From D to T",
+        "subtitle": "1936"
+      }
+    },
+    {
+      "id": "s18",
+      "sources": [
+        "R16"
+      ],
+      "narration": "In 1936, the company held a public contest for a new emblem, and picked the spelling Toyota. It looked cleaner and sounded sharper. It moved away from the family name. And in Japanese, it takes eight strokes to write, a number considered lucky.",
+      "scene": {
+        "type": "stat",
+        "value": "8",
+        "label": "strokes to write Toyota in Japanese · a lucky number"
+      }
+    },
+    {
+      "id": "s19",
+      "sources": [
+        "R17"
+      ],
+      "narration": "In 1937, Toyota Motor Company was founded. Risaburo Toyoda was president, and Kiichiro was vice president.",
+      "scene": {
+        "type": "year",
+        "year": 1937,
+        "from_year": 1890,
+        "tag": "TOYOTA MOTOR CO.",
+        "caption": "A car company, born from a loom company"
+      }
+    },
+    {
+      "id": "s19b",
+      "sources": [
+        "R2",
+        "R4",
+        "R13",
+        "R17"
+      ],
+      "narration": "Let's put it all together.",
+      "scene": {
+        "type": "timeline",
+        "title": "FROM LOOMS TO CARS",
+        "items": [
+          {
+            "year": 1890,
+            "label": "Wooden hand loom"
+          },
+          {
+            "year": 1924,
+            "label": "Type G automatic loom"
+          },
+          {
+            "year": 1933,
+            "label": "Automotive division"
+          },
+          {
+            "year": 1937,
+            "label": "Toyota Motor Co."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s20",
+      "sources": [
+        "R4",
+        "R9",
+        "R10",
+        "R13"
+      ],
+      "narration": "So how did a loom company end up building cars? Skill with automatic machines, money from a loom patent, and a son who dreamed about cars. Toyota did not start with cars. It started with a carpenter's son and a loom.",
+      "scene": {
+        "type": "photo",
+        "search": "Toyota Kaikan museum Toyoda Model AA",
+        "tag": "FROM LOOMS TO CARS",
+        "caption": "An early Toyoda car on display"
+      }
+    },
+    {
+      "id": "s21",
+      "sources": [],
+      "narration": "If you enjoyed this first page, subscribe to Brand Chapter One. Next time, another famous brand, and a beginning you may never have heard.",
+      "scene": {
+        "type": "outro",
+        "cta": "Subscribe to Brand Chapter One",
+        "next": "Next: another famous brand, and a first page you may never have heard"
+      }
+    }
+  ]
+}

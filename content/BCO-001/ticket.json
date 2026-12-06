@@ -1,14 +1,9 @@
 {
   "content_id": "BCO-001",
-  "title": "LEGO ไม่ใช่คนแรกที่คิดตัวต่อ",
+  "title": "LEGO Wasn't the First to Invent the Plastic Brick",
   "created_at": "2026-12-05T10:25:32+07:00",
-  "status": "hold",
-  "hold_reason": {
-    "stage": "owner",
-    "reason": "เปลี่ยนเป็นภาษาอังกฤษก่อนโพสต์",
-    "at": "2026-12-06T12:38:16+07:00",
-    "options": []
-  },
+  "status": "active",
+  "hold_reason": null,
   "brief": {
     "brand": "LEGO",
     "format": "long_16x9",
@@ -27,7 +22,7 @@
     "why_this_topic": "แบรนด์ที่คนไทยทุกวัยรู้จัก มีแหล่งต้นทางจากบริษัทเองครบ และภาพทำเองได้ทั้งหมดโดยไม่ต้องใช้ภาพลิขสิทธิ์"
   },
   "versions": {
-    "script": 1,
+    "script": 2,
     "render": 2
   },
   "stages": {
@@ -63,27 +58,29 @@
     "script": {
       "status": "done",
       "owner": "scriptwriter",
-      "updated_at": "2026-12-05T10:25:32+07:00",
+      "updated_at": "2026-12-06T12:39:45+07:00",
       "note": null,
       "outputs": {
         "file": "content/BCO-001/script.json",
         "hooks": 3,
-        "titles": 3
+        "titles": 3,
+        "language": "en"
       }
     },
     "script_review": {
       "status": "done",
       "owner": "fact_rights_reviewer",
-      "updated_at": "2026-12-05T10:30:15+07:00",
+      "updated_at": "2026-12-06T12:39:45+07:00",
       "note": null,
       "outputs": {
-        "file": "content/BCO-001/script_review.md"
+        "file": "content/BCO-001/script_review.md",
+        "evidence": "content/BCO-001/script_review_en.md"
       }
     },
     "graphics": {
-      "status": "done",
+      "status": "pending",
       "owner": "art_director",
-      "updated_at": "2026-12-05T10:30:15+07:00",
+      "updated_at": "2026-12-06T12:39:45+07:00",
       "note": null,
       "outputs": {
         "thumbnails": [
@@ -94,9 +91,9 @@
       }
     },
     "voice": {
-      "status": "done",
+      "status": "pending",
       "owner": "voice_producer",
-      "updated_at": "2026-12-05T13:19:22+07:00",
+      "updated_at": "2026-12-06T12:39:45+07:00",
       "note": null,
       "outputs": {
         "engine": "th-TH-NiwatNeural",
@@ -105,9 +102,9 @@
       }
     },
     "edit": {
-      "status": "done",
+      "status": "pending",
       "owner": "video_editor",
-      "updated_at": "2026-12-05T13:23:18+07:00",
+      "updated_at": "2026-12-06T12:39:45+07:00",
       "note": null,
       "outputs": {
         "render_version": 2,
@@ -119,18 +116,18 @@
       }
     },
     "final_factcheck": {
-      "status": "done",
+      "status": "pending",
       "owner": "fact_rights_reviewer",
-      "updated_at": "2026-12-05T16:42:17+07:00",
+      "updated_at": "2026-12-06T12:39:45+07:00",
       "note": null,
       "outputs": {
         "evidence": "content/BCO-001/final_factcheck.md"
       }
     },
     "final_qc": {
-      "status": "done",
+      "status": "pending",
       "owner": "final_qc",
-      "updated_at": "2026-12-05T16:42:17+07:00",
+      "updated_at": "2026-12-06T12:39:45+07:00",
       "note": null,
       "outputs": {
         "automated_report": "content/BCO-001/renders/BCO-001-long-v2-qc.json",
@@ -139,9 +136,9 @@
       }
     },
     "approval": {
-      "status": "done",
+      "status": "pending",
       "owner": "executive_producer",
-      "updated_at": "2026-12-05T16:42:17+07:00",
+      "updated_at": "2026-12-06T12:39:45+07:00",
       "note": null,
       "outputs": {
         "render_version": 2
@@ -253,6 +250,16 @@
       "script_version": 1,
       "render_version": 2,
       "evidence": "email reply <1A84B6CE-7943-43D1-AE51-583EC957B0D7@gmail.com> (Sat, 5 Dec 2026 17:21:32 +0700) to BCO-001r2-f3b0de",
+      "notes": []
+    },
+    {
+      "at": "2026-12-06T12:39:45+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "script_review",
+      "verdict": "PASS",
+      "script_version": 2,
+      "render_version": 2,
+      "evidence": "content/BCO-001/script_review_en.md",
       "notes": []
     }
   ],
@@ -749,9 +756,57 @@
       "actor": "owner",
       "event": "cancel_and_hold",
       "detail": "[{\"platform\": \"youtube\", \"post_id\": \"RX2HZSjg5Xg\", \"cancelled\": true, \"status_now\": \"cancelled\"}, {\"platform\": \"facebook\", \"cancelled\": true, \"status_now\": \"not posted\"}]"
+    },
+    {
+      "at": "2026-12-06T12:39:45+07:00",
+      "actor": "owner",
+      "event": "stage_reopened",
+      "detail": "script",
+      "reason": "เจ้าของขอเปลี่ยนเป็นภาษาอังกฤษก่อนโพสต์",
+      "invalidated": [
+        "script",
+        "script_review",
+        "graphics",
+        "voice",
+        "edit",
+        "final_factcheck",
+        "final_qc",
+        "approval"
+      ]
+    },
+    {
+      "at": "2026-12-06T12:39:45+07:00",
+      "actor": "system",
+      "event": "version_bumped",
+      "detail": "script",
+      "version": 2
+    },
+    {
+      "at": "2026-12-06T12:39:45+07:00",
+      "actor": "scriptwriter",
+      "event": "stage_done",
+      "detail": "script",
+      "note": null,
+      "handoff_to": "fact_rights_reviewer"
+    },
+    {
+      "at": "2026-12-06T12:39:45+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "script_review: PASS",
+      "script_version": 2,
+      "render_version": 2
+    },
+    {
+      "at": "2026-12-06T12:39:45+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "stage_done",
+      "detail": "script_review",
+      "note": null,
+      "handoff_to": "art_director, voice_producer"
     }
   ],
-  "updated_at": "2026-12-06T12:38:16+07:00",
+  "updated_at": "2026-12-06T12:39:52+07:00",
   "owner_approval_request": {
     "message_id": "<179646376186.2211.15497891840120673068.BCO-001-r2@bco.studio>",
     "message_ids": [
@@ -770,5 +825,6 @@
     "seen_replies": [
       "<1A84B6CE-7943-43D1-AE51-583EC957B0D7@gmail.com>"
     ]
-  }
+  },
+  "chosen_title": null
 }

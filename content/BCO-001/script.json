@@ -1,301 +1,313 @@
 {
- "content_id": "BCO-001",
- "script_version": 1,
- "episode_label": "EP.01 · LEGO",
- "brand": "LEGO",
- "hooks": [
-  {
-   "id": "A",
-   "text": "LEGO ไม่ใช่คนแรก ที่คิดตัวต่อพลาสติกแบบนี้ขึ้นมา",
-   "why": "เปิดคำถามทันที ตรงกับหลักฐานต้นทาง R1",
-   "chosen": true
-  },
-  {
-   "id": "B",
-   "text": "โรงงานของคนที่สร้าง LEGO ถูกไฟไหม้ถึงสองครั้ง",
-   "why": "อารมณ์แรง แต่คำถามไม่คมเท่า A",
-   "chosen": false
-  },
-  {
-   "id": "C",
-   "text": "ชื่อ LEGO มาจากการประกวด ที่เจ้าของบริษัทชนะเอง",
-   "why": "น่ารัก แต่เบาเกินไปสำหรับเปิดคลิป",
-   "chosen": false
-  }
- ],
- "title_options": [
-  "LEGO ไม่ใช่คนแรกที่คิดตัวต่อ? เรื่องจริงที่หลายคนไม่รู้",
-  "ไฟไหม้ 2 ครั้ง กับตัวต่อที่ไม่ได้คิดเป็นคนแรก | จุดเริ่มต้น LEGO",
-  "จากช่างไม้บ้านนอก สู่ LEGO: บทแรกที่เกือบไม่ได้เริ่ม"
- ],
- "segments": [
-  {
-   "id": "s01",
-   "sources": [
-    "R1"
-   ],
-   "narration": "ตัวต่อพลาสติก ที่กดแล้วติดกันแน่น จนกลายเป็นของเล่นที่คนทั้งโลกรู้จัก รู้ไหมครับว่า LEGO ไม่ใช่คนแรก ที่คิดตัวต่อแบบนี้ขึ้นมา",
-   "scene": {
-    "type": "cold_open",
-    "kicker": "EP.01  ·  LEGO",
-    "text": "LEGO ไม่ใช่คนแรก ที่คิดตัวต่อพลาสติก",
-    "art": "brick"
-   }
-  },
-  {
-   "id": "s02",
-   "sources": [],
-   "narration": "แล้วทำไม วันนี้พอพูดถึงตัวต่อ ทุกคนกลับนึกถึง LEGO เป็นชื่อแรก วันนี้ Brand Chapter One จะพาไปเปิดหน้าแรกของเรื่องนี้กันครับ"
-  },
-  {
-   "id": "s03",
-   "sources": [
-    "R2"
-   ],
-   "narration": "เรื่องเริ่มที่หมู่บ้านเล็กๆ ชื่อ Billund ในเดนมาร์ก ช่างไม้ชื่อ Ole Kirk Kristiansen ใช้เงินเก็บ ซื้อร้านงานไม้เป็นของตัวเอง เมื่อปี 1916",
-   "scene": {
-    "type": "chapter",
-    "number": "บทที่ 1",
-    "title": "ช่างไม้แห่ง Billund",
-    "subtitle": "เดนมาร์ก ปี 1916"
-   }
-  },
-  {
-   "id": "s04",
-   "sources": [
-    "R3"
-   ],
-   "narration": "แต่ในปี 1924 ลูกชายสองคนของเขา พยายามจุดเครื่องทำกาว แล้วเศษไม้ในร้านก็ติดไฟ ไฟไหม้ทั้งร้าน และบ้านของครอบครัว",
-   "scene": {
-    "type": "year",
-    "year": 1924,
-    "from_year": 1916,
-    "tag": "ไฟไหม้ครั้งที่ 1",
-    "caption": "เศษไม้ติดไฟ ร้านและบ้านไหม้ทั้งหลัง"
-   }
-  },
-  {
-   "id": "s05",
-   "sources": [
-    "R4"
-   ],
-   "narration": "เขาสร้างทุกอย่างขึ้นมาใหม่ แต่ไม่กี่ปีต่อมา โลกก็เข้าสู่วิกฤตเศรษฐกิจครั้งใหญ่ และธุรกิจงานไม้ของเขาก็โดนเต็มๆ"
-  },
-  {
-   "id": "s06",
-   "sources": [
-    "R5",
-    "R6"
-   ],
-   "narration": "ปี 1932 ภรรยาของเขาจากไป ในปีที่ยากที่สุดนั้นเอง เขาตัดสินใจหันมาทำของเล่นไม้ ทั้งรถ เครื่องบิน และโยโย่",
-   "scene": {
-    "type": "year",
-    "year": 1932,
-    "from_year": 1924,
-    "tag": "จุดเปลี่ยน",
-    "caption": "ของเล่นไม้ชุดแรก: รถ เครื่องบิน โยโย่"
-   }
-  },
-  {
-   "id": "s07",
-   "sources": [
-    "R7"
-   ],
-   "narration": "ต่อมาเขาจัดประกวดตั้งชื่อบริษัทกับพนักงาน แต่คนชนะ กลับเป็นตัวเขาเอง กับคำว่า Leg Godt ภาษาเดนมาร์ก แปลว่า เล่นให้ดี รางวัลคือไวน์ทำเองหนึ่งขวดครับ",
-   "scene": {
-    "type": "fact",
-    "label": "LEG GODT  =  PLAY WELL",
-    "headline": "LEGO มาจากคำว่า Leg Godt",
-    "body": "ภาษาเดนมาร์ก แปลว่า เล่นให้ดี",
-    "note": "ใช้ชื่อ LEGO อย่างเป็นทางการ ม.ค. 1936"
-   }
-  },
-  {
-   "id": "s08",
-   "sources": [
-    "R8"
-   ],
-   "narration": "และมีคำขวัญหนึ่ง ที่ Godtfred ลูกชายของเขา แกะสลักแขวนไว้ในโรงงาน ว่า ดีที่สุดเท่านั้น จึงจะดีพอ",
-   "scene": {
-    "type": "quote",
-    "quote": "Only the best is good enough",
-    "by": "คำขวัญที่ Godtfred แกะสลักแขวนในโรงงาน"
-   }
-  },
-  {
-   "id": "s09",
-   "sources": [
-    "R9"
-   ],
-   "narration": "แต่โชคร้ายยังไม่จบครับ คืนวันที่ 20 มีนาคม 1942 ไฟไหม้โรงงานไม้ของเขา เสียหายเกือบทั้งหมดในคืนเดียว เหลือรอดแค่บ้านที่อยู่ติดกัน",
-   "scene": {
-    "type": "chapter",
-    "number": "บทที่ 2",
-    "title": "ไฟไหม้ครั้งที่สอง",
-    "subtitle": "20 มีนาคม 1942"
-   }
-  },
-  {
-   "id": "s10",
-   "sources": [
-    "R10"
-   ],
-   "narration": "เขาเกือบถอดใจ มีที่อื่นชวนให้ย้ายไป แต่เขาเลือกอยู่ที่ Billund ต่อ เพื่อรักษางานของพนักงาน 26 คน แล้วกู้เงินธนาคาร มาสร้างโรงงานใหม่",
-   "scene": {
-    "type": "stat",
-    "value": "26",
-    "label": "คนงานที่เขาเลือกไม่ทิ้ง"
-   }
-  },
-  {
-   "id": "s11",
-   "sources": [
-    "R11"
-   ],
-   "narration": "หลังสงคราม ปลายปี 1947 เครื่องฉีดพลาสติกเครื่องแรกของบริษัท ก็มาถึงโรงงาน",
-   "scene": {
-    "type": "chapter",
-    "number": "บทที่ 3",
-    "title": "เดิมพันกับพลาสติก",
-    "subtitle": "หลังสงครามโลกครั้งที่ 2"
-   }
-  },
-  {
-   "id": "s12",
-   "sources": [
-    "R1"
-   ],
-   "narration": "และนี่คือจุดพลิกครับ ช่วงปลายทศวรรษ 1940 Ole Kirk กับ Godtfred ได้เห็นตัวต่อพลาสติก ของบริษัทอังกฤษชื่อ Kiddicraft ซึ่งคิดค้นโดย Hilary Fisher Page สองพ่อลูกจึงเริ่มออกแบบมันใหม่",
-   "scene": {
-    "type": "fact",
-    "label": "ปลายทศวรรษ 1940",
-    "headline": "ต้นแบบมาจาก Kiddicraft ประเทศอังกฤษ",
-    "body": "Hilary Fisher Page คือผู้คิดค้นตัวต่อพลาสติกแบบนี้",
-    "note": "ที่มา: เว็บไซต์ประวัติ LEGO Group"
-   }
-  },
-  {
-   "id": "s13",
-   "sources": [
-    "R12"
-   ],
-   "narration": "ปี 1949 ตัวต่อพลาสติกรุ่นแรกก็ออกขาย ในชื่อ Automatic Binding Bricks แต่นี่ยังไม่ใช่ตัวต่อแบบที่เรารู้จักกันวันนี้",
-   "scene": {
-    "type": "year",
-    "year": 1949,
-    "from_year": 1942,
-    "tag": "AUTOMATIC BINDING BRICKS",
-    "caption": "ตัวต่อพลาสติกรุ่นแรก ขายเฉพาะในเดนมาร์ก"
-   }
-  },
-  {
-   "id": "s14",
-   "sources": [
-    "R13"
-   ],
-   "narration": "สิ่งที่เปลี่ยนทุกอย่าง ซ่อนอยู่ใต้ตัวต่อครับ Godtfred ลองใส่ท่อกลมไว้ข้างใน ตอนแรกมีสองท่อ ก่อนจะสรุปว่า สามท่อ ล็อกกันได้ดีกว่า",
-   "scene": {
-    "type": "brick",
-    "view": "bottom",
-    "tubes": 3,
-    "highlight": true,
-    "label": "มุมมองด้านล่าง",
-    "caption": "ท่อสามท่อ ที่ทำให้ตัวต่อล็อกกันแน่น",
-    "dim": "2 × 4"
-   }
-  },
-  {
-   "id": "s15",
-   "sources": [
-    "R13"
-   ],
-   "narration": "วันที่ 28 มกราคม 1958 เวลาบ่ายโมงห้าสิบแปดนาที บริษัทยื่นขอจดสิทธิบัตร ระบบตัวต่อแบบใหม่นี้",
-   "scene": {
-    "type": "brick",
-    "view": "top",
-    "label": "28.01.1958  ·  13:58",
-    "caption": "ยื่นขอจดสิทธิบัตร ระบบตัวต่อแบบใหม่",
-    "dim": "2 × 4"
-   }
-  },
-  {
-   "id": "s16",
-   "sources": [
-    "R14"
-   ],
-   "narration": "และในปีเดียวกันนั้นเอง Ole Kirk ก็เสียชีวิต Godtfred ลูกชาย รับช่วงบริษัทต่อทันที",
-   "scene": {
-    "type": "year",
-    "year": 1958,
-    "from_year": 1949,
-    "tag": "ปีเดียวกัน",
-    "caption": "Ole Kirk เสียชีวิต Godtfred รับช่วงต่อ"
-   }
-  },
-  {
-   "id": "s17",
-   "sources": [
-    "R15"
-   ],
-   "narration": "ส่วน Kiddicraft นั้น ปลายทศวรรษ 1950 LEGO ติดต่อไป และอีกฝ่ายไม่ได้คัดค้าน จนปี 1981 LEGO ก็ซื้อสิทธิ์ในตัวต่อ และเครื่องหมายการค้าของ Kiddicraft มาไว้เอง",
-   "scene": {
-    "type": "timeline",
-    "title": "จาก KIDDICRAFT สู่ LEGO",
-    "items": [
-     {
-      "year": 1949,
-      "label": "ตัวต่อพลาสติกรุ่นแรก"
-     },
-     {
+  "content_id": "BCO-001",
+  "script_version": 2,
+  "episode_label": "EP.01 · LEGO",
+  "brand": "LEGO",
+  "hooks": [
+    {
+      "id": "A",
+      "text": "LEGO wasn't the first to invent plastic building bricks.",
+      "why": "Opens a question at once; backed by source R1",
+      "chosen": true
+    },
+    {
+      "id": "B",
+      "text": "The man who started LEGO saw his workshop burn down twice.",
+      "why": "Strong emotion, but a less sharp question than A",
+      "chosen": false
+    },
+    {
+      "id": "C",
+      "text": "The LEGO name came from a contest the owner won himself.",
+      "why": "Charming, but too light to open with",
+      "chosen": false
+    }
+  ],
+  "title_options": [
+    "LEGO Wasn't the First to Invent the Plastic Brick. Here's the Real Story",
+    "Two Fires and a Borrowed Idea: How LEGO Really Began",
+    "From Village Carpenter to LEGO: The Chapter That Almost Never Started"
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "sources": [
+        "R1"
+      ],
+      "narration": "Plastic bricks that click together so tightly, they became a toy the whole world knows. But here's the thing: LEGO wasn't the first to come up with bricks like these.",
+      "scene": {
+        "type": "cold_open",
+        "kicker": "EP.01  ·  LEGO",
+        "text": "LEGO wasn't the first to invent the plastic brick",
+        "art": "brick"
+      }
+    },
+    {
+      "id": "s02",
+      "sources": [],
+      "narration": "So why, when anyone thinks of building bricks today, is LEGO the first name that comes to mind? Today on Brand Chapter One, we open the very first page of this story."
+    },
+    {
+      "id": "s03",
+      "sources": [
+        "R2"
+      ],
+      "narration": "It starts in a small village called Billund, in Denmark. A carpenter named Ole Kirk Kristiansen used his savings to buy his own woodworking shop, back in 1916.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 1",
+        "title": "The carpenter of Billund",
+        "subtitle": "Denmark, 1916"
+      }
+    },
+    {
+      "id": "s04",
+      "sources": [
+        "R3"
+      ],
+      "narration": "But in 1924, two of his sons tried to light a glue heater, and the wood shavings in the shop caught fire. The fire took the whole workshop, and the family home with it.",
+      "scene": {
+        "type": "year",
+        "year": 1924,
+        "from_year": 1916,
+        "tag": "FIRST FIRE",
+        "caption": "Wood shavings caught fire. Shop and home burned down"
+      }
+    },
+    {
+      "id": "s05",
+      "sources": [
+        "R4"
+      ],
+      "narration": "He rebuilt everything. But a few years later, the world fell into the Great Depression, and his woodworking business took the full hit."
+    },
+    {
+      "id": "s06",
+      "sources": [
+        "R5",
+        "R6"
+      ],
+      "narration": "In 1932, his wife passed away. And in that hardest of years, he made a decision: to start making wooden toys. Cars, planes, and yo-yos.",
+      "scene": {
+        "type": "year",
+        "year": 1932,
+        "from_year": 1924,
+        "tag": "TURNING POINT",
+        "caption": "The first wooden toys: cars, planes, yo-yos"
+      }
+    },
+    {
+      "id": "s07",
+      "sources": [
+        "R7"
+      ],
+      "narration": "Later, he held a contest among his staff to name the company. The winner? Himself. With the words Leg Godt, Danish for play well. The prize was a bottle of his own homemade wine.",
+      "scene": {
+        "type": "fact",
+        "label": "LEG GODT  =  PLAY WELL",
+        "headline": "LEGO comes from Leg Godt",
+        "body": "Danish for play well",
+        "note": "The LEGO name was officially used from January 1936"
+      }
+    },
+    {
+      "id": "s08",
+      "sources": [
+        "R8"
+      ],
+      "narration": "And there was a motto that his son Godtfred carved and hung in the workshop: Only the best is good enough.",
+      "scene": {
+        "type": "quote",
+        "quote": "Only the best is good enough",
+        "by": "The motto Godtfred carved and hung in the workshop"
+      }
+    },
+    {
+      "id": "s09",
+      "sources": [
+        "R9"
+      ],
+      "narration": "But the bad luck wasn't over. On the night of March 20th, 1942, fire struck his woodworking factory. Almost everything was lost in a single night. Only the house next door survived.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 2",
+        "title": "The second fire",
+        "subtitle": "20 March 1942"
+      }
+    },
+    {
+      "id": "s10",
+      "sources": [
+        "R10"
+      ],
+      "narration": "He nearly gave up. There were offers to move elsewhere. But he chose to stay in Billund to keep the jobs of his 26 employees, and took out a bank loan to build a new factory.",
+      "scene": {
+        "type": "stat",
+        "value": "26",
+        "label": "Workers he chose not to leave behind"
+      }
+    },
+    {
+      "id": "s11",
+      "sources": [
+        "R11"
+      ],
+      "narration": "After the war, in late 1947, the company's first plastic injection-molding machine arrived at the factory.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 3",
+        "title": "Betting on plastic",
+        "subtitle": "After World War II"
+      }
+    },
+    {
+      "id": "s12",
+      "sources": [
+        "R1"
+      ],
+      "narration": "And this is the twist. In the late 1940s, Ole Kirk and Godtfred came across plastic bricks made by a British company called Kiddicraft, invented by Hilary Fisher Page. So father and son began to redesign them.",
+      "scene": {
+        "type": "fact",
+        "label": "LATE 1940s",
+        "headline": "The model came from Kiddicraft in Britain",
+        "body": "Hilary Fisher Page invented this kind of plastic brick",
+        "note": "Source: LEGO Group history website"
+      }
+    },
+    {
+      "id": "s13",
+      "sources": [
+        "R12"
+      ],
+      "narration": "In 1949, their first plastic bricks went on sale, called Automatic Binding Bricks. But these still weren't the bricks we know today.",
+      "scene": {
+        "type": "year",
+        "year": 1949,
+        "from_year": 1942,
+        "tag": "AUTOMATIC BINDING BRICKS",
+        "caption": "The first plastic bricks, sold only in Denmark"
+      }
+    },
+    {
+      "id": "s14",
+      "sources": [
+        "R13"
+      ],
+      "narration": "The thing that changed everything was hidden underneath the brick. Godtfred tried adding round tubes inside. At first, two tubes, before deciding that three tubes locked together better.",
+      "scene": {
+        "type": "brick",
+        "view": "bottom",
+        "tubes": 3,
+        "highlight": true,
+        "label": "BOTTOM VIEW",
+        "caption": "Three tubes that make the bricks lock tight",
+        "dim": "2 × 4"
+      }
+    },
+    {
+      "id": "s15",
+      "sources": [
+        "R13"
+      ],
+      "narration": "On January 28th, 1958, at 1:58 in the afternoon, the company filed a patent application for this new brick system.",
+      "scene": {
+        "type": "brick",
+        "view": "top",
+        "label": "28.01.1958  ·  13:58",
+        "caption": "Patent filed for the new brick system",
+        "dim": "2 × 4"
+      }
+    },
+    {
+      "id": "s16",
+      "sources": [
+        "R14"
+      ],
+      "narration": "And in that same year, Ole Kirk passed away. His son Godtfred took over the company right away.",
+      "scene": {
+        "type": "year",
+        "year": 1958,
+        "from_year": 1949,
+        "tag": "SAME YEAR",
+        "caption": "Ole Kirk dies. Godtfred takes over"
+      }
+    },
+    {
+      "id": "s17",
+      "sources": [
+        "R15"
+      ],
+      "narration": "As for Kiddicraft, LEGO got in touch in the late 1950s, and they raised no objection. Then in 1981, LEGO bought the rights to Kiddicraft's bricks and its trademarks.",
+      "scene": {
+        "type": "timeline",
+        "title": "FROM KIDDICRAFT TO LEGO",
+        "items": [
+          {
+            "year": 1949,
+            "label": "First plastic bricks"
+          },
+          {
+            "year": 1958,
+            "label": "Patent filed: tubes inside"
+          },
+          {
+            "year": 1981,
+            "label": "Kiddicraft rights bought"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s18",
+      "sources": [
+        "R1",
+        "R3",
+        "R9"
+      ],
+      "narration": "So LEGO may not have been the first to invent the plastic brick. But it was the one that never stopped making it better. Through fires, through loss, until a tiny brick became a brand the whole world remembers.",
+      "scene": {
+        "type": "cold_open",
+        "kicker": "THE TAKEAWAY",
+        "text": "Not the first. But never stopped making it better"
+      }
+    },
+    {
+      "id": "s19",
+      "sources": [],
+      "pause_after": 1.2,
+      "narration": "If you enjoy stories about how brands began, subscribe to Brand Chapter One, and let's open the first chapter of the next brand together.",
+      "scene": {
+        "type": "outro",
+        "cta": "Subscribe to Brand Chapter One",
+        "next": "Next: another famous brand, and a first page you may never have heard"
+      }
+    }
+  ],
+  "thumbnails": [
+    {
+      "id": "A",
+      "style": "statement",
+      "big": "LEGO WASN'T FIRST?",
+      "small": "The story most people don't know"
+    },
+    {
+      "id": "B",
+      "style": "year",
       "year": 1958,
-      "label": "ยื่นจดสิทธิบัตร ท่อด้านใน"
-     },
-     {
-      "year": 1981,
-      "label": "ซื้อสิทธิ์ Kiddicraft"
-     }
-    ]
-   }
-  },
-  {
-   "id": "s18",
-   "sources": [
-    "R1",
-    "R3",
-    "R9"
-   ],
-   "narration": "เพราะฉะนั้น LEGO อาจไม่ใช่คนแรก ที่คิดตัวต่อพลาสติก แต่เป็นคนที่ไม่ยอมหยุดทำให้มันดีขึ้น ผ่านไฟไหม้ ผ่านความสูญเสีย จนตัวต่อเล็กๆ กลายเป็นแบรนด์ที่คนทั้งโลกจำได้",
-   "scene": {
-    "type": "cold_open",
-    "kicker": "บทสรุป",
-    "text": "ไม่ใช่คนแรก แต่ไม่ยอมหยุดทำให้ดีขึ้น"
-   }
-  },
-  {
-   "id": "s19",
-   "sources": [],
-   "pause_after": 1.2,
-   "narration": "ถ้าชอบเรื่องจุดเริ่มต้นของแบรนด์แบบนี้ กดติดตาม Brand Chapter One ไว้ แล้วมาเปิดบทแรกของแบรนด์ต่อไปด้วยกันครับ",
-   "scene": {
-    "type": "outro",
-    "cta": "กดติดตาม Brand Chapter One",
-    "next": "ตอนหน้า: อีกหนึ่งแบรนด์ดัง กับหน้าแรกที่คุณอาจไม่เคยรู้"
-   }
-  }
- ],
- "thumbnails": [
-  {
-   "id": "A",
-   "style": "statement",
-   "big": "LEGO ไม่ใช่คนแรก?",
-   "small": "เรื่องจริงที่หลายคนไม่รู้"
-  },
-  {
-   "id": "B",
-   "style": "year",
-   "year": 1958,
-   "big": "ความลับใต้ตัวต่อ LEGO",
-   "small": "ยื่นจดสิทธิบัตรปี 1958"
-  }
- ]
+      "big": "The secret under the brick",
+      "small": "Patent filed in 1958"
+    }
+  ],
+  "language": "en",
+  "description": "LEGO didn't invent the plastic building brick. So how did a carpenter from a small Danish village end up making the brick the whole world knows? Two fires, the Great Depression, a British brick called Kiddicraft, and three little tubes that changed everything.",
+  "tags": [
+    "LEGO",
+    "LEGO history",
+    "brand history",
+    "Ole Kirk Kristiansen",
+    "Kiddicraft",
+    "Billund",
+    "business stories",
+    "Brand Chapter One"
+  ]
 }

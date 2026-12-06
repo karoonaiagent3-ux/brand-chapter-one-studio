@@ -166,14 +166,16 @@ def check_speech(video, manifest, model_name, issues, workdir: Path):
                           "-f", "s16le", "-"], capture_output=True, check=True).stdout
     audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0   # avoid PyAV decoding quirks
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
-    script_segs = json.loads((Path(manifest["_cdir"]) / "script.json").read_text(encoding="utf-8"))["segments"]
+    script_doc = json.loads((Path(manifest["_cdir"]) / "script.json").read_text(encoding="utf-8"))
+    script_segs = script_doc["segments"]
+    lang = script_doc.get("language", "th")
     text_of = {sg["id"]: norm(sg["narration"]) for sg in script_segs}
     # Listen segment by segment, using the render's own timing: long-form Whisper drops whole
     # 30-second windows on Thai narration over music, which looked like missing speech.
     results, heard_all, hit_total, len_total = [], [], 0, 0
     for sg in manifest["segments"]:
         a0, a1 = max(0, int((sg["start"] - 0.2) * 16000)), int((sg["end"] + 0.3) * 16000)
-        parts, _ = model.transcribe(audio[a0:a1], language="th", vad_filter=False, beam_size=5,
+        parts, _ = model.transcribe(audio[a0:a1], language=lang, vad_filter=False, beam_size=5,
                                     condition_on_previous_text=False, initial_prompt=None)
         txt = " ".join(x.text.strip() for x in parts)
         heard_all.append(txt)

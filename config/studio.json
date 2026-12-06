@@ -1,9 +1,9 @@
 {
   "channel": {
     "name": "Brand Chapter One",
-    "niche": "จุดเริ่มต้นของแบรนด์ดัง (brand origin stories)",
-    "audience": "คนไทย อายุ 15-55 ปี",
-    "language": "th",
+    "niche": "Brand origin stories (the first chapter of famous brands)",
+    "audience": "Global, English-speaking, ages 15-55",
+    "language": "en",
     "style": "faceless: เสียงบรรยาย + กราฟิกโมชั่นสไตล์ Blueprint",
     "youtube_url": "https://www.youtube.com/@BrandChapterOne",
     "facebook_url": "https://www.facebook.com/profile.php?id=61596801767989"
@@ -74,10 +74,10 @@
   },
   "voice": {
     "engine": "edge-tts",
-    "voice": "th-TH-NiwatNeural",
-    "rate": "+6%",
+    "voice": "en-US-AndrewNeural",
+    "rate": "+4%",
     "pitch": "+0Hz",
-    "style_note": "ผู้ชาย เป็นกันเองแต่ตื่นเต้น"
+    "style_note": "male, warm and curious, documentary pace"
   },
   "budget": {
     "currency": "THB",
@@ -111,5 +111,21 @@
       "kakamayofficial@gmail.com"
     ],
     "approver_note": "replies count only from these From addresses AND only when found in karoonaiagent3's own Sent folder (owner approved 5 Dec 2026)"
+  },
+  "voices": {
+    "th": {
+      "engine": "edge-tts",
+      "voice": "th-TH-NiwatNeural",
+      "rate": "+6%",
+      "pitch": "+0Hz",
+      "style_note": "ผู้ชาย เป็นกันเองแต่ตื่นเต้น"
+    },
+    "en": {
+      "engine": "edge-tts",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+4%",
+      "pitch": "+0Hz",
+      "style_note": "male, warm and curious, documentary pace"
+    }
   }
 }

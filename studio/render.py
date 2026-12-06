@@ -221,9 +221,10 @@ def main():
                 or script["script_version"] != t.data["versions"]["script"]:
             raise SystemExit(f"บท v{script['script_version']} ยังไม่ผ่าน Fact-check ก่อนผลิต: หยุดเรนเดอร์")
         t.start("voice")
-    voiced = voice_segments(script["segments"], cfg["voice"], cdir / "work" / "voice", a.placeholder_voice)
+    vcfg = cfg.get("voices", {}).get(script.get("language", "th"), cfg["voice"])
+    voiced = voice_segments(script["segments"], vcfg, cdir / "work" / "voice", a.placeholder_voice)
     if not preview:
-        t.complete("voice", {"engine": "placeholder-silence" if a.placeholder_voice else cfg["voice"]["voice"],
+        t.complete("voice", {"engine": "placeholder-silence" if a.placeholder_voice else vcfg["voice"],
                          "segments": len(voiced), "seconds": round(sum(v["seconds"] for v in voiced), 2)},
                note="เสียงจำลอง (ไม่มีเสียงพูด) สำหรับพรีวิวในเครื่องเท่านั้น" if a.placeholder_voice else None)
 

@@ -241,19 +241,28 @@ def build_meta(t: Ticket, script: dict, platform_name: str) -> dict:
     marker = f"#{t.id}r{rv}"
     title = t.data.get("chosen_title") or script["title_options"][0]
     srcs = t.data.get("public_sources", [])
+    lang = script.get("language", "th")
+    if lang == "en":
+        lines = ["Sources:", "AI-generated narration · graphics and music made by the channel",
+                 f"This channel is not affiliated with {script.get('brand', 'the brand featured')}",
+                 "#BrandChapterOne #BrandHistory "]
+    else:
+        lines = ["แหล่งอ้างอิง:", "เสียงบรรยายสร้างด้วย AI · กราฟิกและดนตรีสร้างโดยช่อง",
+                 f"ช่องนี้ไม่มีส่วนเกี่ยวข้องกับ {script.get('brand', 'แบรนด์ที่กล่าวถึง')}",
+                 "#BrandChapterOne #จุดเริ่มต้นของแบรนด์ "]
     desc = "\n".join([
         script.get("description", ""),
         "",
-        "แหล่งอ้างอิง:",
+        lines[0],
         *[f"• {s}" for s in srcs],
         "",
-        "เสียงบรรยายสร้างด้วย AI · กราฟิกและดนตรีสร้างโดยช่อง",
-        f"ช่องนี้ไม่มีส่วนเกี่ยวข้องกับ {script.get('brand', 'แบรนด์ที่กล่าวถึง')}",
+        lines[1],
+        lines[2],
         "",
-        "#BrandChapterOne #จุดเริ่มต้นของแบรนด์ " + marker,
+        lines[3] + marker,
     ]).strip()
     return {"title": title[:100], "description": desc, "marker": marker,
-            "tags": script.get("tags", []), "language": "th",
+            "tags": script.get("tags", []), "language": lang,
             "made_for_kids": False, "synthetic_content_label": False}
 
 

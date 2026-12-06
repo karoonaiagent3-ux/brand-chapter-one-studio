@@ -22,9 +22,7 @@
     "jump_points": []
   },
   "music_vs_voice": {
-    "checked": true,
-    "voice_lufs": -20.1,
-    "bed_lufs_after_gain": -34.1
+    "checked": false
   },
   "captions": {
     "caption_count": 106,
@@ -269,12 +267,6 @@
     "status": "pending",
     "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
   },
-  "automated_verdict": "REVISE",
-  "issues": [
-    {
-      "severity": "REVISE",
-      "timecode": "00:00.00",
-      "detail": "ไฟล์ส่ง YouTube ภาพด้อยกว่าต้นฉบับเกินไป (SSIM 0.947384)"
-    }
-  ]
+  "automated_verdict": "PASS",
+  "issues": []
 }

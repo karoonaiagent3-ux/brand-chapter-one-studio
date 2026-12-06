@@ -1,0 +1,205 @@
+{
+  "content_id": "BCO-001",
+  "render_version": 3,
+  "script_version": 2,
+  "file": "content/BCO-001/renders/BCO-001-long-v3.mp4",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "seconds": 155.07
+  },
+  "picture": {
+    "black_segments": [],
+    "freeze_starts": []
+  },
+  "sound": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbfs": -1.4,
+    "silences": [],
+    "jump_points": []
+  },
+  "music_vs_voice": {
+    "checked": true,
+    "voice_lufs": -20.3,
+    "bed_lufs_after_gain": -34.1
+  },
+  "captions": {
+    "caption_count": 101,
+    "matches_script": true
+  },
+  "onscreen_text": {
+    "strings": 53,
+    "missing_glyphs": 0
+  },
+  "speech": {
+    "checked": true,
+    "model": "medium",
+    "avg_similarity": 0.91,
+    "segments": [
+      {
+        "segment": "s01",
+        "start": 0.35,
+        "similarity": 0.969,
+        "heard": "Plastic bricks that clicked together so tightly, they became a toy the whole world knows. But here's the thing, wasn't the first to come up with bricks like these."
+      },
+      {
+        "segment": "s02",
+        "start": 8.468,
+        "similarity": 0.854,
+        "heard": "So why, when anyone thinks of building bricks today, is the first name that comes to mind? Today on, we open the very first page of this story."
+      },
+      {
+        "segment": "s03",
+        "start": 16.245,
+        "similarity": 0.805,
+        "heard": "It starts in a small village called, in Denmark. A carpenter named used his savings to buy his own woodworking shop, back in 1916."
+      },
+      {
+        "segment": "s04",
+        "start": 23.98,
+        "similarity": 1.0,
+        "heard": "But in 1924, two of his sons tried to light a glue heater, and the wood shavings in the shop caught fire. The fire took the whole workshop, and the family home with it."
+      },
+      {
+        "segment": "s05",
+        "start": 32.956,
+        "similarity": 1.0,
+        "heard": "he rebuilt everything. But a few years later, the world fell into the Great Depression, and his woodworking business took the full hit."
+      },
+      {
+        "segment": "s06",
+        "start": 39.894,
+        "similarity": 1.0,
+        "heard": "In 1932, his wife passed away, and in that hardest of years, he made a decision to start making wooden toys, cars, planes, and yo-yos."
+      },
+      {
+        "segment": "s07",
+        "start": 49.016,
+        "similarity": 0.949,
+        "heard": "Later, he held a contest among his staff to name the company. The winner? Himself. With the words, Danish for Play Well. The prize was a bottle of his own homemade wine."
+      },
+      {
+        "segment": "s08",
+        "start": 59.056,
+        "similarity": 0.905,
+        "heard": "and there was a motto that his son carved and hung in the workshop, only the best is good enough."
+      },
+      {
+        "segment": "s09",
+        "start": 63.822,
+        "similarity": 1.0,
+        "heard": "but the bad luck wasn't over. On the night of March 20th, 1942, fire struck his woodworking factory. Almost everything was lost in a single night. Only the house next door survived."
+      },
+      {
+        "segment": "s10",
+        "start": 74.933,
+        "similarity": 0.948,
+        "heard": "He nearly gave up. There were offers to move elsewhere. But he chose to stay in to keep the jobs of his 26 employees, and took out a bank loan to build a new factory."
+      },
+      {
+        "segment": "s11",
+        "start": 83.911,
+        "similarity": 1.0,
+        "heard": "After the war, in late 1947, the company's first plastic injection molding machine arrived at the factory."
+      },
+      {
+        "segment": "s12",
+        "start": 90.561,
+        "similarity": 0.756,
+        "heard": "And this is the twist. In the late 1940s, and came across plastic bricks made by a British company called, Invented By. So father and son began to redesign them."
+      },
+      {
+        "segment": "s13",
+        "start": 100.206,
+        "similarity": 0.792,
+        "heard": "In 1949, their first plastic bricks went on sale, called. But these still weren't the bricks we know today."
+      },
+      {
+        "segment": "s14",
+        "start": 106.333,
+        "similarity": 0.948,
+        "heard": "The thing that changed everything was hidden underneath the brick. Tried adding round tubes inside. At first, two tubes, before deciding that three tubes locked together better."
+      },
+      {
+        "segment": "s15",
+        "start": 115.878,
+        "similarity": 0.978,
+        "heard": "On January 28, 1958, at 1.58 in the afternoon, the company filed a patent application for this new brick system."
+      },
+      {
+        "segment": "s16",
+        "start": 123.894,
+        "similarity": 0.8,
+        "heard": "and in that same year, passed away. His son took over the company right away."
+      },
+      {
+        "segment": "s17",
+        "start": 128.055,
+        "similarity": 0.756,
+        "heard": "S4, got in touch in the late 1950s, and they raised no objection. Then in 1981, bought the rights to S Bricks and its trademarks."
+      },
+      {
+        "segment": "s18",
+        "start": 136.889,
+        "similarity": 0.976,
+        "heard": "So may not have been the first to invent the plastic brick, but it was the one that never stopped making it better. Through fires, through loss, until a tiny brick became a brand the whole world remembers."
+      },
+      {
+        "segment": "s19",
+        "start": 147.234,
+        "similarity": 0.864,
+        "heard": "If you enjoy stories about how brands began, subscribe to, and let's open the first chapter of the next brand together."
+      }
+    ],
+    "transcript": "Plastic bricks that clicked together so tightly, they became a toy the whole world knows. But here's the thing, wasn't the first to come up with bricks like these. So why, when anyone thinks of building bricks today, is the first name that comes to mind? Today on, we open the very first page of this story. It starts in a small village called, in Denmark. A carpenter named used his savings to buy his own woodworking shop, back in 1916. But in 1924, two of his sons tried to light a glue heater, and the wood shavings in the shop caught fire. The fire took the whole workshop, and the family home with it. he rebuilt everything. But a few years later, the world fell into the Great Depression, and his woodworking business took the full hit. In 1932, his wife passed away, and in that hardest of years, he made a decision to start making wooden toys, cars, planes, and yo-yos. Later, he held a contest among his staff to name the company. The winner? Himself. With the words, Danish for Play Well. The prize was a bottle of his own homemade wine. and there was a motto that his son carved and hung in the workshop, only the best is good enough. but the bad luck wasn't over. On the night of March 20th, 1942, fire struck his woodworking factory. Almost everything was lost in a single night. Only the house next door survived. He nearly gave up. There were offers to move elsewhere. But he chose to stay in to keep the jobs of his 26 employees, and took out a bank loan to build a new factory. After the war, in late 1947, the company's first plastic injection molding machine arrived at the factory. And this is the twist. In the late 1940s, and came across plastic bricks made by a British company called, Invented By. So father and son began to redesign them. In 1949, their first plastic bricks went on sale, called. But these still weren't the bricks we know today. The thing that changed everything was hidden underneath the brick. Tried adding round tubes inside. At first, two tubes, before deciding that three tubes locked together better. On January 28, 1958, at 1.58 in the afternoon, the company filed a patent application for this new brick system. and in that same year, passed away. His son took over the company right away. S4, got in touch in the late 1950s, and they raised no objection. Then in 1981, bought the rights to S Bricks and its trademarks. So may not have been the first to invent the plastic brick, but it was the one that never stopped making it better. Through fires, through loss, until a tiny brick became a brand the whole world remembers. If you enjoy stories about how brands began, subscribe to, and let's open the first chapter of the next brand together.",
+    "method": "per-segment"
+  },
+  "contact_sheet": "content/BCO-001/renders/BCO-001-long-v3-contact.jpg",
+  "youtube_upload_copy": {
+    "file": "content/BCO-001/renders/BCO-001-long-v3-yt.mp4",
+    "bytes": 4387066,
+    "limit": 4600000,
+    "ssim_vs_master": 0.995865
+  },
+  "layout": {
+    "scenes": 17,
+    "overflow": [],
+    "captions_too_wide": []
+  },
+  "variants": {
+    "vertical_9x16": {
+      "file": "content/BCO-001/renders/BCO-001-vertical-v3.mp4",
+      "platforms": [
+        "facebook"
+      ],
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "seconds": 155.07
+      },
+      "picture": {
+        "black_segments": [],
+        "freeze_starts": []
+      },
+      "audio_identical_to_main": true,
+      "layout": {
+        "scenes": 17,
+        "overflow": [],
+        "captions_too_wide": []
+      },
+      "contact_sheet": "content/BCO-001/renders/BCO-001-long-v3-vertical_9x16-contact.jpg"
+    }
+  },
+  "visual_review": {
+    "status": "pending",
+    "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
+  },
+  "automated_verdict": "PASS",
+  "issues": []
+}

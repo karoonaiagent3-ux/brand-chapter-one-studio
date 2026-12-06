@@ -147,7 +147,7 @@
     "publish": {
       "status": "in_progress",
       "owner": "publisher",
-      "updated_at": "2026-12-06T11:17:38+07:00",
+      "updated_at": "2026-12-06T16:01:52+07:00",
       "note": null,
       "outputs": {}
     },
@@ -291,6 +291,16 @@
       "render_version": 5,
       "evidence": "QC และ Fact-check ผ่านครบในเวอร์ชันเดียวกัน",
       "notes": []
+    },
+    {
+      "at": "2026-12-06T16:01:51+07:00",
+      "role": "owner",
+      "gate": "owner_approval",
+      "verdict": "APPROVE",
+      "script_version": 2,
+      "render_version": 5,
+      "evidence": "email reply <55ADC525-BD0E-4AD7-8734-A938D002258C@gmail.com> (Sun, 6 Dec 2026 14:44:20 +0700) to BCO-001r5-d39519",
+      "notes": []
     }
   ],
   "budget": {
@@ -309,15 +319,32 @@
             "render_version": 2,
             "marker": "#BCO-001r2",
             "outcome": "accepted"
+          },
+          {
+            "at": "2026-12-06T16:01:51+07:00",
+            "render_version": 5,
+            "marker": "#BCO-001r5",
+            "outcome": "error",
+            "error": "ไม่มี GH_TOKEN สำหรับสร้างลิงก์ไฟล์ให้ Make",
+            "checked_before_retry": {
+              "at": "2026-12-06T16:01:54+07:00",
+              "found": false
+            }
+          },
+          {
+            "at": "2026-12-06T16:01:54+07:00",
+            "render_version": 5,
+            "marker": "#BCO-001r5",
+            "outcome": "accepted"
           }
         ],
-        "post_id": "RX2HZSjg5Xg",
-        "status": "cancelled",
-        "url": "https://youtu.be/RX2HZSjg5Xg",
+        "post_id": "tpyOEXDFu6A",
+        "status": "scheduled",
+        "url": "https://youtu.be/tpyOEXDFu6A",
         "publish_at": "2026-12-06T12:00:00.000Z",
-        "render_version": 2,
+        "render_version": 5,
         "simulated": false,
-        "confirmed_at": "2026-12-06T10:01:20+07:00",
+        "confirmed_at": "2026-12-06T16:01:58+07:00",
         "cancel_result": {
           "cancelled": true,
           "status": "cancelled"
@@ -326,12 +353,12 @@
       },
       "facebook": {
         "attempts": [],
-        "waiting_for_slot": false,
+        "waiting_for_slot": "2026-12-06T19:00:00+07:00",
         "status": "cancelled"
       }
     },
     "slot": "2026-12-06T19:00:00+07:00",
-    "slot_render_version": 2
+    "slot_render_version": 5
   },
   "history": [
     {
@@ -1023,9 +1050,29 @@
       "actor": "publisher",
       "event": "approval_email_sent",
       "detail": "ส่งอีเมลขออนุมัติถึง karoonaiagent3@gmail.com รหัส BCO-001r5-d39519"
+    },
+    {
+      "at": "2026-12-06T16:01:51+07:00",
+      "actor": "owner",
+      "event": "verdict",
+      "detail": "owner_approval: APPROVE",
+      "script_version": 2,
+      "render_version": 5
+    },
+    {
+      "at": "2026-12-06T16:01:51+07:00",
+      "actor": "publisher",
+      "event": "stage_started",
+      "detail": "publish"
+    },
+    {
+      "at": "2026-12-06T16:01:52+07:00",
+      "actor": "publisher",
+      "event": "stage_started",
+      "detail": "publish"
     }
   ],
-  "updated_at": "2026-12-06T14:36:27+07:00",
+  "updated_at": "2026-12-06T16:01:58+07:00",
   "owner_approval_request": {
     "message_id": "<179654258630.2247.13937905722835246530.BCO-001-r5@bco.studio>",
     "message_ids": [
@@ -1036,7 +1083,14 @@
     "render_version": 5,
     "sent_at": "2026-12-06T14:36:27+07:00",
     "to": "karoonaiagent3@gmail.com",
-    "answered": null
+    "answered": {
+      "at": "2026-12-06T16:01:51+07:00",
+      "decision": "approve",
+      "evidence": "email reply <55ADC525-BD0E-4AD7-8734-A938D002258C@gmail.com> (Sun, 6 Dec 2026 14:44:20 +0700) to BCO-001r5-d39519"
+    },
+    "seen_replies": [
+      "<55ADC525-BD0E-4AD7-8734-A938D002258C@gmail.com>"
+    ]
   },
   "chosen_title": null,
   "extra_posts": [

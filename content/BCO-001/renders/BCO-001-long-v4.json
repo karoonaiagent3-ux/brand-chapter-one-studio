@@ -1,0 +1,941 @@
+{
+  "content_id": "BCO-001",
+  "render_version": 4,
+  "script_version": 2,
+  "format": "long_16x9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "seconds": 167.93,
+  "placeholder_voice": false,
+  "segments": [
+    {
+      "id": "s01",
+      "start": 0.35,
+      "end": 8.322
+    },
+    {
+      "id": "s02",
+      "start": 8.642,
+      "end": 17.467
+    },
+    {
+      "id": "s03",
+      "start": 17.787,
+      "end": 26.639
+    },
+    {
+      "id": "s04",
+      "start": 26.959,
+      "end": 35.615
+    },
+    {
+      "id": "s05",
+      "start": 35.935,
+      "end": 42.553
+    },
+    {
+      "id": "s06",
+      "start": 42.873,
+      "end": 51.675
+    },
+    {
+      "id": "s07",
+      "start": 51.995,
+      "end": 62.148
+    },
+    {
+      "id": "s08",
+      "start": 62.468,
+      "end": 67.486
+    },
+    {
+      "id": "s09",
+      "start": 67.806,
+      "end": 78.597
+    },
+    {
+      "id": "s10",
+      "start": 78.917,
+      "end": 87.953
+    },
+    {
+      "id": "s11",
+      "start": 88.273,
+      "end": 94.602
+    },
+    {
+      "id": "s12",
+      "start": 94.922,
+      "end": 106.965
+    },
+    {
+      "id": "s13",
+      "start": 107.285,
+      "end": 114.44
+    },
+    {
+      "id": "s14",
+      "start": 114.76,
+      "end": 124.621
+    },
+    {
+      "id": "s15",
+      "start": 124.941,
+      "end": 132.637
+    },
+    {
+      "id": "s16",
+      "start": 132.957,
+      "end": 137.801
+    },
+    {
+      "id": "s17",
+      "start": 138.121,
+      "end": 148.242
+    },
+    {
+      "id": "s18",
+      "start": 148.562,
+      "end": 158.92
+    },
+    {
+      "id": "s19",
+      "start": 159.24,
+      "end": 166.145
+    }
+  ],
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 17.79,
+      "segment": "s01",
+      "type": "cold_open",
+      "onscreen": [
+        "EP.01  ·  LEGO",
+        "LEGO wasn't the first to invent the plastic brick",
+        "brick"
+      ]
+    },
+    {
+      "start": 17.79,
+      "end": 26.96,
+      "segment": "s03",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 1",
+        "The carpenter of Billund",
+        "Denmark, 1916"
+      ]
+    },
+    {
+      "start": 26.96,
+      "end": 42.87,
+      "segment": "s04",
+      "type": "year",
+      "onscreen": [
+        1924,
+        "FIRST FIRE",
+        "Wood shavings caught fire. Shop and home burned down"
+      ]
+    },
+    {
+      "start": 42.87,
+      "end": 51.99,
+      "segment": "s06",
+      "type": "year",
+      "onscreen": [
+        1932,
+        "TURNING POINT",
+        "The first wooden toys: cars, planes, yo-yos"
+      ]
+    },
+    {
+      "start": 51.99,
+      "end": 62.47,
+      "segment": "s07",
+      "type": "fact",
+      "onscreen": [
+        "LEG GODT  =  PLAY WELL",
+        "LEGO comes from Leg Godt",
+        "Danish for play well",
+        "The LEGO name was officially used from January 1936"
+      ]
+    },
+    {
+      "start": 62.47,
+      "end": 67.81,
+      "segment": "s08",
+      "type": "quote",
+      "onscreen": [
+        "Only the best is good enough",
+        "The motto Godtfred carved and hung in the workshop"
+      ]
+    },
+    {
+      "start": 67.81,
+      "end": 78.92,
+      "segment": "s09",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 2",
+        "The second fire",
+        "20 March 1942"
+      ]
+    },
+    {
+      "start": 78.92,
+      "end": 88.27,
+      "segment": "s10",
+      "type": "stat",
+      "onscreen": [
+        "26",
+        "Workers he chose not to leave behind"
+      ]
+    },
+    {
+      "start": 88.27,
+      "end": 94.92,
+      "segment": "s11",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 3",
+        "Betting on plastic",
+        "After World War II"
+      ]
+    },
+    {
+      "start": 94.92,
+      "end": 107.29,
+      "segment": "s12",
+      "type": "fact",
+      "onscreen": [
+        "LATE 1940s",
+        "The model came from Kiddicraft in Britain",
+        "Hilary Fisher Page invented this kind of plastic brick",
+        "Source: LEGO Group history website"
+      ]
+    },
+    {
+      "start": 107.29,
+      "end": 114.76,
+      "segment": "s13",
+      "type": "year",
+      "onscreen": [
+        1949,
+        "AUTOMATIC BINDING BRICKS",
+        "The first plastic bricks, sold only in Denmark"
+      ]
+    },
+    {
+      "start": 114.76,
+      "end": 124.94,
+      "segment": "s14",
+      "type": "brick",
+      "onscreen": [
+        "BOTTOM VIEW",
+        "Three tubes that make the bricks lock tight",
+        "2 × 4"
+      ]
+    },
+    {
+      "start": 124.94,
+      "end": 132.96,
+      "segment": "s15",
+      "type": "brick",
+      "onscreen": [
+        "28.01.1958  ·  13:58",
+        "Patent filed for the new brick system",
+        "2 × 4"
+      ]
+    },
+    {
+      "start": 132.96,
+      "end": 138.12,
+      "segment": "s16",
+      "type": "year",
+      "onscreen": [
+        1958,
+        "SAME YEAR",
+        "Ole Kirk dies. Godtfred takes over"
+      ]
+    },
+    {
+      "start": 138.12,
+      "end": 148.56,
+      "segment": "s17",
+      "type": "timeline",
+      "onscreen": [
+        "FROM KIDDICRAFT TO LEGO",
+        "1949",
+        "First plastic bricks",
+        "1958",
+        "Patent filed: tubes inside",
+        "1981",
+        "Kiddicraft rights bought"
+      ]
+    },
+    {
+      "start": 148.56,
+      "end": 159.24,
+      "segment": "s18",
+      "type": "cold_open",
+      "onscreen": [
+        "THE TAKEAWAY",
+        "Not the first. But never stopped making it better"
+      ]
+    },
+    {
+      "start": 159.24,
+      "end": 167.94,
+      "segment": "s19",
+      "type": "outro",
+      "onscreen": [
+        "Subscribe to Brand Chapter One",
+        "Next: another famous brand, and a first page you may never have heard"
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.35,
+      "end": 2.023,
+      "text": "Plastic bricks that click together",
+      "segment": "s01"
+    },
+    {
+      "start": 2.023,
+      "end": 3.647,
+      "text": "so tightly, they became a toy the",
+      "segment": "s01"
+    },
+    {
+      "start": 3.647,
+      "end": 5.271,
+      "text": "whole world knows. But here's the",
+      "segment": "s01"
+    },
+    {
+      "start": 5.271,
+      "end": 6.796,
+      "text": "thing: LEGO wasn't the first to",
+      "segment": "s01"
+    },
+    {
+      "start": 6.796,
+      "end": 8.322,
+      "text": "come up with bricks like these.",
+      "segment": "s01"
+    },
+    {
+      "start": 8.642,
+      "end": 10.231,
+      "text": "So why, when anyone thinks of",
+      "segment": "s02"
+    },
+    {
+      "start": 10.231,
+      "end": 12.095,
+      "text": "building bricks today, is LEGO the",
+      "segment": "s02"
+    },
+    {
+      "start": 12.095,
+      "end": 13.74,
+      "text": "first name that comes to mind?",
+      "segment": "s02"
+    },
+    {
+      "start": 13.74,
+      "end": 15.384,
+      "text": "Today on Brand Chapter One, we",
+      "segment": "s02"
+    },
+    {
+      "start": 15.384,
+      "end": 17.138,
+      "text": "open the very first page of this",
+      "segment": "s02"
+    },
+    {
+      "start": 17.138,
+      "end": 17.467,
+      "text": "story.",
+      "segment": "s02"
+    },
+    {
+      "start": 17.787,
+      "end": 19.397,
+      "text": "It starts in a small village",
+      "segment": "s03"
+    },
+    {
+      "start": 19.397,
+      "end": 21.064,
+      "text": "called Billund, in Denmark. A",
+      "segment": "s03"
+    },
+    {
+      "start": 21.064,
+      "end": 22.443,
+      "text": "carpenter named Ole Kirk",
+      "segment": "s03"
+    },
+    {
+      "start": 22.443,
+      "end": 24.225,
+      "text": "Kristiansen used his savings to",
+      "segment": "s03"
+    },
+    {
+      "start": 24.225,
+      "end": 26.179,
+      "text": "buy his own woodworking shop, back",
+      "segment": "s03"
+    },
+    {
+      "start": 26.179,
+      "end": 26.639,
+      "text": "in 1916.",
+      "segment": "s03"
+    },
+    {
+      "start": 26.959,
+      "end": 28.765,
+      "text": "But in 1924, two of his sons tried",
+      "segment": "s04"
+    },
+    {
+      "start": 28.765,
+      "end": 30.411,
+      "text": "to light a glue heater, and the",
+      "segment": "s04"
+    },
+    {
+      "start": 30.411,
+      "end": 32.11,
+      "text": "wood shavings in the shop caught",
+      "segment": "s04"
+    },
+    {
+      "start": 32.11,
+      "end": 33.65,
+      "text": "fire. The fire took the whole",
+      "segment": "s04"
+    },
+    {
+      "start": 33.65,
+      "end": 35.456,
+      "text": "workshop, and the family home with",
+      "segment": "s04"
+    },
+    {
+      "start": 35.456,
+      "end": 35.615,
+      "text": "it.",
+      "segment": "s04"
+    },
+    {
+      "start": 35.935,
+      "end": 37.552,
+      "text": "He rebuilt everything. But a few",
+      "segment": "s05"
+    },
+    {
+      "start": 37.552,
+      "end": 39.168,
+      "text": "years later, the world fell into",
+      "segment": "s05"
+    },
+    {
+      "start": 39.168,
+      "end": 40.634,
+      "text": "the Great Depression, and his",
+      "segment": "s05"
+    },
+    {
+      "start": 40.634,
+      "end": 42.351,
+      "text": "woodworking business took the full",
+      "segment": "s05"
+    },
+    {
+      "start": 42.351,
+      "end": 42.553,
+      "text": "hit.",
+      "segment": "s05"
+    },
+    {
+      "start": 42.873,
+      "end": 45.14,
+      "text": "In 1932, his wife passed away. And",
+      "segment": "s06"
+    },
+    {
+      "start": 45.14,
+      "end": 47.341,
+      "text": "in that hardest of years, he made",
+      "segment": "s06"
+    },
+    {
+      "start": 47.341,
+      "end": 49.608,
+      "text": "a decision: to start making wooden",
+      "segment": "s06"
+    },
+    {
+      "start": 49.608,
+      "end": 51.675,
+      "text": "toys. Cars, planes, and yo-yos.",
+      "segment": "s06"
+    },
+    {
+      "start": 51.995,
+      "end": 53.99,
+      "text": "Later, he held a contest among his",
+      "segment": "s07"
+    },
+    {
+      "start": 53.99,
+      "end": 55.751,
+      "text": "staff to name the company. The",
+      "segment": "s07"
+    },
+    {
+      "start": 55.751,
+      "end": 57.57,
+      "text": "winner? Himself. With the words",
+      "segment": "s07"
+    },
+    {
+      "start": 57.57,
+      "end": 59.389,
+      "text": "Leg Godt, Danish for play well.",
+      "segment": "s07"
+    },
+    {
+      "start": 59.389,
+      "end": 61.326,
+      "text": "The prize was a bottle of his own",
+      "segment": "s07"
+    },
+    {
+      "start": 61.326,
+      "end": 62.148,
+      "text": "homemade wine.",
+      "segment": "s07"
+    },
+    {
+      "start": 62.468,
+      "end": 64.124,
+      "text": "And there was a motto that his son",
+      "segment": "s08"
+    },
+    {
+      "start": 64.124,
+      "end": 65.635,
+      "text": "Godtfred carved and hung in the",
+      "segment": "s08"
+    },
+    {
+      "start": 65.635,
+      "end": 67.145,
+      "text": "workshop: Only the best is good",
+      "segment": "s08"
+    },
+    {
+      "start": 67.145,
+      "end": 67.486,
+      "text": "enough.",
+      "segment": "s08"
+    },
+    {
+      "start": 67.806,
+      "end": 69.768,
+      "text": "But the bad luck wasn't over. On",
+      "segment": "s09"
+    },
+    {
+      "start": 69.768,
+      "end": 71.608,
+      "text": "the night of March 20th, 1942,",
+      "segment": "s09"
+    },
+    {
+      "start": 71.608,
+      "end": 73.263,
+      "text": "fire struck his woodworking",
+      "segment": "s09"
+    },
+    {
+      "start": 73.263,
+      "end": 75.102,
+      "text": "factory. Almost everything was",
+      "segment": "s09"
+    },
+    {
+      "start": 75.102,
+      "end": 77.064,
+      "text": "lost in a single night. Only the",
+      "segment": "s09"
+    },
+    {
+      "start": 77.064,
+      "end": 78.597,
+      "text": "house next door survived.",
+      "segment": "s09"
+    },
+    {
+      "start": 78.917,
+      "end": 80.467,
+      "text": "He nearly gave up. There were",
+      "segment": "s10"
+    },
+    {
+      "start": 80.467,
+      "end": 82.178,
+      "text": "offers to move elsewhere. But he",
+      "segment": "s10"
+    },
+    {
+      "start": 82.178,
+      "end": 83.889,
+      "text": "chose to stay in Billund to keep",
+      "segment": "s10"
+    },
+    {
+      "start": 83.889,
+      "end": 85.654,
+      "text": "the jobs of his 26 employees, and",
+      "segment": "s10"
+    },
+    {
+      "start": 85.654,
+      "end": 87.311,
+      "text": "took out a bank loan to build a",
+      "segment": "s10"
+    },
+    {
+      "start": 87.311,
+      "end": 87.953,
+      "text": "new factory.",
+      "segment": "s10"
+    },
+    {
+      "start": 88.273,
+      "end": 90.239,
+      "text": "After the war, in late 1947, the",
+      "segment": "s11"
+    },
+    {
+      "start": 90.239,
+      "end": 91.652,
+      "text": "company's first plastic",
+      "segment": "s11"
+    },
+    {
+      "start": 91.652,
+      "end": 93.68,
+      "text": "injection-molding machine arrived",
+      "segment": "s11"
+    },
+    {
+      "start": 93.68,
+      "end": 94.602,
+      "text": "at the factory.",
+      "segment": "s11"
+    },
+    {
+      "start": 94.922,
+      "end": 96.939,
+      "text": "And this is the twist. In the late",
+      "segment": "s12"
+    },
+    {
+      "start": 96.939,
+      "end": 98.897,
+      "text": "1940s, Ole Kirk and Godtfred came",
+      "segment": "s12"
+    },
+    {
+      "start": 98.897,
+      "end": 100.736,
+      "text": "across plastic bricks made by a",
+      "segment": "s12"
+    },
+    {
+      "start": 100.736,
+      "end": 102.753,
+      "text": "British company called Kiddicraft,",
+      "segment": "s12"
+    },
+    {
+      "start": 102.753,
+      "end": 104.77,
+      "text": "invented by Hilary Fisher Page. So",
+      "segment": "s12"
+    },
+    {
+      "start": 104.77,
+      "end": 106.669,
+      "text": "father and son began to redesign",
+      "segment": "s12"
+    },
+    {
+      "start": 106.669,
+      "end": 106.965,
+      "text": "them.",
+      "segment": "s12"
+    },
+    {
+      "start": 107.285,
+      "end": 108.85,
+      "text": "In 1949, their first plastic",
+      "segment": "s13"
+    },
+    {
+      "start": 108.85,
+      "end": 110.359,
+      "text": "bricks went on sale, called",
+      "segment": "s13"
+    },
+    {
+      "start": 110.359,
+      "end": 111.98,
+      "text": "Automatic Binding Bricks. But",
+      "segment": "s13"
+    },
+    {
+      "start": 111.98,
+      "end": 113.825,
+      "text": "these still weren't the bricks we",
+      "segment": "s13"
+    },
+    {
+      "start": 113.825,
+      "end": 114.44,
+      "text": "know today.",
+      "segment": "s13"
+    },
+    {
+      "start": 114.76,
+      "end": 116.558,
+      "text": "The thing that changed everything",
+      "segment": "s14"
+    },
+    {
+      "start": 116.558,
+      "end": 118.301,
+      "text": "was hidden underneath the brick.",
+      "segment": "s14"
+    },
+    {
+      "start": 118.301,
+      "end": 120.099,
+      "text": "Godtfred tried adding round tubes",
+      "segment": "s14"
+    },
+    {
+      "start": 120.099,
+      "end": 121.624,
+      "text": "inside. At first, two tubes,",
+      "segment": "s14"
+    },
+    {
+      "start": 121.624,
+      "end": 123.368,
+      "text": "before deciding that three tubes",
+      "segment": "s14"
+    },
+    {
+      "start": 123.368,
+      "end": 124.621,
+      "text": "locked together better.",
+      "segment": "s14"
+    },
+    {
+      "start": 124.941,
+      "end": 127.229,
+      "text": "On January 28th, 1958, at 1:58 in",
+      "segment": "s15"
+    },
+    {
+      "start": 127.229,
+      "end": 129.586,
+      "text": "the afternoon, the company filed a",
+      "segment": "s15"
+    },
+    {
+      "start": 129.586,
+      "end": 131.735,
+      "text": "patent application for this new",
+      "segment": "s15"
+    },
+    {
+      "start": 131.735,
+      "end": 132.637,
+      "text": "brick system.",
+      "segment": "s15"
+    },
+    {
+      "start": 132.957,
+      "end": 134.572,
+      "text": "And in that same year, Ole Kirk",
+      "segment": "s16"
+    },
+    {
+      "start": 134.572,
+      "end": 136.342,
+      "text": "passed away. His son Godtfred took",
+      "segment": "s16"
+    },
+    {
+      "start": 136.342,
+      "end": 137.801,
+      "text": "over the company right away.",
+      "segment": "s16"
+    },
+    {
+      "start": 138.121,
+      "end": 140.019,
+      "text": "As for Kiddicraft, LEGO got in",
+      "segment": "s17"
+    },
+    {
+      "start": 140.019,
+      "end": 142.106,
+      "text": "touch in the late 1950s, and they",
+      "segment": "s17"
+    },
+    {
+      "start": 142.106,
+      "end": 144.257,
+      "text": "raised no objection. Then in 1981,",
+      "segment": "s17"
+    },
+    {
+      "start": 144.257,
+      "end": 145.838,
+      "text": "LEGO bought the rights to",
+      "segment": "s17"
+    },
+    {
+      "start": 145.838,
+      "end": 147.546,
+      "text": "Kiddicraft's bricks and its",
+      "segment": "s17"
+    },
+    {
+      "start": 147.546,
+      "end": 148.242,
+      "text": "trademarks.",
+      "segment": "s17"
+    },
+    {
+      "start": 148.562,
+      "end": 150.034,
+      "text": "So LEGO may not have been the",
+      "segment": "s18"
+    },
+    {
+      "start": 150.034,
+      "end": 151.761,
+      "text": "first to invent the plastic brick.",
+      "segment": "s18"
+    },
+    {
+      "start": 151.761,
+      "end": 153.233,
+      "text": "But it was the one that never",
+      "segment": "s18"
+    },
+    {
+      "start": 153.233,
+      "end": 154.909,
+      "text": "stopped making it better. Through",
+      "segment": "s18"
+    },
+    {
+      "start": 154.909,
+      "end": 156.584,
+      "text": "fires, through loss, until a tiny",
+      "segment": "s18"
+    },
+    {
+      "start": 156.584,
+      "end": 158.108,
+      "text": "brick became a brand the whole",
+      "segment": "s18"
+    },
+    {
+      "start": 158.108,
+      "end": 158.92,
+      "text": "world remembers.",
+      "segment": "s18"
+    },
+    {
+      "start": 159.24,
+      "end": 160.797,
+      "text": "If you enjoy stories about how",
+      "segment": "s19"
+    },
+    {
+      "start": 160.797,
+      "end": 162.459,
+      "text": "brands began, subscribe to Brand",
+      "segment": "s19"
+    },
+    {
+      "start": 162.459,
+      "end": 164.068,
+      "text": "Chapter One, and let's open the",
+      "segment": "s19"
+    },
+    {
+      "start": 164.068,
+      "end": 165.678,
+      "text": "first chapter of the next brand",
+      "segment": "s19"
+    },
+    {
+      "start": 165.678,
+      "end": 166.145,
+      "text": "together.",
+      "segment": "s19"
+    }
+  ],
+  "files": {
+    "video": "content/BCO-001/renders/BCO-001-long-v4.mp4",
+    "srt": "content/BCO-001/renders/BCO-001-long-v4.srt",
+    "video_vertical": "content/BCO-001/renders/BCO-001-vertical-v4.mp4",
+    "video_youtube_upload": "content/BCO-001/renders/BCO-001-long-v4-yt.mp4"
+  },
+  "upload_copy": {
+    "key": "video_youtube_upload",
+    "video": "content/BCO-001/renders/BCO-001-long-v4-yt.mp4",
+    "video_kbps": 99,
+    "bytes": 4420521
+  },
+  "variants": {
+    "vertical_9x16": {
+      "format": "vertical_9x16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "platforms": [
+        "facebook"
+      ],
+      "video": "content/BCO-001/renders/BCO-001-vertical-v4.mp4",
+      "seconds": 167.93
+    }
+  },
+  "music": {
+    "source": "studio.music (generated in-house)",
+    "license": "owned by channel"
+  },
+  "fonts": [
+    "Kanit (OFL-1.1)",
+    "IBM Plex Sans Thai (OFL-1.1)",
+    "IBM Plex Mono (OFL-1.1)"
+  ]
+}

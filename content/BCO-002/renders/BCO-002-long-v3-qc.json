@@ -1,0 +1,296 @@
+{
+  "content_id": "BCO-002",
+  "render_version": 3,
+  "script_version": 2,
+  "file": "content/BCO-002/renders/BCO-002-long-v3.mp4",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "seconds": 186.23
+  },
+  "picture": {
+    "black_segments": [],
+    "freeze_starts": []
+  },
+  "sound": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbfs": -1.1,
+    "silences": [],
+    "jump_points": []
+  },
+  "music_vs_voice": {
+    "checked": true,
+    "voice_lufs": -20.1,
+    "bed_lufs_after_gain": -34.1
+  },
+  "captions": {
+    "caption_count": 106,
+    "matches_script": true
+  },
+  "onscreen_text": {
+    "strings": 65,
+    "missing_glyphs": 0
+  },
+  "photos": {
+    "s02": {
+      "ok": false
+    },
+    "s03b": {
+      "ok": false
+    },
+    "s04b": {
+      "ok": false
+    },
+    "s11b": {
+      "ok": false
+    },
+    "s12": {
+      "ok": false
+    },
+    "s14": {
+      "ok": false
+    },
+    "s15": {
+      "ok": false
+    },
+    "s16": {
+      "ok": false
+    }
+  },
+  "speech": {
+    "checked": true,
+    "model": "medium",
+    "avg_similarity": 0.988,
+    "segments": [
+      {
+        "segment": "s01",
+        "start": 0.35,
+        "similarity": 0.947,
+        "heard": "When you hear Nintendo, you think of video games. But before its first game console, this company sold playing cards for almost 90 years."
+      },
+      {
+        "segment": "s02",
+        "start": 7.854,
+        "similarity": 0.952,
+        "heard": "So how does a playing card company become a video game giant? Today on Brand Chapter 1, we open the very first page of the story."
+      },
+      {
+        "segment": "s03",
+        "start": 15.012,
+        "similarity": 1.0,
+        "heard": "The story starts in Kyoto, Japan. According to the company, in 1889, a man named Fusajiro Yamauchi began making and selling Japanese playing cards called hanafuda."
+      },
+      {
+        "segment": "s03b",
+        "start": 25.134,
+        "similarity": 1.0,
+        "heard": "His shop was in Kyoto, Japan's old capital. And Kyoto is still Nintendo's home today."
+      },
+      {
+        "segment": "s04",
+        "start": 30.24,
+        "similarity": 0.97,
+        "heard": "Hanifutta means flower cards. A deck has 48 cards and 12 suits, one for each month of the year, and each month has its own flower."
+      },
+      {
+        "segment": "s04b",
+        "start": 37.813,
+        "similarity": 1.0,
+        "heard": "and these cards were the first product of the company that would later be called Nintendo."
+      },
+      {
+        "segment": "s05",
+        "start": 42.018,
+        "similarity": 1.0,
+        "heard": "In 1902, the company took another step. It began making western-style playing cards, the first in Japan to do so."
+      },
+      {
+        "segment": "s06",
+        "start": 48.922,
+        "similarity": 0.963,
+        "heard": "In 1949, after the president fell ill, his grandson Hiroshi Yamauchi left university to take over as president. He would hold that job until 2002, more than 50 years."
+      },
+      {
+        "segment": "s07",
+        "start": 59.37,
+        "similarity": 1.0,
+        "heard": "His era began with cards, as before. In 1951, the company took the name Nintendo Playing Card. In 1953, it became the first in Japan to mass produce plastic playing cards. And in 1959, it started selling cards printed with Disney characters."
+      },
+      {
+        "segment": "s08",
+        "start": 75.052,
+        "similarity": 1.0,
+        "heard": "In 1962, the company went public, and in 1963, it dropped the words playing card from its name, becoming simply Nintendo, and started making games and toys as well as cards."
+      },
+      {
+        "segment": "s09",
+        "start": 86.424,
+        "similarity": 1.0,
+        "heard": "In those years, Nintendo tried a lot of things. A taxi business, instant food, even vacuum cleaners. Many of them didn't last. The path that worked was toys."
+      },
+      {
+        "segment": "s10",
+        "start": 96.238,
+        "similarity": 0.987,
+        "heard": "and the turning point came from someone nobody expected. In 1965, a young man named Gunpei Yokoi joined the company. His job was looking after the machines on the Hannafutter production line."
+      },
+      {
+        "segment": "s11",
+        "start": 106.936,
+        "similarity": 1.0,
+        "heard": "Yokoi had built an extending arm to play with in his spare time. When President Yamauchi saw it, he told him to turn it into a real product."
+      },
+      {
+        "segment": "s11b",
+        "start": 113.993,
+        "similarity": 1.0,
+        "heard": "In 1966, a toy called the Ultra Hand went on sale, and it sold very well."
+      },
+      {
+        "segment": "s12",
+        "start": 119.235,
+        "similarity": 1.0,
+        "heard": "From toys, the next step was the TV screen. In 1977, Nintendo released its first home video game console."
+      },
+      {
+        "segment": "s13",
+        "start": 126.391,
+        "similarity": 0.959,
+        "heard": "Count it up. From the first cards in 1889 to the first console in 1977 is exactly 88 years. Almost 90 years when Nintendo's main product was playing cards, before it became games."
+      },
+      {
+        "segment": "s14",
+        "start": 139.338,
+        "similarity": 1.0,
+        "heard": "In 1980, the same Gunpei Yokoi created a handheld game called Game and Watch."
+      },
+      {
+        "segment": "s14b",
+        "start": 144.201,
+        "similarity": 1.0,
+        "heard": "That same year, Nintendo set up a subsidiary in America."
+      },
+      {
+        "segment": "s15",
+        "start": 147.711,
+        "similarity": 1.0,
+        "heard": "The next year, 1981, an arcade game called Donkey Kong came out. As the company tells it, it became the best selling coin operated machine in the industry at the time."
+      },
+      {
+        "segment": "s16",
+        "start": 157.041,
+        "similarity": 1.0,
+        "heard": "Then came 1983. Nintendo released the Family Computer, better known as the Famicom."
+      },
+      {
+        "segment": "s16b",
+        "start": 162.675,
+        "similarity": 1.0,
+        "heard": "and Super Mario Bros. followed in 1985."
+      },
+      {
+        "segment": "s17",
+        "start": 165.853,
+        "similarity": 1.0,
+        "heard": "So Nintendo wasn't born a video game company. It was a playing card company that wasn't afraid to try new things, even when many of them failed. And the man who started out fixing card machines went on to create some of the company's first handheld games."
+      },
+      {
+        "segment": "s18",
+        "start": 178.413,
+        "similarity": 0.973,
+        "heard": "If you enjoy stories about how brands began, subscribe to Brand Chapter 1, and let's open the first chapter of the next brand together."
+      }
+    ],
+    "transcript": "When you hear Nintendo, you think of video games. But before its first game console, this company sold playing cards for almost 90 years. So how does a playing card company become a video game giant? Today on Brand Chapter 1, we open the very first page of the story. The story starts in Kyoto, Japan. According to the company, in 1889, a man named Fusajiro Yamauchi began making and selling Japanese playing cards called hanafuda. His shop was in Kyoto, Japan's old capital. And Kyoto is still Nintendo's home today. Hanifutta means flower cards. A deck has 48 cards and 12 suits, one for each month of the year, and each month has its own flower. and these cards were the first product of the company that would later be called Nintendo. In 1902, the company took another step. It began making western-style playing cards, the first in Japan to do so. In 1949, after the president fell ill, his grandson Hiroshi Yamauchi left university to take over as president. He would hold that job until 2002, more than 50 years. His era began with cards, as before. In 1951, the company took the name Nintendo Playing Card. In 1953, it became the first in Japan to mass produce plastic playing cards. And in 1959, it started selling cards printed with Disney characters. In 1962, the company went public, and in 1963, it dropped the words playing card from its name, becoming simply Nintendo, and started making games and toys as well as cards. In those years, Nintendo tried a lot of things. A taxi business, instant food, even vacuum cleaners. Many of them didn't last. The path that worked was toys. and the turning point came from someone nobody expected. In 1965, a young man named Gunpei Yokoi joined the company. His job was looking after the machines on the Hannafutter production line. Yokoi had built an extending arm to play with in his spare time. When President Yamauchi saw it, he told him to turn it into a real product. In 1966, a toy called the Ultra Hand went on sale, and it sold very well. From toys, the next step was the TV screen. In 1977, Nintendo released its first home video game console. Count it up. From the first cards in 1889 to the first console in 1977 is exactly 88 years. Almost 90 years when Nintendo's main product was playing cards, before it became games. In 1980, the same Gunpei Yokoi created a handheld game called Game and Watch. That same year, Nintendo set up a subsidiary in America. The next year, 1981, an arcade game called Donkey Kong came out. As the company tells it, it became the best selling coin operated machine in the industry at the time. Then came 1983. Nintendo released the Family Computer, better known as the Famicom. and Super Mario Bros. followed in 1985. So Nintendo wasn't born a video game company. It was a playing card company that wasn't afraid to try new things, even when many of them failed. And the man who started out fixing card machines went on to create some of the company's first handheld games. If you enjoy stories about how brands began, subscribe to Brand Chapter 1, and let's open the first chapter of the next brand together.",
+    "method": "per-segment"
+  },
+  "contact_sheet": "content/BCO-002/renders/BCO-002-long-v3-contact.jpg",
+  "youtube_upload_copy": {
+    "file": "content/BCO-002/renders/BCO-002-long-v3-yt.mp4",
+    "bytes": 4400272,
+    "limit": 4600000,
+    "ssim_vs_master": 0.988477
+  },
+  "layout": {
+    "scenes": 23,
+    "overflow": [],
+    "captions_too_wide": []
+  },
+  "variants": {
+    "vertical_9x16": {
+      "file": "content/BCO-002/renders/BCO-002-vertical-v3.mp4",
+      "platforms": [
+        "facebook"
+      ],
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "seconds": 186.23
+      },
+      "picture": {
+        "black_segments": [],
+        "freeze_starts": []
+      },
+      "audio_identical_to_main": true,
+      "layout": {
+        "scenes": 23,
+        "overflow": [],
+        "captions_too_wide": []
+      },
+      "contact_sheet": "content/BCO-002/renders/BCO-002-long-v3-vertical_9x16-contact.jpg"
+    }
+  },
+  "visual_review": {
+    "status": "pending",
+    "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
+  },
+  "automated_verdict": "HOLD",
+  "issues": [
+    {
+      "severity": "HOLD",
+      "timecode": "00:00.00",
+      "detail": "ฉากรูป s02 ไม่มีรูปที่ใช้สิทธิ์ได้"
+    },
+    {
+      "severity": "HOLD",
+      "timecode": "00:00.00",
+      "detail": "ฉากรูป s03b ไม่มีรูปที่ใช้สิทธิ์ได้"
+    },
+    {
+      "severity": "HOLD",
+      "timecode": "00:00.00",
+      "detail": "ฉากรูป s04b ไม่มีรูปที่ใช้สิทธิ์ได้"
+    },
+    {
+      "severity": "HOLD",
+      "timecode": "00:00.00",
+      "detail": "ฉากรูป s11b ไม่มีรูปที่ใช้สิทธิ์ได้"
+    },
+    {
+      "severity": "HOLD",
+      "timecode": "00:00.00",
+      "detail": "ฉากรูป s12 ไม่มีรูปที่ใช้สิทธิ์ได้"
+    },
+    {
+      "severity": "HOLD",
+      "timecode": "00:00.00",
+      "detail": "ฉากรูป s14 ไม่มีรูปที่ใช้สิทธิ์ได้"
+    },
+    {
+      "severity": "HOLD",
+      "timecode": "00:00.00",
+      "detail": "ฉากรูป s15 ไม่มีรูปที่ใช้สิทธิ์ได้"
+    },
+    {
+      "severity": "HOLD",
+      "timecode": "00:00.00",
+      "detail": "ฉากรูป s16 ไม่มีรูปที่ใช้สิทธิ์ได้"
+    }
+  ]
+}

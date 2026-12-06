@@ -113,9 +113,9 @@ class ColdOpen(Scene):
 class Chapter(Scene):
     def prepare(self):
         H, W = self.S, self.W
-        self.num = self.sprite("n", self.s.get("number", "บทที่ 1"), "mono", int(H * 0.03), C["orange"])
-        self.title = self.sprite("t", self.s["title"], "display_heavy", int(H * 0.125), C["ink"], max_w=self.mw(0.8), line_gap=1.05)
-        self.sub = self.sprite("s", self.s.get("subtitle", ""), "body", int(H * 0.036), C["muted"], max_w=self.mw(0.7)) if self.s.get("subtitle") else None
+        self.num = self.sprite("n", self.s.get("number", "บทที่ 1"), "mono", int(self.S * 0.03), C["orange"])
+        self.title = self.sprite("t", self.s["title"], "display_heavy", int(self.S * 0.125), C["ink"], max_w=self.mw(0.8), line_gap=1.05)
+        self.sub = self.sprite("s", self.s.get("subtitle", ""), "body", int(self.S * 0.036), C["muted"], max_w=self.mw(0.7)) if self.s.get("subtitle") else None
 
     def draw(self, t, dur):
         img = self.base()
@@ -123,6 +123,9 @@ class Chapter(Scene):
         S = self.S
         x = self.m + self.drift(t) // 3
         y = self.top(0.30) + (int(self.H * 0.1) if self.P else 0)
+        # keep the whole block (number, title, rule, subtitle) clear of the caption band
+        block = int(S * 0.06) + self.title.height + 34 + (36 + self.sub.height if self.sub else 0)
+        y = max(int(self.H * 0.08), min(y, int(self.H * (0.66 if self.P else 0.78)) - block))
         slide(img, self.num, x, y, self.enter(t))
         slide(img, self.title, x, y + int(S * 0.06), self.enter(t, 0.15, 0.6), 50)
         ly = y + int(S * 0.06) + self.title.height + 34

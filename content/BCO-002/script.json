@@ -65,7 +65,7 @@
         "type": "photo",
         "search": "Nintendo former headquarters Kyoto",
         "tag": "KYOTO",
-        "caption": "Nintendo's former head office in Kyoto"
+        "caption": "An early Nintendo shop front in Kyoto"
       }
     },
     {
@@ -90,7 +90,7 @@
       "narration": "And these cards were the first product of the company that would later be called Nintendo.",
       "scene": {
         "type": "photo",
-        "search": "hanafuda deck 48 cards",
+        "search": "hanafuda",
         "tag": "THE FIRST PRODUCT",
         "caption": "Hanafuda: twelve months, twelve flowers"
       }
@@ -214,7 +214,7 @@
       "narration": "In 1966, a toy called the Ultra Hand went on sale, and it sold very well.",
       "scene": {
         "type": "photo",
-        "search": "Ultra Hand Nintendo toy",
+        "search": "ウルトラハンド",
         "tag": "ULTRA HAND · 1966",
         "caption": "Yokoi's extending arm, sold as a toy"
       }
@@ -255,8 +255,8 @@
       "scene": {
         "type": "photo",
         "search": "Nintendo Game & Watch",
-        "tag": "GAME & WATCH · 1980",
-        "caption": "A handheld game by Gunpei Yokoi"
+        "tag": "GAME & WATCH",
+        "caption": "A Game & Watch handheld (a later model)"
       }
     },
     {

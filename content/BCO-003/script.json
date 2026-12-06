@@ -1,6 +1,6 @@
 {
   "content_id": "BCO-003",
-  "script_version": 1,
+  "script_version": 2,
   "episode_label": "EP.03 · TOYOTA",
   "brand": "Toyota",
   "language": "en",
@@ -102,10 +102,11 @@
       ],
       "narration": "Sakichi wanted to build a better loom. In 1890, he made a wooden hand loom.",
       "scene": {
-        "type": "photo",
-        "search": "Toyoda wooden hand loom",
+        "type": "year",
+        "year": 1890,
+        "from_year": 1867,
         "tag": "WOODEN HAND LOOM",
-        "caption": "A Toyoda wooden hand loom"
+        "caption": "Sakichi Toyoda's first loom"
       }
     },
     {
@@ -132,7 +133,7 @@
         "type": "photo",
         "search": "Toyoda power loom",
         "tag": "POWER LOOM",
-        "caption": "A Toyoda power loom"
+        "caption": "A replica of a Toyoda power loom"
       }
     },
     {
@@ -228,7 +229,7 @@
         "file": "File:Kiichiro Toyoda Image.jpg",
         "search": "Kiichiro Toyoda",
         "tag": "KIICHIRO TOYODA",
-        "caption": "Kiichiro Toyoda"
+        "caption": "A statue of Kiichiro Toyoda"
       }
     },
     {
@@ -404,10 +405,9 @@
       ],
       "narration": "So how did a loom company end up building cars? Skill with automatic machines, money from a loom patent, and a son who dreamed about cars. Toyota did not start with cars. It started with a carpenter's son and a loom.",
       "scene": {
-        "type": "photo",
-        "search": "Toyota Kaikan museum Toyoda Model AA",
-        "tag": "FROM LOOMS TO CARS",
-        "caption": "An early Toyoda car on display"
+        "type": "cold_open",
+        "kicker": "THE TAKEAWAY",
+        "text": "Toyota did not start with cars. It started with a loom"
       }
     },
     {

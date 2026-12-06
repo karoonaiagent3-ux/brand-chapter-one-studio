@@ -1,4 +1,4 @@
-# Fact-check & Rights — ตรวจบทก่อนผลิต · BCO-003 · script v1
+# Fact-check & Rights — ตรวจบทก่อนผลิต · BCO-003 · script v2
 ผู้ตรวจ: Fact-check & Rights Reviewer · ผล: **PASS** (มีหมายเหตุ 4 ข้อ)
 
 รอบที่ 1 ส่งกลับให้ Scriptwriter แก้ 4 จุดก่อนผ่าน (แก้แล้วในไฟล์ v1 ก่อนเรนเดอร์):
@@ -33,4 +33,11 @@
 - ไม่ใช้โลโก้ Toyota เป็นภาพ ✔ · ปกทำเองด้วยตัวอักษร/ปี ✔
 - ⚠ รูปจากคำค้น (s02 s04 s05 s07b s09 s15 s20) ต้องเปิด `images/review.jpg` ตรวจว่าตรง caption หลังดึงรูป ถ้าไม่ตรงให้เปลี่ยนไฟล์หรือเปลี่ยนเป็นฉากกราฟิก
 
-ไม่มีคำเกินจริง (ที่สุดในโลก, ช็อก, ไวรัล) ✔ · คำถามเปิดใน s02 ("how does a loom company end up building cars?") ได้คำตอบใน s20 ✔ · 535 คำ 25 ช่วง ฉากรูป 9/25 ✔
+## รอบที่ 2 (script v2, หลังเรนเดอร์ v1 ดึงรูปจริงจาก Commons แล้วเปิดดูทุกรูป)
+- s04 (wooden hand loom) และ s20 ค้นรูปบน Commons ไม่เจอ (QC: photos ok=false) → เปลี่ยนเป็นฉากกราฟิก (year 1890 / takeaway) ไม่มีข้ออ้างใหม่
+- s05 รูปจริงเป็น "Toyoda Power Loom (Replica)" → แก้ caption เป็น "A replica of a Toyoda power loom"
+- s10b รูปจริงเป็นรูปปั้น Kiichiro → แก้ caption เป็น "A statue of Kiichiro Toyoda"
+- รูปที่ตรวจแล้วตรง caption: s02 Toyoda Automatic Loom (CC BY-SA 3.0), s07b 1924 Type G (CC BY-SA 3.0), s09 Toyota Techno Museum (CC BY-SA 4.0), s15 1935 G1 Truck (CC BY-SA 3.0), s16 Model AA replica (CC BY-SA 3.0)
+- คำบรรยายไม่เปลี่ยนจาก v1 ✔ · ⚠ ฉากรูปเหลือ 7/25 (28%) ต่ำกว่าเป้า 1/3 เพราะหารูป Commons ที่ตรงเนื้อหาไม่ได้ ดีกว่าใส่รูปที่ไม่ตรง caption
+
+ไม่มีคำเกินจริง (ที่สุดในโลก, ช็อก, ไวรัล) ✔ · คำถามเปิดใน s02 ("how does a loom company end up building cars?") ได้คำตอบใน s20 ✔ · 535 คำ 25 ช่วง

@@ -2,7 +2,7 @@
   "content_id": "BCO-003",
   "items": [
     {"asset": "กราฟิกโมชั่นทุกฉาก (ตัวอักษร ปี ตัวเลข ไทม์ไลน์)", "source": "สร้างด้วยโค้ด studio/design.py, studio/scenes.py", "license": "เป็นของช่อง", "used_in": ["video", "thumbnail A", "thumbnail B"]},
-    {"asset": "รูปถ่ายในฉาก photo 9 ฉาก (s02 s04 s05 s07b s09 s10b s15 s16 s20)", "source": "Wikimedia Commons ผ่าน studio/images.py (ผู้สร้าง/ใบอนุญาตรายรูปใน images/credits.json)", "license": "Public domain / CC0 / CC BY / CC BY-SA เท่านั้น ต้องใส่เครดิตบนจอและในคำอธิบาย", "used_in": ["video"]},
+    {"asset": "รูปถ่ายในฉาก photo 7 ฉาก (s02 s05 s07b s09 s10b s15 s16)", "source": "Wikimedia Commons ผ่าน studio/images.py (ผู้สร้าง/ใบอนุญาตรายรูปใน images/credits.json)", "license": "Public domain / CC0 / CC BY / CC BY-SA เท่านั้น ต้องใส่เครดิตบนจอและในคำอธิบาย", "used_in": ["video"]},
     {"asset": "โลโก้ Brand Chapter One", "source": "เจ้าของช่องส่งมา (brand/logo.png)", "license": "เป็นของช่อง", "used_in": ["video outro", "thumbnails"]},
     {"asset": "ฟอนต์ Kanit", "source": "Google Fonts / Cadson Demak", "license": "SIL OFL 1.1", "used_in": ["video", "thumbnails"]},
     {"asset": "ฟอนต์ IBM Plex Sans Thai, IBM Plex Mono", "source": "Google Fonts / IBM", "license": "SIL OFL 1.1", "used_in": ["video captions/labels"]},

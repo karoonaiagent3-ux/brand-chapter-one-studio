@@ -22,7 +22,7 @@
     "why_this_topic": "อยู่ลำดับถัดไปใน backlog ยังไม่เคยทำ มีแหล่งต้นทางจากบริษัท (Toyota 75 Years history, Toyota Industries) และมีรูปเครื่องทอผ้า/รถรุ่นแรกบน Wikimedia Commons หลายรูป"
   },
   "versions": {
-    "script": 1,
+    "script": 2,
     "render": 1
   },
   "stages": {
@@ -54,8 +54,8 @@
     "script": {
       "status": "done",
       "owner": "scriptwriter",
-      "updated_at": "2026-12-07T03:35:35+07:00",
-      "note": "ภาษาอังกฤษ 535 คำ 25 ช่วง ฉากรูป Commons 9 ฉาก hook A",
+      "updated_at": "2026-12-07T04:04:23+07:00",
+      "note": "v2: s04,s20 เป็นกราฟิก, caption s05 replica, s10b statue; คำบรรยายไม่เปลี่ยน",
       "outputs": {
         "script": "content/BCO-003/script.json"
       }
@@ -63,7 +63,7 @@
     "script_review": {
       "status": "done",
       "owner": "fact_rights_reviewer",
-      "updated_at": "2026-12-07T03:35:35+07:00",
+      "updated_at": "2026-12-07T04:04:37+07:00",
       "note": null,
       "outputs": {
         "evidence": "content/BCO-003/script_review.md"
@@ -72,8 +72,8 @@
     "graphics": {
       "status": "done",
       "owner": "art_director",
-      "updated_at": "2026-12-07T03:35:54+07:00",
-      "note": "ปก 2 แบบ (ปี 1890 / 1929) เปิดดูไฟล์ -phone.jpg แล้ว อ่านได้; ยังต้องตรวจรูป Commons ใน images/review.jpg หลังดึงรูป",
+      "updated_at": "2026-12-07T04:04:37+07:00",
+      "note": "ปกเดิม 2 แบบ (ไม่กระทบจาก v2) รูป Commons 7 รูปเปิดดูแล้วตรง caption",
       "outputs": {
         "thumbnails": [
           "content/BCO-003/thumbnails/BCO-003-thumb-A.jpg",
@@ -83,9 +83,9 @@
       }
     },
     "voice": {
-      "status": "done",
+      "status": "pending",
       "owner": "voice_producer",
-      "updated_at": "2026-12-07T03:39:44+07:00",
+      "updated_at": "2026-12-07T04:04:23+07:00",
       "note": null,
       "outputs": {
         "engine": "en-US-AndrewNeural",
@@ -94,9 +94,9 @@
       }
     },
     "edit": {
-      "status": "done",
+      "status": "pending",
       "owner": "video_editor",
-      "updated_at": "2026-12-07T03:57:16+07:00",
+      "updated_at": "2026-12-07T04:04:23+07:00",
       "note": null,
       "outputs": {
         "render_version": 1,
@@ -110,14 +110,14 @@
     "final_factcheck": {
       "status": "pending",
       "owner": "fact_rights_reviewer",
-      "updated_at": null,
+      "updated_at": "2026-12-07T04:04:23+07:00",
       "note": null,
       "outputs": {}
     },
     "final_qc": {
-      "status": "in_progress",
+      "status": "pending",
       "owner": "final_qc",
-      "updated_at": "2026-12-07T03:57:16+07:00",
+      "updated_at": "2026-12-07T04:04:23+07:00",
       "note": null,
       "outputs": {
         "automated_report": "content/BCO-003/renders/BCO-003-long-v1-qc.json",
@@ -127,7 +127,7 @@
     "approval": {
       "status": "pending",
       "owner": "executive_producer",
-      "updated_at": null,
+      "updated_at": "2026-12-07T04:04:23+07:00",
       "note": null,
       "outputs": {}
     },
@@ -161,6 +161,16 @@
       "verdict": "PASS",
       "script_version": 1,
       "render_version": 0,
+      "evidence": "content/BCO-003/script_review.md",
+      "notes": []
+    },
+    {
+      "at": "2026-12-07T04:04:37+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "script_review",
+      "verdict": "PASS",
+      "script_version": 2,
+      "render_version": 1,
       "evidence": "content/BCO-003/script_review.md",
       "notes": []
     }
@@ -285,7 +295,63 @@
       "actor": "final_qc",
       "event": "stage_started",
       "detail": "final_qc"
+    },
+    {
+      "at": "2026-12-07T04:04:23+07:00",
+      "actor": "scriptwriter",
+      "event": "stage_reopened",
+      "detail": "script",
+      "reason": "รูป Commons s04/s20 หาไม่ได้ (QC photos ok:false) และ caption s05/s10b ไม่ตรงรูป (replica/รูปปั้น) → เปลี่ยน s04,s20 เป็นฉากกราฟิก แก้ caption",
+      "invalidated": [
+        "script",
+        "script_review",
+        "graphics",
+        "voice",
+        "edit",
+        "final_factcheck",
+        "final_qc",
+        "approval"
+      ]
+    },
+    {
+      "at": "2026-12-07T04:04:23+07:00",
+      "actor": "system",
+      "event": "version_bumped",
+      "detail": "script",
+      "version": 2
+    },
+    {
+      "at": "2026-12-07T04:04:23+07:00",
+      "actor": "scriptwriter",
+      "event": "stage_done",
+      "detail": "script",
+      "note": "v2: s04,s20 เป็นกราฟิก, caption s05 replica, s10b statue; คำบรรยายไม่เปลี่ยน",
+      "handoff_to": "fact_rights_reviewer"
+    },
+    {
+      "at": "2026-12-07T04:04:37+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "script_review: PASS",
+      "script_version": 2,
+      "render_version": 1
+    },
+    {
+      "at": "2026-12-07T04:04:37+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "stage_done",
+      "detail": "script_review",
+      "note": null,
+      "handoff_to": "art_director, voice_producer"
+    },
+    {
+      "at": "2026-12-07T04:04:37+07:00",
+      "actor": "art_director",
+      "event": "stage_done",
+      "detail": "graphics",
+      "note": "ปกเดิม 2 แบบ (ไม่กระทบจาก v2) รูป Commons 7 รูปเปิดดูแล้วตรง caption",
+      "handoff_to": "video_editor"
     }
   ],
-  "updated_at": "2026-12-07T04:03:28+07:00"
+  "updated_at": "2026-12-07T04:04:37+07:00"
 }

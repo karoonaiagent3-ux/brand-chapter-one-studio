@@ -9,6 +9,7 @@ on:
       resend_approval: {description: "Send the open approval email again", type: boolean, default: false}
       cancel_clip: {description: "Content id to pull before it posts (deletes the private YouTube upload, stops the Facebook post, holds the ticket)", type: string, default: ""}
       post_now: {description: "Owner-approved one-off: ID:RENDER:GITREF, posts that older checked version now", type: string, default: ""}
+      check_extra: {description: "Read back the real status of one-off posts", type: boolean, default: false}
       make_test: {description: "Private test of the Make scenario (YouTube private upload then delete; Facebook page check only)", type: boolean, default: false}
   schedule:
     - cron: "15 */3 * * *"
@@ -43,6 +44,24 @@ jobs:
           IFS=: read -r ID RV REF <<< "$SPEC"
           git fetch -q --unshallow || true
           python -m studio.post_now "$ID" --render "$RV" --script-ref "$REF" | tee state/post_now_report.json
+      - name: Check one-off posts
+        if: ${{ inputs.check_extra }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          python - <<'P' | tee state/extra_posts_check.json
+          import json
+          from studio.ticket import Ticket, now_iso
+          from studio.publisher import platform
+          out = []
+          for t in Ticket.all():
+              for x in t.data.get("extra_posts", []):
+                  if x.get("post_id") and x["platform"] == "youtube":
+                      st = platform("youtube").status(x["post_id"])
+                      x.update(status=st["status"] if st else "not_found", checked_at=now_iso())
+                      t.save()
+                      out.append({"content_id": t.id, **x})
+          print(json.dumps(out, ensure_ascii=False, indent=1))
+          P
       - name: Pull and apply owner commands
         if: ${{ always() }}
         run: |

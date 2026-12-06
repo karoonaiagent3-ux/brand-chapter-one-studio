@@ -9,3 +9,5 @@
 4. บันทึกผลทั้งสองด้วย `studio.cli verdict ... --complete` แล้ว **EP:** `python -m studio.cli approve BCO-xxx`
 5. ไม่เผยแพร่เอง: commit + push แล้วสั่งรอบควบคุมทันที `gh api -X POST repos/{repo}/actions/workflows/control.yml/dispatches -f ref=main`
    รอบนั้นจะส่งอีเมลขออนุมัติถึงเจ้าของ (studio.mailer) เจ้าของตอบ "อนุมัติ" แล้วระบบตั้งเวลาลง 19:00 น.
+
+**Photos (photo scenes):** look at every photo in both formats against its caption, checking the frame taken from the middle of each photo scene and not only the contact sheet. In the QC report, `photos` must show `ok` for every photo scene. If a photo doesn't match its caption, set `file` in script.json and re-render. For English scripts, the speech check needs 92% or more.

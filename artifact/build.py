@@ -21,7 +21,7 @@ js = src[src.index("const ROLES=["):src.index("function clipCard")]
 page = (ROOT / "artifact/office.template.html").read_text(encoding="utf-8")
 state = export()
 for c in state["clips"]:
-    c["history"] = c["history"][-6:]
+    c["history"] = c["history"][-60:]
 page = (page.replace("/*OFFICE_CSS*/", css)
             .replace("/*OFFICE_JS*/", js)
             .replace("__LOGO__", data_uri(ROOT / "brand/logo.png", 160, "PNG"))

@@ -52,7 +52,7 @@ def export() -> dict:
             "budget": d["budget"], "usage": d.get("usage", {}),
             "publish": d["publish"]["platforms"],
             "files": {s: d["stages"][s]["outputs"] for s in ("edit", "graphics") if d["stages"][s]["outputs"]},
-            "history": d["history"][-12:],
+            "history": d["history"][-40:],
             "email_approval": {k: (d.get("owner_approval_request") or {}).get(k) for k in
                                ("sent_at", "render_version", "answered")} if d.get("owner_approval_request") else None,
         })

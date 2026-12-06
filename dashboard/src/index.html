@@ -321,6 +321,26 @@ function todayPosts(S){
   return {done,target:(S&&S.posts_per_day)||1,items,
           detail:items.length?items.map(i=>`${PF[i.pf]||i.pf} ${ST[i.st]||i.st}`).join(" · "):"วันนี้ยังไม่มีคลิปที่อนุมัติ"};
 }
+const EV_TH={stage_started:"เริ่ม",stage_done:"เสร็จ",stage_reopened:"ส่งกลับแก้",ticket_created:"เปิดใบงาน",version_bumped:"เวอร์ชันใหม่",
+  approval_email_sent:"ส่งอีเมลขออนุมัติ",approval_email_resent:"ส่งอีเมลขออนุมัติอีกครั้ง",paused:"พักคลิป",resumed:"ทำต่อ",
+  cancel_and_hold:"ถอดคลิปออกจากคิว",extra_post:"โพสต์เพิ่มตามคำสั่งเจ้าของ",duplicate_public:"พบคลิปซ้ำบน YouTube",upload_copy:"ทำไฟล์ส่ง YouTube"};
+function timeLog(S,limit){
+  const rows=[],seen=new Set();
+  (S&&S.clips||[]).forEach(cl=>(cl.history||[]).forEach(h=>rows.push({...h,id:cl.content_id})));
+  rows.sort((a,b)=>b.at<a.at?-1:b.at>a.at?1:0);
+  const out=[];
+  for(const h of rows){                       // the publish step re-runs every check: keep only its latest line
+    const k=h.id+"|"+h.event+"|"+(h.event==="verdict"||h.event.startsWith("stage")?h.detail:h.at);
+    if(seen.has(k))continue;seen.add(k);out.push(h);if(out.length>=(limit||40))break;
+  }
+  const when=a=>new Date(a).toLocaleString("th-TH",{timeZone:"Asia/Bangkok",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  const what=h=>{const st=STAGE_TH[h.detail];
+    if(h.event==="verdict"){const [g,v]=String(h.detail).split(": ");return `${STAGE_TH[g]||g}: ${v||""}`}
+    if(h.event==="version_bumped")return `${h.detail==="render"?"ไฟล์":"บท"} v${h.version??""}`;
+    return (EV_TH[h.event]||h.event)+(st&&h.event.startsWith("stage")?" "+st:"");};
+  return `<div class="card" style="margin-top:12px"><div style="font:600 16px Kanit;margin-bottom:6px">บันทึกการทำงาน</div>
+   ${out.length?`<table class="tlog">${out.map(h=>`<tr><td class="k" style="white-space:nowrap;padding-right:8px">${esc(when(h.at))}</td><td><b>${esc(h.id)}</b> · ${esc(what(h))}<br><span class="k">${esc((R[h.actor]&&R[h.actor].n)||h.actor||"")}</span></td></tr>`).join("")}</table>`:`<p class="k">ยังไม่มีบันทึก</p>`}</div>`;
+}
 function clipCard(cl,auto){
   const [t,c]=STATUS_TH[cl.status]||[cl.status,"idle"], v=cl.verdicts||{};
   const thumbs=(cl.files.graphics?.thumbnails||[]).map(p=>`<img loading="lazy" alt="ปก" src="${esc(window.__ASSET__?window.__ASSET__(p):"/files/"+p)}">`).join("");
@@ -353,10 +373,7 @@ function render(){
    <div class="k">${esc(r.th)}</div>
    ${d.items.length?d.items.map(it=>`<div class="note" style="${it.blocked?"border-color:var(--bad)":""}"><b>${esc(it.id)}</b> · ${esc(STAGE_TH[it.stage]||it.stage)} ${it.waiting?"(รอเริ่ม)":""}<br><span class="k">${esc(it.title)}</span></div>`).join(""):`<p class="k">ตอนนี้ไม่มีงานบนโต๊ะนี้</p>`}</div>`;
   if(alerts.length)h+=`<div class="card" style="margin-top:12px"><h3 style="margin-top:0">รอคุณตัดสินใจ</h3>${alerts.map(a=>`<div class="note">${esc(a)}</div>`).join("")}</div>`;
-  h+=`<div class="card" style="margin-top:12px"><div style="font:600 16px Kanit">การเผยแพร่: ${auto?"ลงอัตโนมัติ":"รอคุณอนุมัติทางอีเมล"}</div>
-   <div class="k">${auto?"คลิปที่ผ่านครบทุกด่านจะลงเองตามเวลา":`คลิปที่ผ่านครบทุกด่านจะส่งอีเมลขออนุมัติไปที่ ${esc(S.notifications?.email||"")} ตอบ "อนุมัติ" แล้วระบบตั้งเวลาลง ${esc(S.schedule.publish_time_local)} น. เอง`}${c.queue_paused?" · คิวถูกพักไว้":""}</div>
-   ${(c.last_stop_report||[]).length?`<details><summary>ผลยกเลิกคลิปที่ตั้งเวลาไว้ล่าสุด</summary><table>${c.last_stop_report.map(x=>`<tr><td>${esc(x.content_id)} · ${esc(x.platform)}</td><td>${x.cancelled?"ยกเลิกแล้ว":"ยกเลิกไม่ได้"} · สถานะจริง ${esc(x.status_now)}</td></tr>`).join("")}</table></details>`:""}</div>`;
-  h+=(S.clips||[]).slice().reverse().map(cl=>clipCard(cl,auto)).join("");
+  h+=timeLog(S,40);
   $("#side").innerHTML=h;
   if(false)$("#autoBtn").onclick=()=>dialog(auto?"หยุด Auto Publish?":"เปิด Auto Publish?",[{label:auto?"ระบบจะพักคิว และพยายามยกเลิกคลิปที่ตั้งเวลาไว้บนแพลตฟอร์มทั้งหมด แล้วแสดงผลการยกเลิกจริง":"คลิปที่ผ่าน Fact-check, QC และหัวหน้าทีมอนุมัติ จะลงเองตามเวลาโดยไม่ถามทีละคลิป"}],()=>send({action:"auto-publish",on:!auto}));
   document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{

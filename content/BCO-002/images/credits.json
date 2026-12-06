@@ -46,5 +46,21 @@
     "license_url": "",
     "artist": "Evan-Amos",
     "wanted": "search:Nintendo Famicom console"
+  },
+  "s04b": {
+    "file": "File:Pine in Hanafuda.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Pine_in_Hanafuda.png",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "だ＊ぜ",
+    "wanted": "search:hanafuda"
+  },
+  "s11b": {
+    "file": "File:Ultravox Brilliant Tour Berlin 2012.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ultravox_Brilliant_Tour_Berlin_2012.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "artist": "GraceKelly",
+    "wanted": "search:ウルトラハンド"
   }
 }

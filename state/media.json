@@ -7,14 +7,6 @@
     "size": 111531,
     "sha": "7f28d7f5b26299d3"
   },
-  "content/BCO-001/renders/BCO-001-long-v2.mp4": {
-    "size": 8189030,
-    "sha": "408e6146b4b19ed0"
-  },
-  "content/BCO-001/renders/BCO-001-vertical-v2.mp4": {
-    "size": 8105764,
-    "sha": "1f6caee8cd7e8f9d"
-  },
   "content/BCO-002/thumbnails/BCO-002-thumb-A.jpg": {
     "size": 114767,
     "sha": "9979aa9bed127dc3"
@@ -30,5 +22,13 @@
   "content/BCO-002/renders/BCO-002-vertical-v2.mp4": {
     "size": 8349486,
     "sha": "ad2e5bc331c7c527"
+  },
+  "content/BCO-001/renders/BCO-001-long-v4.mp4": {
+    "size": 9027724,
+    "sha": "51b1c03b6ac72205"
+  },
+  "content/BCO-001/renders/BCO-001-vertical-v4.mp4": {
+    "size": 9010376,
+    "sha": "adc0cb316925a94d"
   }
 }

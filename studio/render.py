@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw
 from .design import C, caption_sprite, paste_alpha, text_size
 from .scenes import make_scene
 from .media import run, duration
-from .music import make_bed
+from .music import make_bed, make_score
 from .tts import voice_segments, SR
 from .ticket import Ticket, ROOT
 
@@ -86,15 +86,22 @@ def narration_track(timeline, total, out: Path):
     run(["ffmpeg", "-y", *inputs, "-filter_complex", fc, "-map", "[out]", "-ar", str(SR), "-ac", "1", str(out)])
 
 
-def mix_audio(narr: Path, bed: Path, out: Path):
-    """Duck music under the voice, then two-pass loudness normalise to -14 LUFS / -1.5 dBTP."""
+def mix_audio(narr: Path, bed: Path, out: Path, sfx: Path | None = None):
+    """Music ducks hard under the voice and comes up between lines; sound effects sit on top;
+    then two-pass loudness normalise to -14 LUFS / -1.5 dBTP. The ducked music is also written
+    on its own (music_ducked.wav) so QC can check the voice stays well above it."""
     pre = out.with_name("premix.wav")
-    fc = ("[1:a]volume=-21dB,aformat=channel_layouts=stereo[m];"
-          "[0:a]aformat=channel_layouts=stereo,asplit=2[v][sc];"
-          "[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];"
-          "[v][md]amix=inputs=2:normalize=0[o]")
-    run(["ffmpeg", "-y", "-i", str(narr), "-i", str(bed), "-filter_complex", fc, "-map", "[o]",
-         "-ar", str(SR), str(pre)])
+    ducked = out.with_name("music_ducked.wav")
+    fc = ("[1:a]volume=-4dB,aformat=channel_layouts=stereo[m];"
+          "[0:a]aformat=channel_layouts=stereo,asplit=3[v][sc][sc2];"
+          "[m][sc]sidechaincompress=threshold=0.02:ratio=5:attack=20:release=300:makeup=1[md];"
+          "[md]asplit=2[md1][md2];[sc2]anullsink;")
+    if sfx:
+        fc += "[2:a]volume=-8dB,aformat=channel_layouts=stereo[fx];[v][md1][fx]amix=inputs=3:normalize=0[o]"
+    else:
+        fc += "[v][md1]amix=inputs=2:normalize=0[o]"
+    run(["ffmpeg", "-y", "-i", str(narr), "-i", str(bed), *(["-i", str(sfx)] if sfx else []), "-filter_complex", fc,
+         "-map", "[o]", "-ar", str(SR), str(pre), "-map", "[md2]", "-ar", str(SR), str(ducked)])
     p1 = subprocess.run(["ffmpeg", "-i", str(pre), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
                          "-f", "null", "-"], capture_output=True, text=True).stderr
     js = json.loads(p1[p1.rindex("{"):p1.rindex("}") + 1])
@@ -280,9 +287,10 @@ def main():
     work = cdir / "work"
     narr = work / "narration.wav"
     narration_track([x for x in timeline if x["start"] < total], total, narr)
-    bed = make_bed(total + 1, work / "music_bed.wav")
+    cues = [{"t": sc["start"], "type": sc["spec"]["type"], "items": len(sc["spec"].get("items", []))} for sc in scenes]
+    bed, sfx = make_score(total + 1, cues, work / "music_bed.wav", work / "sfx.wav")
     audio = work / "final_audio.wav"
-    mix_audio(narr, bed, audio)
+    mix_audio(narr, bed, audio, sfx)
     silent = work / "video_silent.mp4"
     label = f"BRAND CHAPTER ONE  ·  {script.get('episode_label', t.id)}"
     render_video(scenes, captions, total, W, H, fps, label, silent)

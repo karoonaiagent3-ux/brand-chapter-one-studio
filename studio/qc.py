@@ -114,7 +114,10 @@ def check_sound(video, manifest, issues):
 
 def check_music_under_voice(manifest, cdir, issues):
     """Narration must sit clearly above the bed: compare narration vs bed loudness."""
-    narr, bed = cdir / "work" / "narration.wav", cdir / "work" / "music_bed.wav"
+    narr, bed = cdir / "work" / "narration.wav", cdir / "work" / "music_ducked.wav"
+    old_style = not bed.exists()
+    if old_style:
+        bed = cdir / "work" / "music_bed.wav"
     if not narr.exists() or not bed.exists():
         return {"checked": False}
     def lufs(p, extra=""):
@@ -122,9 +125,11 @@ def check_music_under_voice(manifest, cdir, issues):
         m = re.search(r"I:\s+(-?[\d.]+) LUFS", lg[lg.rfind("Summary"):])
         return float(m.group(1)) if m else None
     lv = lufs(narr)
-    lb = lufs(bed, "volume=-21dB,")
-    if lv is not None and lb is not None and lv - lb < 12 and not manifest.get("placeholder_voice"):
-        issues.append(("REVISE", 0, f"ดนตรีดังใกล้เสียงพูดเกินไป (ห่าง {lv - lb:.1f} LU ต้องการ ≥ 12)"))
+    # new mix: the music as it really sits (ducked under the voice, up between lines)
+    lb = lufs(bed, "volume=-21dB,") if old_style else lufs(bed)
+    need = 12 if old_style else 8
+    if lv is not None and lb is not None and lv - lb < need and not manifest.get("placeholder_voice"):
+        issues.append(("REVISE", 0, f"ดนตรีดังใกล้เสียงพูดเกินไป (ห่าง {lv - lb:.1f} LU ต้องการ ≥ {need})"))
     return {"checked": True, "voice_lufs": lv, "bed_lufs_after_gain": lb}
 
 

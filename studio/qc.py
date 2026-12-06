@@ -260,11 +260,13 @@ def check_upload_copy(manifest, main_video, cfg_fmt, issues):
     out = {"file": up["video"], "bytes": size, "limit": spec["max_bytes"]}
     if size > spec["max_bytes"]:
         issues.append(("HOLD", 0, f"ไฟล์ส่ง YouTube ใหญ่ {size / 1e6:.2f} MB เกินที่ Make แพ็กเกจฟรีรับ"))
-    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(p), "-i", str(main_video), "-lavfi", "[0:v][1:v]ssim",
-                          "-f", "null", "-"], capture_output=True, text=True).stderr
-    m = re.search(r"All:([\d.]+)", log)
-    out["ssim_vs_master"] = float(m.group(1)) if m else None
-    if not m or float(m.group(1)) < spec["min_ssim"]:
+    from .render import _ssim
+    q = _ssim(p, main_video)
+    out["ssim_vs_master"] = q or None
+    out["height"] = next(x for x in probe(p)["streams"] if x["codec_type"] == "video")["height"]
+    if out["height"] < 720:
+        issues.append(("REVISE", 0, f"ไฟล์ส่ง YouTube ความละเอียดต่ำเกินไป ({out['height']}p)"))
+    if not q or q < spec["min_ssim"]:
         issues.append(("REVISE", 0, f"ไฟล์ส่ง YouTube ภาพด้อยกว่าต้นฉบับเกินไป (SSIM {out['ssim_vs_master']})"))
     pdur = float(probe(p)["format"]["duration"])
     if abs(pdur - manifest["seconds"]) > 0.3:

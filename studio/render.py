@@ -104,24 +104,45 @@ def mix_audio(narr: Path, bed: Path, out: Path):
     pre.unlink(missing_ok=True)
 
 
+def _ssim(copy: Path, master: Path) -> float:
+    """SSIM of the copy against the master, at the copy's own size."""
+    import re as _re
+    from .media import probe
+    st = next(x for x in probe(copy)["streams"] if x["codec_type"] == "video")
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(copy), "-i", str(master), "-lavfi",
+                          f"[1:v]scale={st['width']}:{st['height']}:flags=lanczos[m];[0:v][m]ssim", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    m = _re.search(r"All:([\d.]+)", log)
+    return float(m.group(1)) if m else 0.0
+
+
 def upload_copy(src: Path, dst: Path, seconds: float, spec: dict, work: Path) -> dict:
-    """A copy small enough for Make's free plan (5 MB per file). The graphics are flat
-    paper-and-ink, so a two-pass encode at this size looks the same (QC measures SSIM)."""
-    kb = (spec["max_bytes"] * 8 * 0.97 / seconds / 1000) - spec["audio_kbps"] - 4
-    for _ in range(4):
-        vk = max(40, int(kb))
-        log = str(work / "x264pass")
-        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-c:v", "libx264", "-preset", "slow", "-b:v", f"{vk}k",
-             "-pass", "1", "-passlogfile", log, "-an", "-f", "null", "-"])
-        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-c:v", "libx264", "-preset", "slow", "-b:v", f"{vk}k",
-             "-pass", "2", "-passlogfile", log, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", f"{spec['audio_kbps']}k",
-             "-movflags", "+faststart", "-map_metadata", "0", str(dst)])
-        if dst.stat().st_size <= spec["max_bytes"]:
+    """A copy small enough for Make's free plan (5 MB per file). Flat paper-and-ink graphics
+    keep full 1080p at this size; clips with moving photos need more bits than 5 MB allows at
+    1080p, so if 1080p falls below the quality floor the copy is made at 720p instead (QC
+    measures SSIM against the master at the copy's size)."""
+    best = None
+    for height in (1080, 720):
+        kb = (spec["max_bytes"] * 8 * 0.97 / seconds / 1000) - spec["audio_kbps"] - 4
+        vf = [] if height == 1080 else ["-vf", f"scale=-2:{height}:flags=lanczos"]
+        for _ in range(4):
+            vk = max(40, int(kb))
+            log = str(work / "x264pass")
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), *vf, "-c:v", "libx264", "-preset", "slow", "-b:v", f"{vk}k",
+                 "-pass", "1", "-passlogfile", log, "-an", "-f", "null", "-"])
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), *vf, "-c:v", "libx264", "-preset", "slow", "-b:v", f"{vk}k",
+                 "-pass", "2", "-passlogfile", log, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", f"{spec['audio_kbps']}k",
+                 "-movflags", "+faststart", "-map_metadata", "0", str(dst)])
+            if dst.stat().st_size <= spec["max_bytes"]:
+                break
+            kb *= 0.88
+        for f in work.glob("x264pass*"):
+            f.unlink()
+        q = _ssim(dst, src)
+        best = {"video_kbps": vk, "bytes": dst.stat().st_size, "height": height, "ssim": round(q, 4)}
+        if q >= spec.get("min_ssim", 0):
             break
-        kb *= 0.88
-    for f in work.glob("x264pass*"):
-        f.unlink()
-    return {"video_kbps": vk, "bytes": dst.stat().st_size}
+    return best
 
 
 def render_video(scenes, captions, total, W, H, fps, label, out: Path, preview_every: float = 0):

@@ -39,7 +39,7 @@ def _get(params: dict) -> dict:
 
 
 def _plain(s: str) -> str:
-    return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
 
 def info(title: str) -> dict | None:

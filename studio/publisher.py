@@ -404,3 +404,25 @@ def set_auto_publish(on: bool, by: str = "owner") -> dict:
     ctl["history"].append({"at": now_iso(), "by": by, "action": "start_auto_publish"})
     save_control(ctl)
     return {"auto_publish": True}
+
+
+def cancel_and_hold(content_id: str, reason: str, by: str = "owner") -> dict:
+    """Owner asked to pull one clip before it goes live: delete the scheduled (still private)
+    YouTube upload, stop the 19:00 Facebook post, and hold the ticket. Reports what really happened."""
+    t = Ticket.load(content_id)
+    report = []
+    for name, rec in t.data["publish"]["platforms"].items():
+        if rec.get("status") == "scheduled" and rec.get("post_id"):
+            res = platform(name).cancel(rec["post_id"])
+            rec.update(status=res.get("status", rec["status"]), cancel_result=res, checked_at=now_iso())
+            report.append({"platform": name, "post_id": rec["post_id"], "cancelled": res.get("cancelled"),
+                           "status_now": res.get("status")})
+        elif rec.get("waiting_for_slot") and not rec.get("post_id"):
+            rec["waiting_for_slot"] = False
+            rec["status"] = "cancelled"
+            report.append({"platform": name, "cancelled": True, "status_now": "not posted"})
+    t.data["status"] = "hold"
+    t.data["hold_reason"] = {"stage": "owner", "reason": reason, "at": now_iso(), "options": []}
+    t.log(by, "cancel_and_hold", json.dumps(report, ensure_ascii=False))
+    t.save()
+    return {"content_id": content_id, "held": True, "platforms": report}

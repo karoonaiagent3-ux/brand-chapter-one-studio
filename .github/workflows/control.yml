@@ -26,6 +26,7 @@ jobs:
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}  # a queued run must see what the run before it saved
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q pillow numpy

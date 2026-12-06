@@ -272,14 +272,19 @@ def check_replies() -> list:
         t = Ticket.load(t0.id)   # fresh copy: an earlier reply in this run may have changed it
         req = t.data["owner_approval_request"]
         done = req.get("answered") or {}
-        hits = [n for n, h in heads.items() if mid in (h.get("In-Reply-To") or "") + " " + (h.get("References") or "")]
+        # Every approval email for this clip and file version carries this in its Message-ID,
+        # so a reply to a duplicate email for the same version still counts (never another version).
+        same = f".{t.id}-r{req['render_version']}@bco.studio>"
+        def ours(chain):
+            return mid in chain or same in chain
+        hits = [n for n, h in heads.items() if ours((h.get("In-Reply-To") or "") + " " + (h.get("References") or ""))]
         for num in hits:
             typ, msgdata = M.fetch(num, "(RFC822)")
             raw = msgdata[0][1]
             msg = email.message_from_bytes(raw)
             frm = email.utils.parseaddr(msg.get("From", ""))[1].lower()
             reply_id = msg.get("Message-ID", "")
-            if frm not in APPROVERS or mid not in (msg.get("In-Reply-To", "") + " " + msg.get("References", "")):
+            if frm not in APPROVERS or not ours(msg.get("In-Reply-To", "") + " " + msg.get("References", "")):
                 continue
             if reply_id in req.setdefault("seen_replies", []):
                 continue

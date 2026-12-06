@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}  # a queued run must see what the run before it saved
       - name: Find content to produce
         id: pick
         run: |

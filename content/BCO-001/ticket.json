@@ -812,7 +812,7 @@
       "detail": "[{\"platform\": \"youtube\", \"render_version\": 2, \"language\": \"th\", \"at\": \"2026-12-06T12:50:28+07:00\", \"requested_by\": \"owner\", \"post_id\": \"m1jHTN_hi6E\", \"status\": \"scheduled\", \"url\": \"https://youtu.be/m1jHTN_hi6E\", \"publish_at\": \"2026-12-06T05:56:28.000Z\"}, {\"platform\": \"facebook\", \"render_version\": 2, \"language\": \"th\", \"at\": \"2026-12-06T12:50:32+07:00\", \"requested_by\": \"owner\", \"post_id\": \"1478001417775969\", \"status\": \"public\", \"url\": \"https://www.facebook.com/1478001417775969\", \"publish_at\": null}]"
     }
   ],
-  "updated_at": "2026-12-06T12:50:40+07:00",
+  "updated_at": "2026-12-06T12:58:14+07:00",
   "owner_approval_request": {
     "message_id": "<179646376186.2211.15497891840120673068.BCO-001-r2@bco.studio>",
     "message_ids": [
@@ -841,9 +841,10 @@
       "at": "2026-12-06T12:50:28+07:00",
       "requested_by": "owner",
       "post_id": "m1jHTN_hi6E",
-      "status": "scheduled",
+      "status": "public",
       "url": "https://youtu.be/m1jHTN_hi6E",
-      "publish_at": "2026-12-06T05:56:28.000Z"
+      "publish_at": "2026-12-06T05:56:28.000Z",
+      "checked_at": "2026-12-06T12:58:14+07:00"
     },
     {
       "platform": "facebook",

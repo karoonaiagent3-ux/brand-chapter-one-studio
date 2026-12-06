@@ -23,7 +23,7 @@
   },
   "versions": {
     "script": 2,
-    "render": 1
+    "render": 2
   },
   "stages": {
     "brief": {
@@ -83,9 +83,9 @@
       }
     },
     "voice": {
-      "status": "pending",
+      "status": "done",
       "owner": "voice_producer",
-      "updated_at": "2026-12-07T04:04:23+07:00",
+      "updated_at": "2026-12-07T04:06:17+07:00",
       "note": null,
       "outputs": {
         "engine": "en-US-AndrewNeural",
@@ -94,17 +94,17 @@
       }
     },
     "edit": {
-      "status": "pending",
+      "status": "done",
       "owner": "video_editor",
-      "updated_at": "2026-12-07T04:04:23+07:00",
+      "updated_at": "2026-12-07T04:23:40+07:00",
       "note": null,
       "outputs": {
-        "render_version": 1,
-        "video": "content/BCO-003/renders/BCO-003-long-v1.mp4",
-        "srt": "content/BCO-003/renders/BCO-003-long-v1.srt",
+        "render_version": 2,
+        "video": "content/BCO-003/renders/BCO-003-long-v2.mp4",
+        "srt": "content/BCO-003/renders/BCO-003-long-v2.srt",
         "seconds": 180.1,
-        "video_vertical": "content/BCO-003/renders/BCO-003-vertical-v1.mp4",
-        "video_youtube_upload": "content/BCO-003/renders/BCO-003-long-v1-yt.mp4"
+        "video_vertical": "content/BCO-003/renders/BCO-003-vertical-v2.mp4",
+        "video_youtube_upload": "content/BCO-003/renders/BCO-003-long-v2-yt.mp4"
       }
     },
     "final_factcheck": {
@@ -115,13 +115,13 @@
       "outputs": {}
     },
     "final_qc": {
-      "status": "pending",
+      "status": "in_progress",
       "owner": "final_qc",
-      "updated_at": "2026-12-07T04:04:23+07:00",
+      "updated_at": "2026-12-07T04:23:40+07:00",
       "note": null,
       "outputs": {
-        "automated_report": "content/BCO-003/renders/BCO-003-long-v1-qc.json",
-        "automated_verdict": "HOLD"
+        "automated_report": "content/BCO-003/renders/BCO-003-long-v2-qc.json",
+        "automated_verdict": "REVISE"
       }
     },
     "approval": {
@@ -351,7 +351,48 @@
       "detail": "graphics",
       "note": "ปกเดิม 2 แบบ (ไม่กระทบจาก v2) รูป Commons 7 รูปเปิดดูแล้วตรง caption",
       "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-07T04:05:52+07:00",
+      "actor": "voice_producer",
+      "event": "stage_started",
+      "detail": "voice"
+    },
+    {
+      "at": "2026-12-07T04:06:17+07:00",
+      "actor": "voice_producer",
+      "event": "stage_done",
+      "detail": "voice",
+      "note": null,
+      "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-07T04:06:17+07:00",
+      "actor": "video_editor",
+      "event": "stage_started",
+      "detail": "edit"
+    },
+    {
+      "at": "2026-12-07T04:06:17+07:00",
+      "actor": "system",
+      "event": "version_bumped",
+      "detail": "render",
+      "version": 2
+    },
+    {
+      "at": "2026-12-07T04:23:40+07:00",
+      "actor": "video_editor",
+      "event": "stage_done",
+      "detail": "edit",
+      "note": null,
+      "handoff_to": "fact_rights_reviewer, final_qc"
+    },
+    {
+      "at": "2026-12-07T04:23:40+07:00",
+      "actor": "final_qc",
+      "event": "stage_started",
+      "detail": "final_qc"
     }
   ],
-  "updated_at": "2026-12-07T04:04:37+07:00"
+  "updated_at": "2026-12-07T04:29:45+07:00"
 }

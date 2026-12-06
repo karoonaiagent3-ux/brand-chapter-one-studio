@@ -1,0 +1,1058 @@
+{
+  "content_id": "BCO-003",
+  "render_version": 2,
+  "script_version": 2,
+  "format": "long_16x9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "seconds": 180.1,
+  "placeholder_voice": false,
+  "segments": [
+    {
+      "id": "s01",
+      "start": 0.35,
+      "end": 6.499
+    },
+    {
+      "id": "s02",
+      "start": 6.819,
+      "end": 13.051
+    },
+    {
+      "id": "s03",
+      "start": 13.371,
+      "end": 22.437
+    },
+    {
+      "id": "s04",
+      "start": 22.757,
+      "end": 26.838
+    },
+    {
+      "id": "s04b",
+      "start": 27.158,
+      "end": 34.511
+    },
+    {
+      "id": "s05",
+      "start": 34.831,
+      "end": 39.529
+    },
+    {
+      "id": "s06",
+      "start": 39.849,
+      "end": 47.161
+    },
+    {
+      "id": "s07",
+      "start": 47.481,
+      "end": 52.817
+    },
+    {
+      "id": "s07b",
+      "start": 53.137,
+      "end": 60.007
+    },
+    {
+      "id": "s08",
+      "start": 60.327,
+      "end": 64.22
+    },
+    {
+      "id": "s09",
+      "start": 64.54,
+      "end": 71.228
+    },
+    {
+      "id": "s10",
+      "start": 71.548,
+      "end": 80.276
+    },
+    {
+      "id": "s10b",
+      "start": 80.596,
+      "end": 87.909
+    },
+    {
+      "id": "s11",
+      "start": 88.229,
+      "end": 96.466
+    },
+    {
+      "id": "s12",
+      "start": 96.786,
+      "end": 103.298
+    },
+    {
+      "id": "s13",
+      "start": 103.618,
+      "end": 109.126
+    },
+    {
+      "id": "s14",
+      "start": 109.446,
+      "end": 114.966
+    },
+    {
+      "id": "s15",
+      "start": 115.286,
+      "end": 123.011
+    },
+    {
+      "id": "s16",
+      "start": 123.331,
+      "end": 130.06
+    },
+    {
+      "id": "s17",
+      "start": 130.38,
+      "end": 137.162
+    },
+    {
+      "id": "s18",
+      "start": 137.482,
+      "end": 151.233
+    },
+    {
+      "id": "s19",
+      "start": 151.553,
+      "end": 158.31
+    },
+    {
+      "id": "s19b",
+      "start": 158.63,
+      "end": 159.659
+    },
+    {
+      "id": "s20",
+      "start": 159.979,
+      "end": 171.709
+    },
+    {
+      "id": "s21",
+      "start": 172.029,
+      "end": 179.211
+    }
+  ],
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 6.82,
+      "segment": "s01",
+      "type": "cold_open",
+      "onscreen": [
+        "EP.03  ·  TOYOTA",
+        "Before the cars, there were looms"
+      ]
+    },
+    {
+      "start": 6.82,
+      "end": 13.37,
+      "segment": "s02",
+      "type": "photo",
+      "onscreen": [
+        "THE LOOM",
+        "A Toyoda loom"
+      ]
+    },
+    {
+      "start": 13.37,
+      "end": 22.76,
+      "segment": "s03",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 1",
+        "The carpenter's son",
+        "Japan, 1867"
+      ]
+    },
+    {
+      "start": 22.76,
+      "end": 27.16,
+      "segment": "s04",
+      "type": "year",
+      "onscreen": [
+        1890,
+        "WOODEN HAND LOOM",
+        "Sakichi Toyoda's first loom"
+      ]
+    },
+    {
+      "start": 27.16,
+      "end": 34.83,
+      "segment": "s04b",
+      "type": "fact",
+      "onscreen": [
+        "PATENT No. 1195  ·  1891",
+        "Title: \"Loom\"",
+        "Sakichi Toyoda's first patent",
+        "His wooden hand loom"
+      ]
+    },
+    {
+      "start": 34.83,
+      "end": 39.85,
+      "segment": "s05",
+      "type": "photo",
+      "onscreen": [
+        "POWER LOOM",
+        "A replica of a Toyoda power loom"
+      ]
+    },
+    {
+      "start": 39.85,
+      "end": 47.48,
+      "segment": "s06",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 2",
+        "The loom that never stops",
+        "1924"
+      ]
+    },
+    {
+      "start": 47.48,
+      "end": 53.14,
+      "segment": "s07",
+      "type": "year",
+      "onscreen": [
+        1924,
+        "TYPE G",
+        "Non-stop shuttle change automatic loom"
+      ]
+    },
+    {
+      "start": 53.14,
+      "end": 60.33,
+      "segment": "s07b",
+      "type": "photo",
+      "onscreen": [
+        "TYPE G · 1924",
+        "A Toyoda Type G automatic loom"
+      ]
+    },
+    {
+      "start": 60.33,
+      "end": 64.54,
+      "segment": "s08",
+      "type": "stat",
+      "onscreen": [
+        "24",
+        "automatic and safety devices in the Type G loom"
+      ]
+    },
+    {
+      "start": 64.54,
+      "end": 71.55,
+      "segment": "s09",
+      "type": "photo",
+      "onscreen": [
+        "TOYODA LOOM HISTORY",
+        "Toyota's museum of industry and technology"
+      ]
+    },
+    {
+      "start": 71.55,
+      "end": 80.6,
+      "segment": "s10",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 3",
+        "The son with another dream",
+        "1929"
+      ]
+    },
+    {
+      "start": 80.6,
+      "end": 88.23,
+      "segment": "s10b",
+      "type": "photo",
+      "onscreen": [
+        "KIICHIRO TOYODA",
+        "A statue of Kiichiro Toyoda"
+      ]
+    },
+    {
+      "start": 88.23,
+      "end": 96.79,
+      "segment": "s11",
+      "type": "stat",
+      "onscreen": [
+        "£100,000",
+        "agreed price for the loom patent rights · 1929"
+      ]
+    },
+    {
+      "start": 96.79,
+      "end": 103.62,
+      "segment": "s12",
+      "type": "fact",
+      "onscreen": [
+        "THE PLATT MONEY",
+        "Seed money for the car business",
+        "How Japan's patent office describes it",
+        "A loom patent, helping start cars"
+      ]
+    },
+    {
+      "start": 103.62,
+      "end": 109.45,
+      "segment": "s13",
+      "type": "timeline",
+      "onscreen": [
+        "1929 TO 1930",
+        "1929",
+        "Patent deal with Platt",
+        "1930",
+        "Sakichi dies",
+        "1930",
+        "Car research begins"
+      ]
+    },
+    {
+      "start": 109.45,
+      "end": 115.29,
+      "segment": "s14",
+      "type": "year",
+      "onscreen": [
+        1933,
+        "AUTOMOTIVE DIVISION",
+        "Inside Toyoda Automatic Loom Works"
+      ]
+    },
+    {
+      "start": 115.29,
+      "end": 123.33,
+      "segment": "s15",
+      "type": "photo",
+      "onscreen": [
+        "MODEL G1 · 1935",
+        "A Toyoda Model G1 truck"
+      ]
+    },
+    {
+      "start": 123.33,
+      "end": 130.38,
+      "segment": "s16",
+      "type": "photo",
+      "onscreen": [
+        "MODEL AA · 1936",
+        "A replica of the Toyoda Model AA"
+      ]
+    },
+    {
+      "start": 130.38,
+      "end": 137.48,
+      "segment": "s17",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 4",
+        "From D to T",
+        "1936"
+      ]
+    },
+    {
+      "start": 137.48,
+      "end": 151.55,
+      "segment": "s18",
+      "type": "stat",
+      "onscreen": [
+        "8",
+        "strokes to write Toyota in Japanese · a lucky number"
+      ]
+    },
+    {
+      "start": 151.55,
+      "end": 158.63,
+      "segment": "s19",
+      "type": "year",
+      "onscreen": [
+        1937,
+        "TOYOTA MOTOR CO.",
+        "A car company, born from a loom company"
+      ]
+    },
+    {
+      "start": 158.63,
+      "end": 159.98,
+      "segment": "s19b",
+      "type": "timeline",
+      "onscreen": [
+        "FROM LOOMS TO CARS",
+        "1890",
+        "Wooden hand loom",
+        "1924",
+        "Type G automatic loom",
+        "1933",
+        "Automotive division",
+        "1937",
+        "Toyota Motor Co."
+      ]
+    },
+    {
+      "start": 159.98,
+      "end": 172.03,
+      "segment": "s20",
+      "type": "cold_open",
+      "onscreen": [
+        "THE TAKEAWAY",
+        "Toyota did not start with cars. It started with a loom"
+      ]
+    },
+    {
+      "start": 172.03,
+      "end": 180.13,
+      "segment": "s21",
+      "type": "outro",
+      "onscreen": [
+        "Subscribe to Brand Chapter One",
+        "Next: another famous brand, and a first page you may never have heard"
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.35,
+      "end": 2.162,
+      "text": "One of the world's best-known car",
+      "segment": "s01"
+    },
+    {
+      "start": 2.162,
+      "end": 4.029,
+      "text": "brands did not start with cars. It",
+      "segment": "s01"
+    },
+    {
+      "start": 4.029,
+      "end": 5.841,
+      "text": "started with looms. Machines that",
+      "segment": "s01"
+    },
+    {
+      "start": 5.841,
+      "end": 6.499,
+      "text": "weave cloth.",
+      "segment": "s01"
+    },
+    {
+      "start": 6.819,
+      "end": 8.655,
+      "text": "So how does a loom company end up",
+      "segment": "s02"
+    },
+    {
+      "start": 8.655,
+      "end": 10.269,
+      "text": "building cars? Today on Brand",
+      "segment": "s02"
+    },
+    {
+      "start": 10.269,
+      "end": 11.882,
+      "text": "Chapter One, we open the very",
+      "segment": "s02"
+    },
+    {
+      "start": 11.882,
+      "end": 13.051,
+      "text": "first page of Toyota.",
+      "segment": "s02"
+    },
+    {
+      "start": 13.371,
+      "end": 15.209,
+      "text": "Our story starts in Shizuoka,",
+      "segment": "s03"
+    },
+    {
+      "start": 15.209,
+      "end": 17.111,
+      "text": "Japan. Sakichi Toyoda was born",
+      "segment": "s03"
+    },
+    {
+      "start": 17.111,
+      "end": 19.077,
+      "text": "there in 1867. His father was a",
+      "segment": "s03"
+    },
+    {
+      "start": 19.077,
+      "end": 20.852,
+      "text": "carpenter, and young Sakichi",
+      "segment": "s03"
+    },
+    {
+      "start": 20.852,
+      "end": 22.437,
+      "text": "helped him with the work.",
+      "segment": "s03"
+    },
+    {
+      "start": 22.757,
+      "end": 24.546,
+      "text": "Sakichi wanted to build a better",
+      "segment": "s04"
+    },
+    {
+      "start": 24.546,
+      "end": 26.279,
+      "text": "loom. In 1890, he made a wooden",
+      "segment": "s04"
+    },
+    {
+      "start": 26.279,
+      "end": 26.838,
+      "text": "hand loom.",
+      "segment": "s04"
+    },
+    {
+      "start": 27.158,
+      "end": 29.789,
+      "text": "And in 1891, he got his very first",
+      "segment": "s04b"
+    },
+    {
+      "start": 29.789,
+      "end": 32.189,
+      "text": "patent. Patent number 1195. Its",
+      "segment": "s04b"
+    },
+    {
+      "start": 32.189,
+      "end": 34.511,
+      "text": "title was just one word. Loom.",
+      "segment": "s04b"
+    },
+    {
+      "start": 34.831,
+      "end": 36.646,
+      "text": "A few years later, he built a loom",
+      "segment": "s05"
+    },
+    {
+      "start": 36.646,
+      "end": 38.354,
+      "text": "that did not need human hands to",
+      "segment": "s05"
+    },
+    {
+      "start": 38.354,
+      "end": 39.529,
+      "text": "push it. A power loom.",
+      "segment": "s05"
+    },
+    {
+      "start": 39.849,
+      "end": 41.253,
+      "text": "But his biggest goal was even",
+      "segment": "s06"
+    },
+    {
+      "start": 41.253,
+      "end": 42.706,
+      "text": "harder. A loom that could keep",
+      "segment": "s06"
+    },
+    {
+      "start": 42.706,
+      "end": 44.158,
+      "text": "weaving without stopping, even",
+      "segment": "s06"
+    },
+    {
+      "start": 44.158,
+      "end": 45.611,
+      "text": "when it was time to change the",
+      "segment": "s06"
+    },
+    {
+      "start": 45.611,
+      "end": 47.161,
+      "text": "shuttle that carries the thread.",
+      "segment": "s06"
+    },
+    {
+      "start": 47.481,
+      "end": 49.527,
+      "text": "In 1924, Sakichi and his son",
+      "segment": "s07"
+    },
+    {
+      "start": 49.527,
+      "end": 51.72,
+      "text": "Kiichiro got there. The Type G",
+      "segment": "s07"
+    },
+    {
+      "start": 51.72,
+      "end": 52.817,
+      "text": "automatic loom.",
+      "segment": "s07"
+    },
+    {
+      "start": 53.137,
+      "end": 55.022,
+      "text": "It changed shuttles on its own,",
+      "segment": "s07b"
+    },
+    {
+      "start": 55.022,
+      "end": 57.028,
+      "text": "without stopping. Toyota's museum",
+      "segment": "s07b"
+    },
+    {
+      "start": 57.028,
+      "end": 59.095,
+      "text": "says it packed in 24 automatic and",
+      "segment": "s07b"
+    },
+    {
+      "start": 59.095,
+      "end": 60.007,
+      "text": "safety devices.",
+      "segment": "s07b"
+    },
+    {
+      "start": 60.327,
+      "end": 62.184,
+      "text": "Those 24 devices came from more",
+      "segment": "s08"
+    },
+    {
+      "start": 62.184,
+      "end": 64.22,
+      "text": "than 50 earlier Toyoda inventions.",
+      "segment": "s08"
+    },
+    {
+      "start": 64.54,
+      "end": 66.659,
+      "text": "In 1926, the family opened a new",
+      "segment": "s09"
+    },
+    {
+      "start": 66.659,
+      "end": 68.381,
+      "text": "company to make it. Toyoda",
+      "segment": "s09"
+    },
+    {
+      "start": 68.381,
+      "end": 70.566,
+      "text": "Automatic Loom Works, in the city",
+      "segment": "s09"
+    },
+    {
+      "start": 70.566,
+      "end": 71.228,
+      "text": "of Kariya.",
+      "segment": "s09"
+    },
+    {
+      "start": 71.548,
+      "end": 73.405,
+      "text": "Now, let's talk about the son.",
+      "segment": "s10"
+    },
+    {
+      "start": 73.405,
+      "end": 75.448,
+      "text": "Kiichiro Toyoda was born in 1894.",
+      "segment": "s10"
+    },
+    {
+      "start": 75.448,
+      "end": 77.429,
+      "text": "He worked with his father on the",
+      "segment": "s10"
+    },
+    {
+      "start": 77.429,
+      "end": 79.41,
+      "text": "automatic loom. But Kiichiro had",
+      "segment": "s10"
+    },
+    {
+      "start": 79.41,
+      "end": 80.276,
+      "text": "another dream.",
+      "segment": "s10"
+    },
+    {
+      "start": 80.596,
+      "end": 82.524,
+      "text": "In 1929, he traveled to the United",
+      "segment": "s10b"
+    },
+    {
+      "start": 82.524,
+      "end": 84.395,
+      "text": "States and to Britain. He studied",
+      "segment": "s10b"
+    },
+    {
+      "start": 84.395,
+      "end": 86.322,
+      "text": "machines and the car industry, and",
+      "segment": "s10b"
+    },
+    {
+      "start": 86.322,
+      "end": 87.909,
+      "text": "he visited Ford's factories.",
+      "segment": "s10b"
+    },
+    {
+      "start": 88.229,
+      "end": 89.91,
+      "text": "On that trip, he signed a deal",
+      "segment": "s11"
+    },
+    {
+      "start": 89.91,
+      "end": 91.759,
+      "text": "with Platt, a British loom maker.",
+      "segment": "s11"
+    },
+    {
+      "start": 91.759,
+      "end": 93.665,
+      "text": "Platt agreed to pay 100,000 pounds",
+      "segment": "s11"
+    },
+    {
+      "start": 93.665,
+      "end": 95.233,
+      "text": "for the patent rights to the",
+      "segment": "s11"
+    },
+    {
+      "start": 95.233,
+      "end": 96.466,
+      "text": "Toyoda automatic loom.",
+      "segment": "s11"
+    },
+    {
+      "start": 96.786,
+      "end": 98.414,
+      "text": "Japan's patent office calls that",
+      "segment": "s12"
+    },
+    {
+      "start": 98.414,
+      "end": 99.839,
+      "text": "money seed money for the car",
+      "segment": "s12"
+    },
+    {
+      "start": 99.839,
+      "end": 101.518,
+      "text": "business. A loom invention helped",
+      "segment": "s12"
+    },
+    {
+      "start": 101.518,
+      "end": 103.044,
+      "text": "pay for the first steps toward",
+      "segment": "s12"
+    },
+    {
+      "start": 103.044,
+      "end": 103.298,
+      "text": "cars.",
+      "segment": "s12"
+    },
+    {
+      "start": 103.618,
+      "end": 105.609,
+      "text": "Sakichi Toyoda died in October",
+      "segment": "s13"
+    },
+    {
+      "start": 105.609,
+      "end": 107.6,
+      "text": "1930. That same year, Kiichiro",
+      "segment": "s13"
+    },
+    {
+      "start": 107.6,
+      "end": 109.126,
+      "text": "began his car research.",
+      "segment": "s13"
+    },
+    {
+      "start": 109.446,
+      "end": 111.409,
+      "text": "In 1933, the loom company opened",
+      "segment": "s14"
+    },
+    {
+      "start": 111.409,
+      "end": 113.126,
+      "text": "something new inside its own",
+      "segment": "s14"
+    },
+    {
+      "start": 113.126,
+      "end": 114.966,
+      "text": "walls. An automotive division.",
+      "segment": "s14"
+    },
+    {
+      "start": 115.286,
+      "end": 117.836,
+      "text": "Two years later, in 1935, came the",
+      "segment": "s15"
+    },
+    {
+      "start": 117.836,
+      "end": 120.386,
+      "text": "first prototype passenger car, the",
+      "segment": "s15"
+    },
+    {
+      "start": 120.386,
+      "end": 122.786,
+      "text": "Model A1. And a truck, the Model",
+      "segment": "s15"
+    },
+    {
+      "start": 122.786,
+      "end": 123.011,
+      "text": "G1.",
+      "segment": "s15"
+    },
+    {
+      "start": 123.331,
+      "end": 125.306,
+      "text": "Then, in 1936, the Model AA",
+      "segment": "s16"
+    },
+    {
+      "start": 125.306,
+      "end": 127.792,
+      "text": "passenger car. An improved version",
+      "segment": "s16"
+    },
+    {
+      "start": 127.792,
+      "end": 130.06,
+      "text": "of the A1, and built in volume.",
+      "segment": "s16"
+    },
+    {
+      "start": 130.38,
+      "end": 132.532,
+      "text": "And here is a small surprise. The",
+      "segment": "s17"
+    },
+    {
+      "start": 132.532,
+      "end": 134.619,
+      "text": "family name is Toyoda, with a D.",
+      "segment": "s17"
+    },
+    {
+      "start": 134.619,
+      "end": 136.575,
+      "text": "So why do the cars say Toyota,",
+      "segment": "s17"
+    },
+    {
+      "start": 136.575,
+      "end": 137.162,
+      "text": "with a T?",
+      "segment": "s17"
+    },
+    {
+      "start": 137.482,
+      "end": 139.455,
+      "text": "In 1936, the company held a public",
+      "segment": "s18"
+    },
+    {
+      "start": 139.455,
+      "end": 141.138,
+      "text": "contest for a new emblem, and",
+      "segment": "s18"
+    },
+    {
+      "start": 141.138,
+      "end": 142.878,
+      "text": "picked the spelling Toyota. It",
+      "segment": "s18"
+    },
+    {
+      "start": 142.878,
+      "end": 144.387,
+      "text": "looked cleaner and sounded",
+      "segment": "s18"
+    },
+    {
+      "start": 144.387,
+      "end": 146.185,
+      "text": "sharper. It moved away from the",
+      "segment": "s18"
+    },
+    {
+      "start": 146.185,
+      "end": 148.042,
+      "text": "family name. And in Japanese, it",
+      "segment": "s18"
+    },
+    {
+      "start": 148.042,
+      "end": 149.841,
+      "text": "takes eight strokes to write, a",
+      "segment": "s18"
+    },
+    {
+      "start": 149.841,
+      "end": 151.233,
+      "text": "number considered lucky.",
+      "segment": "s18"
+    },
+    {
+      "start": 151.553,
+      "end": 153.718,
+      "text": "In 1937, Toyota Motor Company was",
+      "segment": "s19"
+    },
+    {
+      "start": 153.718,
+      "end": 155.555,
+      "text": "founded. Risaburo Toyoda was",
+      "segment": "s19"
+    },
+    {
+      "start": 155.555,
+      "end": 157.654,
+      "text": "president, and Kiichiro was vice",
+      "segment": "s19"
+    },
+    {
+      "start": 157.654,
+      "end": 158.31,
+      "text": "president.",
+      "segment": "s19"
+    },
+    {
+      "start": 158.63,
+      "end": 159.659,
+      "text": "Let's put it all together.",
+      "segment": "s19b"
+    },
+    {
+      "start": 159.979,
+      "end": 161.766,
+      "text": "So how did a loom company end up",
+      "segment": "s20"
+    },
+    {
+      "start": 161.766,
+      "end": 163.163,
+      "text": "building cars? Skill with",
+      "segment": "s20"
+    },
+    {
+      "start": 163.163,
+      "end": 164.95,
+      "text": "automatic machines, money from a",
+      "segment": "s20"
+    },
+    {
+      "start": 164.95,
+      "end": 166.849,
+      "text": "loom patent, and a son who dreamed",
+      "segment": "s20"
+    },
+    {
+      "start": 166.849,
+      "end": 168.637,
+      "text": "about cars. Toyota did not start",
+      "segment": "s20"
+    },
+    {
+      "start": 168.637,
+      "end": 170.201,
+      "text": "with cars. It started with a",
+      "segment": "s20"
+    },
+    {
+      "start": 170.201,
+      "end": 171.709,
+      "text": "carpenter's son and a loom.",
+      "segment": "s20"
+    },
+    {
+      "start": 172.029,
+      "end": 173.69,
+      "text": "If you enjoyed this first page,",
+      "segment": "s21"
+    },
+    {
+      "start": 173.69,
+      "end": 175.352,
+      "text": "subscribe to Brand Chapter One.",
+      "segment": "s21"
+    },
+    {
+      "start": 175.352,
+      "end": 177.067,
+      "text": "Next time, another famous brand,",
+      "segment": "s21"
+    },
+    {
+      "start": 177.067,
+      "end": 178.889,
+      "text": "and a beginning you may never have",
+      "segment": "s21"
+    },
+    {
+      "start": 178.889,
+      "end": 179.211,
+      "text": "heard.",
+      "segment": "s21"
+    }
+  ],
+  "files": {
+    "video": "content/BCO-003/renders/BCO-003-long-v2.mp4",
+    "srt": "content/BCO-003/renders/BCO-003-long-v2.srt",
+    "video_vertical": "content/BCO-003/renders/BCO-003-vertical-v2.mp4",
+    "video_youtube_upload": "content/BCO-003/renders/BCO-003-long-v2-yt.mp4"
+  },
+  "upload_copy": {
+    "key": "video_youtube_upload",
+    "video": "content/BCO-003/renders/BCO-003-long-v2-yt.mp4",
+    "video_kbps": 114,
+    "bytes": 4252067,
+    "height": 720,
+    "ssim": 0.986
+  },
+  "variants": {
+    "vertical_9x16": {
+      "format": "vertical_9x16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "platforms": [
+        "facebook"
+      ],
+      "video": "content/BCO-003/renders/BCO-003-vertical-v2.mp4",
+      "seconds": 180.1
+    }
+  },
+  "music": {
+    "source": "studio.music (generated in-house)",
+    "license": "owned by channel"
+  },
+  "fonts": [
+    "Kanit (OFL-1.1)",
+    "IBM Plex Sans Thai (OFL-1.1)",
+    "IBM Plex Mono (OFL-1.1)"
+  ]
+}

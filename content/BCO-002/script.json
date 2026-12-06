@@ -1,313 +1,384 @@
 {
- "content_id": "BCO-002",
- "script_version": 1,
- "episode_label": "EP.02 · NINTENDO",
- "brand": "Nintendo",
- "hooks": [
-  {
-   "id": "A",
-   "text": "ก่อนจะมีเครื่องเกมเครื่องแรก Nintendo ขายไพ่มาเกือบ 90 ปี",
-   "why": "ขัดภาพจำทันที คำนวณจาก R1 + R14 ซึ่งเป็นแหล่งต้นทาง",
-   "chosen": true
-  },
-  {
-   "id": "B",
-   "text": "ของเล่นขายดีของ Nintendo มาจากแขนยืด ที่ช่างซ่อมเครื่องทำไว้เล่นเอง",
-   "why": "มีตัวละครดี แต่หลักฐานเป็นสารานุกรม ความมั่นใจกลาง ไม่ควรเป็นประโยคแรก",
-   "chosen": false
-  },
-  {
-   "id": "C",
-   "text": "Nintendo เคยลองทำทั้งแท็กซี่และอาหาร ก่อนจะเจอทางของตัวเอง",
-   "why": "น่าสนใจ แต่หลักฐานบางกว่า A",
-   "chosen": false
-  }
- ],
- "title_options": [
-  "Nintendo ขายไพ่มาเกือบ 90 ปี ก่อนมีเครื่องเกม | จุดเริ่มต้น Nintendo",
-  "จากไพ่ฮานาฟูดะ สู่ Famicom: บทแรกของ Nintendo ที่หลายคนไม่รู้",
-  "ช่างซ่อมเครื่องทำไพ่ ผู้สร้าง Game & Watch ให้ Nintendo"
- ],
- "segments": [
-  {
-   "id": "s01",
-   "sources": [
-    "R1",
-    "R14"
-   ],
-   "narration": "ถ้าพูดถึง Nintendo หลายคนนึกถึงเครื่องเกม แต่รู้ไหมครับว่า ก่อนจะมีเครื่องเกมเครื่องแรก บริษัทนี้ขายไพ่มาเกือบ 90 ปี",
-   "scene": {
-    "type": "cold_open",
-    "kicker": "EP.02  ·  NINTENDO",
-    "text": "ขายไพ่มาเกือบ 90 ปี ก่อนมีเครื่องเกม"
-   }
-  },
-  {
-   "id": "s02",
-   "sources": [],
-   "narration": "บริษัทไพ่ กลายเป็นบริษัทเกมได้ยังไง วันนี้ Brand Chapter One จะพาไปเปิดหน้าแรกของเรื่องนี้กันครับ"
-  },
-  {
-   "id": "s03",
-   "sources": [
-    "R1",
-    "R2"
-   ],
-   "narration": "เรื่องเริ่มที่เมืองเกียวโต ประเทศญี่ปุ่น ตามที่บริษัทระบุ ปี 1889 ชายชื่อ Fusajiro Yamauchi เริ่มทำและขายไพ่ญี่ปุ่น ที่เรียกว่า ฮานาฟูดะ",
-   "scene": {
-    "type": "chapter",
-    "number": "บทที่ 1",
-    "title": "ร้านไพ่แห่งเกียวโต",
-    "subtitle": "ญี่ปุ่น ปี 1889"
-   }
-  },
-  {
-   "id": "s04",
-   "sources": [
-    "R1",
-    "R20"
-   ],
-   "narration": "ฮานาฟูดะ แปลตรงตัวว่า ไพ่ดอกไม้ หนึ่งสำรับมี 48 ใบ แบ่งเป็น 12 ชุด ตาม 12 เดือนของปี แต่ละเดือนมีดอกไม้ของตัวเอง และนี่คือสินค้าแรก ของบริษัทที่ต่อมาจะชื่อ Nintendo",
-   "scene": {
-    "type": "stat",
-    "value": "48",
-    "label": "ใบ ในไพ่ฮานาฟูดะหนึ่งสำรับ · 12 เดือน 12 ดอกไม้"
-   }
-  },
-  {
-   "id": "s05",
-   "sources": [
-    "R3"
-   ],
-   "narration": "ปี 1902 บริษัทขยับไปอีกขั้น เริ่มทำไพ่แบบฝรั่ง เป็นเจ้าแรกในญี่ปุ่น",
-   "scene": {
-    "type": "year",
-    "year": 1902,
-    "from_year": 1889,
-    "tag": "เจ้าแรกในญี่ปุ่น",
-    "caption": "เริ่มผลิตไพ่แบบฝรั่ง"
-   }
-  },
-  {
-   "id": "s06",
-   "sources": [
-    "R4",
-    "R5"
-   ],
-   "narration": "ปี 1949 หลังประธานคนก่อนล้มป่วย หลานชายของเขา ชื่อ Hiroshi Yamauchi ออกจากมหาวิทยาลัย มารับตำแหน่งประธาน และเขาจะนั่งเก้าอี้นี้ยาวถึงปี 2002 เกินห้าสิบปี",
-   "scene": {
-    "type": "chapter",
-    "number": "บทที่ 2",
-    "title": "ประธานคนใหม่",
-    "subtitle": "ปี 1949"
-   }
-  },
-  {
-   "id": "s07",
-   "sources": [
-    "R6",
-    "R7",
-    "R8"
-   ],
-   "narration": "ยุคของเขาเริ่มด้วยไพ่เหมือนเดิมครับ ปี 1951 บริษัทใช้ชื่อว่า Nintendo Playing Card ปี 1953 ผลิตไพ่พลาสติกได้จำนวนมากเป็นเจ้าแรกในญี่ปุ่น และปี 1959 ก็เริ่มขายไพ่ลายตัวการ์ตูนดิสนีย์",
-   "scene": {
-    "type": "timeline",
-    "title": "ยุคไพ่ของ NINTENDO",
-    "items": [
-     {
-      "year": 1951,
-      "label": "ชื่อ Nintendo Playing Card"
-     },
-     {
-      "year": 1953,
-      "label": "ไพ่พลาสติก เจ้าแรกในญี่ปุ่น"
-     },
-     {
-      "year": 1959,
-      "label": "ไพ่ลายดิสนีย์"
-     }
-    ]
-   }
-  },
-  {
-   "id": "s08",
-   "sources": [
-    "R9",
-    "R10"
-   ],
-   "narration": "ปี 1962 บริษัทเข้าตลาดหุ้น และปี 1963 ก็ตัดคำว่าไพ่ออกจากชื่อ เหลือแค่ Nintendo แล้วเริ่มทำเกมและของเล่น นอกจากไพ่",
-   "scene": {
-    "type": "year",
-    "year": 1963,
-    "from_year": 1949,
-    "tag": "NINTENDO CO., LTD.",
-    "caption": "ตัดคำว่าไพ่ออกจากชื่อบริษัท"
-   }
-  },
-  {
-   "id": "s09",
-   "sources": [
-    "R11"
-   ],
-   "narration": "ช่วงนั้น Nintendo ลองหลายทางมากครับ ทั้งธุรกิจแท็กซี่ อาหารกึ่งสำเร็จรูป ไปจนถึงเครื่องดูดฝุ่น แต่หลายอย่างก็ไปไม่รอด ทางที่ไปได้ คือของเล่น",
-   "scene": {
-    "type": "fact",
-    "label": "ทศวรรษ 1960",
-    "headline": "ลองหลายธุรกิจ แต่ไปไม่รอด",
-    "body": "แท็กซี่ · อาหารกึ่งสำเร็จรูป · เครื่องดูดฝุ่น",
-    "note": "ทางที่ไปได้: ของเล่น"
-   }
-  },
-  {
-   "id": "s10",
-   "sources": [
-    "R12"
-   ],
-   "narration": "และจุดพลิกมาจากคนที่ไม่มีใครคาดครับ ปี 1965 ชายหนุ่มชื่อ Gunpei Yokoi เข้ามาทำงาน หน้าที่ของเขาคือดูแลเครื่องจักร ในสายการผลิตไพ่ฮานาฟูดะ",
-   "scene": {
-    "type": "chapter",
-    "number": "บทที่ 3",
-    "title": "ช่างซ่อมเครื่องทำไพ่",
-    "subtitle": "ปี 1965"
-   }
-  },
-  {
-   "id": "s11",
-   "sources": [
-    "R13"
-   ],
-   "narration": "Yokoi ทำแขนกลยืดได้ไว้เล่นเองตอนว่าง พอประธาน Yamauchi เห็นเข้า ก็สั่งให้ทำเป็นสินค้าจริง ปี 1966 ของเล่นชื่อ Ultra Hand ก็ออกขาย และขายดีมาก",
-   "scene": {
-    "type": "year",
-    "year": 1966,
-    "from_year": 1963,
-    "tag": "ULTRA HAND",
-    "caption": "แขนยืดที่ช่างซ่อมเครื่องทำไว้เล่นเอง"
-   }
-  },
-  {
-   "id": "s12",
-   "sources": [
-    "R14"
-   ],
-   "narration": "จากของเล่น ก็ก้าวไปสู่จอทีวี ปี 1977 Nintendo ออกเครื่องเกมเล่นที่บ้านรุ่นแรกของบริษัท ลองนับดูครับ จากไพ่ปี 1889 ถึงเครื่องเกมปี 1977 คือ 88 ปีพอดี",
-   "scene": {
-    "type": "year",
-    "year": 1977,
-    "from_year": 1966,
-    "tag": "TV GAME",
-    "caption": "เครื่องเกมเล่นที่บ้านรุ่นแรกของ Nintendo"
-   }
-  },
-  {
-   "id": "s13",
-   "sources": [
-    "R1",
-    "R14"
-   ],
-   "narration": "เกือบเก้าสิบปี ที่สินค้าหลักของ Nintendo คือไพ่ ก่อนจะกลายเป็นเกม",
-   "scene": {
-    "type": "stat",
-    "value": "88",
-    "label": "ปี จากไพ่ใบแรก ถึงเครื่องเกมเครื่องแรก"
-   }
-  },
-  {
-   "id": "s14",
-   "sources": [
-    "R15",
-    "R16"
-   ],
-   "narration": "ปี 1980 Yokoi คนเดิม สร้างเกมพกพาชื่อ Game and Watch และปีเดียวกันนั้น Nintendo ก็ตั้งบริษัทลูกในอเมริกา",
-   "scene": {
-    "type": "year",
-    "year": 1980,
-    "from_year": 1977,
-    "tag": "GAME & WATCH",
-    "caption": "เกมพกพาจาก Gunpei Yokoi"
-   }
-  },
-  {
-   "id": "s15",
-   "sources": [
-    "R17"
-   ],
-   "narration": "ปีต่อมา 1981 เกมตู้ชื่อ Donkey Kong ก็ออกมา และตามที่บริษัทเล่าไว้ มันกลายเป็นเครื่องหยอดเหรียญที่ขายดีที่สุดในวงการช่วงนั้น",
-   "scene": {
-    "type": "fact",
-    "label": "1981",
-    "headline": "Donkey Kong เกมตู้ที่ขายดีที่สุดในวงการช่วงนั้น",
-    "body": "ตามที่ Nintendo of America บันทึกไว้",
-    "note": "ที่มา: หน้าประวัติบริษัท Nintendo"
-   }
-  },
-  {
-   "id": "s16",
-   "sources": [
-    "R18",
-    "R19"
-   ],
-   "narration": "แล้วปี 1983 ก็มาถึง Nintendo ออกเครื่อง Family Computer หรือที่เรียกกันสั้นๆ ว่า แฟมิคอม ตามด้วย Super Mario Bros. ในปี 1985",
-   "scene": {
-    "type": "timeline",
-    "title": "จากไพ่ สู่เครื่องเกม",
-    "items": [
-     {
+  "content_id": "BCO-002",
+  "script_version": 2,
+  "episode_label": "EP.02 · NINTENDO",
+  "brand": "Nintendo",
+  "hooks": [
+    {
+      "id": "A",
+      "text": "Nintendo sold playing cards for almost 90 years before its first console.",
+      "why": "A surprising number, backed by the company's own history (R1, R14)",
+      "chosen": true
+    }
+  ],
+  "title_options": [
+    "Nintendo Sold Playing Cards for 88 Years Before Its First Console",
+    "From Flower Cards to Famicom: How Nintendo Really Began",
+    "The Card Machine Engineer Who Changed Nintendo"
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "sources": [
+        "R1",
+        "R14"
+      ],
+      "narration": "When you hear Nintendo, you think of video games. But before its first game console, this company sold playing cards for almost ninety years.",
+      "scene": {
+        "type": "cold_open",
+        "kicker": "EP.02  ·  NINTENDO",
+        "text": "Nearly 90 years of playing cards before the first console"
+      }
+    },
+    {
+      "id": "s02",
+      "sources": [],
+      "narration": "So how does a playing card company become a video game giant? Today on Brand Chapter One, we open the very first page of this story.",
+      "scene": {
+        "type": "photo",
+        "search": "hanafuda cards",
+        "tag": "HANAFUDA",
+        "caption": "Japanese flower cards"
+      }
+    },
+    {
+      "id": "s03",
+      "sources": [
+        "R1",
+        "R2"
+      ],
+      "narration": "The story starts in Kyoto, Japan. According to the company, in 1889, a man named Fusajiro Yamauchi began making and selling Japanese playing cards called hanafuda.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 1",
+        "title": "The card shop of Kyoto",
+        "subtitle": "Japan, 1889"
+      }
+    },
+    {
+      "id": "s03b",
+      "sources": [
+        "R1"
+      ],
+      "narration": "His shop was in Kyoto, Japan's old capital. And Kyoto is still Nintendo's home today.",
+      "scene": {
+        "type": "photo",
+        "search": "Nintendo former headquarters Kyoto",
+        "tag": "KYOTO",
+        "caption": "Nintendo's former head office in Kyoto"
+      }
+    },
+    {
+      "id": "s04",
+      "sources": [
+        "R1",
+        "R20"
+      ],
+      "narration": "Hanafuda means flower cards. A deck has 48 cards in 12 suits, one for each month of the year, and each month has its own flower.",
+      "scene": {
+        "type": "stat",
+        "value": "48",
+        "label": "cards in a hanafuda deck · 12 months, 12 flowers"
+      }
+    },
+    {
+      "id": "s04b",
+      "sources": [
+        "R1",
+        "R20"
+      ],
+      "narration": "And these cards were the first product of the company that would later be called Nintendo.",
+      "scene": {
+        "type": "photo",
+        "search": "hanafuda deck 48 cards",
+        "tag": "THE FIRST PRODUCT",
+        "caption": "Hanafuda: twelve months, twelve flowers"
+      }
+    },
+    {
+      "id": "s05",
+      "sources": [
+        "R3"
+      ],
+      "narration": "In 1902, the company took another step. It began making Western-style playing cards, the first in Japan to do so.",
+      "scene": {
+        "type": "year",
+        "year": 1902,
+        "from_year": 1889,
+        "tag": "FIRST IN JAPAN",
+        "caption": "Western-style playing cards"
+      }
+    },
+    {
+      "id": "s06",
+      "sources": [
+        "R4",
+        "R5"
+      ],
+      "narration": "In 1949, after the president fell ill, his grandson Hiroshi Yamauchi left university to take over as president. He would hold that job until 2002, more than fifty years.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 2",
+        "title": "The new president",
+        "subtitle": "1949"
+      }
+    },
+    {
+      "id": "s07",
+      "sources": [
+        "R6",
+        "R7",
+        "R8"
+      ],
+      "narration": "His era began with cards, as before. In 1951, the company took the name Nintendo Playing Card. In 1953, it became the first in Japan to mass-produce plastic playing cards. And in 1959, it started selling cards printed with Disney characters.",
+      "scene": {
+        "type": "timeline",
+        "title": "NINTENDO'S CARD YEARS",
+        "items": [
+          {
+            "year": 1951,
+            "label": "Named Nintendo Playing Card"
+          },
+          {
+            "year": 1953,
+            "label": "Plastic cards, first in Japan"
+          },
+          {
+            "year": 1959,
+            "label": "Disney character cards"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08",
+      "sources": [
+        "R9",
+        "R10"
+      ],
+      "narration": "In 1962, the company went public. And in 1963, it dropped the words playing card from its name, becoming simply Nintendo, and started making games and toys as well as cards.",
+      "scene": {
+        "type": "year",
+        "year": 1963,
+        "from_year": 1949,
+        "tag": "NINTENDO CO., LTD.",
+        "caption": "Playing card dropped from the name"
+      }
+    },
+    {
+      "id": "s09",
+      "sources": [
+        "R11"
+      ],
+      "narration": "In those years, Nintendo tried a lot of things. A taxi business, instant food, even vacuum cleaners. Many of them didn't last. The path that worked was toys.",
+      "scene": {
+        "type": "fact",
+        "label": "THE 1960s",
+        "headline": "Many new businesses, few survived",
+        "body": "Taxis · instant food · vacuum cleaners",
+        "note": "The one that worked: toys"
+      }
+    },
+    {
+      "id": "s10",
+      "sources": [
+        "R12"
+      ],
+      "narration": "And the turning point came from someone nobody expected. In 1965, a young man named Gunpei Yokoi joined the company. His job was looking after the machines on the hanafuda production line.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 3",
+        "title": "The card machine engineer",
+        "subtitle": "1965"
+      }
+    },
+    {
+      "id": "s11",
+      "sources": [
+        "R13"
+      ],
+      "narration": "Yokoi had built an extending arm to play with in his spare time. When president Yamauchi saw it, he told him to turn it into a real product.",
+      "scene": {
+        "type": "year",
+        "year": 1966,
+        "from_year": 1963,
+        "tag": "ULTRA HAND",
+        "caption": "An extending arm, built for fun"
+      }
+    },
+    {
+      "id": "s11b",
+      "sources": [
+        "R13"
+      ],
+      "narration": "In 1966, a toy called the Ultra Hand went on sale, and it sold very well.",
+      "scene": {
+        "type": "photo",
+        "search": "Ultra Hand Nintendo toy",
+        "tag": "ULTRA HAND · 1966",
+        "caption": "Yokoi's extending arm, sold as a toy"
+      }
+    },
+    {
+      "id": "s12",
+      "sources": [
+        "R14"
+      ],
+      "narration": "From toys, the next step was the TV screen. In 1977, Nintendo released its first home video game console.",
+      "scene": {
+        "type": "photo",
+        "search": "Nintendo Color TV-Game 6",
+        "tag": "TV GAME · 1977",
+        "caption": "Nintendo's first home console"
+      }
+    },
+    {
+      "id": "s13",
+      "sources": [
+        "R1",
+        "R14"
+      ],
+      "narration": "Count it up. From the first cards in 1889 to the first console in 1977 is exactly 88 years. Almost ninety years when Nintendo's main product was playing cards, before it became games.",
+      "scene": {
+        "type": "stat",
+        "value": "88",
+        "label": "years from the first cards to the first console"
+      }
+    },
+    {
+      "id": "s14",
+      "sources": [
+        "R15",
+        "R16"
+      ],
+      "narration": "In 1980, the same Gunpei Yokoi created a handheld game called Game and Watch.",
+      "scene": {
+        "type": "photo",
+        "search": "Nintendo Game & Watch",
+        "tag": "GAME & WATCH · 1980",
+        "caption": "A handheld game by Gunpei Yokoi"
+      }
+    },
+    {
+      "id": "s14b",
+      "sources": [
+        "R16"
+      ],
+      "narration": "That same year, Nintendo set up a subsidiary in America.",
+      "scene": {
+        "type": "year",
+        "year": 1980,
+        "from_year": 1977,
+        "tag": "NINTENDO OF AMERICA",
+        "caption": "A subsidiary in the United States"
+      }
+    },
+    {
+      "id": "s15",
+      "sources": [
+        "R17"
+      ],
+      "narration": "The next year, 1981, an arcade game called Donkey Kong came out. As the company tells it, it became the best-selling coin-operated machine in the industry at the time.",
+      "scene": {
+        "type": "photo",
+        "search": "Donkey Kong arcade cabinet",
+        "tag": "DONKEY KONG · 1981",
+        "caption": "The arcade game Donkey Kong"
+      }
+    },
+    {
+      "id": "s16",
+      "sources": [
+        "R18",
+        "R19"
+      ],
+      "narration": "Then came 1983. Nintendo released the Family Computer, better known as the Famicom.",
+      "scene": {
+        "type": "photo",
+        "search": "Nintendo Famicom console",
+        "tag": "FAMILY COMPUTER · 1983",
+        "caption": "The Famicom"
+      }
+    },
+    {
+      "id": "s16b",
+      "sources": [
+        "R18",
+        "R19"
+      ],
+      "narration": "And Super Mario Bros. followed in 1985.",
+      "scene": {
+        "type": "timeline",
+        "title": "FROM CARDS TO CONSOLES",
+        "items": [
+          {
+            "year": 1889,
+            "label": "Hanafuda cards"
+          },
+          {
+            "year": 1977,
+            "label": "First home console"
+          },
+          {
+            "year": 1983,
+            "label": "Family Computer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s17",
+      "sources": [
+        "R1",
+        "R11",
+        "R12",
+        "R16"
+      ],
+      "narration": "So Nintendo wasn't born a video game company. It was a playing card company that wasn't afraid to try new things, even when many of them failed. And the man who started out fixing card machines went on to create some of the company's first handheld games.",
+      "scene": {
+        "type": "cold_open",
+        "kicker": "THE TAKEAWAY",
+        "text": "Not born a game company. Never afraid to try something new"
+      }
+    },
+    {
+      "id": "s18",
+      "sources": [],
+      "narration": "If you enjoy stories about how brands began, subscribe to Brand Chapter One, and let's open the first chapter of the next brand together.",
+      "scene": {
+        "type": "outro",
+        "cta": "Subscribe to Brand Chapter One",
+        "next": "Next: another famous brand, and a first page you may never have heard"
+      }
+    }
+  ],
+  "thumbnails": [
+    {
+      "id": "A",
+      "style": "year",
       "year": 1889,
-      "label": "ไพ่ฮานาฟูดะ"
-     },
-     {
-      "year": 1977,
-      "label": "เครื่องเกมรุ่นแรก"
-     },
-     {
-      "year": 1983,
-      "label": "Family Computer"
-     }
-    ]
-   }
-  },
-  {
-   "id": "s17",
-   "sources": [
-    "R1",
-    "R11",
-    "R12",
-    "R16"
-   ],
-   "narration": "เพราะฉะนั้น Nintendo ไม่ได้เกิดมาเป็นบริษัทเกม แต่เป็นบริษัทไพ่ ที่ไม่กลัวจะลองของใหม่ แม้หลายครั้งจะไปไม่รอด และคนที่เริ่มจากช่างซ่อมเครื่องทำไพ่ ก็กลายเป็นคนสร้างเกมพกพาเครื่องแรกๆ ให้บริษัท",
-   "scene": {
-    "type": "cold_open",
-    "kicker": "บทสรุป",
-    "text": "ไม่ได้เกิดมาเป็นบริษัทเกม แต่ไม่กลัวลองของใหม่"
-   }
-  },
-  {
-   "id": "s18",
-   "sources": [],
-   "pause_after": 1.2,
-   "narration": "ถ้าชอบเรื่องจุดเริ่มต้นของแบรนด์แบบนี้ กดติดตาม Brand Chapter One ไว้ แล้วมาเปิดบทแรกของแบรนด์ต่อไปด้วยกันครับ",
-   "scene": {
-    "type": "outro",
-    "cta": "กดติดตาม Brand Chapter One",
-    "next": "ตอนหน้า: อีกหนึ่งแบรนด์ดัง กับหน้าแรกที่คุณอาจไม่เคยรู้"
-   }
-  }
- ],
- "thumbnails": [
-  {
-   "id": "A",
-   "style": "year",
-   "year": 1889,
-   "big": "Nintendo เริ่มจากขายไพ่",
-   "small": "เกือบ 90 ปีก่อนมีเครื่องเกม"
-  },
-  {
-   "id": "B",
-   "style": "year",
-   "year": 1966,
-   "big": "จากช่างซ่อมเครื่องทำไพ่",
-   "small": "สู่ของเล่นขายดีของ Nintendo"
-  }
- ]
+      "big": "Nintendo started with cards",
+      "small": "88 years before the first console"
+    },
+    {
+      "id": "B",
+      "style": "year",
+      "year": 1966,
+      "big": "From card machine engineer",
+      "small": "to Nintendo's hit toy"
+    }
+  ],
+  "language": "en",
+  "description": "Before Mario, before the Famicom, Nintendo was a playing card company in Kyoto. How did a maker of hanafuda flower cards become a video game company? Failed side businesses, a toy built for fun by a card machine engineer, and 88 years of cards.",
+  "tags": [
+    "Nintendo",
+    "Nintendo history",
+    "hanafuda",
+    "Gunpei Yokoi",
+    "Hiroshi Yamauchi",
+    "Famicom",
+    "Game & Watch",
+    "brand history",
+    "Brand Chapter One"
+  ]
 }

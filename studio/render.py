@@ -209,6 +209,16 @@ def main():
     cfg = json.loads((ROOT / "config" / "studio.json").read_text(encoding="utf-8"))
     fmt = cfg["formats"][a.format]
     script = json.loads((cdir / "script.json").read_text(encoding="utf-8"))
+    # photo scenes: attach the downloaded Commons image and its credit (studio.images)
+    cred_path = cdir / "images" / "credits.json"
+    credits = json.loads(cred_path.read_text(encoding="utf-8")) if cred_path.exists() else {}
+    for seg in script["segments"]:
+        sc = seg.get("scene")
+        if sc and sc.get("type") == "photo":
+            img = cdir / "images" / f"{seg['id']}.jpg"
+            if img.exists() and seg["id"] in credits:
+                from .images import credit_line
+                sc["_img"], sc["_credit"] = str(img), credit_line(credits[seg["id"]])
     t = Ticket.load(cdir.name, cdir.parent)
     W, H, fps = fmt["width"], fmt["height"], fmt["fps"]
     if a.upload_copy_only:
@@ -287,7 +297,7 @@ def main():
         "segments": [{k: v for k, v in x.items() if k != "wav"} for x in timeline],
         "scenes": [{"start": round(s["start"], 2), "end": round(s["end"], 2), "segment": s["segment"],
                     "type": s["spec"]["type"],
-                    "onscreen": [v for k, v in s["spec"].items() if k not in ("type", "view", "tubes", "highlight", "from_year") and isinstance(v, (str, int))]
+                    "onscreen": [v for k, v in s["spec"].items() if k not in ("type", "view", "tubes", "highlight", "from_year", "search", "file") and not k.startswith("_") and isinstance(v, (str, int))]
                     + [str(v) for i in s["spec"].get("items", []) for v in (i.get("year"), i.get("label"))]}
                    for s in scenes],
         "captions": captions,

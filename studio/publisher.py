@@ -250,11 +250,16 @@ def build_meta(t: Ticket, script: dict, platform_name: str) -> dict:
         lines = ["แหล่งอ้างอิง:", "เสียงบรรยายสร้างด้วย AI · กราฟิกและดนตรีสร้างโดยช่อง",
                  f"ช่องนี้ไม่มีส่วนเกี่ยวข้องกับ {script.get('brand', 'แบรนด์ที่กล่าวถึง')}",
                  "#BrandChapterOne #จุดเริ่มต้นของแบรนด์ "]
+    cpath = ROOT / "content" / t.id / "images" / "credits.json"
+    pics = json.loads(cpath.read_text(encoding="utf-8")) if cpath.exists() else {}
+    pic_lines = ([("Image credits (Wikimedia Commons):" if lang == "en" else "เครดิตภาพ (Wikimedia Commons):")]
+                 + [f"• {c['artist']}, {c['license']}: {c['page']}" for c in pics.values()]) if pics else []
     desc = "\n".join([
         script.get("description", ""),
         "",
         lines[0],
         *[f"• {s}" for s in srcs],
+        *([""] + pic_lines if pic_lines else []),
         "",
         lines[1],
         lines[2],

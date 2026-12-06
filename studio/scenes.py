@@ -13,6 +13,7 @@ Scene types (storyboard "scene.type"):
 """
 from __future__ import annotations
 
+import zlib
 from PIL import Image, ImageDraw
 
 from .design import (C, font, ease_out, ease_in_out, text_sprite, paste_alpha, paper,
@@ -352,8 +353,75 @@ class Outro(Scene):
         return img
 
 
+class Photo(Scene):
+    """A real photo (Wikimedia Commons, licence checked by studio.images) in a blueprint frame,
+    with a slow push-in so it never sits still, a short tag and caption beside it (16:9) or
+    under it (9:16), and the author/licence credit under the photo."""
+    def prepare(self):
+        S = self.S
+        self.img = None
+        if self.s.get("_img"):
+            try:
+                self.img = Image.open(self.s["_img"]).convert("RGB")
+            except OSError:
+                self.img = None
+        if self.P:
+            self.box = (int(self.W * 0.09), int(self.H * 0.13), int(self.W * 0.91), int(self.H * 0.45))
+            tw = self.mw(0.8)
+        else:
+            self.box = (int(self.W * 0.45), int(self.H * 0.12), int(self.W * 0.93), int(self.H * 0.78))
+            tw = int(self.W * 0.31)
+        self.tag = self.sprite("g", self.s.get("tag", ""), "mono", int(S * 0.026), C["orange"]) if self.s.get("tag") else None
+        self.cap = self.sprite("c", self.s.get("caption", ""), "heading", int(S * 0.05), C["ink"], max_w=tw, line_gap=1.12) if self.s.get("caption") else None
+        self.cred = self.sprite("r", self.s.get("_credit", ""), "mono", int(S * 0.015), C["muted"],
+                                max_w=self.box[2] - self.box[0]) if self.s.get("_credit") else None
+
+    def frame(self, t, dur):
+        x0, y0, x1, y1 = self.box
+        bw, bh = x1 - x0, y1 - y0
+        if self.img is None:
+            return None
+        iw, ih = self.img.size
+        z = 1.0 + 0.08 * min(1.0, t / max(dur, 0.1))
+        scale = max(bw / iw, bh / ih) * z
+        cw, ch = bw / scale, bh / scale
+        fx = 0.5 + 0.04 * (t / max(dur, 0.1) - 0.5) * (1 if zlib.crc32(str(self.s.get("_img")).encode()) % 2 else -1)
+        cx, cy = iw * fx, ih * 0.5
+        left = min(max(0, cx - cw / 2), iw - cw); top = min(max(0, cy - ch / 2), ih - ch)
+        return self.img.resize((bw, bh), Image.LANCZOS, box=(left, top, left + cw, top + ch))
+
+    def draw(self, t, dur):
+        img = self.base()
+        d = ImageDraw.Draw(img)
+        x0, y0, x1, y1 = self.box
+        k = self.enter(t, 0.0, 0.6)
+        ph = self.frame(t, dur)
+        if ph is not None:
+            ph = ph.convert("RGBA")
+            ph.putalpha(int(255 * k))
+            img.alpha_composite(ph, (x0, y0))
+        else:
+            d.rectangle([x0, y0, x1, y1], fill=C["line"] if "line" in C else (230, 226, 216))
+        d.rectangle([x0, y0, x1, y1], outline=C["ink"], width=3)
+        L = int(self.S * 0.03)
+        for (cx, cy, sx, sy) in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
+            d.line([(cx - sx * 12, cy), (cx + sx * L, cy)], fill=C["orange"], width=6)
+            d.line([(cx, cy - sy * 12), (cx, cy + sy * L)], fill=C["orange"], width=6)
+        if self.cred:
+            paste_alpha(img, self.cred, (x0, y1 + 10), k)
+        if self.P:
+            x, y = self.m, y1 + int(self.H * 0.035)
+        else:
+            x, y = self.m, int(self.H * 0.32)
+        if self.tag:
+            slide(img, self.tag, x, y, self.enter(t, 0.3)); y += self.tag.height + int(self.S * 0.02)
+        if self.cap:
+            slide(img, self.cap, x, y, self.enter(t, 0.45, 0.6))
+        return img
+
+
 TYPES = {"cold_open": ColdOpen, "chapter": Chapter, "year": Year, "fact": Fact, "quote": Quote,
-         "timeline": Timeline, "brick": Brick, "stat": Stat, "outro": Outro}
+         "timeline": Timeline, "brick": Brick, "stat": Stat, "outro": Outro, "photo": Photo}
 
 
 def make_scene(spec, W, H, label):

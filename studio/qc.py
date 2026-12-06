@@ -197,6 +197,24 @@ def check_speech(video, manifest, model_name, issues, workdir: Path):
             "transcript": " ".join(heard_all), "method": "per-segment"}
 
 
+
+def check_photos(cdir: Path, script: dict, issues) -> dict:
+    """Every photo scene needs its downloaded image and a licence we accept, with the author recorded."""
+    from .images import OK
+    cpath = cdir / "images" / "credits.json"
+    credits = json.loads(cpath.read_text(encoding="utf-8")) if cpath.exists() else {}
+    out = {}
+    for seg in script["segments"]:
+        sc = seg.get("scene") or {}
+        if sc.get("type") != "photo":
+            continue
+        c = credits.get(seg["id"])
+        ok = bool(c) and (cdir / "images" / f"{seg['id']}.jpg").exists() and bool(OK.match(c.get("license", ""))) and bool(c.get("artist"))
+        out[seg["id"]] = {"ok": ok, **({k: c[k] for k in ("file", "license", "artist")} if c else {})}
+        if not ok:
+            issues.append(("HOLD", 0, f"ฉากรูป {seg['id']} ไม่มีรูปที่ใช้สิทธิ์ได้"))
+    return out
+
 def check_onscreen(manifest, script, issues):
     from fontTools.ttLib import TTFont
     cmaps = {}
@@ -354,6 +372,7 @@ def main():
     report["music_vs_voice"] = check_music_under_voice(manifest, cdir, issues)
     report["captions"] = check_captions(manifest, script, srt, issues)
     report["onscreen_text"] = check_onscreen(manifest, script, issues)
+    report["photos"] = check_photos(Path(manifest["_cdir"]), script, issues)
     try:
         report["speech"] = check_speech(video, manifest, a.whisper, issues, cdir / "work")
     except Exception as e:  # a broken checker must never turn into a silent PASS

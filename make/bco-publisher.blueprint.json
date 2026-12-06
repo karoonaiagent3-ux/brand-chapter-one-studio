@@ -311,7 +311,7 @@
       "maxErrors": 3,
       "autoCommit": true,
       "autoCommitTriggerLast": true,
-      "sequential": true,
+      "sequential": false,
       "confidential": false,
       "dataloss": false,
       "dlq": false,

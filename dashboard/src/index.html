@@ -236,10 +236,11 @@ function deskState(){
   return {st,live};
 }
 // ---- the office as a cozy isometric room (cut-away, seen from the front corner) ----
-let ISO={};let K=1.55; // K: people and props drawn bigger than the room scale
+let ISO={};let K=1.4; // K: people and props drawn bigger than the room scale
 function setISO(RX,RY,WH,S,M,top=0,left=0){ISO={RX,RY,WH,S,M};ISO.OX=RY*S*.866+M+left;ISO.OY=WH*S+M+8+top;
-  ISO.W=Math.round((RX+RY)*S*.866+2*M+2*left);ISO.H=Math.round(WH*S+M+8+(RX+RY)*S*.5+S*.45);}
-const P=(x,y,z=0)=>[ISO.OX+(x-y)*ISO.S*.866, ISO.OY+(x+y)*ISO.S*.5-z*ISO.S];
+  ISO.W=Math.round((RX+RY)*S*.866+2*M+2*left);ISO.H=Math.round(WH*S+M+8+(RX+RY)*S*KY+S*.45);}
+const KY=.25; // vertical squash of the floor: a lower camera than true isometric, so the building is shorter
+const P=(x,y,z=0)=>[ISO.OX+(x-y)*ISO.S*.866, ISO.OY+(x+y)*ISO.S*KY-z*ISO.S];
 const pts=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ");
 const poly=(a,f,x="")=>`<polygon points="${pts(a)}" fill="${f}" ${x}/>`;
 const EDGE='stroke="#2a1d16" stroke-width="1.2" stroke-linejoin="round"';
@@ -250,12 +251,12 @@ function box(x,y,z,dx,dy,dz,top,left,right,x2=EDGE){
     poly([P(x+dx,y,z),P(x+dx,y+dy,z),P(x+dx,y+dy,z+dz),P(x+dx,y,z+dz)],right,x2);
 }
 // SVG matrices that lay flat artwork onto the floor / the back-right wall
-const onFloor=(x,y)=>{const [a,b]=P(x,y);return `matrix(${.866*ISO.S/100},${.5*ISO.S/100},${-.866*ISO.S/100},${.5*ISO.S/100},${a},${b})`};
-const onWallY=(x,z)=>{const [a,b]=P(x,0,z);return `matrix(${.866},${.5},0,1,${a},${b})`};
+const onFloor=(x,y)=>{const [a,b]=P(x,y);return `matrix(${.866*ISO.S/100},${KY*ISO.S/100},${-.866*ISO.S/100},${KY*ISO.S/100},${a},${b})`};
+const onWallY=(x,z)=>{const [a,b]=P(x,0,z);return `matrix(${.866},${KY},0,1,${a},${b})`};
 const ZONES=[
- {id:"story",title:"STORY ROOM",th:"ห้องเรื่องและบท",logo:true,desks:{researcher:[1.6,1.75],executive_producer:[5.65,1.75],story_analyst:[1.45,5.65],scriptwriter:[5.5,5.65]}},
- {id:"prod",title:"PRODUCTION",th:"ห้องผลิต: ตรวจ เสียง ภาพ ตัดต่อ",desks:{fact_rights_reviewer:[1.6,1.75],voice_producer:[5.65,1.75],art_director:[1.45,5.65],video_editor:[5.5,5.65]}},
- {id:"rel",title:"RELEASE",th:"ห้องตรวจไฟล์และเผยแพร่",lounge:true,desks:{final_qc:[1.6,1.75],publisher:[5.65,1.75],growth_analyst:[1.45,5.65]}}];
+ {id:"story",title:"STORY ROOM",th:"ห้องเรื่องและบท",logo:true,desks:{executive_producer:[1.6,6.4],researcher:[3.1,4.9],story_analyst:[4.6,3.4],scriptwriter:[6.1,1.9]}},
+ {id:"prod",title:"PRODUCTION",th:"ห้องผลิต: ตรวจ เสียง ภาพ ตัดต่อ",desks:{fact_rights_reviewer:[6.1,1.9],voice_producer:[4.6,3.4],art_director:[3.1,4.9],video_editor:[1.6,6.4]}},
+ {id:"rel",title:"RELEASE",th:"ห้องตรวจไฟล์และเผยแพร่",lounge:true,desks:{final_qc:[1.6,6.4],publisher:[3.1,4.9],growth_analyst:[4.6,3.4]}}];
 let DESKS={};
 const SCREEN={star:["#F2B880","#9FC6B8"],lens:["#BFD9EA","#E9D7B8"],spark:["#F3C9A0","#C5D9C0"],pen:["#F4E3C1","#C9D7E6"],check:["#D9EBD3","#F1E2C4"],
  wave:["#B8E0D2","#F2C38E"],brush:["#F6C48D","#E7B3A6"],film:["#C7C1EA","#F2B880"],eye:["#D2E6F0","#F0D7AE"],send:["#F5D1A8","#BFDCCF"],chart:["#F2D49B","#A9D3C4"]};
@@ -270,7 +271,7 @@ function plant(x,y,s=1,kind=0){
 }
 function lampGlow(a,b,r,on){return on?`<circle class="busy-halo" cx="${a}" cy="${b}" r="${r}" fill="url(#warm)"/>`:""}
 function deskGroup(r,d,i){
-  const [cx,cy]=DESKS[r.k], dx=2.3, dy=1.3, x=cx-dx/2, y=cy-dy/2, H=.72;
+  const [cx,cy]=DESKS[r.k], dx=2.0, dy=1.25, x=cx-dx/2, y=cy-dy/2, H=.72;
   const busy=d.state==="busy", blocked=d.state==="blocked", item=d.items[0];
   const WAL=["#9A6440","#6F4127","#5B3420"], PED=["#8A5838","#643A22","#51301c"];
   const [bx,by]=P(cx+.15,y,H+.08);           // middle of the desk's back edge
@@ -353,11 +354,11 @@ function room(z){
       s+=poly([P(x0,.55,zz+.02),P(x0+.2,.55,zz+.02),P(x0+.2,.55,zz+.5-((j%3)*.06)),P(x0,.55,zz+.5-((j%3)*.06))],col,'stroke="#2a1d16" stroke-width=".6"');}}
   if(bw){const [a,b]=P(bx+2.6,.3,3.4);s+=`<circle cx="${a}" cy="${b-22}" r="20" fill="#d0cbc2" stroke="#2a1d16" stroke-width="1.4"/>${[0,1,2,3,4].map(k=>`<circle cx="${a+Math.cos(k*1.256)*10}" cy="${b-22+Math.sin(k*1.256)*10}" r="4.5" fill="#6d665c"/>`).join("")}<circle cx="${a}" cy="${b-22}" r="3" fill="#2a1d16"/>`}
   // lounge: round rug, green armchair, coffee table, plant
-  if(z.lounge){s+=`<g transform="${onFloor(5.3,5.6)}"><circle r="125" fill="#D8C29C" stroke="#bda57a" stroke-width="6" stroke-dasharray="2 8"/></g>`;
-  s+=box(4.4,4.7,0,1.6,1.4,.5,"#4C6B4B","#3b553b","#334a33")+box(4.4,4.7,.5,1.6,.35,.75,"#557856","#3e593e","#344d34")+box(4.4,4.7,.5,.3,1.4,.4,"#557856","#3e593e","#344d34")+box(5.7,4.7,.5,.3,1.4,.4,"#557856","#3e593e","#344d34");
-  s+=box(5.0,5.15,.55,.7,.5,.18,"#D9A33E","#b88628","#a97a22");
-  s+=box(5.4,6.4,.42,1.1,.7,.08,"#8A5838","#643A22","#51301c")+box(5.85,6.65,0,.25,.25,.42,"#51301c","#40261a","#3a2216");
-  s+=box(5.6,6.5,.5,.45,.3,.12,"#e7dccb","#2f5d50","#264c42")+plant(6.6,4.9,1.3,1);}
+  if(z.lounge){s+=`<g transform="${onFloor(6.0,2.1)}"><circle r="125" fill="#D8C29C" stroke="#bda57a" stroke-width="6" stroke-dasharray="2 8"/></g>`;
+  s+=box(5.40,1.10,0,1.6,1.4,.5,"#4C6B4B","#3b553b","#334a33")+box(5.40,1.10,.5,1.6,.35,.75,"#557856","#3e593e","#344d34")+box(5.40,1.10,.5,.3,1.4,.4,"#557856","#3e593e","#344d34")+box(6.70,1.10,.5,.3,1.4,.4,"#557856","#3e593e","#344d34");
+  s+=box(6.00,1.55,.55,.7,.5,.18,"#D9A33E","#b88628","#a97a22");
+  s+=box(6.40,2.80,.42,1.1,.7,.08,"#8A5838","#643A22","#51301c")+box(6.85,3.05,0,.25,.25,.42,"#51301c","#40261a","#3a2216");
+  s+=box(6.60,2.90,.5,.45,.3,.12,"#e7dccb","#2f5d50","#264c42");}
   return s;
 }
 function decor(z){
@@ -377,7 +378,7 @@ function floor(){
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B3D7A"/><stop offset=".55" stop-color="#8C77B4"/><stop offset="1" stop-color="#F4B48A"/></linearGradient>
   <filter id="tron" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFAE98"/><stop offset="1" stop-color="#D8CAB5"/></linearGradient></defs>`;
   // a three-storey building: Story on top, Production, Release at the bottom; work runs down the shafts
-  const RXY=7.1, WH=2.6, S=60, M=6, SH=30, OV=Math.round(.7*2.6*60)+14;
+  const RXY=7.1, WH=2.2, S=60, M=6, SH=30, OV=Math.round(.62*2.2*60)+10;
   setISO(RXY,RXY,WH,S,M,0,SH); const FH=ISO.H, W=ISO.W, H=3*FH-2*OV;
   const where={}, floors=[];
   ZONES.forEach((z,zi)=>{setISO(RXY,RXY,WH,S,M,zi*(FH-OV),SH);Object.entries(z.desks).forEach(([k,[x,y]])=>where[k]={zi,x,y,pt:P(x,y+1.1)});floors.push({...ISO});});
@@ -395,7 +396,7 @@ function floor(){
       let d;
       if(B.zi===zi)d=`M${A.pt.join(" ")}L${B.pt.join(" ")}`;
       else{
-        const down=B.zi>A.zi, FA=floors[A.zi], FB=floors[B.zi];
+        const down=A.pt[0]>W/2, FA=floors[A.zi], FB=floors[B.zi];
         ISO={...FA};const ea=down?P(RXY+.2,A.y+1.1):P(A.x,RXY+.2);
         ISO={...FB};const eb=down?P(RXY+.2,B.y+1.1):P(B.x,RXY+.2);
         ISO={...floors[zi]};

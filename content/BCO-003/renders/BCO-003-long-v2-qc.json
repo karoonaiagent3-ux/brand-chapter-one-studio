@@ -22,9 +22,7 @@
     "jump_points": []
   },
   "music_vs_voice": {
-    "checked": true,
-    "voice_lufs": -20.0,
-    "bed_lufs_after_gain": -31.4
+    "checked": false
   },
   "captions": {
     "caption_count": 101,
@@ -135,7 +133,7 @@
         "segment": "s07b",
         "start": 53.137,
         "similarity": 1.0,
-        "heard": "It changed shuttles on its own without stopping. Toyota's museum says it packed in 24 automatic and safety devices."
+        "heard": "It changed shuttles on its own, without stopping. Toyota's museum says it packed in 24 automatic and safety devices."
       },
       {
         "segment": "s08",
@@ -159,7 +157,7 @@
         "segment": "s10b",
         "start": 80.596,
         "similarity": 0.962,
-        "heard": "In 1929 he traveled to the United States and Britain. He studied machines in the car industry and he visited Ford's factories."
+        "heard": "In 1929, he traveled to the United States and Britain. He studied machines in the car industry and he visited Ford's factories."
       },
       {
         "segment": "s11",
@@ -234,7 +232,7 @@
         "heard": "If you enjoyed this first page, subscribe to Brand Chapter 1. Next time, another famous brand and a beginning you may never have heard."
       }
     ],
-    "transcript": "One of the world's best-known car brands did not start with cars. It started with looms. Machines that weave cloth. So how does a loom company end up building cars? Today on Brand Chapter 1, we open the very first page of Toyota. Our story starts in Shizuoka, Japan. Sakichi Toyota was born there in 1867. His father was a carpenter and young Sakichi helped him with the work. Sakichi wanted to build a better loo. In 1890, he made a wooden hand loo. And in 1891, he got his very first patent. Patent number 1195. Its title was just one word. Loom. A few years later, he built a loom that did not need human hands to push it. A power loom. But his biggest goal was even harder. A loom that could keep weaving without stopping, even when it was time to change the shuttle that carries the threat. In 1924, Sakichi and his son Kichiro got there. The Type G automatic loom. It changed shuttles on its own without stopping. Toyota's museum says it packed in 24 automatic and safety devices. Those 24 devices came from more than 50 earlier Toyota inventions. In 1926, the family opened a new company to make it, Toyota Automatic Loomworks in the city of Korea. Now, let's talk about the son. Kichiro Toyoda was born in 1894. He worked with his father on the automatic loom. But Kichiro had another dream. In 1929 he traveled to the United States and Britain. He studied machines in the car industry and he visited Ford's factories. On that trip, he signed a deal with Platt, a British loom maker. Platt agreed to pay £100,000 for the patent rights to the Toyota automatic loom. Japan's Patent Office calls that money seed money for the car business. Aluminvention helped pay for the first steps toward cars. Sakichi Toyota died in October 1930. That same year, Kichiro began his car research. In 1933, the Loom Company opened something new inside its own walls. An automotive division. Two years later, in 1935, came the first prototype passenger car, the Model A1, and a truck, the Model G1. Then, in 1936, the Model AA passenger car, an improved version of the A1, in built-in volume. And here is a small surprise. The family name is Toyota with a D. So why do the cars say Toyota with a T? In 1936, the company held a public contest for a new emblem and picked the spelling Toyota. It looked cleaner and sounded sharper. It moved away from the family name. And in Japanese, it takes eight strokes to write, a number considered lucky. In 1937, Toyota Motor Company was founded. Risaburo Toyoda was president, and Kichiro was vice president. Let's put it all together. So how did a loom company end up building cars? Skill with automatic machines, money from a loom patent, and a son who dreamed about cars. Toyota did not start with cars. It started with a carpenter's son and a loom. If you enjoyed this first page, subscribe to Brand Chapter 1. Next time, another famous brand and a beginning you may never have heard.",
+    "transcript": "One of the world's best-known car brands did not start with cars. It started with looms. Machines that weave cloth. So how does a loom company end up building cars? Today on Brand Chapter 1, we open the very first page of Toyota. Our story starts in Shizuoka, Japan. Sakichi Toyota was born there in 1867. His father was a carpenter and young Sakichi helped him with the work. Sakichi wanted to build a better loo. In 1890, he made a wooden hand loo. And in 1891, he got his very first patent. Patent number 1195. Its title was just one word. Loom. A few years later, he built a loom that did not need human hands to push it. A power loom. But his biggest goal was even harder. A loom that could keep weaving without stopping, even when it was time to change the shuttle that carries the threat. In 1924, Sakichi and his son Kichiro got there. The Type G automatic loom. It changed shuttles on its own, without stopping. Toyota's museum says it packed in 24 automatic and safety devices. Those 24 devices came from more than 50 earlier Toyota inventions. In 1926, the family opened a new company to make it, Toyota Automatic Loomworks in the city of Korea. Now, let's talk about the son. Kichiro Toyoda was born in 1894. He worked with his father on the automatic loom. But Kichiro had another dream. In 1929, he traveled to the United States and Britain. He studied machines in the car industry and he visited Ford's factories. On that trip, he signed a deal with Platt, a British loom maker. Platt agreed to pay £100,000 for the patent rights to the Toyota automatic loom. Japan's Patent Office calls that money seed money for the car business. Aluminvention helped pay for the first steps toward cars. Sakichi Toyota died in October 1930. That same year, Kichiro began his car research. In 1933, the Loom Company opened something new inside its own walls. An automotive division. Two years later, in 1935, came the first prototype passenger car, the Model A1, and a truck, the Model G1. Then, in 1936, the Model AA passenger car, an improved version of the A1, in built-in volume. And here is a small surprise. The family name is Toyota with a D. So why do the cars say Toyota with a T? In 1936, the company held a public contest for a new emblem and picked the spelling Toyota. It looked cleaner and sounded sharper. It moved away from the family name. And in Japanese, it takes eight strokes to write, a number considered lucky. In 1937, Toyota Motor Company was founded. Risaburo Toyoda was president, and Kichiro was vice president. Let's put it all together. So how did a loom company end up building cars? Skill with automatic machines, money from a loom patent, and a son who dreamed about cars. Toyota did not start with cars. It started with a carpenter's son and a loom. If you enjoyed this first page, subscribe to Brand Chapter 1. Next time, another famous brand and a beginning you may never have heard.",
     "method": "per-segment"
   },
   "contact_sheet": "content/BCO-003/renders/BCO-003-long-v2-contact.jpg",
@@ -281,12 +279,6 @@
     "status": "pending",
     "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
   },
-  "automated_verdict": "REVISE",
-  "issues": [
-    {
-      "severity": "REVISE",
-      "timecode": "00:27.16",
-      "detail": "ข้อความบนจอไม่อยู่ในบทที่อนุมัติ: Title: \"Loom\""
-    }
-  ]
+  "automated_verdict": "PASS",
+  "issues": []
 }

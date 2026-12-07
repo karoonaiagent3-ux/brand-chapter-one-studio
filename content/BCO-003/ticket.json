@@ -117,13 +117,13 @@
       }
     },
     "final_qc": {
-      "status": "revise",
+      "status": "in_progress",
       "owner": "final_qc",
-      "updated_at": "2026-12-07T10:32:00+07:00",
+      "updated_at": "2026-12-07T16:35:40+07:00",
       "note": "00:27.16 automated QC: on-screen text Title: \"Loom\" not in approved script (likely false positive: qc.py compares against JSON-escaped script; text is in script v2 s04b). Fix qc.py and re-run QC, or drop the double quotes and re-render v3",
       "outputs": {
         "automated_report": "content/BCO-003/renders/BCO-003-long-v2-qc.json",
-        "automated_verdict": "REVISE"
+        "automated_verdict": "PASS"
       }
     },
     "approval": {
@@ -448,7 +448,13 @@
       "detail": "final_qc",
       "reason": "00:27.16 automated QC: on-screen text Title: \"Loom\" not in approved script (likely false positive: qc.py compares against JSON-escaped script; text is in script v2 s04b). Fix qc.py and re-run QC, or drop the double quotes and re-render v3",
       "options": null
+    },
+    {
+      "at": "2026-12-07T16:35:40+07:00",
+      "actor": "final_qc",
+      "event": "stage_started",
+      "detail": "final_qc"
     }
   ],
-  "updated_at": "2026-12-07T10:32:00+07:00"
+  "updated_at": "2026-12-07T16:39:01+07:00"
 }

@@ -255,25 +255,23 @@ def build_meta(t: Ticket, script: dict, platform_name: str) -> dict:
     srcs = t.data.get("public_sources", [])
     lang = script.get("language", "th")
     if lang == "en":
-        lines = ["Sources:", "AI-generated narration · graphics and music made by the channel",
+        lines = ["", "AI-generated narration · graphics and music made by the channel",
                  f"This channel is not affiliated with {script.get('brand', 'the brand featured')}",
                  "#BrandChapterOne #BrandHistory "]
     else:
-        lines = ["แหล่งอ้างอิง:", "เสียงบรรยายสร้างด้วย AI · กราฟิกและดนตรีสร้างโดยช่อง",
+        lines = ["", "เสียงบรรยายสร้างด้วย AI · กราฟิกและดนตรีสร้างโดยช่อง",
                  f"ช่องนี้ไม่มีส่วนเกี่ยวข้องกับ {script.get('brand', 'แบรนด์ที่กล่าวถึง')}",
                  "#BrandChapterOne #จุดเริ่มต้นของแบรนด์ "]
+    # The post text carries no source or credit list (owner's request, 7 Dec). Sources stay in
+    # research.md; every photo is credited on screen under the photo, as its licence asks.
     cpath = ROOT / "content" / t.id / "images" / "credits.json"
-    pics = json.loads(cpath.read_text(encoding="utf-8")) if cpath.exists() else {}
-    pic_lines = ([("Image credits (Wikimedia Commons):" if lang == "en" else "เครดิตภาพ (Wikimedia Commons):")]
-                 + [f"• {c['artist']}, {c['license']}: {c['page']}" for c in pics.values()]) if pics else []
+    photo_line = ([("Photos: Wikimedia Commons, credited on screen" if lang == "en"
+                    else "ภาพ: Wikimedia Commons ให้เครดิตไว้บนจอ")] if cpath.exists() else [])
     desc = "\n".join([
         script.get("description", ""),
         "",
-        lines[0],
-        *[f"• {s}" for s in srcs],
-        *([""] + pic_lines if pic_lines else []),
-        "",
         lines[1],
+        *photo_line,
         lines[2],
         "",
         lines[3] + marker,

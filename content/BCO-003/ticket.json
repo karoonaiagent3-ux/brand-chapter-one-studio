@@ -2,7 +2,7 @@
   "content_id": "BCO-003",
   "title": "Toyota: from automatic looms to cars",
   "created_at": "2026-12-07T03:31:43+07:00",
-  "status": "approved",
+  "status": "published",
   "hold_reason": null,
   "brief": {
     "brand": "Toyota",
@@ -137,11 +137,26 @@
       }
     },
     "publish": {
-      "status": "in_progress",
+      "status": "done",
       "owner": "publisher",
-      "updated_at": "2026-12-07T17:38:37+07:00",
+      "updated_at": "2026-12-07T19:07:54+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "platforms": {
+          "youtube": {
+            "post_id": "vdep0yCKs7M",
+            "status": "public",
+            "url": "https://youtu.be/vdep0yCKs7M",
+            "simulated": false
+          },
+          "facebook": {
+            "post_id": "2614363962393171",
+            "status": "public",
+            "url": "https://www.facebook.com/2614363962393171",
+            "simulated": false
+          }
+        }
+      }
     },
     "analytics_24h": {
       "status": "pending",
@@ -264,16 +279,30 @@
           }
         ],
         "post_id": "vdep0yCKs7M",
-        "status": "scheduled",
+        "status": "public",
         "url": "https://youtu.be/vdep0yCKs7M",
         "publish_at": "2026-12-07T12:00:00.000Z",
         "render_version": 2,
         "simulated": false,
-        "confirmed_at": "2026-12-07T16:46:47+07:00"
+        "confirmed_at": "2026-12-07T16:46:47+07:00",
+        "checked_at": "2026-12-07T19:07:44+07:00"
       },
       "facebook": {
-        "attempts": [],
-        "waiting_for_slot": "2026-12-07T19:00:00+07:00"
+        "attempts": [
+          {
+            "at": "2026-12-07T19:07:44+07:00",
+            "render_version": 2,
+            "marker": "#BCO-003r2",
+            "outcome": "accepted"
+          }
+        ],
+        "post_id": "2614363962393171",
+        "status": "public",
+        "url": "https://www.facebook.com/2614363962393171",
+        "publish_at": null,
+        "render_version": 2,
+        "simulated": false,
+        "confirmed_at": "2026-12-07T19:07:54+07:00"
       }
     },
     "slot": "2026-12-07T19:00:00+07:00",
@@ -594,9 +623,23 @@
       "actor": "publisher",
       "event": "stage_started",
       "detail": "publish"
+    },
+    {
+      "at": "2026-12-07T19:07:43+07:00",
+      "actor": "publisher",
+      "event": "stage_started",
+      "detail": "publish"
+    },
+    {
+      "at": "2026-12-07T19:07:54+07:00",
+      "actor": "publisher",
+      "event": "stage_done",
+      "detail": "publish",
+      "note": null,
+      "handoff_to": "growth_analyst"
     }
   ],
-  "updated_at": "2026-12-07T17:38:37+07:00",
+  "updated_at": "2026-12-07T19:07:54+07:00",
   "owner_approval_request": {
     "message_id": "<179663641202.2107.11942394614158380975.BCO-003-r2@bco.studio>",
     "message_ids": [

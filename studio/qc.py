@@ -228,7 +228,16 @@ def check_onscreen(manifest, script, issues):
         if fn not in cmaps:
             cmaps[fn] = set(TTFont(fn)["cmap"].getBestCmap().keys())
         return [ch for ch in txt if not ch.isspace() and ord(ch) not in cmaps[fn]]
-    approved = json.dumps(script, ensure_ascii=False)
+    def _strings(o):                      # every text value of the script, as written (not JSON-escaped)
+        if isinstance(o, dict):
+            for v in o.values():
+                yield from _strings(v)
+        elif isinstance(o, list):
+            for v in o:
+                yield from _strings(v)
+        elif o is not None:
+            yield str(o)
+    approved = "\n".join(_strings(script))
     missing_all = []
     for sc in manifest["scenes"]:
         for txt in sc["onscreen"]:

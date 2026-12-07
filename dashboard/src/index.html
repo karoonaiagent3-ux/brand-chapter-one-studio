@@ -48,7 +48,7 @@ main{max-width:1240px}@media(min-width:980px){main{grid-template-columns:minmax(
 .floor svg{display:block;width:100%;height:auto;margin:0 auto;max-height:calc(100svh - 16px)}@media(min-width:980px){.floor svg{max-height:calc(100vh - 110px)}}
 .zones{display:grid;gap:6px}@media(min-width:900px){.zones{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .zone{background:#F6E9DA;border-radius:8px}
-.desk .lbl.big{font-size:36px}
+.desk .lbl.big{font-size:27px}
 .desk .lbl{font:600 19px Kanit,sans-serif;fill:#2a1d16}.desk .task{font:600 15px "IBM Plex Mono","IBM Plex Sans Thai",monospace;fill:#c8480c}
 .desk{cursor:pointer}
 .desk:focus{outline:none}.desk:focus-visible .top,.desk.sel .top{stroke:var(--o);stroke-width:3.5}
@@ -253,9 +253,9 @@ function box(x,y,z,dx,dy,dz,top,left,right,x2=EDGE){
 const onFloor=(x,y)=>{const [a,b]=P(x,y);return `matrix(${.866*ISO.S/100},${.5*ISO.S/100},${-.866*ISO.S/100},${.5*ISO.S/100},${a},${b})`};
 const onWallY=(x,z)=>{const [a,b]=P(x,0,z);return `matrix(${.866},${.5},0,1,${a},${b})`};
 const ZONES=[
- {id:"story",title:"STORY ROOM",th:"ห้องเรื่องและบท",logo:true,desks:{researcher:[1.85,2.05],executive_producer:[5.25,2.05],story_analyst:[1.85,5.45],scriptwriter:[5.25,5.45]}},
- {id:"prod",title:"PRODUCTION",th:"ห้องผลิต: ตรวจ เสียง ภาพ ตัดต่อ",desks:{fact_rights_reviewer:[1.85,2.05],voice_producer:[5.25,2.05],art_director:[1.85,5.45],video_editor:[5.25,5.45]}},
- {id:"rel",title:"RELEASE",th:"ห้องตรวจไฟล์และเผยแพร่",lounge:true,desks:{final_qc:[1.85,2.05],publisher:[5.25,2.05],growth_analyst:[1.85,5.45]}}];
+ {id:"story",title:"STORY ROOM",th:"ห้องเรื่องและบท",logo:true,desks:{researcher:[1.6,1.75],executive_producer:[5.65,1.75],story_analyst:[1.45,5.65],scriptwriter:[5.5,5.65]}},
+ {id:"prod",title:"PRODUCTION",th:"ห้องผลิต: ตรวจ เสียง ภาพ ตัดต่อ",desks:{fact_rights_reviewer:[1.6,1.75],voice_producer:[5.65,1.75],art_director:[1.45,5.65],video_editor:[5.5,5.65]}},
+ {id:"rel",title:"RELEASE",th:"ห้องตรวจไฟล์และเผยแพร่",lounge:true,desks:{final_qc:[1.6,1.75],publisher:[5.65,1.75],growth_analyst:[1.45,5.65]}}];
 let DESKS={};
 const SCREEN={star:["#F2B880","#9FC6B8"],lens:["#BFD9EA","#E9D7B8"],spark:["#F3C9A0","#C5D9C0"],pen:["#F4E3C1","#C9D7E6"],check:["#D9EBD3","#F1E2C4"],
  wave:["#B8E0D2","#F2C38E"],brush:["#F6C48D","#E7B3A6"],film:["#C7C1EA","#F2B880"],eye:["#D2E6F0","#F0D7AE"],send:["#F5D1A8","#BFDCCF"],chart:["#F2D49B","#A9D3C4"]};
@@ -309,8 +309,8 @@ function deskGroup(r,d,i){
   g+=KS(hands(r.k,bx,by,d.state));
   // name plate on the floor in front
   const [nx,ny]=P(cx,y+dy,H*.35);
-  if(SMALL){const nm=CAST[r.k].nm, ph=true, w=nm.length*(ph?18:14)+(ph?70:52), c=busy?"#FF5100":blocked?"#c0281c":"#c9c2b3";
-    g+=(`<g transform="translate(${nx-w/2} ${ny-(ph?30:22)})"><rect class="top" width="${w}" height="${ph?60:44}" rx="${ph?16:12}" fill="#FFF8EE" stroke="${SEL===r.k?"#FF5100":"#2a1d16"}" stroke-width="${SEL===r.k?4:1.6}"/><circle cx="${ph?26:20}" cy="${ph?30:22}" r="${ph?10:7}" fill="${c}"/><text x="${ph?46:34}" y="${ph?45:32}" class="lbl big">${esc(nm)}</text></g>`);
+  if(SMALL){const nm=CAST[r.k].nm, ph=true, w=nm.length*14+52, c=busy?"#FF5100":blocked?"#c0281c":"#c9c2b3";
+    PLATES.push(`<g class="desk" data-k="${r.k}" style="cursor:pointer" transform="translate(${nx-w/2} ${ny-14})"><rect class="top" width="${w}" height="40" rx="12" fill="#FFF8EE" fill-opacity=".96" stroke="${SEL===r.k?"#FF5100":"#2a1d16"}" stroke-width="${SEL===r.k?4:1.6}"/><circle cx="19" cy="20" r="7.5" fill="${c}"/><text x="33" y="30" class="lbl big">${esc(nm)}</text></g>`);
   }
   const lab=CAST[r.k].nm+" · "+r.n, w=Math.max(item?240:0,lab.length*9.6+46);
   const sel=SEL===r.k;
@@ -377,7 +377,7 @@ function floor(){
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B3D7A"/><stop offset=".55" stop-color="#8C77B4"/><stop offset="1" stop-color="#F4B48A"/></linearGradient>
   <filter id="tron" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFAE98"/><stop offset="1" stop-color="#D8CAB5"/></linearGradient></defs>`;
   // a three-storey building: Story on top, Production, Release at the bottom; work runs down the shafts
-  const RXY=7.1, WH=2.6, S=60, M=6, SH=30, OV=Math.round(.78*2.6*60)+14;
+  const RXY=7.1, WH=2.6, S=60, M=6, SH=30, OV=Math.round(.7*2.6*60)+14;
   setISO(RXY,RXY,WH,S,M,0,SH); const FH=ISO.H, W=ISO.W, H=3*FH-2*OV;
   const where={}, floors=[];
   ZONES.forEach((z,zi)=>{setISO(RXY,RXY,WH,S,M,zi*(FH-OV),SH);Object.entries(z.desks).forEach(([k,[x,y]])=>where[k]={zi,x,y,pt:P(x,y+1.1)});floors.push({...ISO});});
@@ -411,11 +411,13 @@ function floor(){
       .forEach(([r,i])=>svg+=deskGroup(r,st[r.k],i));
     svg+=`</g>`;
   });
+  const plates=PLATES.join("");
   // links between floors, drawn last so the light is visible as it travels down (or back up)
   cross.forEach(({d,on,i})=>{
     svg+=`<path id="c${i}" d="${d}" fill="none" stroke="${on?"#3DF2FF":"#2b8ea0"}" stroke-width="${on?4.5:3}" stroke-dasharray="${on?"":"6 8"}" stroke-linecap="round" stroke-linejoin="round" opacity="${on?1:.8}" ${on?'filter="url(#tron)"':""}/>`;
     svg+=`<g class="pulsegrp" filter="url(#tron)">${[0,1,2,3].map(j=>`<circle fill="${on?"#E6FEFF":"#7FE9F5"}" r="${on?6.5:3.5}" opacity="${on?1:.8}"><animateMotion dur="${on?4:9}s" begin="-${(j*(on?1:2.25)+i*.37).toFixed(2)}s" repeatCount="indefinite"><mpath href="#c${i}"/></animateMotion></circle>`).join("")}</g>`;
   });
+  svg+=plates;
   const fl=$("#floor");fl.innerHTML=svg+`</svg>`;
   document.querySelectorAll(".desk").forEach(g=>{const go=()=>{SEL=g.dataset.k;render();if(innerWidth<980)$("#side").scrollIntoView({behavior:"smooth"})};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
   return st;

@@ -3,6 +3,7 @@ delete them, reading every change back from YouTube before reporting it.
 
   python -m studio.yt_fix list
   python -m studio.yt_fix apply '{"private": ["id1"], "delete": ["id2"]}'
+  python -m studio.yt_fix apply '{"describe": {"videoId": "BCO-003"}}'   (rewrite the description from build_meta)
 """
 from __future__ import annotations
 import json, sys
@@ -35,6 +36,25 @@ def main():
             code, body = yt.yt_api("PUT", "/v3/videos", {"part": "status"},
                                    {"id": vid, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}})
             out.setdefault("private", []).append({"id": vid, "http": code, "body": str(body)[:300]})
+        for vid, cid in spec.get("describe", {}).items():
+            from pathlib import Path
+            from .ticket import Ticket
+            from .publisher import build_meta, ROOT
+            t = Ticket.load(cid)
+            script = json.loads((ROOT / "content" / cid / "script.json").read_text(encoding="utf-8"))
+            code, cur = yt.yt_api("GET", "/v3/videos", {"part": "snippet", "id": vid})
+            sn = cur["items"][0]["snippet"]
+            marker = next((w for w in sn.get("description", "").split() if w.startswith("#BCO-")), None)
+            desc = build_meta(t, script, "youtube")["description"]
+            if marker:                                   # keep the marker of the version that is live
+                desc = " ".join(w if not w.startswith("#BCO-") else marker for w in desc.split(" "))
+            body = {"id": vid, "snippet": {"title": sn["title"], "categoryId": sn["categoryId"], "description": desc,
+                                           "tags": sn.get("tags", []), "defaultLanguage": sn.get("defaultLanguage")}}
+            body["snippet"] = {k: v for k, v in body["snippet"].items() if v is not None}
+            code, res = yt.yt_api("PUT", "/v3/videos", {"part": "snippet"}, body)
+            code2, back = yt.yt_api("GET", "/v3/videos", {"part": "snippet", "id": vid})
+            ok = back["items"][0]["snippet"].get("description", "") == desc
+            out.setdefault("describe", []).append({"id": vid, "clip": cid, "http": code, "verified": ok})
         for vid in spec.get("delete", []):
             code, body = yt.yt_api("DELETE", "/v3/videos", {"id": vid})
             out.setdefault("delete", []).append({"id": vid, "http": code, "body": str(body)[:300]})

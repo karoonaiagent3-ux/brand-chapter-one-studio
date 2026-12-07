@@ -10,7 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a calm studio floor you glance at from a phone; precise, warm, never noisy.
+/* PICTURE (v3): a cozy cut-away studio in isometric view: walnut desks, brass lamps, dark green walls,
+   dusk city through tall windows, plants; screens and lamps light up when that person is working.
+   VOICE: a calm studio floor you glance at from a phone; precise, warm, never noisy.
    IDEA: the office is an architect's floor plan drawn on the channel's graph paper.
    PICTURE: 11 desks seen from above, wired by cable trays; orange pulses carry work between desks.
    COLOUR+TYPE: paper #F6F3EC, ink #121212, one orange #FF5100; Kanit for names, Plex Thai for text.
@@ -41,9 +43,10 @@ header .refresh.spin svg{animation:spin .8s linear infinite}
 @keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.who.busy,.hand.busy,.bubble,header .refresh.spin svg{animation:none}}
 main{max-width:1100px;margin:0 auto;padding:12px 12px 80px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:980px){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.side{position:sticky;top:76px}}
-.floor{position:relative;background:rgba(246,243,236,.55);border:2px solid var(--ink);border-radius:3px;padding:6px}
-.floor svg{display:block;width:100%;height:auto}
+main{max-width:1240px}@media(min-width:980px){.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.side>.card{margin-top:0!important}}
+.floor{position:relative;background:#F6E9DA;border:2px solid var(--ink);border-radius:10px;padding:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.floor svg{display:block;width:100%;min-width:860px;height:auto}
+.desk .lbl{font:600 15px Kanit,sans-serif;fill:#2a1d16}.desk .task{font:600 12.5px "IBM Plex Mono","IBM Plex Sans Thai",monospace;fill:#c8480c}
 .desk{cursor:pointer}
 .desk:focus{outline:none}.desk:focus-visible .top,.desk.sel .top{stroke:var(--o);stroke-width:3.5}
 .lbl{font:600 19px Kanit,sans-serif;fill:var(--ink)}
@@ -180,13 +183,6 @@ function hands(k,cx,by,state){
   const sk=CAST[k].skin, b=state==="busy"?"busy":"";
   return `<ellipse class="hand ${b}" cx="${cx-17}" cy="${by+3}" rx="6.5" ry="4.5" fill="${sk}" stroke="#121212" stroke-width="1.8" style="transform-box:fill-box"/><ellipse class="hand r ${b}" cx="${cx+17}" cy="${by+3}" rx="6.5" ry="4.5" fill="${sk}" stroke="#121212" stroke-width="1.8" style="transform-box:fill-box"/>`;
 }
-// two floor plans: wide (3 desks a row) and phone (2 desks a row, larger text)
-const WIDE={W:900,H:1510,pos:Object.fromEntries(ROLES.map(r=>[r.k,[r.x,r.y+40]])),logo:[300,40],
-  loops:{approval:"M540 1152V1176H880V290H565",growth:"M350 1360H40V290H335"},door:450};
-const PHONE={W:600,H:1650,pos:{executive_producer:[300,290],researcher:[160,530],story_analyst:[440,530],scriptwriter:[440,770],fact_rights_reviewer:[160,770],
-  voice_producer:[160,1010],art_director:[440,1010],video_editor:[440,1250],final_qc:[160,1250],publisher:[160,1490],growth_analyst:[440,1490]},logo:[150,40],
-  loops:{approval:"M60 1250H33V290H170",growth:"M540 1490H567V290H430"},door:300};
-let L=WIDE;
 // production line, desk to desk; [from, to, stages that light the cable, optional wall route]
 const CABLES=[["executive_producer","researcher",["brief","research"]],["researcher","story_analyst",["story"]],["story_analyst","scriptwriter",["script"]],
  ["scriptwriter","fact_rights_reviewer",["script_review"]],["fact_rights_reviewer","voice_producer",["voice"]],["voice_producer","art_director",["graphics"]],
@@ -236,72 +232,157 @@ function deskState(){
   });
   return {st,live};
 }
-function glyph(g,x,y){
-  const s='stroke="#121212" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
-  const m={star:`<path ${s} d="M${x} ${y-7}l2 5 5 .5-4 3.5 1.2 5-4.2-2.7-4.2 2.7 1.2-5-4-3.5 5-.5z"/>`,
-   lens:`<circle ${s} cx="${x-2}" cy="${y-2}" r="5"/><path ${s} d="M${x+2} ${y+2}l5 5"/>`,
-   spark:`<path ${s} d="M${x} ${y-8}v16M${x-8} ${y}h16M${x-5} ${y-5}l10 10M${x+5} ${y-5}l-10 10"/>`,
-   pen:`<path ${s} d="M${x-6} ${y+7}l2-6 9-9 4 4-9 9z"/>`,
-   check:`<path ${s} d="M${x-7} ${y}l4 5 10-11"/>`,
-   wave:`<path ${s} d="M${x-9} ${y}h3l2-6 3 12 3-9 2 3h4"/>`,
-   brush:`<path ${s} d="M${x+7} ${y-8}l-8 9M${x-1} ${y+1}c-3 0-5 2-5 6 3 0 6-1 6-4"/>`,
-   film:`<rect ${s} x="${x-8}" y="${y-6}" width="16" height="12" rx="1"/><path ${s} d="M${x-3} ${y-6}v12M${x+3} ${y-6}v12"/>`,
-   eye:`<path ${s} d="M${x-9} ${y}c4-6 14-6 18 0-4 6-14 6-18 0z"/><circle cx="${x}" cy="${y}" r="2.2" fill="#121212"/>`,
-   send:`<path ${s} d="M${x-8} ${y}l16-7-6 15-3-6z"/>`,
-   chart:`<path ${s} d="M${x-8} ${y+7}h16M${x-5} ${y+4}v-4M${x} ${y+4}v-9M${x+5} ${y+4}v-6"/>`};
-  return m[g]||"";
+// ---- the office as a cozy isometric room (cut-away, seen from the front corner) ----
+const ISO={RX:20,RY:13,WH:5.2,S:44,M:40};
+ISO.OX=ISO.RY*ISO.S*.866+ISO.M; ISO.OY=ISO.WH*ISO.S+ISO.M+10;
+ISO.W=Math.round((ISO.RX+ISO.RY)*ISO.S*.866+2*ISO.M); ISO.H=Math.round(ISO.OY+(ISO.RX+ISO.RY)*ISO.S*.5+70);
+const P=(x,y,z=0)=>[ISO.OX+(x-y)*ISO.S*.866, ISO.OY+(x+y)*ISO.S*.5-z*ISO.S];
+const pts=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ");
+const poly=(a,f,x="")=>`<polygon points="${pts(a)}" fill="${f}" ${x}/>`;
+const EDGE='stroke="#2a1d16" stroke-width="1.2" stroke-linejoin="round"';
+// a box: top, front-left (+y) and front-right (+x) faces
+function box(x,y,z,dx,dy,dz,top,left,right,x2=EDGE){
+  return poly([P(x,y,z+dz),P(x+dx,y,z+dz),P(x+dx,y+dy,z+dz),P(x,y+dy,z+dz)],top,x2)+
+    poly([P(x,y+dy,z),P(x+dx,y+dy,z),P(x+dx,y+dy,z+dz),P(x,y+dy,z+dz)],left,x2)+
+    poly([P(x+dx,y,z),P(x+dx,y+dy,z),P(x+dx,y+dy,z+dz),P(x+dx,y,z+dz)],right,x2);
 }
-// cables run in floor trays between desks: out of the desk side, along a corridor, into the next desk
-function cablePath(a,b){
-  const A=R[a],B=R[b];
-  const hw=L===PHONE?113:100;
-  if(A.y===B.y){const dir=B.x>A.x?1:-1, x1=A.x+dir*hw, x2=B.x-dir*hw;return `M${x1} ${A.y}H${x2}`}
-  if(A.x===B.x){const s=B.y>A.y?1:-1, off=A.x<L.W/2?-70:70;return `M${A.x+off} ${A.y+s*56}V${B.y-s*56}`}
-  const s=B.y>A.y?1:-1, y1=A.y+s*56, cy=(A.y+B.y)/2+(s>0?-6:6), y2=B.y-s*56, dx=B.x>A.x?1:-1, r=14;
-  const ex=s>0?40:76, en=s>0?76:40;
-  return `M${A.x+dx*ex} ${y1}V${cy-s*r}q0 ${s*r} ${dx*r} ${s*r}H${B.x-dx*en-dx*r}q${dx*r} 0 ${dx*r} ${s*r}V${y2}`;
+// SVG matrices that lay flat artwork onto the floor / the back-right wall
+const onFloor=(x,y)=>{const [a,b]=P(x,y);return `matrix(${.866*ISO.S/100},${.5*ISO.S/100},${-.866*ISO.S/100},${.5*ISO.S/100},${a},${b})`};
+const onWallY=(x,z)=>{const [a,b]=P(x,0,z);return `matrix(${.866},${.5},0,1,${a},${b})`};
+const DESKS={researcher:[3.3,2.7],story_analyst:[8.1,2.7],executive_producer:[12.9,2.7],publisher:[17.5,2.7],
+ scriptwriter:[3.3,6.7],growth_analyst:[12.9,6.7],final_qc:[17.5,6.7],
+ fact_rights_reviewer:[3.3,10.7],voice_producer:[8.1,10.7],art_director:[12.9,10.7],video_editor:[17.5,10.7]};
+const SCREEN={star:["#F2B880","#9FC6B8"],lens:["#BFD9EA","#E9D7B8"],spark:["#F3C9A0","#C5D9C0"],pen:["#F4E3C1","#C9D7E6"],check:["#D9EBD3","#F1E2C4"],
+ wave:["#B8E0D2","#F2C38E"],brush:["#F6C48D","#E7B3A6"],film:["#C7C1EA","#F2B880"],eye:["#D2E6F0","#F0D7AE"],send:["#F5D1A8","#BFDCCF"],chart:["#F2D49B","#A9D3C4"]};
+function plant(x,y,s=1,kind=0){
+  const [a,b]=P(x,y);let leaves="";
+  const g=["#4F7A3A","#6C9A45","#3E6630","#86AE54"];
+  const n=kind?9:7;
+  for(let i=0;i<n;i++){const an=i/n*Math.PI*2, r=(kind?20:15)*s, lx=a+Math.cos(an)*r*.9, ly=b-44*s-Math.abs(Math.sin(an))*r*.6-(i%3)*6*s;
+    leaves+=kind?`<path d="M${a} ${b-30*s}Q${(a+lx)/2} ${ly-10*s} ${lx} ${ly}Q${lx+8*s} ${ly+10*s} ${a} ${b-30*s}Z" fill="${g[i%4]}" stroke="#2c3f22" stroke-width=".8"/>`
+                 :`<circle cx="${lx}" cy="${ly}" r="${11*s}" fill="${g[i%4]}" stroke="#2c3f22" stroke-width=".8"/>`;}
+  return `<g>${leaves}<path d="M${a-13*s} ${b-26*s}h${26*s}l-3 ${24*s}h${-20*s}z" fill="#E8DCC8" stroke="#2a1d16" stroke-width="1.1"/><ellipse cx="${a}" cy="${b-26*s}" rx="${13*s}" ry="${4*s}" fill="#5b4332"/></g>`;
 }
+function lampGlow(a,b,r,on){return on?`<circle class="busy-halo" cx="${a}" cy="${b}" r="${r}" fill="url(#warm)"/>`:""}
+function deskGroup(r,d,i){
+  const [cx,cy]=DESKS[r.k], dx=2.3, dy=1.3, x=cx-dx/2, y=cy-dy/2, H=.72;
+  const busy=d.state==="busy", blocked=d.state==="blocked", item=d.items[0];
+  const WAL=["#9A6440","#6F4127","#5B3420"], PED=["#8A5838","#643A22","#51301c"];
+  const [bx,by]=P(cx+.15,y,H+.08);           // middle of the desk's back edge
+  let g="";
+  // rug under the chair side
+  g+=poly([P(x-.25,y-1.25),P(x+dx+.25,y-1.25),P(x+dx+.25,y+dy+.25),P(x-.25,y+dy+.25)],"#C9B79B",'opacity=".55"');
+  // chair back behind the person
+  g+=`<rect x="${bx-30}" y="${by-74}" width="60" height="62" rx="16" fill="#9B5A33" stroke="#2a1d16" stroke-width="1.4"/><rect x="${bx-24}" y="${by-68}" width="48" height="50" rx="12" fill="#B06B3E" opacity=".8"/>`;
+  g+=person(r.k,bx,by,d.state,i);
+  // desk: two pedestals + top
+  g+=box(x,y,0,.62,dy,H,...PED)+box(x+dx-.62,y,0,.62,dy,H,...PED);
+  for(const k of [.22,.47])g+=`<path d="M${P(x+dx-.58,y+dy,H*k).join(" ")}L${P(x+dx-.04,y+dy,H*k).join(" ")}" stroke="#2a1d16" stroke-width="1"/>`;
+  g+=box(x-.05,y-.05,H,dx+.1,dy+.1,.08,...WAL);
+  // monitor at the left end, screen facing the person's side (+x)
+  const mx=x+.28, my=y+.1, mz=H+.08, sc=SCREEN[r.g]||["#ddd","#ccc"];
+  g+=box(mx+.02,my+.45,mz,.12,.22,.16,"#3a3a3a","#2a2a2a","#222");
+  g+=box(mx,my,mz+.16,.07,1.05,.72,"#2b2b2b","#1f1f1f","#222");
+  const sp=(u,v)=>P(mx+.075,my+.06+u*.93,mz+.2+(1-v)*.62);
+  const scr=blocked?"#F1B5AC":busy?"#FFF6E6":"#33434A";
+  g+=poly([sp(0,0),sp(1,0),sp(1,1),sp(0,1)],scr);
+  if(!blocked){[[.08,.12,.5,.32,sc[0]],[.55,.12,.92,.32,sc[1]],[.08,.42,.92,.52,busy?"#d9cbb3":"#4d5d63"],[.08,.6,.7,.68,busy?"#d9cbb3":"#4d5d63"],[.08,.76,.82,.84,busy?"#d9cbb3":"#4d5d63"]]
+    .forEach(([u0,v0,u1,v1,c])=>g+=poly([sp(u0,v0),sp(u1,v0),sp(u1,v1),sp(u0,v1)],busy?c:"#46565c"));}
+  else g+=`<text x="${sp(.5,.62)[0]}" y="${sp(.5,.62)[1]}" text-anchor="middle" style="font:700 22px Kanit;fill:#c0281c">!</text>`;
+  if(busy)g+=lampGlow(...sp(.5,.5),46,true);
+  // keyboard, mug, papers
+  g+=poly([P(cx-.25,y+.55,H+.09),P(cx+.55,y+.55,H+.09),P(cx+.55,y+.85,H+.09),P(cx-.25,y+.85,H+.09)],"#3a3330",'stroke="#1c1512" stroke-width=".8"');
+  g+=poly([P(cx+.75,y+.75,H+.09),P(cx+1.05,y+.65,H+.09),P(cx+1.12,y+1.05,H+.09),P(cx+.82,y+1.15,H+.09)],"#F4EBDD",'stroke="#b9a98f" stroke-width=".8"');
+  // brass desk lamp on the right
+  const [lx,ly]=P(x+dx-.3,y+.25,H+.08);
+  g+=lampGlow(lx,ly-36,70,busy);
+  g+=`<path d="M${lx} ${ly}v-30" stroke="#8a6a2e" stroke-width="3"/><ellipse cx="${lx}" cy="${ly}" rx="9" ry="3.5" fill="#B88A3A" stroke="#2a1d16" stroke-width="1"/>
+   <path d="M${lx-15} ${ly-28}Q${lx} ${ly-48} ${lx+15} ${ly-28}Z" fill="${busy?"#E9B04F":"#B88A3A"}" stroke="#2a1d16" stroke-width="1.1"/>${busy?`<ellipse cx="${lx}" cy="${ly-28}" rx="13" ry="3" fill="#FFE7A8"/>`:""}`;
+  // small status light on the desk (like the green box in the picture)
+  const [sx,sy]=P(x+dx-.25,y+dy-.2,H+.08), lampC=busy?"#FF7A2F":blocked?"#d2342a":"#7fb069";
+  g+=`<rect x="${sx-9}" y="${sy-9}" width="18" height="10" rx="2" fill="#3b4a35" stroke="#2a1d16" stroke-width=".8"/><circle cx="${sx+3}" cy="${sy-4}" r="2.6" fill="${lampC}"/>`;
+  g+=hands(r.k,bx,by,d.state);
+  // name plate on the floor in front
+  const [nx,ny]=P(x+dx+.1,y+dy+.1,0), lab=CAST[r.k].nm+" · "+r.n, w=Math.max(item?190:0,lab.length*7.6+40);
+  const sel=SEL===r.k;
+  PLATES.push(`<g class="desk" data-k="${r.k}" style="cursor:pointer" transform="translate(${nx-w/2} ${ny+2})"><rect class="top" width="${w}" height="${item?50:34}" rx="9" fill="#FFF8EE" fill-opacity=".95" stroke="${sel?"#FF5100":"#2a1d16"}" stroke-width="${sel?3:1.2}"/>
+    <circle cx="14" cy="17" r="5.5" fill="${busy?"#FF5100":blocked?"#c0281c":"#c9c2b3"}"/>
+    <text x="26" y="23" class="lbl">${esc(lab)}</text>
+    ${item?`<text x="26" y="42" class="task" ${blocked?'style="fill:#c0281c"':""}>${esc(item.id)} · ${esc(STAGE_TH[item.stage]||item.stage)} · ${blocked?"ติดอยู่":item.waiting?"รอเริ่ม":"ทำอยู่"}</text>`:""}</g>`);
+  return `<g class="desk ${sel?"sel":""}" tabindex="0" role="button" data-k="${r.k}" aria-label="${esc(CAST[r.k].nm+" "+r.n)}">
+    ${d.state!=="idle"?`<ellipse class="busy-halo" cx="${P(cx,cy)[0]}" cy="${P(cx,cy)[1]}" rx="150" ry="80" fill="url(#${blocked?"haloR":"halo"})"/>`:""}${g}</g>`;
+}
+function room(){
+  const {RX,RY,WH}=ISO;let s="";
+  // floor slab edges (cut-away look) and floor
+  s+=poly([P(0,RY,0),P(RX,RY,0),P(RX,RY,-.45),P(0,RY,-.45)],"#26393A")+poly([P(RX,0,0),P(RX,RY,0),P(RX,RY,-.45),P(RX,0,-.45)],"#1d2e2f");
+  s+=poly([P(0,0),P(RX,0),P(RX,RY),P(0,RY)],"url(#floorG)");
+  // left wall with tall windows onto a city at dusk
+  s+=poly([P(-.35,0,WH),P(0,0,WH),P(0,RY,WH),P(-.35,RY,WH)],"#2c4446")+poly([P(-.35,RY,0),P(0,RY,0),P(0,RY,WH),P(-.35,RY,WH)],"#1d2e2f");
+  s+=poly([P(0,0,0),P(0,RY,0),P(0,RY,WH),P(0,0,WH)],"#22393B");
+  const w0=1.2,w1=11.2,z0=.35,z1=4.7;
+  s+=poly([P(0,w0,z0),P(0,w1,z0),P(0,w1,z1),P(0,w0,z1)],"url(#sky)");
+  const B=[[1.2,2.4,2.6],[2.5,3.4,3.4],[3.5,4.6,2.2],[4.7,5.5,3.9],[5.6,6.9,2.8],[7,7.8,3.3],[7.9,9.1,2.1],[9.2,10.1,3.6],[10.2,11.2,2.5]];
+  B.forEach(([a,b,h],i)=>{s+=poly([P(0,a,z0),P(0,b,z0),P(0,b,z0+h),P(0,a,z0+h)],i%2?"#2E3263":"#3A3B70");
+    for(let yy=a+.15;yy<b-.15;yy+=.3)for(let zz=z0+.3;zz<z0+h-.2;zz+=.38)if(((yy*7+zz*13+i)|0)%3===0)s+=poly([P(0,yy,zz),P(0,yy+.12,zz),P(0,yy+.12,zz+.16),P(0,yy,zz+.16)],"#FFCF7A");});
+  // tree silhouettes in front of the glass
+  [[2.2,3.6],[9.6,3.3]].forEach(([yy,zz])=>{const [a,b]=P(0,yy,zz);s+=`<g opacity=".55" fill="#1d2a2a">${[0,1,2,3,4].map(k=>`<circle cx="${a+(k-2)*14}" cy="${b+((k*7)%3)*8}" r="${16-(k%2)*4}"/>`).join("")}</g>`});
+  for(let k=0;k<=4;k++){const yy=w0+(w1-w0)*k/4;s+=`<path d="M${P(0,yy,z0).join(" ")}L${P(0,yy,z1).join(" ")}" stroke="#1b2a2b" stroke-width="5"/>`}
+  s+=`<path d="M${P(0,w0,z0).join(" ")}L${P(0,w1,z0).join(" ")}L${P(0,w1,z1).join(" ")}L${P(0,w0,z1).join(" ")}Z" fill="none" stroke="#1b2a2b" stroke-width="6"/>`;
+  // back-right wall: dark green with walnut slat panels, the channel sign and brass picture lights
+  s+=poly([P(0,-.35,WH),P(RX,-.35,WH),P(RX,0,WH),P(0,0,WH)],"#2c4446")+poly([P(RX,-.35,0),P(RX,0,0),P(RX,0,WH),P(RX,-.35,WH)],"#1d2e2f");
+  s+=poly([P(0,0,0),P(RX,0,0),P(RX,0,WH),P(0,0,WH)],"#244042");
+  [[9.3,10.4],[18.5,19.6]].forEach(([a,b])=>{s+=poly([P(a,0,0),P(b,0,0),P(b,0,WH),P(a,0,WH)],"#6E4429");for(let xx=a+.12;xx<b;xx+=.22)s+=`<path d="M${P(xx,0,0).join(" ")}L${P(xx,0,WH).join(" ")}" stroke="#4a2c19" stroke-width="2"/>`});
+  s+=`<g transform="${onWallY(10.8,3.95)}"><image href="${LOGO}" x="0" y="0" width="78" height="78"/><text x="92" y="36" style="font:700 25px Kanit;fill:#F3E7D3;letter-spacing:1.5px">BRAND CHAPTER ONE</text><text x="94" y="64" style="font:500 15px 'IBM Plex Sans Thai';fill:#C9B99E;letter-spacing:1px">STUDIO OFFICE</text></g>`;
+  [12.0,16.4].forEach(xx=>{const [a,b]=P(xx,0,4.55);s+=`<path d="M${a} ${b}l0 -14M${a-18} ${b-10}h36" stroke="#B88A3A" stroke-width="3"/><path d="M${a-30} ${b-4}L${a-60} ${b+60}L${a+60} ${b+60}L${a+30} ${b-4}Z" fill="url(#cone)"/>`});
+  // bookshelf against the right wall, film reel on top shelf
+  const bx=4.4,bw=3.4;
+  s+=box(bx,0,0,bw,.55,3.4,"#7a4a2c","#5e3720","#4d2d1a");
+  for(let k=1;k<5;k++){const zz=k*.68;s+=`<path d="M${P(bx,.55,zz).join(" ")}L${P(bx+bw,.55,zz).join(" ")}" stroke="#3a2214" stroke-width="3"/>`;
+    for(let j=0;j<10;j++){const x0=bx+.15+j*.3+((k*j)%3)*.02;if((j+k)%4===3)continue;const col=["#7d2f2a","#2f5d50","#d9b26b","#3d5a80","#e7dccb"][(j+k)%5];
+      s+=poly([P(x0,.55,zz+.02),P(x0+.2,.55,zz+.02),P(x0+.2,.55,zz+.5-((j%3)*.06)),P(x0,.55,zz+.5-((j%3)*.06))],col,'stroke="#2a1d16" stroke-width=".6"');}}
+  {const [a,b]=P(bx+2.6,.3,3.4);s+=`<circle cx="${a}" cy="${b-22}" r="20" fill="#d0cbc2" stroke="#2a1d16" stroke-width="1.4"/>${[0,1,2,3,4].map(k=>`<circle cx="${a+Math.cos(k*1.256)*10}" cy="${b-22+Math.sin(k*1.256)*10}" r="4.5" fill="#6d665c"/>`).join("")}<circle cx="${a}" cy="${b-22}" r="3" fill="#2a1d16"/>`}
+  // lounge: round rug, green armchair, coffee table, plant
+  s+=`<g transform="${onFloor(8.3,6.7)}"><circle r="170" fill="#D8C29C" stroke="#bda57a" stroke-width="6" stroke-dasharray="2 8"/></g>`;
+  s+=box(6.9,5.3,0,1.6,1.4,.5,"#4C6B4B","#3b553b","#334a33")+box(6.9,5.3,.5,1.6,.35,.75,"#557856","#3e593e","#344d34")+box(6.9,5.3,.5,.3,1.4,.4,"#557856","#3e593e","#344d34")+box(8.2,5.3,.5,.3,1.4,.4,"#557856","#3e593e","#344d34");
+  s+=box(7.5,5.75,.55,.7,.5,.18,"#D9A33E","#b88628","#a97a22");
+  s+=box(8.4,7.1,.42,1.3,.9,.08,"#8A5838","#643A22","#51301c")+box(8.9,7.4,0,.25,.25,.42,"#51301c","#40261a","#3a2216");
+  s+=box(8.6,7.25,.5,.5,.35,.12,"#e7dccb","#2f5d50","#264c42");
+  return s;
+}
+function decor(){
+  let s="";
+  s+=plant(.9,12.2,1.3,1)+plant(.8,1.0,1.2,0)+plant(10.9,.9,1.1,1)+plant(19.3,1.0,1.3,1)+plant(10.4,5.2,1,0)+plant(5.7,8.6,1,0);
+  // arc floor lamp by the window
+  const [a,b]=P(1.0,8.7);s+=`<path d="M${a} ${b}V${b-150}Q${a+10} ${b-190} ${a+60} ${b-175}" fill="none" stroke="#B88A3A" stroke-width="4"/><ellipse cx="${a}" cy="${b}" rx="16" ry="6" fill="#8a6a2e"/><circle cx="${a+62}" cy="${b-160}" r="20" fill="#FFF1D0" stroke="#B88A3A" stroke-width="2"/><circle class="busy-halo" cx="${a+62}" cy="${b-160}" r="60" fill="url(#warm)"/>`;
+  return s;
+}
+let PLATES=[];
 function floor(){
-  L=$("#floor").clientWidth<640?PHONE:WIDE;
-  ROLES.forEach(r=>{[r.x,r.y]=L.pos[r.k]});
-  const {st,live}=deskState();
-  const W=L.W,H=L.H,[lx,ly]=L.logo,dx=L.door;
+  const {st,live}=deskState();PLATES=[];
+  const {W,H}=ISO;
   let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ออฟฟิศ Brand Chapter One">
-  <defs><radialGradient id="halo"><stop offset="0" stop-color="#FF5100" stop-opacity=".5"/><stop offset="1" stop-color="#FF5100" stop-opacity="0"/></radialGradient>
-  <radialGradient id="haloR"><stop offset="0" stop-color="#c0281c" stop-opacity=".45"/><stop offset="1" stop-color="#c0281c" stop-opacity="0"/></radialGradient>
-  <filter id="soft"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#121212" flood-opacity=".18"/></filter></defs>
-  <rect x="14" y="14" width="${W-28}" height="${H-28}" fill="none" stroke="#121212" stroke-width="6"/>
-  <rect x="24" y="24" width="${W-48}" height="${H-48}" fill="none" stroke="#121212" stroke-width="1"/>
-  <path d="M${dx-60} ${H-14}h120" stroke="#F6F3EC" stroke-width="10"/><path d="M${dx-60} ${H-14}a60 60 0 0 1 60-60" fill="none" stroke="#121212" stroke-width="1.2" stroke-dasharray="4 4"/>
-  <text x="${dx+72}" y="${H-30}" class="sublbl">ทางเข้า</text>
-  <g filter="url(#soft)"><rect x="${lx}" y="${ly}" width="300" height="116" fill="#fffdf8" stroke="#121212" stroke-width="1.6"/></g>
-  <image href="${LOGO}" x="${lx+12}" y="${ly+10}" width="96" height="96"/>
-  <text x="${lx+124}" y="${ly+46}" class="lbl" style="font-size:20px">BRAND</text><text x="${lx+124}" y="${ly+70}" class="lbl" style="font-size:20px">CHAPTER ONE</text><text x="${lx+124}" y="${ly+94}" class="sublbl">Studio Office · ชั้น 1</text>
-  ${L===WIDE?`<text x="42" y="58" class="sublbl" style="font-family:'IBM Plex Mono'">FLOOR PLAN 1:50</text><path d="M42 70h120M42 64v12M162 64v12" stroke="#121212" stroke-width="1.5"/><path d="M800 50v40M780 70h40" stroke="#121212" stroke-width="1.5"/><text x="800" y="108" text-anchor="middle" class="sublbl">N</text>`:""}`;
-  CABLES.forEach(([a,b,stages,route],i)=>{
-    const d=route?L.loops[route]:cablePath(a,b), on=stages.some(x=>live.has(x));
-    svg+=`<path id="c${i}" class="cable ${on?"live":""}" d="${d}"/>`;
-    const n=on?3:1, dur=on?2.2:7;
-    svg+=`<g class="pulsegrp">${Array.from({length:n},(_,j)=>`<circle class="${on?"pulse":"glow"}" r="${on?5.5:3.5}"><animateMotion dur="${dur}s" begin="${(j*dur/n+i*.41).toFixed(2)}s" repeatCount="indefinite"><mpath href="#c${i}"/></animateMotion></circle>`).join("")}</g>`;
+  <defs><radialGradient id="halo"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".55"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></radialGradient>
+  <radialGradient id="haloR"><stop offset="0" stop-color="#c0281c" stop-opacity=".5"/><stop offset="1" stop-color="#c0281c" stop-opacity="0"/></radialGradient>
+  <radialGradient id="warm"><stop offset="0" stop-color="#FFD98A" stop-opacity=".75"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+  <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE2A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE2A0" stop-opacity="0"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B3D7A"/><stop offset=".55" stop-color="#8C77B4"/><stop offset="1" stop-color="#F4B48A"/></linearGradient>
+  <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFAE98"/><stop offset="1" stop-color="#D8CAB5"/></linearGradient></defs>`;
+  svg+=room();
+  // work routes on the floor: soft brass lines, orange and moving when work passes along them
+  CABLES.forEach(([a,b,stages],i)=>{
+    const [ax,ay]=DESKS[a],[bx,by]=DESKS[b], on=stages.some(x=>live.has(x));
+    const p1=P(ax,ay+1.1), p2=P(bx,by+1.1);
+    svg+=`<path id="c${i}" d="M${p1.join(" ")}L${p2.join(" ")}" fill="none" stroke="${on?"#FF6A1F":"#9c8a6c"}" stroke-width="${on?4:2}" stroke-dasharray="${on?"":"3 9"}" stroke-linecap="round" opacity="${on?.9:.55}"/>`;
+    if(on)svg+=`<g class="pulsegrp">${[0,1,2].map(j=>`<circle class="pulse" r="6"><animateMotion dur="2.4s" begin="-${(j*.8+i*.37).toFixed(2)}s" repeatCount="indefinite"><mpath href="#c${i}"/></animateMotion></circle>`).join("")}</g>`;
   });
-  ROLES.forEach(r=>{
-    const d=st[r.k], w=L===PHONE?(r.lead?260:226):(r.lead?230:200), h=r.lead?112:104, x=r.x-w/2, y=r.y-h/2;
-    const lamp=d.state==="busy"?"#FF5100":d.state==="blocked"?"#c0281c":"#c9c2b3", item=d.items[0];
-    svg+=`<g class="desk ${SEL===r.k?"sel":""}" tabindex="0" role="button" data-k="${r.k}" aria-label="${esc(r.n)}">
-    ${d.state!=="idle"?`<circle class="busy-halo" cx="${r.x}" cy="${r.y}" r="${w*.64}" fill="url(#${d.state==="blocked"?"haloR":"halo"})"/>`:""}
-    <rect x="${x-10}" y="${y-72}" width="${w+20}" height="${h+82}" fill="transparent"/>
-    ${person(r.k,r.x,y,d.state,ROLES.indexOf(r))}
-    <g filter="url(#soft)"><rect class="top" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fffdf8" stroke="#121212" stroke-width="2"/></g>
-    <rect x="${r.x-34}" y="${y+10}" width="68" height="8" rx="2" fill="#121212"/>${d.state!=="idle"?`<rect x="${r.x-31}" y="${y+12}" width="62" height="4" rx="1" fill="${lamp}"/>`:""}
-    <circle cx="${x+w-14}" cy="${y+14}" r="6" fill="${lamp}" stroke="#121212" stroke-width="1.2"/>
-    ${hands(r.k,r.x,y,d.state)}
-    ${glyph(r.g,x+20,y+18)}
-    <text x="${r.x}" y="${y+48}" text-anchor="middle" class="lbl">${esc(r.n)}</text>
-    <text x="${r.x}" y="${y+68}" text-anchor="middle" class="sublbl">${esc(r.th)}</text>
-    ${item?`<rect x="${r.x-72}" y="${y+76}" width="144" height="20" rx="2" fill="${d.state==="blocked"?"#fde9e6":"#fff2e9"}" stroke="${lamp}"/><text x="${r.x}" y="${y+91.5}" text-anchor="middle" class="task" ${d.state==="blocked"?'style="fill:#c0281c"':""}>${esc(item.id)} · ${d.state==="blocked"?"ติดอยู่":item.waiting?"รอเริ่ม":"ทำอยู่"}</text>`:`<text x="${r.x}" y="${y+92}" text-anchor="middle" class="sublbl">ว่าง</text>`}
-    </g>`;
-  });
-  $("#floor").innerHTML=svg+`</svg>`;
+  const items=ROLES.map((r,i)=>({k:DESKS[r.k][0]+DESKS[r.k][1],html:deskGroup(r,st[r.k],i)}));
+    svg+=decor();
+  items.sort((a,b)=>a.k-b.k).forEach(it=>svg+=it.html);
+  const labels=PLATES.join("");
+  svg+=labels;
+  const fl=$("#floor");fl.innerHTML=svg+`</svg>`;
+  if(!fl._centred&&fl.scrollWidth>fl.clientWidth+4){fl.scrollLeft=(fl.scrollWidth-fl.clientWidth)/2;fl._centred=true}
   document.querySelectorAll(".desk").forEach(g=>{const go=()=>{SEL=g.dataset.k;render();if(innerWidth<980)$("#side").scrollIntoView({behavior:"smooth"})};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
   return st;
 }

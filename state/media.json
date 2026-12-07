@@ -46,5 +46,21 @@
   "content/BCO-003/renders/BCO-003-vertical-v2.mp4": {
     "size": 25667031,
     "sha": "8fa98e1fc6480230"
+  },
+  "content/BCO-004/thumbnails/BCO-004-thumb-A.jpg": {
+    "size": 106065,
+    "sha": "722da62559b574c0"
+  },
+  "content/BCO-004/thumbnails/BCO-004-thumb-B.jpg": {
+    "size": 104510,
+    "sha": "b4fd93f931797657"
+  },
+  "content/BCO-004/renders/BCO-004-long-v1.mp4": {
+    "size": 27267041,
+    "sha": "f5019bfcea7be6c9"
+  },
+  "content/BCO-004/renders/BCO-004-vertical-v1.mp4": {
+    "size": 24732405,
+    "sha": "13ac603561198193"
   }
 }

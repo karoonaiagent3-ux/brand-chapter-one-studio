@@ -44,8 +44,9 @@ header .refresh.spin svg{animation:spin .8s linear infinite}
 @media(prefers-reduced-motion:reduce){.who.busy,.hand.busy,.bubble,header .refresh.spin svg{animation:none}}
 main{max-width:1100px;margin:0 auto;padding:12px 12px 80px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 main{max-width:1240px}@media(min-width:980px){.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.side>.card{margin-top:0!important}}
-.floor{position:relative;background:#F6E9DA;border:2px solid var(--ink);border-radius:10px;padding:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.floor svg{display:block;width:100%;min-width:860px;height:auto}
+.floor{position:relative;background:#F6E9DA;border:2px solid var(--ink);border-radius:10px;padding:4px}
+.floor svg{display:block;width:100%;height:auto}
+.desk .lbl.big{font-size:34px}
 .desk .lbl{font:600 15px Kanit,sans-serif;fill:#2a1d16}.desk .task{font:600 12.5px "IBM Plex Mono","IBM Plex Sans Thai",monospace;fill:#c8480c}
 .desk{cursor:pointer}
 .desk:focus{outline:none}.desk:focus-visible .top,.desk.sel .top{stroke:var(--o);stroke-width:3.5}
@@ -303,9 +304,13 @@ function deskGroup(r,d,i){
   g+=`<rect x="${sx-9}" y="${sy-9}" width="18" height="10" rx="2" fill="#3b4a35" stroke="#2a1d16" stroke-width=".8"/><circle cx="${sx+3}" cy="${sy-4}" r="2.6" fill="${lampC}"/>`;
   g+=hands(r.k,bx,by,d.state);
   // name plate on the floor in front
-  const [nx,ny]=P(x+dx+.1,y+dy+.1,0), lab=CAST[r.k].nm+" · "+r.n, w=Math.max(item?190:0,lab.length*7.6+40);
+  const [nx,ny]=P(x+dx+.1,y+dy+.1,0);
+  if(SMALL){const nm=CAST[r.k].nm, w=nm.length*20+62, c=busy?"#FF5100":blocked?"#c0281c":"#c9c2b3";
+    PLATES.push(`<g class="desk" data-k="${r.k}" style="cursor:pointer" transform="translate(${nx-w/2} ${ny-4})"><rect class="top" width="${w}" height="52" rx="14" fill="#FFF8EE" stroke="${SEL===r.k?"#FF5100":"#2a1d16"}" stroke-width="${SEL===r.k?5:2}"/><circle cx="24" cy="26" r="9" fill="${c}"/><text x="42" y="38" class="lbl big">${esc(nm)}</text></g>`);
+  }
+  const lab=CAST[r.k].nm+" · "+r.n, w=Math.max(item?190:0,lab.length*7.6+40);
   const sel=SEL===r.k;
-  PLATES.push(`<g class="desk" data-k="${r.k}" style="cursor:pointer" transform="translate(${nx-w/2} ${ny+2})"><rect class="top" width="${w}" height="${item?50:34}" rx="9" fill="#FFF8EE" fill-opacity=".95" stroke="${sel?"#FF5100":"#2a1d16"}" stroke-width="${sel?3:1.2}"/>
+  if(!SMALL)PLATES.push(`<g class="desk" data-k="${r.k}" style="cursor:pointer" transform="translate(${nx-w/2} ${ny+2})"><rect class="top" width="${w}" height="${item?50:34}" rx="9" fill="#FFF8EE" fill-opacity=".95" stroke="${sel?"#FF5100":"#2a1d16"}" stroke-width="${sel?3:1.2}"/>
     <circle cx="14" cy="17" r="5.5" fill="${busy?"#FF5100":blocked?"#c0281c":"#c9c2b3"}"/>
     <text x="26" y="23" class="lbl">${esc(lab)}</text>
     ${item?`<text x="26" y="42" class="task" ${blocked?'style="fill:#c0281c"':""}>${esc(item.id)} · ${esc(STAGE_TH[item.stage]||item.stage)} · ${blocked?"ติดอยู่":item.waiting?"รอเริ่ม":"ทำอยู่"}</text>`:""}</g>`);
@@ -357,9 +362,9 @@ function decor(){
   const [a,b]=P(1.0,8.7);s+=`<path d="M${a} ${b}V${b-150}Q${a+10} ${b-190} ${a+60} ${b-175}" fill="none" stroke="#B88A3A" stroke-width="4"/><ellipse cx="${a}" cy="${b}" rx="16" ry="6" fill="#8a6a2e"/><circle cx="${a+62}" cy="${b-160}" r="20" fill="#FFF1D0" stroke="#B88A3A" stroke-width="2"/><circle class="busy-halo" cx="${a+62}" cy="${b-160}" r="60" fill="url(#warm)"/>`;
   return s;
 }
-let PLATES=[];
+let PLATES=[],SMALL=false;
 function floor(){
-  const {st,live}=deskState();PLATES=[];
+  const {st,live}=deskState();PLATES=[];SMALL=$("#floor").clientWidth<700;
   const {W,H}=ISO;
   let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ออฟฟิศ Brand Chapter One">
   <defs><radialGradient id="halo"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".55"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></radialGradient>
@@ -382,7 +387,6 @@ function floor(){
   const labels=PLATES.join("");
   svg+=labels;
   const fl=$("#floor");fl.innerHTML=svg+`</svg>`;
-  if(!fl._centred&&fl.scrollWidth>fl.clientWidth+4){fl.scrollLeft=(fl.scrollWidth-fl.clientWidth)/2;fl._centred=true}
   document.querySelectorAll(".desk").forEach(g=>{const go=()=>{SEL=g.dataset.k;render();if(innerWidth<980)$("#side").scrollIntoView({behavior:"smooth"})};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
   return st;
 }

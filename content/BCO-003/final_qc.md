@@ -1,6 +1,12 @@
 # BCO-003 Final QC: render v2 (script v2)
 
-Verdict: **REVISE** (automated verdict REVISE, kept as is)
+Verdict: **PASS** (re-check 7 Dec 16:40: automated verdict now PASS, no issues)
+
+Update: the only REVISE item was a checker false positive. studio/qc.py now compares on-screen text with the script's real strings (commit eeaf74b); QC re-run on render v2 with no re-render: automated verdict PASS, 0 issues. Contact sheet re-checked by eye: photos, numbers, chapter cards and captions read correctly, no overlaps.
+
+(Earlier result kept below for the record.)
+
+Previous verdict: REVISE
 
 Files checked:
 - YouTube 16:9: BCO-003-long-v2.mp4 (1920x1080, 30 fps, 180.1 s)

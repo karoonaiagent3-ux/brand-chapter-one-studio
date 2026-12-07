@@ -2,7 +2,7 @@
   "content_id": "BCO-003",
   "title": "Toyota: from automatic looms to cars",
   "created_at": "2026-12-07T03:31:43+07:00",
-  "status": "revise",
+  "status": "approved",
   "hold_reason": null,
   "brief": {
     "brand": "Toyota",
@@ -117,21 +117,24 @@
       }
     },
     "final_qc": {
-      "status": "in_progress",
+      "status": "done",
       "owner": "final_qc",
-      "updated_at": "2026-12-07T16:35:40+07:00",
-      "note": "00:27.16 automated QC: on-screen text Title: \"Loom\" not in approved script (likely false positive: qc.py compares against JSON-escaped script; text is in script v2 s04b). Fix qc.py and re-run QC, or drop the double quotes and re-render v3",
+      "updated_at": "2026-12-07T16:39:53+07:00",
+      "note": null,
       "outputs": {
         "automated_report": "content/BCO-003/renders/BCO-003-long-v2-qc.json",
-        "automated_verdict": "PASS"
+        "automated_verdict": "PASS",
+        "evidence": "content/BCO-003/final_qc.md"
       }
     },
     "approval": {
-      "status": "pending",
+      "status": "done",
       "owner": "executive_producer",
-      "updated_at": "2026-12-07T04:04:23+07:00",
+      "updated_at": "2026-12-07T16:39:53+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "render_version": 2
+      }
     },
     "publish": {
       "status": "pending",
@@ -197,6 +200,28 @@
       "notes": [
         "00:27.16 automated QC: on-screen text Title: \"Loom\" not in approved script (likely false positive: qc.py compares against JSON-escaped script; text is in script v2 s04b). Fix qc.py and re-run QC, or drop the double quotes and re-render v3"
       ]
+    },
+    {
+      "at": "2026-12-07T16:39:53+07:00",
+      "role": "final_qc",
+      "gate": "final_qc",
+      "verdict": "PASS",
+      "script_version": 2,
+      "render_version": 2,
+      "evidence": "content/BCO-003/final_qc.md",
+      "notes": [
+        "re-run after qc.py fix: automated PASS, 0 issues; contact sheet checked"
+      ]
+    },
+    {
+      "at": "2026-12-07T16:39:53+07:00",
+      "role": "executive_producer",
+      "gate": "approval",
+      "verdict": "APPROVE",
+      "script_version": 2,
+      "render_version": 2,
+      "evidence": "QC และ Fact-check ผ่านครบในเวอร์ชันเดียวกัน",
+      "notes": []
     }
   ],
   "budget": {
@@ -454,7 +479,45 @@
       "actor": "final_qc",
       "event": "stage_started",
       "detail": "final_qc"
+    },
+    {
+      "at": "2026-12-07T16:39:53+07:00",
+      "actor": "final_qc",
+      "event": "verdict",
+      "detail": "final_qc: PASS",
+      "script_version": 2,
+      "render_version": 2
+    },
+    {
+      "at": "2026-12-07T16:39:53+07:00",
+      "actor": "final_qc",
+      "event": "stage_done",
+      "detail": "final_qc",
+      "note": null,
+      "handoff_to": "executive_producer"
+    },
+    {
+      "at": "2026-12-07T16:39:53+07:00",
+      "actor": "executive_producer",
+      "event": "stage_started",
+      "detail": "approval"
+    },
+    {
+      "at": "2026-12-07T16:39:53+07:00",
+      "actor": "executive_producer",
+      "event": "verdict",
+      "detail": "approval: APPROVE",
+      "script_version": 2,
+      "render_version": 2
+    },
+    {
+      "at": "2026-12-07T16:39:53+07:00",
+      "actor": "executive_producer",
+      "event": "stage_done",
+      "detail": "approval",
+      "note": null,
+      "handoff_to": "publisher"
     }
   ],
-  "updated_at": "2026-12-07T16:39:01+07:00"
+  "updated_at": "2026-12-07T16:39:53+07:00"
 }

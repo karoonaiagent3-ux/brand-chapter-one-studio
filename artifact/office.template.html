@@ -130,7 +130,7 @@ function side(st){
   const r=R[SEL], d=st[SEL], RS=REAL||{clips:[]};
   let h=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(CAST[SEL].nm)} · ${esc(r.n)}</h2>${pill(d.state==="busy"?"กำลังทำงาน":d.state==="blocked"?"ติดปัญหา":"ว่าง",d.state==="busy"?"warn":d.state==="blocked"?"bad":"idle")}</div>
    <div class="k">${esc(r.th)}</div>${d.items.length?d.items.map(it=>`<div class="note">${MODE==null?`<b>${esc(it.id)}</b> · `:""}${esc(STAGE_TH[it.stage]||it.stage)}${it.waiting?" (รอเริ่ม)":""}${MODE==null?`<br><span class="k">${esc(it.title)}</span>`:""}</div>`).join(""):`<p class="k">ตอนนี้ไม่มีงานบนโต๊ะนี้</p>`}</div>`;
-  h+=timeLog(RS,40);
+  h+=timeLog(RS,30);
   h+=`<p class="k" style="margin-top:12px">ดูวิดีโอและปกได้ที่ <a href="https://bco-office.karoonaiagent3.workers.dev">ออฟฟิศบนเว็บ</a> · อยากแจ้งอะไรทีม กดไอคอนแชทของ Claude ด้านบนได้เลย</p>`;
   $("#side").innerHTML=h;
 }

@@ -43,9 +43,9 @@ header .refresh.spin svg{animation:spin .8s linear infinite}
 @keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.who.busy,.hand.busy,.bubble,header .refresh.spin svg{animation:none}}
 main{max-width:1100px;margin:0 auto;padding:12px 12px 80px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-main{max-width:1240px}@media(min-width:980px){.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.side>.card{margin-top:0!important}}
+main{max-width:1240px}@media(min-width:980px){main{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:start}.side{position:sticky;top:76px}}
 .floor{position:relative;background:#F6E9DA;border:2px solid var(--ink);border-radius:10px;padding:4px}
-.floor svg{display:block;width:100%;height:auto}
+.floor svg{display:block;width:100%;height:auto;max-height:calc(100vh - 140px);margin:0 auto}
 .zones{display:grid;gap:6px}@media(min-width:900px){.zones{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .zone{background:#F6E9DA;border-radius:8px}
 .desk .lbl.big{font-size:36px}
@@ -237,8 +237,8 @@ function deskState(){
 }
 // ---- the office as a cozy isometric room (cut-away, seen from the front corner) ----
 let ISO={};let K=1.55; // K: people and props drawn bigger than the room scale
-function setISO(RX,RY,WH,S,M){ISO={RX,RY,WH,S,M};ISO.OX=RY*S*.866+M;ISO.OY=WH*S+M+8;
-  ISO.W=Math.round((RX+RY)*S*.866+2*M);ISO.H=Math.round(ISO.OY+(RX+RY)*S*.5+S*.6+M);}
+function setISO(RX,RY,WH,S,M,top=0,left=0){ISO={RX,RY,WH,S,M};ISO.OX=RY*S*.866+M+left;ISO.OY=WH*S+M+8+top;
+  ISO.W=Math.round((RX+RY)*S*.866+2*M+2*left);ISO.H=Math.round(WH*S+M+8+(RX+RY)*S*.5+S*.45);}
 const P=(x,y,z=0)=>[ISO.OX+(x-y)*ISO.S*.866, ISO.OY+(x+y)*ISO.S*.5-z*ISO.S];
 const pts=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ");
 const poly=(a,f,x="")=>`<polygon points="${pts(a)}" fill="${f}" ${x}/>`;
@@ -331,7 +331,7 @@ function room(z){
   s+=poly([P(0,0,0),P(0,RY,0),P(0,RY,WH),P(0,0,WH)],"#22393B");
   const w0=.6,w1=RY-.6,z0=.3,z1=WH-.45;
   s+=poly([P(0,w0,z0),P(0,w1,z0),P(0,w1,z1),P(0,w0,z1)],"url(#sky)");
-  const B=[[.6,1.4,1.9],[1.5,2.1,2.6],[2.2,3.0,1.6],[3.1,3.6,2.8],[3.7,4.5,2.1],[4.6,5.1,2.5],[5.2,6.4,1.7]];
+  const B=[[.6,1.4,1.5],[1.5,2.1,2.0],[2.2,3.0,1.2],[3.1,3.6,2.1],[3.7,4.5,1.6],[4.6,5.1,1.9],[5.2,6.4,1.3]];
   B.forEach(([a,b,h],i)=>{s+=poly([P(0,a,z0),P(0,b,z0),P(0,b,z0+h),P(0,a,z0+h)],i%2?"#2E3263":"#3A3B70");
     for(let yy=a+.15;yy<b-.15;yy+=.3)for(let zz=z0+.3;zz<z0+h-.2;zz+=.38)if(((yy*7+zz*13+i)|0)%3===0)s+=poly([P(0,yy,zz),P(0,yy+.12,zz),P(0,yy+.12,zz+.16),P(0,yy,zz+.16)],"#FFCF7A");});
   // tree silhouettes in front of the glass
@@ -364,7 +364,7 @@ function decor(z){
   let s="";const {RX,RY}=ISO;
   s+=plant(.5,RY-.5,1.6,1)+plant(RX-.5,.5,1.5,z.id==="prod"?0:1);
   if(z.id!=="story")return s;
-  const [a,b]=P(.5,3.7);s+=`<path d="M${a} ${b}V${b-150}Q${a+10} ${b-190} ${a+60} ${b-175}" fill="none" stroke="#B88A3A" stroke-width="4"/><ellipse cx="${a}" cy="${b}" rx="16" ry="6" fill="#8a6a2e"/><circle cx="${a+62}" cy="${b-160}" r="20" fill="#FFF1D0" stroke="#B88A3A" stroke-width="2"/><circle class="busy-halo" cx="${a+62}" cy="${b-160}" r="60" fill="url(#warm)"/>`;
+  const [a,b]=P(.5,3.7);s+=`<path d="M${a} ${b}V${b-110}Q${a+10} ${b-140} ${a+55} ${b-128}" fill="none" stroke="#B88A3A" stroke-width="4"/><ellipse cx="${a}" cy="${b}" rx="16" ry="6" fill="#8a6a2e"/><circle cx="${a+57}" cy="${b-115}" r="18" fill="#FFF1D0" stroke="#B88A3A" stroke-width="2"/><circle class="busy-halo" cx="${a+57}" cy="${b-115}" r="55" fill="url(#warm)"/>`;
   return s;
 }
 let PLATES=[],SMALL=false;
@@ -376,24 +376,47 @@ function floor(){
   <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE2A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE2A0" stop-opacity="0"/></linearGradient>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B3D7A"/><stop offset=".55" stop-color="#8C77B4"/><stop offset="1" stop-color="#F4B48A"/></linearGradient>
   <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFAE98"/><stop offset="1" stop-color="#D8CAB5"/></linearGradient></defs>`;
-  let html="";
+  // a three-storey building: Story on top, Production, Release at the bottom; work runs down the shafts
+  const RXY=7.1, WH=2.9, S=60, M=10, SH=44, GAP=22;
+  setISO(RXY,RXY,WH,S,M,0,SH); const FH=ISO.H, W=ISO.W, H=3*FH+2*GAP;
+  const where={}, floors=[];
+  ZONES.forEach((z,zi)=>{setISO(RXY,RXY,WH,S,M,zi*(FH+GAP),SH);Object.entries(z.desks).forEach(([k,[x,y]])=>where[k]={zi,x,y,pt:P(x,y+1.1)});floors.push({...ISO});});
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ออฟฟิศ Brand Chapter One 3 ชั้น">${defs}`;
+  // shafts: right one carries work down, left one carries results back up to the lead
+  const xr=W-SH/2, xl=SH/2;
+  svg+=`<rect x="${xr-9}" y="${floors[0].OY}" width="18" height="${H-floors[0].OY-40}" rx="9" fill="#2a3d3e" opacity=".9"/><rect x="${xl-9}" y="${floors[0].OY}" width="18" height="${H-floors[0].OY-40}" rx="9" fill="#2a3d3e" opacity=".9"/>`;
+  const cross=[];
   ZONES.forEach((z,zi)=>{
-    setISO(7.1,7.1,3.7,60,10); DESKS=z.desks;
-    let svg=`<svg viewBox="0 0 ${ISO.W} ${ISO.H}" role="img" aria-label="${esc(z.th)}">${zi===0?defs:""}`;
-    svg+=room(z);
+    ISO={...floors[zi]}; DESKS=z.desks;
+    svg+=`<g>`+room(z);
     CABLES.forEach(([a,b,stages],i)=>{
-      if(!DESKS[a]||!DESKS[b])return;
-      const [ax,ay]=DESKS[a],[bx,by]=DESKS[b], on=stages.some(x=>live.has(x));
-      const p1=P(ax,ay+1.1), p2=P(bx,by+1.1);
-      svg+=`<path id="c${zi}_${i}" d="M${p1.join(" ")}L${p2.join(" ")}" fill="none" stroke="${on?"#FF6A1F":"#9c8a6c"}" stroke-width="${on?5:2.5}" stroke-dasharray="${on?"":"3 10"}" stroke-linecap="round" opacity="${on?.9:.55}"/>`;
-      if(on)svg+=`<g class="pulsegrp">${[0,1,2].map(j=>`<circle class="pulse" r="7"><animateMotion dur="2.4s" begin="-${(j*.8+i*.37).toFixed(2)}s" repeatCount="indefinite"><mpath href="#c${zi}_${i}"/></animateMotion></circle>`).join("")}</g>`;
+      const on=stages.some(x=>live.has(x)), A=where[a], B=where[b];
+      if(A.zi!==zi)return;
+      let d;
+      if(B.zi===zi)d=`M${A.pt.join(" ")}L${B.pt.join(" ")}`;
+      else{
+        const down=B.zi>A.zi, FA=floors[A.zi], FB=floors[B.zi];
+        ISO={...FA};const ea=down?P(RXY+.2,A.y+1.1):P(A.x,RXY+.2);
+        ISO={...FB};const eb=down?P(RXY+.2,B.y+1.1):P(B.x,RXY+.2);
+        ISO={...floors[zi]};
+        const xs=down?xr:xl;
+        d=`M${A.pt.join(" ")}L${ea.join(" ")}L${xs} ${ea[1]}L${xs} ${eb[1]}L${eb.join(" ")}L${B.pt.join(" ")}`;
+        cross.push({d,on,i});return;
+      }
+      svg+=`<path id="c${i}" d="${d}" fill="none" stroke="${on?"#FF6A1F":"#9c8a6c"}" stroke-width="${on?5:2.5}" stroke-dasharray="${on?"":"3 10"}" stroke-linecap="round" opacity="${on?.9:.55}"/>`;
+      if(on)svg+=`<g class="pulsegrp">${[0,1,2].map(j=>`<circle class="pulse" r="7"><animateMotion dur="2.4s" begin="-${(j*.8+i*.37).toFixed(2)}s" repeatCount="indefinite"><mpath href="#c${i}"/></animateMotion></circle>`).join("")}</g>`;
     });
     svg+=decor(z);
     ROLES.map((r,i)=>[r,i]).filter(([r])=>DESKS[r.k]).sort((a,b)=>(DESKS[a[0].k][0]+DESKS[a[0].k][1])-(DESKS[b[0].k][0]+DESKS[b[0].k][1]))
       .forEach(([r,i])=>svg+=deskGroup(r,st[r.k],i));
-    html+=`<div class="zone">${svg}</svg></div>`;
+    svg+=`</g>`;
   });
-  const fl=$("#floor");fl.innerHTML=`<div class="zones">${html}</div>`;
+  // links between floors, drawn last so the light is visible as it travels down (or back up)
+  cross.forEach(({d,on,i})=>{
+    svg+=`<path id="c${i}" d="${d}" fill="none" stroke="${on?"#FF6A1F":"#c9b48f"}" stroke-width="${on?5:3}" stroke-dasharray="${on?"":"4 10"}" stroke-linecap="round" stroke-linejoin="round" opacity="${on?.95:.7}"/>`;
+    svg+=`<g class="pulsegrp">${[0,1,2,3].map(j=>`<circle class="${on?"pulse":"glow"}" r="${on?7:4.5}"><animateMotion dur="${on?4:9}s" begin="-${(j*(on?1:2.25)+i*.37).toFixed(2)}s" repeatCount="indefinite"><mpath href="#c${i}"/></animateMotion></circle>`).join("")}</g>`;
+  });
+  const fl=$("#floor");fl.innerHTML=svg+`</svg>`;
   document.querySelectorAll(".desk").forEach(g=>{const go=()=>{SEL=g.dataset.k;render();if(innerWidth<980)$("#side").scrollIntoView({behavior:"smooth"})};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
   return st;
 }

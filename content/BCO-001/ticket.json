@@ -147,7 +147,7 @@
     "publish": {
       "status": "done",
       "owner": "publisher",
-      "updated_at": "2026-12-07T16:40:13+07:00",
+      "updated_at": "2026-12-07T16:46:40+07:00",
       "note": null,
       "outputs": {
         "platforms": {
@@ -364,7 +364,7 @@
           "cancelled": true,
           "status": "cancelled"
         },
-        "checked_at": "2026-12-07T16:40:13+07:00"
+        "checked_at": "2026-12-07T16:46:40+07:00"
       },
       "facebook": {
         "attempts": [
@@ -382,7 +382,7 @@
         "render_version": 5,
         "simulated": false,
         "confirmed_at": "2026-12-06T19:13:11+07:00",
-        "checked_at": "2026-12-07T16:40:13+07:00"
+        "checked_at": "2026-12-07T16:46:40+07:00"
       }
     },
     "slot": "2026-12-06T19:00:00+07:00",
@@ -1292,9 +1292,23 @@
       "detail": "publish",
       "note": null,
       "handoff_to": "growth_analyst"
+    },
+    {
+      "at": "2026-12-07T16:46:39+07:00",
+      "actor": "publisher",
+      "event": "stage_started",
+      "detail": "publish"
+    },
+    {
+      "at": "2026-12-07T16:46:40+07:00",
+      "actor": "publisher",
+      "event": "stage_done",
+      "detail": "publish",
+      "note": null,
+      "handoff_to": "growth_analyst"
     }
   ],
-  "updated_at": "2026-12-07T16:40:13+07:00",
+  "updated_at": "2026-12-07T16:46:40+07:00",
   "owner_approval_request": {
     "message_id": "<179654258630.2247.13937905722835246530.BCO-001-r5@bco.studio>",
     "message_ids": [

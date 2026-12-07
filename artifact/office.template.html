@@ -118,7 +118,7 @@ function render(){
   const busy=Object.entries(st).filter(([k,d])=>d.state!=="idle");
   const blocked=busy.filter(([k,d])=>d.state==="blocked");
   if(MODE==null){
-    const waiting=(S.clips||[]).filter(c=>c.status==="approved");
+    const waiting=(S.clips||[]).filter(c=>c.status==="approved"&&!(c.email_approval&&c.email_approval.answered)&&!Object.values(c.publish||{}).some(r=>["scheduled","public"].includes(r.status)));
     $("#headline").textContent=blocked.length?`${blocked.length} โต๊ะติดปัญหา รอคุณดู`:waiting.length?`${waiting[0].content_id} พร้อมแล้ว รอคุณอนุมัติทางอีเมล`:busy.length?`${busy.length} คนกำลังทำงาน`:"ทุกคนว่าง รอคิวงานรอบถัดไป";
   } else {
     const w=S.clips[0]._what;

@@ -46,8 +46,8 @@ main{max-width:1100px;margin:0 auto;padding:12px 12px 80px;display:grid;gap:14px
 main{max-width:1240px}@media(min-width:980px){.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.side>.card{margin-top:0!important}}
 .floor{position:relative;background:#F6E9DA;border:2px solid var(--ink);border-radius:10px;padding:4px}
 .floor svg{display:block;width:100%;height:auto}
-.desk .lbl.big{font-size:34px}
-.desk .lbl{font:600 15px Kanit,sans-serif;fill:#2a1d16}.desk .task{font:600 12.5px "IBM Plex Mono","IBM Plex Sans Thai",monospace;fill:#c8480c}
+.desk .lbl.big{font-size:30px}@media(max-width:700px){.desk .lbl.big{font-size:38px}}
+.desk .lbl{font:600 19px Kanit,sans-serif;fill:#2a1d16}.desk .task{font:600 15px "IBM Plex Mono","IBM Plex Sans Thai",monospace;fill:#c8480c}
 .desk{cursor:pointer}
 .desk:focus{outline:none}.desk:focus-visible .top,.desk.sel .top{stroke:var(--o);stroke-width:3.5}
 .lbl{font:600 19px Kanit,sans-serif;fill:var(--ink)}
@@ -234,7 +234,7 @@ function deskState(){
   return {st,live};
 }
 // ---- the office as a cozy isometric room (cut-away, seen from the front corner) ----
-const ISO={RX:20,RY:13,WH:5.2,S:44,M:40};
+const ISO={RX:15.6,RY:11.6,WH:4.3,S:52,M:12};const K=1.4; // K: people and props drawn bigger than the room scale
 ISO.OX=ISO.RY*ISO.S*.866+ISO.M; ISO.OY=ISO.WH*ISO.S+ISO.M+10;
 ISO.W=Math.round((ISO.RX+ISO.RY)*ISO.S*.866+2*ISO.M); ISO.H=Math.round(ISO.OY+(ISO.RX+ISO.RY)*ISO.S*.5+70);
 const P=(x,y,z=0)=>[ISO.OX+(x-y)*ISO.S*.866, ISO.OY+(x+y)*ISO.S*.5-z*ISO.S];
@@ -250,9 +250,9 @@ function box(x,y,z,dx,dy,dz,top,left,right,x2=EDGE){
 // SVG matrices that lay flat artwork onto the floor / the back-right wall
 const onFloor=(x,y)=>{const [a,b]=P(x,y);return `matrix(${.866*ISO.S/100},${.5*ISO.S/100},${-.866*ISO.S/100},${.5*ISO.S/100},${a},${b})`};
 const onWallY=(x,z)=>{const [a,b]=P(x,0,z);return `matrix(${.866},${.5},0,1,${a},${b})`};
-const DESKS={researcher:[3.3,2.7],story_analyst:[8.1,2.7],executive_producer:[12.9,2.7],publisher:[17.5,2.7],
- scriptwriter:[3.3,6.7],growth_analyst:[12.9,6.7],final_qc:[17.5,6.7],
- fact_rights_reviewer:[3.3,10.7],voice_producer:[8.1,10.7],art_director:[12.9,10.7],video_editor:[17.5,10.7]};
+const DESKS={researcher:[2.1,2.3],story_analyst:[5.9,2.3],executive_producer:[9.7,2.3],publisher:[13.5,2.3],
+ scriptwriter:[2.1,6.1],growth_analyst:[9.7,6.1],final_qc:[13.5,6.1],
+ fact_rights_reviewer:[2.1,9.9],voice_producer:[5.9,9.9],art_director:[9.7,9.9],video_editor:[13.5,9.9]};
 const SCREEN={star:["#F2B880","#9FC6B8"],lens:["#BFD9EA","#E9D7B8"],spark:["#F3C9A0","#C5D9C0"],pen:["#F4E3C1","#C9D7E6"],check:["#D9EBD3","#F1E2C4"],
  wave:["#B8E0D2","#F2C38E"],brush:["#F6C48D","#E7B3A6"],film:["#C7C1EA","#F2B880"],eye:["#D2E6F0","#F0D7AE"],send:["#F5D1A8","#BFDCCF"],chart:["#F2D49B","#A9D3C4"]};
 function plant(x,y,s=1,kind=0){
@@ -274,8 +274,8 @@ function deskGroup(r,d,i){
   // rug under the chair side
   g+=poly([P(x-.25,y-1.25),P(x+dx+.25,y-1.25),P(x+dx+.25,y+dy+.25),P(x-.25,y+dy+.25)],"#C9B79B",'opacity=".55"');
   // chair back behind the person
-  g+=`<rect x="${bx-30}" y="${by-74}" width="60" height="62" rx="16" fill="#9B5A33" stroke="#2a1d16" stroke-width="1.4"/><rect x="${bx-24}" y="${by-68}" width="48" height="50" rx="12" fill="#B06B3E" opacity=".8"/>`;
-  g+=person(r.k,bx,by,d.state,i);
+  const KS=(h)=>`<g transform="translate(${bx} ${by}) scale(${K}) translate(${-bx} ${-by})">${h}</g>`;
+  g+=KS(`<rect x="${bx-30}" y="${by-74}" width="60" height="62" rx="16" fill="#9B5A33" stroke="#2a1d16" stroke-width="1.4"/><rect x="${bx-24}" y="${by-68}" width="48" height="50" rx="12" fill="#B06B3E" opacity=".8"/>`+person(r.k,bx,by,d.state,i));
   // desk: two pedestals + top
   g+=box(x,y,0,.62,dy,H,...PED)+box(x+dx-.62,y,0,.62,dy,H,...PED);
   for(const k of [.22,.47])g+=`<path d="M${P(x+dx-.58,y+dy,H*k).join(" ")}L${P(x+dx-.04,y+dy,H*k).join(" ")}" stroke="#2a1d16" stroke-width="1"/>`;
@@ -296,26 +296,26 @@ function deskGroup(r,d,i){
   g+=poly([P(cx+.75,y+.75,H+.09),P(cx+1.05,y+.65,H+.09),P(cx+1.12,y+1.05,H+.09),P(cx+.82,y+1.15,H+.09)],"#F4EBDD",'stroke="#b9a98f" stroke-width=".8"');
   // brass desk lamp on the right
   const [lx,ly]=P(x+dx-.3,y+.25,H+.08);
-  g+=lampGlow(lx,ly-36,70,busy);
-  g+=`<path d="M${lx} ${ly}v-30" stroke="#8a6a2e" stroke-width="3"/><ellipse cx="${lx}" cy="${ly}" rx="9" ry="3.5" fill="#B88A3A" stroke="#2a1d16" stroke-width="1"/>
-   <path d="M${lx-15} ${ly-28}Q${lx} ${ly-48} ${lx+15} ${ly-28}Z" fill="${busy?"#E9B04F":"#B88A3A"}" stroke="#2a1d16" stroke-width="1.1"/>${busy?`<ellipse cx="${lx}" cy="${ly-28}" rx="13" ry="3" fill="#FFE7A8"/>`:""}`;
+  g+=lampGlow(lx,ly-36*K,70*K,busy);
+  g+=`<g transform="translate(${lx} ${ly}) scale(${K}) translate(${-lx} ${-ly})"><path d="M${lx} ${ly}v-30" stroke="#8a6a2e" stroke-width="3"/><ellipse cx="${lx}" cy="${ly}" rx="9" ry="3.5" fill="#B88A3A" stroke="#2a1d16" stroke-width="1"/>
+   <path d="M${lx-15} ${ly-28}Q${lx} ${ly-48} ${lx+15} ${ly-28}Z" fill="${busy?"#E9B04F":"#B88A3A"}" stroke="#2a1d16" stroke-width="1.1"/>${busy?`<ellipse cx="${lx}" cy="${ly-28}" rx="13" ry="3" fill="#FFE7A8"/>`:""}</g>`;
   // small status light on the desk (like the green box in the picture)
   const [sx,sy]=P(x+dx-.25,y+dy-.2,H+.08), lampC=busy?"#FF7A2F":blocked?"#d2342a":"#7fb069";
-  g+=`<rect x="${sx-9}" y="${sy-9}" width="18" height="10" rx="2" fill="#3b4a35" stroke="#2a1d16" stroke-width=".8"/><circle cx="${sx+3}" cy="${sy-4}" r="2.6" fill="${lampC}"/>`;
-  g+=hands(r.k,bx,by,d.state);
+  g+=`<g transform="translate(${sx} ${sy}) scale(${K}) translate(${-sx} ${-sy})"><rect x="${sx-9}" y="${sy-9}" width="18" height="10" rx="2" fill="#3b4a35" stroke="#2a1d16" stroke-width=".8"/><circle cx="${sx+3}" cy="${sy-4}" r="2.6" fill="${lampC}"/></g>`;
+  g+=KS(hands(r.k,bx,by,d.state));
   // name plate on the floor in front
-  const [nx,ny]=P(x+dx+.1,y+dy+.1,0);
-  if(SMALL){const nm=CAST[r.k].nm, w=nm.length*20+62, c=busy?"#FF5100":blocked?"#c0281c":"#c9c2b3";
-    PLATES.push(`<g class="desk" data-k="${r.k}" style="cursor:pointer" transform="translate(${nx-w/2} ${ny-4})"><rect class="top" width="${w}" height="52" rx="14" fill="#FFF8EE" stroke="${SEL===r.k?"#FF5100":"#2a1d16"}" stroke-width="${SEL===r.k?5:2}"/><circle cx="24" cy="26" r="9" fill="${c}"/><text x="42" y="38" class="lbl big">${esc(nm)}</text></g>`);
+  const [nx,ny]=P(cx,y+dy,H*.35);
+  if(SMALL){const nm=CAST[r.k].nm, ph=innerWidth<700, w=nm.length*(ph?18:14)+(ph?70:52), c=busy?"#FF5100":blocked?"#c0281c":"#c9c2b3";
+    g+=(`<g transform="translate(${nx-w/2} ${ny-(ph?30:22)})"><rect class="top" width="${w}" height="${ph?60:44}" rx="${ph?16:12}" fill="#FFF8EE" stroke="${SEL===r.k?"#FF5100":"#2a1d16"}" stroke-width="${SEL===r.k?4:1.6}"/><circle cx="${ph?26:20}" cy="${ph?30:22}" r="${ph?10:7}" fill="${c}"/><text x="${ph?46:34}" y="${ph?45:32}" class="lbl big">${esc(nm)}</text></g>`);
   }
-  const lab=CAST[r.k].nm+" · "+r.n, w=Math.max(item?190:0,lab.length*7.6+40);
+  const lab=CAST[r.k].nm+" · "+r.n, w=Math.max(item?240:0,lab.length*9.6+46);
   const sel=SEL===r.k;
-  if(!SMALL)PLATES.push(`<g class="desk" data-k="${r.k}" style="cursor:pointer" transform="translate(${nx-w/2} ${ny+2})"><rect class="top" width="${w}" height="${item?50:34}" rx="9" fill="#FFF8EE" fill-opacity=".95" stroke="${sel?"#FF5100":"#2a1d16"}" stroke-width="${sel?3:1.2}"/>
-    <circle cx="14" cy="17" r="5.5" fill="${busy?"#FF5100":blocked?"#c0281c":"#c9c2b3"}"/>
-    <text x="26" y="23" class="lbl">${esc(lab)}</text>
-    ${item?`<text x="26" y="42" class="task" ${blocked?'style="fill:#c0281c"':""}>${esc(item.id)} · ${esc(STAGE_TH[item.stage]||item.stage)} · ${blocked?"ติดอยู่":item.waiting?"รอเริ่ม":"ทำอยู่"}</text>`:""}</g>`);
+  if(!SMALL)PLATES.push(`<g class="desk" data-k="${r.k}" style="cursor:pointer" transform="translate(${nx-w/2} ${ny+2})"><rect class="top" width="${w}" height="${item?60:40}" rx="10" fill="#FFF8EE" fill-opacity=".95" stroke="${sel?"#FF5100":"#2a1d16"}" stroke-width="${sel?3:1.2}"/>
+    <circle cx="16" cy="20" r="6.5" fill="${busy?"#FF5100":blocked?"#c0281c":"#c9c2b3"}"/>
+    <text x="30" y="27" class="lbl">${esc(lab)}</text>
+    ${item?`<text x="30" y="50" class="task" ${blocked?'style="fill:#c0281c"':""}>${esc(item.id)} · ${esc(STAGE_TH[item.stage]||item.stage)} · ${blocked?"ติดอยู่":item.waiting?"รอเริ่ม":"ทำอยู่"}</text>`:""}</g>`);
   return `<g class="desk ${sel?"sel":""}" tabindex="0" role="button" data-k="${r.k}" aria-label="${esc(CAST[r.k].nm+" "+r.n)}">
-    ${d.state!=="idle"?`<ellipse class="busy-halo" cx="${P(cx,cy)[0]}" cy="${P(cx,cy)[1]}" rx="150" ry="80" fill="url(#${blocked?"haloR":"halo"})"/>`:""}${g}</g>`;
+    ${d.state!=="idle"?`<ellipse class="busy-halo" cx="${P(cx,cy)[0]}" cy="${P(cx,cy)[1]}" rx="200" ry="110" fill="url(#${blocked?"haloR":"halo"})"/>`:""}${g}</g>`;
 }
 function room(){
   const {RX,RY,WH}=ISO;let s="";
@@ -325,46 +325,46 @@ function room(){
   // left wall with tall windows onto a city at dusk
   s+=poly([P(-.35,0,WH),P(0,0,WH),P(0,RY,WH),P(-.35,RY,WH)],"#2c4446")+poly([P(-.35,RY,0),P(0,RY,0),P(0,RY,WH),P(-.35,RY,WH)],"#1d2e2f");
   s+=poly([P(0,0,0),P(0,RY,0),P(0,RY,WH),P(0,0,WH)],"#22393B");
-  const w0=1.2,w1=11.2,z0=.35,z1=4.7;
+  const w0=.8,w1=10.8,z0=.3,z1=3.85;
   s+=poly([P(0,w0,z0),P(0,w1,z0),P(0,w1,z1),P(0,w0,z1)],"url(#sky)");
-  const B=[[1.2,2.4,2.6],[2.5,3.4,3.4],[3.5,4.6,2.2],[4.7,5.5,3.9],[5.6,6.9,2.8],[7,7.8,3.3],[7.9,9.1,2.1],[9.2,10.1,3.6],[10.2,11.2,2.5]];
+  const B=[[.8,1.8,2.2],[1.9,2.6,2.9],[2.7,3.6,1.8],[3.7,4.3,3.3],[4.4,5.4,2.4],[5.5,6.1,2.8],[6.2,7.2,1.8],[7.3,8.1,3.1],[8.2,9.2,2.1]];
   B.forEach(([a,b,h],i)=>{s+=poly([P(0,a,z0),P(0,b,z0),P(0,b,z0+h),P(0,a,z0+h)],i%2?"#2E3263":"#3A3B70");
     for(let yy=a+.15;yy<b-.15;yy+=.3)for(let zz=z0+.3;zz<z0+h-.2;zz+=.38)if(((yy*7+zz*13+i)|0)%3===0)s+=poly([P(0,yy,zz),P(0,yy+.12,zz),P(0,yy+.12,zz+.16),P(0,yy,zz+.16)],"#FFCF7A");});
   // tree silhouettes in front of the glass
-  [[2.2,3.6],[9.6,3.3]].forEach(([yy,zz])=>{const [a,b]=P(0,yy,zz);s+=`<g opacity=".55" fill="#1d2a2a">${[0,1,2,3,4].map(k=>`<circle cx="${a+(k-2)*14}" cy="${b+((k*7)%3)*8}" r="${16-(k%2)*4}"/>`).join("")}</g>`});
+  [[1.8,3.0],[8.0,2.8]].forEach(([yy,zz])=>{const [a,b]=P(0,yy,zz);s+=`<g opacity=".55" fill="#1d2a2a">${[0,1,2,3,4].map(k=>`<circle cx="${a+(k-2)*14}" cy="${b+((k*7)%3)*8}" r="${16-(k%2)*4}"/>`).join("")}</g>`});
   for(let k=0;k<=4;k++){const yy=w0+(w1-w0)*k/4;s+=`<path d="M${P(0,yy,z0).join(" ")}L${P(0,yy,z1).join(" ")}" stroke="#1b2a2b" stroke-width="5"/>`}
   s+=`<path d="M${P(0,w0,z0).join(" ")}L${P(0,w1,z0).join(" ")}L${P(0,w1,z1).join(" ")}L${P(0,w0,z1).join(" ")}Z" fill="none" stroke="#1b2a2b" stroke-width="6"/>`;
   // back-right wall: dark green with walnut slat panels, the channel sign and brass picture lights
   s+=poly([P(0,-.35,WH),P(RX,-.35,WH),P(RX,0,WH),P(0,0,WH)],"#2c4446")+poly([P(RX,-.35,0),P(RX,0,0),P(RX,0,WH),P(RX,-.35,WH)],"#1d2e2f");
   s+=poly([P(0,0,0),P(RX,0,0),P(RX,0,WH),P(0,0,WH)],"#244042");
-  [[9.3,10.4],[18.5,19.6]].forEach(([a,b])=>{s+=poly([P(a,0,0),P(b,0,0),P(b,0,WH),P(a,0,WH)],"#6E4429");for(let xx=a+.12;xx<b;xx+=.22)s+=`<path d="M${P(xx,0,0).join(" ")}L${P(xx,0,WH).join(" ")}" stroke="#4a2c19" stroke-width="2"/>`});
-  s+=`<g transform="${onWallY(10.8,3.95)}"><image href="${LOGO}" x="0" y="0" width="78" height="78"/><text x="92" y="36" style="font:700 25px Kanit;fill:#F3E7D3;letter-spacing:1.5px">BRAND CHAPTER ONE</text><text x="94" y="64" style="font:500 15px 'IBM Plex Sans Thai';fill:#C9B99E;letter-spacing:1px">STUDIO OFFICE</text></g>`;
-  [12.0,16.4].forEach(xx=>{const [a,b]=P(xx,0,4.55);s+=`<path d="M${a} ${b}l0 -14M${a-18} ${b-10}h36" stroke="#B88A3A" stroke-width="3"/><path d="M${a-30} ${b-4}L${a-60} ${b+60}L${a+60} ${b+60}L${a+30} ${b-4}Z" fill="url(#cone)"/>`});
+  [[4.4,5.0],[14.6,15.3]].forEach(([a,b])=>{s+=poly([P(a,0,0),P(b,0,0),P(b,0,WH),P(a,0,WH)],"#6E4429");for(let xx=a+.12;xx<b;xx+=.22)s+=`<path d="M${P(xx,0,0).join(" ")}L${P(xx,0,WH).join(" ")}" stroke="#4a2c19" stroke-width="2"/>`});
+  s+=`<g transform="${onWallY(7.4,3.55)}"><image href="${LOGO}" x="0" y="0" width="78" height="78"/><text x="92" y="36" style="font:700 25px Kanit;fill:#F3E7D3;letter-spacing:1.5px">BRAND CHAPTER ONE</text><text x="94" y="64" style="font:500 15px 'IBM Plex Sans Thai';fill:#C9B99E;letter-spacing:1px">STUDIO OFFICE</text></g>`;
+  [8.2,12.4].forEach(xx=>{const [a,b]=P(xx,0,3.95);s+=`<path d="M${a} ${b}l0 -14M${a-18} ${b-10}h36" stroke="#B88A3A" stroke-width="3"/><path d="M${a-30} ${b-4}L${a-60} ${b+60}L${a+60} ${b+60}L${a+30} ${b-4}Z" fill="url(#cone)"/>`});
   // bookshelf against the right wall, film reel on top shelf
-  const bx=4.4,bw=3.4;
+  const bx=3.6,bw=0;if(0)
   s+=box(bx,0,0,bw,.55,3.4,"#7a4a2c","#5e3720","#4d2d1a");
-  for(let k=1;k<5;k++){const zz=k*.68;s+=`<path d="M${P(bx,.55,zz).join(" ")}L${P(bx+bw,.55,zz).join(" ")}" stroke="#3a2214" stroke-width="3"/>`;
+  if(bw)for(let k=1;k<5;k++){const zz=k*.68;s+=`<path d="M${P(bx,.55,zz).join(" ")}L${P(bx+bw,.55,zz).join(" ")}" stroke="#3a2214" stroke-width="3"/>`;
     for(let j=0;j<10;j++){const x0=bx+.15+j*.3+((k*j)%3)*.02;if((j+k)%4===3)continue;const col=["#7d2f2a","#2f5d50","#d9b26b","#3d5a80","#e7dccb"][(j+k)%5];
       s+=poly([P(x0,.55,zz+.02),P(x0+.2,.55,zz+.02),P(x0+.2,.55,zz+.5-((j%3)*.06)),P(x0,.55,zz+.5-((j%3)*.06))],col,'stroke="#2a1d16" stroke-width=".6"');}}
-  {const [a,b]=P(bx+2.6,.3,3.4);s+=`<circle cx="${a}" cy="${b-22}" r="20" fill="#d0cbc2" stroke="#2a1d16" stroke-width="1.4"/>${[0,1,2,3,4].map(k=>`<circle cx="${a+Math.cos(k*1.256)*10}" cy="${b-22+Math.sin(k*1.256)*10}" r="4.5" fill="#6d665c"/>`).join("")}<circle cx="${a}" cy="${b-22}" r="3" fill="#2a1d16"/>`}
+  if(bw){const [a,b]=P(bx+2.6,.3,3.4);s+=`<circle cx="${a}" cy="${b-22}" r="20" fill="#d0cbc2" stroke="#2a1d16" stroke-width="1.4"/>${[0,1,2,3,4].map(k=>`<circle cx="${a+Math.cos(k*1.256)*10}" cy="${b-22+Math.sin(k*1.256)*10}" r="4.5" fill="#6d665c"/>`).join("")}<circle cx="${a}" cy="${b-22}" r="3" fill="#2a1d16"/>`}
   // lounge: round rug, green armchair, coffee table, plant
-  s+=`<g transform="${onFloor(8.3,6.7)}"><circle r="170" fill="#D8C29C" stroke="#bda57a" stroke-width="6" stroke-dasharray="2 8"/></g>`;
-  s+=box(6.9,5.3,0,1.6,1.4,.5,"#4C6B4B","#3b553b","#334a33")+box(6.9,5.3,.5,1.6,.35,.75,"#557856","#3e593e","#344d34")+box(6.9,5.3,.5,.3,1.4,.4,"#557856","#3e593e","#344d34")+box(8.2,5.3,.5,.3,1.4,.4,"#557856","#3e593e","#344d34");
-  s+=box(7.5,5.75,.55,.7,.5,.18,"#D9A33E","#b88628","#a97a22");
-  s+=box(8.4,7.1,.42,1.3,.9,.08,"#8A5838","#643A22","#51301c")+box(8.9,7.4,0,.25,.25,.42,"#51301c","#40261a","#3a2216");
-  s+=box(8.6,7.25,.5,.5,.35,.12,"#e7dccb","#2f5d50","#264c42");
+  s+=`<g transform="${onFloor(6.0,6.2)}"><circle r="125" fill="#D8C29C" stroke="#bda57a" stroke-width="6" stroke-dasharray="2 8"/></g>`;
+  s+=box(5.0,5.3,0,1.6,1.4,.5,"#4C6B4B","#3b553b","#334a33")+box(5.0,5.3,.5,1.6,.35,.75,"#557856","#3e593e","#344d34")+box(5.0,5.3,.5,.3,1.4,.4,"#557856","#3e593e","#344d34")+box(6.3,5.3,.5,.3,1.4,.4,"#557856","#3e593e","#344d34");
+  s+=box(5.6,5.75,.55,.7,.5,.18,"#D9A33E","#b88628","#a97a22");
+  s+=box(6.2,6.95,.42,1.1,.7,.08,"#8A5838","#643A22","#51301c")+box(6.65,7.2,0,.25,.25,.42,"#51301c","#40261a","#3a2216");
+  s+=box(6.4,7.05,.5,.45,.3,.12,"#e7dccb","#2f5d50","#264c42");
   return s;
 }
 function decor(){
   let s="";
-  s+=plant(.9,12.2,1.3,1)+plant(.8,1.0,1.2,0)+plant(10.9,.9,1.1,1)+plant(19.3,1.0,1.3,1)+plant(10.4,5.2,1,0)+plant(5.7,8.6,1,0);
+  s+=plant(.6,11.1,1.6,1)+plant(.55,.55,1.4,0)+plant(15.1,.5,1.6,1);
   // arc floor lamp by the window
-  const [a,b]=P(1.0,8.7);s+=`<path d="M${a} ${b}V${b-150}Q${a+10} ${b-190} ${a+60} ${b-175}" fill="none" stroke="#B88A3A" stroke-width="4"/><ellipse cx="${a}" cy="${b}" rx="16" ry="6" fill="#8a6a2e"/><circle cx="${a+62}" cy="${b-160}" r="20" fill="#FFF1D0" stroke="#B88A3A" stroke-width="2"/><circle class="busy-halo" cx="${a+62}" cy="${b-160}" r="60" fill="url(#warm)"/>`;
+  const [a,b]=P(.6,8.0);s+=`<path d="M${a} ${b}V${b-150}Q${a+10} ${b-190} ${a+60} ${b-175}" fill="none" stroke="#B88A3A" stroke-width="4"/><ellipse cx="${a}" cy="${b}" rx="16" ry="6" fill="#8a6a2e"/><circle cx="${a+62}" cy="${b-160}" r="20" fill="#FFF1D0" stroke="#B88A3A" stroke-width="2"/><circle class="busy-halo" cx="${a+62}" cy="${b-160}" r="60" fill="url(#warm)"/>`;
   return s;
 }
 let PLATES=[],SMALL=false;
 function floor(){
-  const {st,live}=deskState();PLATES=[];SMALL=$("#floor").clientWidth<700;
+  const {st,live}=deskState();PLATES=[];SMALL=true;
   const {W,H}=ISO;
   let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ออฟฟิศ Brand Chapter One">
   <defs><radialGradient id="halo"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".55"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></radialGradient>

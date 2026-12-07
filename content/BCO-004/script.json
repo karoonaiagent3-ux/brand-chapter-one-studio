@@ -1,0 +1,424 @@
+{
+  "content_id": "BCO-004",
+  "script_version": 1,
+  "episode_label": "EP.04 · IKEA",
+  "brand": "IKEA",
+  "language": "en",
+  "hooks": [
+    {
+      "id": "A",
+      "text": "IKEA is not a Swedish word. It is a teenager's name. And the place he grew up.",
+      "why": "Contradicts a common assumption; answered in s06 from IKEA Museum (R6)",
+      "chosen": true
+    },
+    {
+      "id": "B",
+      "text": "The first IKEA did not sell a single piece of furniture.",
+      "why": "Surprising (R7) but weaker payoff",
+      "chosen": false
+    },
+    {
+      "id": "C",
+      "text": "IKEA's rivals tried to cut off its suppliers. It backfired.",
+      "why": "Conflict hook (R13) but 'backfired' would need more evidence",
+      "chosen": false
+    }
+  ],
+  "title_options": [
+    "IKEA Isn't a Word. It's a Name and an Address",
+    "What IKEA Actually Stands For",
+    "The 17-Year-Old Behind IKEA's Four Letters"
+  ],
+  "thumbnails": [
+    {
+      "id": "A",
+      "style": "year",
+      "year": 1943,
+      "big": "IKEA isn't a word",
+      "small": "It's a name and a home"
+    },
+    {
+      "id": "B",
+      "style": "year",
+      "year": 1958,
+      "big": "I · K · E · A",
+      "small": "What the four letters mean"
+    }
+  ],
+  "description": "IKEA is not a Swedish word. It is the initials of a 17-year-old, his family farm and the parish nearby. How did a boy selling matches by bike end up with one of the world's best-known furniture brands? Mail-order pens, a turn to furniture, flat packs, a supplier boycott, and the first IKEA store in Älmhult, 1958.",
+  "tags": [
+    "IKEA",
+    "IKEA history",
+    "Ingvar Kamprad",
+    "Älmhult",
+    "what IKEA stands for",
+    "flat pack",
+    "brand history",
+    "Brand Chapter One"
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "sources": [
+        "R6"
+      ],
+      "narration": "IKEA is not a Swedish word. It is a teenager's name. And the place he grew up.",
+      "scene": {
+        "type": "cold_open",
+        "kicker": "EP.04  ·  IKEA",
+        "text": "Four letters. One name. One home."
+      }
+    },
+    {
+      "id": "s02",
+      "sources": [],
+      "narration": "So whose name is it? And how did a boy selling matches end up with one of the world's best-known furniture brands? Today on Brand Chapter One, we open the very first page of IKEA.",
+      "scene": {
+        "type": "photo",
+        "file": "File:IKEA-Museum-August-2016.jpg",
+        "search": "IKEA Museum Älmhult",
+        "tag": "ÄLMHULT, SWEDEN",
+        "caption": "The IKEA Museum in Älmhult"
+      }
+    },
+    {
+      "id": "s03",
+      "sources": [
+        "R1",
+        "R2"
+      ],
+      "narration": "Our story starts in 1926, in Småland, in the south of Sweden. A boy named Ingvar Kamprad grows up on a farm called Elmtaryd, near a place called Agunnaryd.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 1",
+        "title": "The boy with the matches",
+        "subtitle": "Sweden, 1926"
+      }
+    },
+    {
+      "id": "s03b",
+      "sources": [
+        "R2"
+      ],
+      "narration": "Remember those two names. Elmtaryd. Agunnaryd. They come back later.",
+      "scene": {
+        "type": "photo",
+        "search": "Agunnaryd",
+        "tag": "AGUNNARYD",
+        "caption": "Agunnaryd, in Småland"
+      }
+    },
+    {
+      "id": "s04",
+      "sources": [
+        "R3"
+      ],
+      "narration": "At around five years old, Ingvar starts selling matches to his neighbours. He rides his bike from house to house.",
+      "scene": {
+        "type": "stat",
+        "value": "Age 5",
+        "label": "Ingvar's first sales: matches, by bike"
+      }
+    },
+    {
+      "id": "s04b",
+      "sources": [
+        "R3"
+      ],
+      "narration": "Then come Christmas cards. Seeds. Pens. He even sells fish from a nearby lake. He is a salesman before he is a teenager.",
+      "scene": {
+        "type": "photo",
+        "search": "Möckeln lake Älmhult",
+        "tag": "SMÅLAND",
+        "caption": "Lake Möckeln, near Älmhult"
+      }
+    },
+    {
+      "id": "s05",
+      "sources": [
+        "R4",
+        "R5"
+      ],
+      "narration": "In 1943, at just seventeen, he registers his own trading company. IKEA's own timeline says a small sum from his father helped him start.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 2",
+        "title": "Four letters",
+        "subtitle": "1943"
+      }
+    },
+    {
+      "id": "s06",
+      "sources": [
+        "R6"
+      ],
+      "narration": "And here is the answer. I, for Ingvar. K, for Kamprad. E, for Elmtaryd, the farm. A, for Agunnaryd, the parish he came from. His name, plus his home address.",
+      "scene": {
+        "type": "timeline",
+        "title": "WHAT IKEA STANDS FOR",
+        "items": [
+          {
+            "year": "I",
+            "label": "Ingvar"
+          },
+          {
+            "year": "K",
+            "label": "Kamprad"
+          },
+          {
+            "year": "E",
+            "label": "Elmtaryd, the farm"
+          },
+          {
+            "year": "A",
+            "label": "Agunnaryd, the parish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07",
+      "sources": [
+        "R7"
+      ],
+      "narration": "But the first IKEA did not sell furniture. It sold small things by mail order. Pens. Wallets. Watches. Nylon stockings.",
+      "scene": {
+        "type": "fact",
+        "label": "IKEA · 1943",
+        "headline": "No furniture yet",
+        "body": "Pens, wallets, watches, nylon stockings",
+        "note": "Sold by mail order"
+      }
+    },
+    {
+      "id": "s08",
+      "sources": [
+        "R8"
+      ],
+      "narration": "Then he notices something. A rival nearby is doing well selling furniture. In IKEA Museum's words, Ingvar realised that his future did not lie in selling pens.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 3",
+        "title": "The furniture turn",
+        "subtitle": "1948"
+      }
+    },
+    {
+      "id": "s09",
+      "sources": [
+        "R8",
+        "R9"
+      ],
+      "narration": "In 1948, IKEA adds furniture. By the early 1950s, it is printing a yearly catalogue.",
+      "scene": {
+        "type": "year",
+        "year": 1948,
+        "from_year": 1943,
+        "tag": "FURNITURE",
+        "caption": "IKEA starts selling furniture"
+      }
+    },
+    {
+      "id": "s10",
+      "sources": [
+        "R10"
+      ],
+      "narration": "In March 1953, IKEA opens a furniture showroom in Älmhult, inside an old joinery building. Now people can see and touch the furniture before they buy.",
+      "scene": {
+        "type": "photo",
+        "file": "File:Ikeagatan, Älmhult.jpg",
+        "search": "Älmhult",
+        "tag": "ÄLMHULT",
+        "caption": "A street in Älmhult, Sweden"
+      }
+    },
+    {
+      "id": "s11",
+      "sources": [
+        "R11"
+      ],
+      "narration": "And in the 1950s, IKEA starts packing furniture flat, to cut shipping costs and damage. Its first flat-packed piece is a side table called LÖVET.",
+      "scene": {
+        "type": "fact",
+        "label": "THE 1950s",
+        "headline": "Furniture, packed flat",
+        "body": "Less shipping cost. Less damage.",
+        "note": "First flat-packed piece: the LÖVET side table"
+      }
+    },
+    {
+      "id": "s12",
+      "sources": [
+        "R12"
+      ],
+      "narration": "There is a famous story that a designer sawed the table's legs off so it would fit in a car. IKEA itself calls that story folklore. So we will too.",
+      "scene": {
+        "type": "quote",
+        "quote": "IKEA folklore",
+        "by": "How IKEA describes the sawn-off legs story"
+      }
+    },
+    {
+      "id": "s13",
+      "sources": [
+        "R13"
+      ],
+      "narration": "Low prices made rivals unhappy. In the late 1950s, competitors pressured Swedish manufacturers to stop supplying IKEA.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 4",
+        "title": "The boycott",
+        "subtitle": "Late 1950s"
+      }
+    },
+    {
+      "id": "s13b",
+      "sources": [
+        "R13"
+      ],
+      "narration": "Ingvar later said: our suppliers were boycotted. IKEA was even banned from a furniture fair.",
+      "scene": {
+        "type": "photo",
+        "file": "File:Ikea almhult.jpg",
+        "search": "IKEA Älmhult",
+        "tag": "ÄLMHULT",
+        "caption": "IKEA in Älmhult"
+      }
+    },
+    {
+      "id": "s14",
+      "sources": [
+        "R14"
+      ],
+      "narration": "So IKEA looked abroad, to suppliers first in Denmark and Poland.",
+      "scene": {
+        "type": "fact",
+        "label": "THE WORKAROUND",
+        "headline": "Suppliers abroad",
+        "body": "First in Denmark and Poland",
+        "note": "After the boycott at home"
+      }
+    },
+    {
+      "id": "s15",
+      "sources": [
+        "R15"
+      ],
+      "narration": "Then, on the 28th of October 1958, the first IKEA store opens in Älmhult. Six thousand five hundred square metres.",
+      "scene": {
+        "type": "photo",
+        "search": "IKEA Museum interior Älmhult",
+        "tag": "INSIDE THE MUSEUM",
+        "caption": "Inside the IKEA Museum"
+      }
+    },
+    {
+      "id": "s16",
+      "sources": [
+        "R15"
+      ],
+      "narration": "Most of it is showroom. You walk through rooms of furniture, and take some of it home the same day, flat.",
+      "scene": {
+        "type": "stat",
+        "value": "6,500 m²",
+        "label": "the first IKEA store · 4,000 m² of showroom"
+      }
+    },
+    {
+      "id": "s17",
+      "sources": [
+        "R18"
+      ],
+      "narration": "That first store closed in 2012. Today, the same building is the IKEA Museum.",
+      "scene": {
+        "type": "photo",
+        "file": "File:IKEA Store Elmhult.jpg",
+        "search": "IKEA Museum building Älmhult",
+        "tag": "THE FIRST STORE",
+        "caption": "The first IKEA store building in Älmhult"
+      }
+    },
+    {
+      "id": "s18",
+      "sources": [
+        "R17"
+      ],
+      "narration": "In 1965, a store opens outside Stockholm, at Kungens Kurva. At the time, it is the largest furniture store in Northern Europe.",
+      "scene": {
+        "type": "photo",
+        "file": "File:Ikea Kungen 1965a.jpg",
+        "search": "IKEA Kungens Kurva",
+        "tag": "KUNGENS KURVA",
+        "caption": "IKEA Kungens Kurva, near Stockholm"
+      }
+    },
+    {
+      "id": "s19",
+      "sources": [
+        "R19"
+      ],
+      "narration": "Ingvar Kamprad died in 2018, at ninety-one, at his home in Älmhult. Close to the farm in those four letters.",
+      "scene": {
+        "type": "photo",
+        "file": "File:Ingvar Kamprad Haparanda June 2010.jpg",
+        "search": "Ingvar Kamprad",
+        "tag": "INGVAR KAMPRAD",
+        "caption": "Ingvar Kamprad, later in life"
+      }
+    },
+    {
+      "id": "s19b",
+      "sources": [
+        "R4",
+        "R8",
+        "R10",
+        "R15"
+      ],
+      "narration": "From matches, to mail order, to furniture, to a store in a small Swedish town.",
+      "scene": {
+        "type": "timeline",
+        "title": "THE FIRST CHAPTER",
+        "items": [
+          {
+            "year": 1943,
+            "label": "IKEA registered"
+          },
+          {
+            "year": 1948,
+            "label": "Furniture added"
+          },
+          {
+            "year": 1953,
+            "label": "Älmhult showroom"
+          },
+          {
+            "year": 1958,
+            "label": "First IKEA store"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s20",
+      "sources": [
+        "R6"
+      ],
+      "narration": "So next time you see those four letters, remember. They are not a word. They are a boy, a farm, and a village in Sweden.",
+      "scene": {
+        "type": "cold_open",
+        "kicker": "THE TAKEAWAY",
+        "text": "IKEA: a boy, a farm, and a village"
+      }
+    },
+    {
+      "id": "s21",
+      "sources": [],
+      "narration": "If you enjoyed this first chapter, subscribe to Brand Chapter One. Next time, we open the first page of another famous brand.",
+      "scene": {
+        "type": "outro",
+        "cta": "Subscribe to Brand Chapter One",
+        "next": "Next: another famous brand, and a first page you may never have heard"
+      }
+    }
+  ]
+}

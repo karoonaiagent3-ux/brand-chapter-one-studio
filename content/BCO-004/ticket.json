@@ -1,0 +1,186 @@
+{
+  "content_id": "BCO-004",
+  "title": "IKEA: a teenager's name and the place he grew up",
+  "created_at": "2026-12-08T03:38:34+07:00",
+  "status": "active",
+  "hold_reason": null,
+  "brief": {
+    "brand": "IKEA",
+    "format": "long_16x9",
+    "target_seconds": "180-240",
+    "audience": "Global, English-speaking, ages 15-55 (config/studio.json)",
+    "goal": "เล่าจุดเริ่มต้น IKEA: ชื่อที่มาจากชื่อเด็กอายุ 17 ฟาร์ม และหมู่บ้าน จนถึงร้านแรกที่ Älmhult 1958 ให้คนดูอยากดูจนจบ (โหมด Draft รอเจ้าของอนุมัติ)",
+    "deadline": "2026-12-08 19:00 Asia/Bangkok (เผยแพร่เมื่อเจ้าของอนุมัติเท่านั้น)",
+    "budget_cap_thb": 0,
+    "owners": {
+      "research": "researcher",
+      "script": "scriptwriter",
+      "graphics": "art_director",
+      "voice": "voice_producer",
+      "edit": "video_editor"
+    },
+    "why_this_topic": "ลำดับถัดไปใน backlog ยังไม่เคยทำ มีแหล่งต้นทางจากบริษัท (IKEA Museum, ikea.com milestones) และมีรูป Commons ของ IKEA Museum/Älmhult/Kamprad/Kungens Kurva หลายรูป"
+  },
+  "versions": {
+    "script": 0,
+    "render": 0
+  },
+  "stages": {
+    "brief": {
+      "status": "done",
+      "owner": "executive_producer",
+      "updated_at": "2026-12-08T03:38:34+07:00",
+      "note": "เลือก IKEA: แหล่งต้นทาง IKEA Museum + ikea.com ครบ มีรูป Commons หลายรูป",
+      "outputs": {}
+    },
+    "research": {
+      "status": "done",
+      "owner": "researcher",
+      "updated_at": "2026-12-08T03:40:08+07:00",
+      "note": "แกน IKEA Museum + ikea.com milestones; 19 ข้ออ้าง ขัดกัน: ปีแคตตาล็อก 1950/51, ปี flat pack 1953/56, เรื่องเลื่อยขาโต๊ะเป็น folklore",
+      "outputs": {
+        "research": "content/BCO-004/research.md"
+      }
+    },
+    "story": {
+      "status": "done",
+      "owner": "story_analyst",
+      "updated_at": "2026-12-08T03:40:08+07:00",
+      "note": "แนะนำมุม A (ชื่อ=คน+ฟาร์ม+ตำบล) + B (คว่ำบาตร) + C (flat pack แบบบอกว่าเป็นตำนาน)",
+      "outputs": {
+        "story": "content/BCO-004/story.md"
+      }
+    },
+    "script": {
+      "status": "done",
+      "owner": "scriptwriter",
+      "updated_at": "2026-12-08T03:40:08+07:00",
+      "note": "v1 อังกฤษ 533 คำ 25 ช่วง ฉากรูป 9/25 (36%) รอดึงรูป Commons ตรวจ caption",
+      "outputs": {
+        "script": "content/BCO-004/script.json"
+      }
+    },
+    "script_review": {
+      "status": "pending",
+      "owner": "fact_rights_reviewer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "graphics": {
+      "status": "pending",
+      "owner": "art_director",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "voice": {
+      "status": "pending",
+      "owner": "voice_producer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "edit": {
+      "status": "pending",
+      "owner": "video_editor",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "final_factcheck": {
+      "status": "pending",
+      "owner": "fact_rights_reviewer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "final_qc": {
+      "status": "pending",
+      "owner": "final_qc",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "approval": {
+      "status": "pending",
+      "owner": "executive_producer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "publish": {
+      "status": "pending",
+      "owner": "publisher",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "analytics_24h": {
+      "status": "pending",
+      "owner": "growth_analyst",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "analytics_7d": {
+      "status": "pending",
+      "owner": "growth_analyst",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    }
+  },
+  "approvals": [],
+  "budget": {
+    "cap_thb": 0,
+    "spent_thb": 0.0,
+    "lines": []
+  },
+  "usage": {},
+  "rights": [],
+  "publish": {
+    "platforms": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-08T03:38:34+07:00",
+      "actor": "executive_producer",
+      "event": "ticket_created",
+      "detail": "เปิดใบงาน BCO-004: IKEA: a teenager's name and the place he grew up"
+    },
+    {
+      "at": "2026-12-08T03:38:34+07:00",
+      "actor": "executive_producer",
+      "event": "stage_done",
+      "detail": "brief",
+      "note": "เลือก IKEA: แหล่งต้นทาง IKEA Museum + ikea.com ครบ มีรูป Commons หลายรูป",
+      "handoff_to": "researcher"
+    },
+    {
+      "at": "2026-12-08T03:40:08+07:00",
+      "actor": "researcher",
+      "event": "stage_done",
+      "detail": "research",
+      "note": "แกน IKEA Museum + ikea.com milestones; 19 ข้ออ้าง ขัดกัน: ปีแคตตาล็อก 1950/51, ปี flat pack 1953/56, เรื่องเลื่อยขาโต๊ะเป็น folklore",
+      "handoff_to": "story_analyst"
+    },
+    {
+      "at": "2026-12-08T03:40:08+07:00",
+      "actor": "story_analyst",
+      "event": "stage_done",
+      "detail": "story",
+      "note": "แนะนำมุม A (ชื่อ=คน+ฟาร์ม+ตำบล) + B (คว่ำบาตร) + C (flat pack แบบบอกว่าเป็นตำนาน)",
+      "handoff_to": "scriptwriter"
+    },
+    {
+      "at": "2026-12-08T03:40:08+07:00",
+      "actor": "scriptwriter",
+      "event": "stage_done",
+      "detail": "script",
+      "note": "v1 อังกฤษ 533 คำ 25 ช่วง ฉากรูป 9/25 (36%) รอดึงรูป Commons ตรวจ caption",
+      "handoff_to": "fact_rights_reviewer"
+    }
+  ],
+  "updated_at": "2026-12-08T03:40:08+07:00"
+}

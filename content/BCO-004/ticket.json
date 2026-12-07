@@ -55,24 +55,32 @@
       "status": "done",
       "owner": "scriptwriter",
       "updated_at": "2026-12-08T03:40:08+07:00",
-      "note": "v1 อังกฤษ 533 คำ 25 ช่วง ฉากรูป 9/25 (36%) รอดึงรูป Commons ตรวจ caption",
+      "note": "v1 อังกฤษ 538 คำ 26 ช่วง ฉากรูป 8/26 แก้ตามตรวจ 7 จุด + แก้ฉากรูปหลังเปิดดู",
       "outputs": {
         "script": "content/BCO-004/script.json"
       }
     },
     "script_review": {
-      "status": "pending",
+      "status": "done",
       "owner": "fact_rights_reviewer",
-      "updated_at": null,
+      "updated_at": "2026-12-08T04:10:24+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "evidence": "content/BCO-004/script_review.md"
+      }
     },
     "graphics": {
-      "status": "pending",
+      "status": "done",
       "owner": "art_director",
-      "updated_at": null,
-      "note": null,
-      "outputs": {}
+      "updated_at": "2026-12-08T04:10:24+07:00",
+      "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ รูป Commons 8 ฉากเปิดดูแล้วตรง caption",
+      "outputs": {
+        "thumbnails": [
+          "content/BCO-004/thumbnails/BCO-004-thumb-A.jpg",
+          "content/BCO-004/thumbnails/BCO-004-thumb-B.jpg"
+        ],
+        "rights": "content/BCO-004/rights.json"
+      }
     },
     "voice": {
       "status": "pending",
@@ -131,7 +139,18 @@
       "outputs": {}
     }
   },
-  "approvals": [],
+  "approvals": [
+    {
+      "at": "2026-12-08T04:10:24+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "script_review",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 0,
+      "evidence": "content/BCO-004/script_review.md",
+      "notes": []
+    }
+  ],
   "budget": {
     "cap_thb": 0,
     "spent_thb": 0.0,
@@ -187,7 +206,31 @@
       "event": "version_bumped",
       "detail": "script",
       "version": 1
+    },
+    {
+      "at": "2026-12-08T04:10:24+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "script_review: PASS",
+      "script_version": 1,
+      "render_version": 0
+    },
+    {
+      "at": "2026-12-08T04:10:24+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "stage_done",
+      "detail": "script_review",
+      "note": null,
+      "handoff_to": "art_director, voice_producer"
+    },
+    {
+      "at": "2026-12-08T04:10:24+07:00",
+      "actor": "art_director",
+      "event": "stage_done",
+      "detail": "graphics",
+      "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ รูป Commons 8 ฉากเปิดดูแล้วตรง caption",
+      "handoff_to": "video_editor"
     }
   ],
-  "updated_at": "2026-12-08T03:40:16+07:00"
+  "updated_at": "2026-12-08T04:10:24+07:00"
 }

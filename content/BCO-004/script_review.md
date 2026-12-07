@@ -1,5 +1,5 @@
 # Fact-check & Rights — ตรวจบทก่อนผลิต · BCO-004 · script v1
-ผู้ตรวจ: Fact-check & Rights Reviewer · ผล: **PASS** (มีหมายเหตุ)
+ผู้ตรวจ: Fact-check & Rights Reviewer · ผล: **PASS** (มีหมายเหตุ · ฉากรูป 8/26)
 
 รอบที่ 1 ส่งกลับให้ Scriptwriter แก้ 7 จุดก่อนผ่าน (แก้แล้วในไฟล์ v1 ก่อนเรนเดอร์):
 1. s04b เดิม "a salesman before he is a teenager" → แหล่งไม่ได้ระบุอายุตอนขายการ์ด/เมล็ดพันธุ์ แก้เป็น "long before he runs a company" (R3)
@@ -39,5 +39,15 @@
 - ไม่มีข้ออ้างว่าคลิปจะไวรัล ไม่มีตัวเลขยอดขาย/รายได้ที่ไม่ได้ตรวจ
 - ไม่แตะประเด็นการเมืองในอดีตของ Kamprad (นอกขอบเขต ไม่ได้ค้น ไม่ใช้ในบท)
 
-## ตรวจรูปจริง (หลังดึงรูปจาก Commons)
-(ดูหัวข้อด้านล่าง เติมหลังเปิด images/review.jpg)
+## ตรวจรูปจริง (เปิด images/review.jpg ดูทุกรูปแล้ว)
+| ฉาก | ไฟล์ Commons | ใบอนุญาต | ตรง caption |
+|---|---|---|---|
+| s02, s17 | File:IKEA-Museum-August-2016.jpg | CC BY-SA 4.0 | ✔ อาคาร IKEA Museum (s17 ใช้ซ้ำเพราะเป็นอาคารร้านแรกตาม R18) |
+| s03b | File:Agunnaryds kyrka 2.jpg | CC BY-SA 3.0 | ✔ โบสถ์ Agunnaryd (แก้ caption เป็น "Agunnaryd church") |
+| s04b | File:Mockeln (Smaland).jpg | CC BY-SA 3.0 | ✔ ทะเลสาบ Möckeln |
+| s10 | File:Ikeagatan, Älmhult.jpg | CC BY-SA 3.0 | ✔ ถนนใน Älmhult (caption ไม่อ้างว่าเป็นโชว์รูม 1953) |
+| s13b | File:Ikea almhult.jpg | CC BY-SA 3.0 | ✔ ร้าน IKEA ใน Älmhult ยุคปัจจุบัน caption "An IKEA store in Älmhult" ไม่อ้างปี |
+| s18 | File:Ikea Kungen 1965a.jpg | Public domain | ✔ ป้าย Möbel-IKEA ตามชื่อไฟล์ Kungens Kurva · ไม่ระบุตัวบุคคลในภาพ |
+| s19 | File:Ingvar Kamprad Haparanda June 2010.jpg | CC BY 2.0 | ✔ Ingvar Kamprad ("later in life" ไม่อ้างปี) |
+- แก้หลังดึงรอบแรก: s16 ได้ภาพวาดหงส์ (ไม่เกี่ยว) → กลับเป็นฉากตัวเลข 6,500 m² · s17 เดิมได้ร้านสีน้ำเงินที่ยืนยันไม่ได้ว่าเป็นอาคารร้านแรก → ใช้รูปอาคาร IKEA Museum · s03a ค้นรูป Älmhult ไม่ได้ → ฉากปี 1926
+- ฉากรูป 8/26 (31%) ต่ำกว่าเป้า 1/3 เล็กน้อย (บันทึกใน backlog)

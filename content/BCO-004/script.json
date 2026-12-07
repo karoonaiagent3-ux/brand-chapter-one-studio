@@ -103,10 +103,11 @@
       ],
       "narration": "A boy named Ingvar Kamprad is born in the town of Älmhult. He grows up on a farm called Elmtaryd, near a place called Agunnaryd.",
       "scene": {
-        "type": "photo",
-        "search": "Älmhult town Sweden",
-        "tag": "ÄLMHULT",
-        "caption": "Älmhult, Småland, Sweden"
+        "type": "year",
+        "year": 1926,
+        "from_year": 1926,
+        "tag": "ÄLMHULT, SMÅLAND",
+        "caption": "Ingvar Kamprad is born"
       }
     },
     {
@@ -347,7 +348,7 @@
       "narration": "That first store closed in 2012. Today, the same building is the IKEA Museum.",
       "scene": {
         "type": "photo",
-        "search": "IKEA Museum Älmhult building",
+        "file": "File:IKEA-Museum-August-2016.jpg",
         "tag": "THE FIRST STORE, TODAY",
         "caption": "The IKEA Museum building today"
       }

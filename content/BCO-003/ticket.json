@@ -2,7 +2,7 @@
   "content_id": "BCO-003",
   "title": "Toyota: from automatic looms to cars",
   "created_at": "2026-12-07T03:31:43+07:00",
-  "status": "active",
+  "status": "revise",
   "hold_reason": null,
   "brief": {
     "brand": "Toyota",
@@ -108,17 +108,19 @@
       }
     },
     "final_factcheck": {
-      "status": "pending",
+      "status": "done",
       "owner": "fact_rights_reviewer",
-      "updated_at": "2026-12-07T04:04:23+07:00",
+      "updated_at": "2026-12-07T10:32:00+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "evidence": "content/BCO-003/final_factcheck.md"
+      }
     },
     "final_qc": {
-      "status": "in_progress",
+      "status": "revise",
       "owner": "final_qc",
-      "updated_at": "2026-12-07T04:23:40+07:00",
-      "note": null,
+      "updated_at": "2026-12-07T10:32:00+07:00",
+      "note": "00:27.16 automated QC: on-screen text Title: \"Loom\" not in approved script (likely false positive: qc.py compares against JSON-escaped script; text is in script v2 s04b). Fix qc.py and re-run QC, or drop the double quotes and re-render v3",
       "outputs": {
         "automated_report": "content/BCO-003/renders/BCO-003-long-v2-qc.json",
         "automated_verdict": "REVISE"
@@ -173,6 +175,28 @@
       "render_version": 1,
       "evidence": "content/BCO-003/script_review.md",
       "notes": []
+    },
+    {
+      "at": "2026-12-07T10:32:00+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "final_factcheck",
+      "verdict": "PASS",
+      "script_version": 2,
+      "render_version": 2,
+      "evidence": "content/BCO-003/final_factcheck.md",
+      "notes": []
+    },
+    {
+      "at": "2026-12-07T10:32:00+07:00",
+      "role": "final_qc",
+      "gate": "final_qc",
+      "verdict": "REVISE",
+      "script_version": 2,
+      "render_version": 2,
+      "evidence": "content/BCO-003/final_qc.md",
+      "notes": [
+        "00:27.16 automated QC: on-screen text Title: \"Loom\" not in approved script (likely false positive: qc.py compares against JSON-escaped script; text is in script v2 s04b). Fix qc.py and re-run QC, or drop the double quotes and re-render v3"
+      ]
     }
   ],
   "budget": {
@@ -392,7 +416,39 @@
       "actor": "final_qc",
       "event": "stage_started",
       "detail": "final_qc"
+    },
+    {
+      "at": "2026-12-07T10:32:00+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "final_factcheck: PASS",
+      "script_version": 2,
+      "render_version": 2
+    },
+    {
+      "at": "2026-12-07T10:32:00+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "stage_done",
+      "detail": "final_factcheck",
+      "note": null,
+      "handoff_to": "executive_producer"
+    },
+    {
+      "at": "2026-12-07T10:32:00+07:00",
+      "actor": "final_qc",
+      "event": "verdict",
+      "detail": "final_qc: REVISE",
+      "script_version": 2,
+      "render_version": 2
+    },
+    {
+      "at": "2026-12-07T10:32:00+07:00",
+      "actor": "final_qc",
+      "event": "stage_revise",
+      "detail": "final_qc",
+      "reason": "00:27.16 automated QC: on-screen text Title: \"Loom\" not in approved script (likely false positive: qc.py compares against JSON-escaped script; text is in script v2 s04b). Fix qc.py and re-run QC, or drop the double quotes and re-render v3",
+      "options": null
     }
   ],
-  "updated_at": "2026-12-07T04:29:45+07:00"
+  "updated_at": "2026-12-07T10:32:00+07:00"
 }

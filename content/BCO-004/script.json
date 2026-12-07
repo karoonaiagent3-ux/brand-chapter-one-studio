@@ -40,7 +40,7 @@
     {
       "id": "B",
       "style": "year",
-      "year": 1958,
+      "year": 1943,
       "big": "I · K · E · A",
       "small": "What the four letters mean"
     }
@@ -125,7 +125,7 @@
       "sources": [
         "R3"
       ],
-      "narration": "Then come Christmas cards. Seeds. Pens. He even sells fish from a nearby lake. He is a salesman before he is a teenager.",
+      "narration": "Then come Christmas cards. Seeds. Pens. He even sells fish from a nearby lake. He is a salesman long before he runs a company.",
       "scene": {
         "type": "photo",
         "search": "Möckeln lake Älmhult",
@@ -195,7 +195,7 @@
       "sources": [
         "R8"
       ],
-      "narration": "Then he notices something. A rival nearby is doing well selling furniture. In IKEA Museum's words, Ingvar realised that his future did not lie in selling pens.",
+      "narration": "Then he notices something. A rival is doing well selling furniture. In IKEA Museum's words, Ingvar realised that his future did not lie in selling pens.",
       "scene": {
         "type": "chapter",
         "number": "CHAPTER 3",
@@ -223,7 +223,7 @@
       "sources": [
         "R10"
       ],
-      "narration": "In March 1953, IKEA opens a furniture showroom in Älmhult, inside an old joinery building. Now people can see and touch the furniture before they buy.",
+      "narration": "In March 1953, IKEA opens a furniture showroom in Älmhult, inside an old joinery building. Now people can see the furniture before they order.",
       "scene": {
         "type": "photo",
         "file": "File:Ikeagatan, Älmhult.jpg",
@@ -276,7 +276,7 @@
       "sources": [
         "R13"
       ],
-      "narration": "Ingvar later said: our suppliers were boycotted. IKEA was even banned from a furniture fair.",
+      "narration": "Ingvar later said: our suppliers were boycotted. IKEA was even banned from a trade fair.",
       "scene": {
         "type": "photo",
         "file": "File:Ikea almhult.jpg",
@@ -306,10 +306,11 @@
       ],
       "narration": "Then, on the 28th of October 1958, the first IKEA store opens in Älmhult. Six thousand five hundred square metres.",
       "scene": {
-        "type": "photo",
-        "search": "IKEA Museum interior Älmhult",
-        "tag": "INSIDE THE MUSEUM",
-        "caption": "Inside the IKEA Museum"
+        "type": "year",
+        "year": 1958,
+        "from_year": 1943,
+        "tag": "FIRST IKEA STORE",
+        "caption": "Älmhult, 28 October 1958"
       }
     },
     {
@@ -317,11 +318,12 @@
       "sources": [
         "R15"
       ],
-      "narration": "Most of it is showroom. You walk through rooms of furniture, and take some of it home the same day, flat.",
+      "narration": "Most of it is showroom. You browse the furniture, and you can take some of it home the same day, flat.",
       "scene": {
-        "type": "stat",
-        "value": "6,500 m²",
-        "label": "the first IKEA store · 4,000 m² of showroom"
+        "type": "photo",
+        "search": "IKEA Museum exhibition",
+        "tag": "6,500 m² · 1958",
+        "caption": "Inside the IKEA Museum today"
       }
     },
     {
@@ -357,7 +359,7 @@
       "sources": [
         "R19"
       ],
-      "narration": "Ingvar Kamprad died in 2018, at ninety-one, at his home in Älmhult. Close to the farm in those four letters.",
+      "narration": "Ingvar Kamprad died in 2018, at ninety-one, at his home in Älmhult. The same town where he was born.",
       "scene": {
         "type": "photo",
         "file": "File:Ingvar Kamprad Haparanda June 2010.jpg",

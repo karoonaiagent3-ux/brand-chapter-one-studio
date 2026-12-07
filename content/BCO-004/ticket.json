@@ -22,7 +22,7 @@
     "why_this_topic": "ลำดับถัดไปใน backlog ยังไม่เคยทำ มีแหล่งต้นทางจากบริษัท (IKEA Museum, ikea.com milestones) และมีรูป Commons ของ IKEA Museum/Älmhult/Kamprad/Kungens Kurva หลายรูป"
   },
   "versions": {
-    "script": 0,
+    "script": 1,
     "render": 0
   },
   "stages": {
@@ -180,7 +180,14 @@
       "detail": "script",
       "note": "v1 อังกฤษ 533 คำ 25 ช่วง ฉากรูป 9/25 (36%) รอดึงรูป Commons ตรวจ caption",
       "handoff_to": "fact_rights_reviewer"
+    },
+    {
+      "at": "2026-12-08T03:40:16+07:00",
+      "actor": "system",
+      "event": "version_bumped",
+      "detail": "script",
+      "version": 1
     }
   ],
-  "updated_at": "2026-12-08T03:40:08+07:00"
+  "updated_at": "2026-12-08T03:40:16+07:00"
 }

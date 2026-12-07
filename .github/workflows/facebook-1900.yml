@@ -1,18 +1,20 @@
 # Facebook has no scheduling in the free Make scenario, so this job posts tonight's
-# approved 9:16 clip at 19:00 Asia/Bangkok. It starts at 18:50 (cron can run late),
+# approved 9:16 clip at 19:00 Asia/Bangkok. GitHub's scheduled runs start up to ~45 min
+# late (they ran 19:35-19:39 on 5-6 Dec), so it is scheduled at 18:05 with a backup at 18:35,
 # waits until 19:00:00, then runs the normal publisher (which only acts on clips the
 # owner approved by email and whose YouTube upload is already scheduled).
 name: facebook-1900
 on:
   schedule:
-    - cron: "50 11 * * *"
+    - cron: "5 11 * * *"    # 18:05 Bangkok
+    - cron: "35 11 * * *"   # 18:35 backup; does nothing if already posted
   workflow_dispatch:
-concurrency: {group: control, cancel-in-progress: false}
+concurrency: {group: facebook-1900, cancel-in-progress: false}  # own group: waiting must not hold up the control runs
 permissions: {contents: write}
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 80
     env:
       PUBLISH_BACKEND: ${{ vars.PUBLISH_BACKEND || 'simulated' }}
       MAKE_PUBLISHER_WEBHOOK: ${{ secrets.MAKE_PUBLISHER_WEBHOOK }}

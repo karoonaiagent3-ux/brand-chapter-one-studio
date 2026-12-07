@@ -1,0 +1,74 @@
+{
+  "s02": {
+    "file": "File:IKEA-Museum-August-2016.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:IKEA-Museum-August-2016.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "Kigsz",
+    "wanted": "File:IKEA-Museum-August-2016.jpg"
+  },
+  "s03b": {
+    "file": "File:Agunnaryds kyrka 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Agunnaryds_kyrka_2.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "artist": "Pklarsson",
+    "wanted": "search:Agunnaryd"
+  },
+  "s04b": {
+    "file": "File:Mockeln (Smaland).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mockeln_(Smaland).jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "artist": "Christian Koehn ( fragwürdig )",
+    "wanted": "search:Möckeln lake Älmhult"
+  },
+  "s10": {
+    "file": "File:Ikeagatan, Älmhult.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ikeagatan,_%C3%84lmhult.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "artist": "(WT-sv) Väsk at Swedish Wikivoyage",
+    "wanted": "File:Ikeagatan, Älmhult.jpg"
+  },
+  "s13b": {
+    "file": "File:Ikea almhult.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ikea_almhult.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "artist": "Unknown author",
+    "wanted": "File:Ikea almhult.jpg"
+  },
+  "s16": {
+    "file": "File:De bedreigde zwaan Rijksmuseum SK-A-4.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:De_bedreigde_zwaan_Rijksmuseum_SK-A-4.jpeg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "Jan Asselijn",
+    "wanted": "search:IKEA Museum exhibition"
+  },
+  "s17": {
+    "file": "File:IKEA Store Elmhult.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:IKEA_Store_Elmhult.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "artist": "Christian Koehn ( fragwürdig )",
+    "wanted": "File:IKEA Store Elmhult.jpg"
+  },
+  "s18": {
+    "file": "File:Ikea Kungen 1965a.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ikea_Kungen_1965a.jpg",
+    "license": "Public domain",
+    "license_url": "",
+    "artist": "Unknown author Unknown author",
+    "wanted": "File:Ikea Kungen 1965a.jpg"
+  },
+  "s19": {
+    "file": "File:Ingvar Kamprad Haparanda June 2010.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ingvar_Kamprad_Haparanda_June_2010.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "artist": "Ministry of Enterprise, Energy and Communications of Sweden /Sandra Baqirjazid",
+    "wanted": "File:Ingvar Kamprad Haparanda June 2010.jpg"
+  }
+}

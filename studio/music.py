@@ -9,8 +9,11 @@ any film theme.
 The music follows the story:
   hook (cold open)   sub drone + clock tick + a single high organ note: suspense
   chapter 1          soft organ chords join, slow figure in quarter notes
-  chapter 2          figure moves to eighth notes, low organ pedal, strings start to swell
-  chapter 3 onward   figure in sixteenths an octave up, full organ, big swell each 2 bars
+  chapter 2          figure in eighths, organ pedal, strings swell, choir, big drums in 3+3+2,
+                     low brass blast every 4 bars
+  chapter 3 onward   figure in sixteenths, full organ, driving eighth-note drums with fills,
+                     choir every bar, brass, big swell each 2 bars
+  every chapter      timpani roll into a brass + drum landing on the downbeat
   takeaway           breakdown: everything drops to organ + tick so the payoff line lands
   outro              full organ swell that resolves and rings out
 Sound effects are softer and wider than before: an airy whoosh on scene changes, a deep
@@ -128,6 +131,61 @@ def clock_tick(accent=False):
     return (n * 0.3 + body) * np.exp(-t * 140) * (0.09 if accent else 0.06)
 
 
+def taiko(level=1.0, pitch=1.0):
+    """Big low drum (taiko / orchestral tom): pitch drop, skin noise, long body."""
+    t = np.arange(int(1.4 * SR)) / SR
+    f = (55 + 70 * np.exp(-t * 18)) * pitch
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 4.5)
+    skin = np.convolve(_rng.normal(0, 1, len(t)), np.ones(12) / 12, mode="same") * np.exp(-t * 35) * 2.2
+    return (body * 0.85 + skin * 0.3) * 0.42 * level
+
+
+def braam(m, dur):
+    """Low brass blast: rich harmonics that open up over the first second (filter sweep)."""
+    t = np.arange(int(dur * SR)) / SR
+    x = np.zeros_like(t)
+    open_ = np.minimum(1, t / 0.9)
+    for note in (m, m + 7, m + 12):
+        for det in (-0.06, 0.06):
+            f = hz(note) * 2 ** (det / 12)
+            for k in range(1, 14):
+                if f * k > 6000:
+                    break
+                g = (1 / k) * np.clip(open_ * 14 - k + 1, 0, 1)   # higher harmonics arrive later
+                x += g * np.sin(2 * np.pi * f * k * t + k * 0.7)
+    return x * _env(len(t), 0.05, 1.2) * 0.03
+
+
+def choir(chord, dur):
+    """Wordless 'ah' choir: harmonics shaped by vowel formants, slow vibrato, swelling."""
+    t = np.arange(int(dur * SR)) / SR
+    x = np.zeros_like(t)
+    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t)
+    for m in chord:
+        for det in (-0.12, 0.0, 0.12):
+            f = hz(m) * 2 ** (det / 12)
+            for k in range(1, 16):
+                fk = f * k
+                if fk > 5000:
+                    break
+                g = (np.exp(-((fk - 750) / 260) ** 2) + 0.6 * np.exp(-((fk - 1150) / 300) ** 2)
+                     + 0.25 * np.exp(-((fk - 2700) / 500) ** 2) + 0.15 / k)
+                x += g * np.sin(2 * np.pi * fk * vib * t + det * 30 + k)
+    return x * _env(len(t), dur * 0.45, 1.0) * 0.02
+
+
+def roll(dur=1.6):
+    """Timpani-style roll that crescendos into a downbeat."""
+    out = np.zeros(int((dur + 1.4) * SR))
+    n_hits = int(dur * 14)
+    for k in range(n_hits):
+        p = k / n_hits
+        sig = taiko(0.15 + 0.6 * p ** 2, 0.9)
+        st = int(k / 14 * SR)
+        out[st:st + len(sig)] += sig[:len(out) - st]
+    return out
+
+
 # ---------- sound effects ----------
 def whoosh(dur=0.9):
     t = np.arange(int(dur * SR)) / SR
@@ -177,7 +235,7 @@ def plan_levels(cues: list[dict], seconds: float) -> list[tuple[float, str]]:
     return out
 
 
-def make_score(seconds: float, cues: list[dict], music_out: Path, sfx_out: Path, bpm: float = 72) -> tuple[Path, Path]:
+def make_score(seconds: float, cues: list[dict], music_out: Path, sfx_out: Path, bpm: float = 80) -> tuple[Path, Path]:
     n = int(seconds * SR)
     mus = np.zeros((n, 2)); sfx = np.zeros((n, 2))
     beat = 60 / bpm; bar = beat * 4
@@ -228,18 +286,53 @@ def make_score(seconds: float, cues: list[dict], music_out: Path, sfx_out: Path,
             _add(mus, t0 + k * bar / steps, keys(m, 1.4 if lvl < 3 else 0.7, 0.4 + 0.2 * lvl),
                  pan=pan, gain=1.0 if k % (steps // 4 or 1) == 0 else 0.75)
 
+    # epic layer: drums, low brass, choir; they grow with the chapters
+    for b in range(nbars):
+        t0 = b * bar
+        sec = section(t0 + 0.01)
+        if sec in ("hook", "break"):
+            if sec == "hook" and b % 2 == 1:                 # a distant drum in the cold open
+                _add(mus, t0, taiko(0.45, 0.8), pan=0.5)
+            continue
+        lvl = {"l1": 1, "l2": 2, "l3": 3, "outro": 3}[sec]
+        i = b % 4
+        e8 = beat / 2
+        if lvl == 1:
+            hits = [(0, 0.8)] + ([(6 * e8, 0.5)] if b % 2 else [])
+        elif lvl == 2:
+            hits = [(0, 1.0), (3 * e8, 0.6), (6 * e8, 0.8)]   # 3+3+2 like the figure
+        else:
+            hits = [(k * e8, 1.0 if k in (0, 3, 6) else 0.45) for k in range(8)]
+        for dt, g in hits:
+            _add(mus, t0 + dt, taiko(g, 1.0 if dt else 0.85), pan=0.5 + (0.12 if dt % beat else -0.12))
+        if lvl == 3 and b % 2 == 1:                          # 16th-note fill at the end of every 2 bars
+            for k in range(4):
+                _add(mus, t0 + 3 * beat + k * beat / 4, taiko(0.35 + 0.15 * k, 1.25), pan=0.3 + 0.13 * k)
+        if lvl >= 2 and b % 4 == 0:
+            _add(mus, t0, braam(BASS[i], 2 * bar), pan=0.5, gain=0.8 if lvl == 2 else 1.1)
+        if lvl == 3:
+            _add(mus, t0, choir([c + 12 for c in PROG[i]] if b % 2 else PROG[i], bar + 1.2), pan=0.5, gain=1.0)
+        elif lvl == 2 and b % 2 == 0:
+            _add(mus, t0, choir(PROG[i], 2 * bar + 1.0), pan=0.5, gain=0.7)
+    # big landing on every chapter downbeat
+    for t0, name in levels[1:]:
+        if name in ("l1", "l2", "l3", "outro"):
+            _add(mus, t0, braam(BASS[int(t0 / bar) % 4], bar * 1.5), gain=1.0)
+            _add(mus, t0, taiko(1.2, 0.75))
+
     # a long crescendo inside each section, then breathe at the change
     shape = np.ones(n)
     bounds = [t for t, _ in levels] + [seconds]
     for (t0, name), t1 in zip(levels, bounds[1:]):
         a, z = int(t0 * SR), min(n, int(t1 * SR))
         if z > a:
-            lo = {"hook": 0.75, "l1": 0.7, "l2": 0.75, "l3": 0.8, "break": 0.85, "outro": 0.85}[name]
+            lo = {"hook": 0.6, "l1": 0.65, "l2": 0.7, "l3": 0.75, "break": 0.85, "outro": 0.85}[name]
             shape[a:z] = np.linspace(lo, 1.0, z - a)
     mus *= shape[:, None]
 
     for t0, name in levels[1:]:
         _add(sfx, t0 - 2.4, riser(2.4), gain=0.8)
+        _add(mus, t0 - 1.6, roll(1.6), gain=0.8)
     for j, c in enumerate(cues):
         if j > 0:
             _add(sfx, c["t"] - 0.45, whoosh(), pan=0.35 + 0.3 * (j % 2))
@@ -267,7 +360,7 @@ def make_score(seconds: float, cues: list[dict], music_out: Path, sfx_out: Path,
     return _write(mus, music_out), _write(sfx, sfx_out)
 
 
-def make_bed(seconds: float, out: Path, bpm: float = 72, seed: int = 7) -> Path:
+def make_bed(seconds: float, out: Path, bpm: float = 80, seed: int = 7) -> Path:
     """Old single-file call: score without story cues (kept for previews and tests)."""
     m, _ = make_score(seconds, [], out, out.with_name(out.stem + "-sfx.wav"), bpm=bpm)
     return m

@@ -23,7 +23,12 @@
 .posts span{display:block;max-width:190px;text-align:right}
 .rf{width:52px;height:52px;border-radius:50%;border:2px solid var(--o);background:transparent;color:#fff;display:grid;place-items:center;padding:0;min-height:0}
 .rf.spin svg{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:560px){.hdr{grid-template-columns:auto minmax(0,1fr) auto}.hdr .clock{grid-column:1/3;text-align:left;order:4}.hdr .posts{grid-column:3;order:5;text-align:right;border:0;padding:0}.hdr .posts span{text-align:right}.hdr .rf{grid-row:1;grid-column:3}.hdr img{width:52px;height:52px}}
+@media(max-width:560px){.hdr{display:flex;flex-wrap:nowrap;gap:10px;padding:8px 12px;border-bottom-width:3px}
+ .hdr img{width:34px;height:34px}.hdr h1{font-size:15px;white-space:nowrap}.hdr .sub{display:none}
+ .hdr>div:nth-child(2){flex:1 1 auto;overflow:hidden}
+ .hdr .clock b{font-size:22px}.hdr .clock span{display:none}.hdr .posts{padding-right:10px}
+ .hdr .rf{width:34px;height:34px;flex:none}.hdr .rf svg{width:16px;height:16px}}
+@media(max-width:400px){.hdr h1{font-size:13px}.hdr .clock b{font-size:19px}}
 .wrap{max-width:1100px;margin:0 auto;padding:14px max(3vw,12px) 60px;display:grid;gap:14px}
 .now h2{font:600 20px/1.3 Kanit,sans-serif;margin:0 0 4px}
 .next{color:var(--muted)}.next b{color:var(--ink)}

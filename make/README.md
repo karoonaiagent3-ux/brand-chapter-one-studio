@@ -22,7 +22,7 @@ passes (control → make_test), which writes `state/make_ready.json`.
 Importing the blueprint again would drop the webhook (its `hook` is empty in the file), so these
 are made by hand in the existing scenario:
 
-1. **Upload a Video** (module 4): *Contains synthetic media* = **Yes**.
+1. **Upload a Video** (module 4): *Contains synthetic media* = **Yes**; under advanced settings *Embeddable* = **Yes** (owner approved embedding and public view counts on 8 Dec; the view count is turned on after upload through `yt_api`).
 2. **Make an API Call** (module 6): add header `Content-Type` = `application/json`. Writes through
    `yt_api` (PUT, e.g. the AI label on published videos) failed with "Scenario failed to complete"
    on 8 Dec while GETs worked; a missing JSON content type is the likely cause (not yet confirmed).

@@ -141,6 +141,10 @@ def repo_file_url(path: str) -> str:
     return meta["download_url"]
 
 
+# Owner approved 8 Dec: videos can be embedded and show their view count.
+SHARE_SETTINGS = {"embeddable": True, "publicStatsViewable": True}
+
+
 class MakePlatform:
     """One Make scenario (free plan, started by a Custom Webhook) holds the YouTube and
     Facebook connections. Actions: yt_upload, yt_api (find/status/delete), fb_upload, fb_info.
@@ -227,7 +231,7 @@ class MakePlatform:
         return {"id": pid, "status": "public", "url": f"https://www.facebook.com/{pid}", "publish_at": None}
 
     # ---- after-upload steps (owner approved 8 Dec: IMP-005 thumbnails, IMP-007 AI label)
-    def set_ai_label(self, vid: str) -> dict:
+    def set_ai_label(self, vid: str, also: dict | None = None) -> dict:
         """Turn on YouTube's altered/synthetic content label (AI narration). videos.update with
         part=status replaces every status field, so the current values are read and sent back
         unchanged with only containsSyntheticMedia flipped; the result is read back from YouTube."""
@@ -236,15 +240,17 @@ class MakePlatform:
         if not items:
             return {"id": vid, "ai_label": None, "error": "not found"}
         st = items[0]["status"]
-        if st.get("containsSyntheticMedia") is True:
+        also = also if also is not None else SHARE_SETTINGS
+        if st.get("containsSyntheticMedia") is True and all(st.get(k) == v for k, v in also.items()):
             return {"id": vid, "ai_label": True, "changed": False}
         keep = {k: st[k] for k in ("privacyStatus", "embeddable", "license", "publicStatsViewable", "publishAt") if k in st}
         body = {"id": vid, "status": {**keep, "selfDeclaredMadeForKids": bool(st.get("madeForKids", False)),
-                                      "containsSyntheticMedia": True}}
+                                      "containsSyntheticMedia": True, **also}}
         code, _ = self.yt_api("PUT", "/v3/videos", {"part": "status"}, body)
         _, back = self.yt_api("GET", "/v3/videos", {"part": "status", "id": vid})
         b = back["items"][0]["status"]
         return {"id": vid, "ai_label": b.get("containsSyntheticMedia") is True, "changed": True, "http": code,
+                **{k: b.get(k) for k in also},
                 "privacy_kept": b.get("privacyStatus") == st.get("privacyStatus")
                 and b.get("publishAt") == st.get("publishAt")}
 

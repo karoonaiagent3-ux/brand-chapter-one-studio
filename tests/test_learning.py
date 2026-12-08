@@ -100,13 +100,14 @@ class ApprovedImprovementsTest(unittest.TestCase):
                                 "license": "youtube", "embeddable": True, "publicStatsViewable": True, "madeForKids": False})
         r = yt.set_ai_label("x")
         put = [b for m, b in calls if m == "PUT"][0]["status"]
-        self.assertTrue(put["containsSyntheticMedia"])
+        self.assertTrue(put["containsSyntheticMedia"] and put["embeddable"] and put["publicStatsViewable"])
         self.assertEqual(put["publishAt"], "2026-12-09T12:00:00Z")
         self.assertNotIn("uploadStatus", put)
         self.assertTrue(r["ai_label"] and r["privacy_kept"])
 
     def test_ai_label_already_on_sends_nothing(self):
-        yt, calls = self._fake({"privacyStatus": "public", "containsSyntheticMedia": True})
+        yt, calls = self._fake({"privacyStatus": "public", "containsSyntheticMedia": True,
+                                "embeddable": True, "publicStatsViewable": True})
         self.assertFalse(yt.set_ai_label("x")["changed"])
         self.assertFalse([c for c in calls if c[0] == "PUT"])
 

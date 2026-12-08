@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T06:35:08+00:00",
+ "generated_at": "2026-12-08T16:50:32+00:00",
  "rubric": [
   {
    "key": "script_fixes_le_2",
@@ -215,16 +215,16 @@
   {
    "content_id": "BCO-004",
    "title": "IKEA: a teenager's name and the place he grew up",
-   "status": "revise",
+   "status": "published",
    "created_at": "2026-12-08T03:38:34+07:00",
    "language": "en",
    "segments": 26,
    "words": 538,
    "photo_share": 0.308,
    "script_versions": 1,
-   "render_versions": 1,
+   "render_versions": 3,
    "script_review_round1_fixes": 7,
-   "qc_runs": 1,
+   "qc_runs": 3,
    "qc_runs_not_pass": 1,
    "gate_revise_or_hold": 1,
    "qc_v1": {
@@ -233,9 +233,9 @@
     "speech": 0.961
    },
    "qc_latest": {
-    "render": 1,
-    "verdict": "REVISE",
-    "speech": 0.961,
+    "render": 3,
+    "verdict": "PASS",
+    "speech": 0.96,
     "lufs": -14.0
    },
    "captions_v1": {
@@ -267,7 +267,10 @@
     "known": 5,
     "of": 5
    },
-   "youtube": null,
+   "youtube": {
+    "status": "public",
+    "url": "https://youtu.be/xh-liVddV8A"
+   },
    "performance": null
   }
  ]

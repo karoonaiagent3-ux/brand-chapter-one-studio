@@ -23,9 +23,10 @@ Importing the blueprint again would drop the webhook (its `hook` is empty in the
 are made by hand in the existing scenario:
 
 1. **Upload a Video** (module 4): *Contains synthetic media* = **Yes**; under advanced settings *Embeddable* = **Yes** (owner approved embedding and public view counts on 8 Dec; the view count is turned on after upload through `yt_api`).
-2. **Make an API Call** (module 6): add header `Content-Type` = `application/json`. Writes through
-   `yt_api` (PUT, e.g. the AI label on published videos) failed with "Scenario failed to complete"
-   on 8 Dec while GETs worked; a missing JSON content type is the likely cause (not yet confirmed).
+2. **Make an API Call** (module 6): *Method* must be mapped to `{{1.method}}` (Map switch on).
+   On 8 Dec it was fixed to GET again, so every PUT arrived as a GET and failed with
+   "[400] No filter selected" (run log). Fixed in the editor on 8 Dec 14:1x; the Content-Type header
+   was already there. Done: items 1 and 2 (8 Dec, verified by updating the 5 published videos).
 3. **New route `yt_thumb`**: router → add route with filter `action` = `yt_thumb` →
    HTTP *Get a file* (URL `{{1.image_url}}`) → YouTube *Set a Video Thumbnail*
    (Video ID `{{1.video_id}}`, Thumbnail data = the HTTP file) → Webhook response

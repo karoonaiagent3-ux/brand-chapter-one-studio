@@ -1,4 +1,4 @@
-# Weekly Improvement Review (ทุกวันอาทิตย์ Asia/Bangkok) · หัวหน้าทีม
+# Weekly Improvement Review (วันอาทิตย์ 23:47 Asia/Bangkok แทนรอบรายวันของวันนั้น) · หัวหน้าทีม
 
 **ต้องจบภายใน 30 นาที** ไม่ค้นเว็บใหม่ ใช้เฉพาะไฟล์ในรีโป ห้ามแตะงานผลิต (กติกาเดียวกับ `agents/daily_learning.md`)
 

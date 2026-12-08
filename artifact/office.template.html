@@ -185,7 +185,7 @@ function learning(){
   ${L.experiments_done.map(x=>`<div class="note" style="border-left-color:var(--ok)"><b>${esc(x.id)}</b> เสร็จ · ${esc(x.result||"")}</div>`).join("")}</div>
   <div><h3>รออนุมัติ</h3>${L.improvements_pending.map(m=>`<div class="row" style="margin-top:6px">${pill(m.needs_owner?"รอเจ้าของ":"รอหัวหน้าทีม",m.needs_owner?"bad":"warn")}<span>${esc(m.title)}</span></div>`).join("")||`<p class="k">ไม่มี</p>`}
   <h3>นำไปใช้แล้ว</h3>${L.improvements_done.map(m=>`<div class="row" style="margin-top:6px">${pill("ใช้แล้ว","ok")}<span>${esc(m.title)}</span></div>`).join("")||`<p class="k">ยังไม่มี</p>`}</div></div>
-  <h3>Weekly Improvement Summary</h3>${L.weekly?`<div class="lpre">${esc(L.weekly.head)}</div>`:`<p class="k">ยังไม่มี (รอบแรกวันอาทิตย์)</p>`}
+  <h3>Weekly Improvement Summary</h3>${L.weekly?`<div class="lpre">${esc(L.weekly.head)}</div>`:`<p class="k">ยังไม่มี (รอบถัดไปวันอาทิตย์ 23:47)</p>`}
   ${L.daily?`<h3>รายงานวันนี้ (${esc(L.daily.file)})</h3><div class="lpre">${esc(L.daily.head)}</div>`:""}`;
   el.innerHTML=h;
 }

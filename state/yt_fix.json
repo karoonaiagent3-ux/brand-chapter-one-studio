@@ -1,54 +1,13 @@
 {
- "status_get": [
-  {
-   "id": "vdep0yCKs7M",
-   "uploadStatus": "processed",
-   "privacyStatus": "public",
-   "license": "youtube",
-   "embeddable": false,
-   "publicStatsViewable": false,
-   "madeForKids": false,
-   "selfDeclaredMadeForKids": false
-  },
-  {
-   "id": "tpyOEXDFu6A",
-   "uploadStatus": "processed",
-   "privacyStatus": "public",
-   "license": "youtube",
-   "embeddable": false,
-   "publicStatsViewable": false,
-   "madeForKids": false,
-   "selfDeclaredMadeForKids": false
-  },
-  {
-   "id": "QdFZwaMTHaQ",
-   "uploadStatus": "processed",
-   "privacyStatus": "public",
-   "license": "youtube",
-   "embeddable": false,
-   "publicStatsViewable": false,
-   "madeForKids": false,
-   "selfDeclaredMadeForKids": false
-  },
-  {
-   "id": "RX2HZSjg5Xg",
-   "uploadStatus": "processed",
-   "privacyStatus": "public",
-   "license": "youtube",
-   "embeddable": false,
-   "publicStatsViewable": false,
-   "madeForKids": false,
-   "selfDeclaredMadeForKids": false
-  },
+ "ai_label": [
   {
    "id": "m1jHTN_hi6E",
-   "uploadStatus": "processed",
-   "privacyStatus": "public",
-   "license": "youtube",
-   "embeddable": false,
-   "publicStatsViewable": false,
-   "madeForKids": false,
-   "selfDeclaredMadeForKids": false
+   "ai_label": false,
+   "changed": true,
+   "http": 200,
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "privacy_kept": true
   }
  ],
  "uploads_now": [

@@ -63,6 +63,9 @@ def main():
                 out.setdefault("ai_label", []).append(yt.set_ai_label(vid))
             except RuntimeError as e:
                 out.setdefault("ai_label", []).append({"id": vid, "ai_label": None, "error": str(e)[:300]})
+        if spec.get("status_get"):
+            code, b = yt.yt_api("GET", "/v3/videos", {"part": "status", "id": ",".join(spec["status_get"])})
+            out["status_get"] = [{"id": v["id"], **v["status"]} for v in (b or {}).get("items", [])]
         for vid, st in spec.get("status_probe", {}).items():   # diagnose a refused status update, one field set at a time
             try:
                 code, b = yt.yt_api("PUT", "/v3/videos", {"part": "status"}, {"id": vid, "status": st})

@@ -1,0 +1,15 @@
+{
+  "content_id": "BCO-005",
+  "items": [
+    {"asset": "กราฟิกโมชั่นทุกฉาก (ตัวอักษร ปี ตัวเลข ไทม์ไลน์)", "source": "สร้างด้วยโค้ด studio/design.py, studio/scenes.py", "license": "เป็นของช่อง", "used_in": ["video", "thumbnail A", "thumbnail B"]},
+    {"asset": "รูปถ่ายในฉาก photo 10 ฉาก (s02 s02b s03a s04b s05b s09b s10b s11b s13 s17)", "source": "Wikimedia Commons ผ่าน studio/images.py (ผู้สร้าง/ใบอนุญาตรายรูปใน images/credits.json)", "license": "Public domain / CC BY / CC BY-SA เท่านั้น ต้องใส่เครดิตบนจอและในคำอธิบาย", "used_in": ["video"]},
+    {"asset": "โลโก้ Brand Chapter One", "source": "เจ้าของช่องส่งมา (brand/logo.png)", "license": "เป็นของช่อง", "used_in": ["video outro", "thumbnails"]},
+    {"asset": "ฟอนต์ Kanit", "source": "Google Fonts / Cadson Demak", "license": "SIL OFL 1.1", "used_in": ["video", "thumbnails"]},
+    {"asset": "ฟอนต์ IBM Plex Sans Thai, IBM Plex Mono", "source": "Google Fonts / IBM", "license": "SIL OFL 1.1", "used_in": ["video captions/labels"]},
+    {"asset": "ดนตรีประกอบ", "source": "สร้างด้วยโค้ด studio/music.py", "license": "เป็นของช่อง", "used_in": ["video"]},
+    {"asset": "เสียงบรรยาย", "source": "Microsoft Edge TTS en-US-AndrewNeural", "license": "บริการฟรี ไม่มีสัญญาเชิงพาณิชย์อย่างเป็นทางการ (บันทึกความเสี่ยงไว้)", "used_in": ["video"]},
+    {"asset": "ชื่อ Samsung, Cheil, CJ CheilJedang, Sanyo (เป็นข้อความ)", "source": "อ้างถึงในบริบทเล่าประวัติ", "license": "nominative editorial use; ไม่ใช้โลโก้ Samsung เป็นภาพหลัก (ป้ายบนอาคารปรากฏในรูปสถานที่ s02b s13 เท่านั้น) ไม่ลอกโลโก้สามดาว", "used_in": ["video", "thumbnails", "title"]},
+    {"asset": "รูปผู้ก่อตั้ง s03a (Public domain ตาม Commons, ผู้ถ่ายไม่ทราบชื่อ)", "source": "Wikimedia Commons File:Lee Byung-chul.jpg", "license": "Public domain ตามที่ Commons ระบุ · บันทึกความเสี่ยง: ผู้ถ่ายไม่ทราบชื่อ ถ้าเจ้าของต้องการความเสี่ยงต่ำสุดให้เปลี่ยนเป็นฉากกราฟิก", "used_in": ["video"]},
+    {"asset": "บุคคลในรูป s09b (ภาพปี 1952 public domain, U.S. Navy)", "source": "Wikimedia Commons", "license": "Public domain; caption ไม่ระบุตัวบุคคลในภาพ", "used_in": ["video"]}
+  ]
+}

@@ -61,18 +61,26 @@
       }
     },
     "script_review": {
-      "status": "pending",
+      "status": "done",
       "owner": "fact_rights_reviewer",
-      "updated_at": null,
+      "updated_at": "2026-12-09T03:44:20+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "evidence": "content/BCO-005/script_review.md"
+      }
     },
     "graphics": {
-      "status": "pending",
+      "status": "done",
       "owner": "art_director",
-      "updated_at": null,
-      "note": null,
-      "outputs": {}
+      "updated_at": "2026-12-09T03:44:20+07:00",
+      "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ · รูป Commons 10 ฉากเปิดดูแล้วตรง caption (แก้ caption 3 ฉาก เปลี่ยนเป็นกราฟิก 3 ฉาก)",
+      "outputs": {
+        "thumbnails": [
+          "content/BCO-005/thumbnails/BCO-005-thumb-A.jpg",
+          "content/BCO-005/thumbnails/BCO-005-thumb-B.jpg"
+        ],
+        "rights": "content/BCO-005/rights.json"
+      }
     },
     "voice": {
       "status": "pending",
@@ -131,7 +139,18 @@
       "outputs": {}
     }
   },
-  "approvals": [],
+  "approvals": [
+    {
+      "at": "2026-12-09T03:44:20+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "script_review",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 0,
+      "evidence": "content/BCO-005/script_review.md",
+      "notes": []
+    }
+  ],
   "budget": {
     "cap_thb": 0,
     "spent_thb": 0.0,
@@ -180,7 +199,31 @@
       "detail": "script",
       "note": "v1 อังกฤษ 526 คำ 30 ช่วง ฉากรูป 13/30 (43%) · EXP-002 ตาราง claim→R# ทำแล้ว แต่ตรวจรอบแรกยังแก้ 6 จุด · รอดึงรูปและเปิดดู review.jpg",
       "handoff_to": "fact_rights_reviewer"
+    },
+    {
+      "at": "2026-12-09T03:44:20+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "script_review: PASS",
+      "script_version": 1,
+      "render_version": 0
+    },
+    {
+      "at": "2026-12-09T03:44:20+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "stage_done",
+      "detail": "script_review",
+      "note": null,
+      "handoff_to": "art_director, voice_producer"
+    },
+    {
+      "at": "2026-12-09T03:44:20+07:00",
+      "actor": "art_director",
+      "event": "stage_done",
+      "detail": "graphics",
+      "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ · รูป Commons 10 ฉากเปิดดูแล้วตรง caption (แก้ caption 3 ฉาก เปลี่ยนเป็นกราฟิก 3 ฉาก)",
+      "handoff_to": "video_editor"
     }
   ],
-  "updated_at": "2026-12-09T03:40:53+07:00"
+  "updated_at": "2026-12-09T03:44:20+07:00"
 }

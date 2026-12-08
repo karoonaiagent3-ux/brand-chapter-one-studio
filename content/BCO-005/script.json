@@ -35,7 +35,7 @@
    "style": "year",
    "year": 1938,
    "big": "Samsung sold fish",
-   "small": "31 years before its first TV"
+   "small": "31 years before electronics"
   },
   {
    "id": "B",
@@ -79,7 +79,7 @@
    "narration": "Today, that shop's name is on phones and TVs around the world. So how does a grocery trader end up making televisions?",
    "scene": {
     "type": "photo",
-    "file": "File:Korea-Seoul-Noryangjin_Fish_Market-12.jpg",
+    "file": "File:Korea-Seoul-Noryangjin Fish Market-12.jpg",
     "search": "Noryangjin Fish Market Seoul",
     "tag": "A KOREAN FISH MARKET",
     "caption": "A fish market in Seoul today"
@@ -160,7 +160,7 @@
    "sources": [
     "R4"
    ],
-   "narration": "What does it trade? Not electronics. Samsung's own history says it was a small trading company, selling dried fish, vegetables and fruit. No screens. No chips. Food.",
+   "narration": "What does it trade? Not electronics. Samsung's own history says it was a small trading company, selling dried fish, vegetables and fruit.",
    "scene": {
     "type": "fact",
     "label": "SAMSUNG · 1938",
@@ -175,7 +175,7 @@
     "R4",
     "R9"
    ],
-   "narration": "And some of its goods go north, into China.",
+   "narration": "No screens. No chips. Food. And some of its goods go north, into China.",
    "scene": {
     "type": "photo",
     "file": "File:Korea-Sokcho-Squid.Market-01.jpg",
@@ -242,9 +242,10 @@
    "narration": "Lee moves what he can south, to the port city of Busan. Twelve years after that first shop, he has to start again.",
    "scene": {
     "type": "photo",
+    "file": "File:Korean dock workers unloading grain, Busan, April 1952 (16867782778).jpg",
     "search": "Busan port 1950s",
     "tag": "BUSAN",
-    "caption": "Busan"
+    "caption": "Dock workers in Busan, 1952"
    }
   },
   {
@@ -269,9 +270,10 @@
    "narration": "Today it is known as CJ CheilJedang.",
    "scene": {
     "type": "photo",
+    "file": "File:The Sugar Land Refinery.jpg",
     "search": "sugar refinery",
     "tag": "SUGAR",
-    "caption": "Sugar"
+    "caption": "A sugar refinery in Texas, USA"
    }
   },
   {
@@ -296,9 +298,10 @@
    "narration": "Fish, fruit, sugar, cloth. Still not a single television.",
    "scene": {
     "type": "photo",
+    "file": "File:Slater Mill - Spinning Frame.jpg",
     "search": "wool spinning mill machine",
-    "tag": "WOOL",
-    "caption": "Spinning wool into yarn"
+    "tag": "SPINNING",
+    "caption": "An old spinning frame, Slater Mill, USA"
    }
   },
   {
@@ -362,10 +365,9 @@
    ],
    "narration": "Black and white. A small screen. A long way from fish and fruit.",
    "scene": {
-    "type": "photo",
-    "search": "vintage black and white television set 1970",
-    "tag": "1970",
-    "caption": "A black-and-white TV set"
+    "type": "stat",
+    "value": "B&W",
+    "label": "Samsung-Sanyo's TV, 1970"
    }
   },
   {
@@ -387,12 +389,11 @@
    "sources": [
     "R16"
    ],
-   "narration": "Samsung's US history page starts its story in 1969. Everything before that, the fish, the sugar, the wool, is the chapter most people never hear.",
+   "narration": "Samsung's US history page starts its story in 1969. The fish, the sugar, the wool: that is the chapter most people never hear.",
    "scene": {
-    "type": "photo",
-    "search": "Samsung Innovation Museum",
-    "tag": "SAMSUNG",
-    "caption": "Samsung electronics on display"
+    "type": "stat",
+    "value": "1969",
+    "label": "Where Samsung's US history page begins"
    }
   },
   {
@@ -417,6 +418,7 @@
    "narration": "In the 1990s, Samsung says it gave the world its first 64-megabit memory chip. Digital TV and an MP3 phone, too, it says.",
    "scene": {
     "type": "photo",
+    "file": "File:Package bot - Samsung K4H560838E - John McMaster.jpg",
     "search": "Samsung DRAM chip",
     "tag": "MEMORY CHIPS",
     "caption": "A Samsung memory chip"
@@ -465,10 +467,11 @@
    ],
    "narration": "The trading business from 1938 still exists, as Samsung C&T. And the name still means the same thing. Three stars.",
    "scene": {
-    "type": "photo",
-    "search": "Samsung C&T building Seoul",
-    "tag": "SAMSUNG C&T",
-    "caption": "A Samsung building in Seoul"
+    "type": "fact",
+    "label": "SAMSUNG C&T",
+    "headline": "Still trading",
+    "body": "The business from 1938",
+    "note": "Samsung = three stars"
    }
   },
   {

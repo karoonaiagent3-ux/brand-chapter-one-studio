@@ -1,9 +1,16 @@
 {
  "thumb": [
   {
-   "clip": "BCO-003",
-   "image": "content/BCO-003/thumbnails/BCO-003-thumb-A.jpg",
-   "id": "vdep0yCKs7M",
+   "clip": "BCO-001",
+   "image": "content/BCO-001/thumbnails/BCO-001-thumb-A.jpg",
+   "id": "tpyOEXDFu6A",
+   "thumbnail": true,
+   "url": null
+  },
+  {
+   "clip": "BCO-002",
+   "image": "content/BCO-002/thumbnails/BCO-002-thumb-A.jpg",
+   "id": "QdFZwaMTHaQ",
    "thumbnail": true,
    "url": null
   }

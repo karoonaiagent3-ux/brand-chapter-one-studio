@@ -138,7 +138,7 @@
     "publish": {
       "status": "in_progress",
       "owner": "publisher",
-      "updated_at": "2026-12-08T21:24:00+07:00",
+      "updated_at": "2026-12-08T21:31:34+07:00",
       "note": null,
       "outputs": {}
     },
@@ -565,9 +565,15 @@
       "actor": "owner",
       "event": "facebook_checked",
       "detail": "owner checked the page: no IKEA post after the 502"
+    },
+    {
+      "at": "2026-12-08T21:31:34+07:00",
+      "actor": "publisher",
+      "event": "stage_started",
+      "detail": "publish"
     }
   ],
-  "updated_at": "2026-12-08T21:31:13+07:00",
+  "updated_at": "2026-12-08T21:31:34+07:00",
   "owner_approval_request": {
     "message_id": "<179673967782.2259.16324257589099597798.BCO-004-r3@bco.studio>",
     "message_ids": [

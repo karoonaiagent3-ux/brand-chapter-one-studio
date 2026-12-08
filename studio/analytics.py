@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -73,18 +74,46 @@ def fetch(token: str, v: dict, today: str) -> dict:
     return {"totals": totals, "retention": curve, "watch_ratio_at_30s": intro}
 
 
+def public_stats(key: str, ids: list[str]) -> dict:
+    """YouTube Data API v3 with an API key: public counters only (views, likes, comments). Never expires."""
+    url = "https://www.googleapis.com/youtube/v3/videos?" + urllib.parse.urlencode(
+        {"part": "statistics", "id": ",".join(ids), "key": key})
+    with urllib.request.urlopen(url, timeout=30) as r:
+        return {i["id"]: {k: int(v) for k, v in i.get("statistics", {}).items() if v.isdigit()}
+                for i in json.loads(r.read()).get("items", [])}
+
+
 def main() -> int:
-    token = access_token()
-    if not token:
-        print("YouTube Analytics not connected (YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN missing): nothing written")
-        return 0
     now = datetime.now(BKK)
     today = now.date().isoformat()
     data = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"videos": {}}
+    vids = published_videos()
+    key = os.environ.get("YT_API_KEY")
+    if key and vids:  # durable fallback: public counters
+        stats = public_stats(key, [v["video_id"] for v in vids])
+        for v in vids:
+            if v["video_id"] in stats:
+                rec = data["videos"].setdefault(v["content_id"], {"video_id": v["video_id"], "snapshots": {}})
+                rec["public_stats"] = {**stats[v["video_id"]], "as_of": now.isoformat(timespec="minutes")}
+    try:
+        token = access_token()
+    except urllib.error.HTTPError as e:  # Testing-mode refresh tokens expire after 7 days
+        token = None
+        data["auth_error"] = f"{today}: refresh token rejected ({e.code}); re-authorize in OAuth Playground and update YT_REFRESH_TOKEN"
+        print(f"::warning::YouTube Analytics token rejected ({e.code}) - re-authorize (knowledge/analytics_setup.md)")
+    if not token:
+        if key and vids:
+            data["fetched_at"] = now.isoformat(timespec="seconds")
+            OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            print("public counters only (Data API key); Analytics not available")
+            return 0
+        print("YouTube Analytics not connected (YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN missing): nothing written")
+        return 0
+    data.pop("auth_error", None)
     data.update(source="YouTube Analytics API v2 (yt-analytics.readonly)", fetched_at=now.isoformat(timespec="seconds"),
                 note="YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ")
     errors = []
-    for v in published_videos():
+    for v in vids:
         try:
             r = fetch(token, v, today)
         except Exception as e:  # keep the other videos; report the failure plainly

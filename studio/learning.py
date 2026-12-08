@@ -171,7 +171,13 @@ def _performance(cid: str) -> dict | None:
     if not p.exists():
         return None
     v = json.loads(p.read_text(encoding="utf-8")).get("videos", {}).get(cid)
-    if not v or not v.get("latest"):
+    if not v:
+        return None
+    if not v.get("latest") and v.get("public_stats"):  # Data API key only: public counters
+        ps = v["public_stats"]
+        return {"as_of": ps.get("as_of"), "views": ps.get("viewCount"), "likes": ps.get("likeCount"),
+                "comments": ps.get("commentCount"), "source": "public counters (Data API)"}
+    if not v.get("latest"):
         return None
     keys = ("views", "averageViewDuration", "averageViewPercentage", "likes", "comments", "shares", "subscribersGained")
     return {"as_of": v.get("as_of"), "age_hours": v.get("age_hours"), "watch_ratio_at_30s": v.get("watch_ratio_at_30s"),

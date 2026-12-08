@@ -2,7 +2,9 @@
 
 **ต้องจบภายใน 30 นาที** ไม่ค้นเว็บใหม่ ใช้เฉพาะไฟล์ในรีโป ห้ามแตะงานผลิต (กติกาเดียวกับ `agents/daily_learning.md`)
 
-1. `git pull` → `python -m studio.learning metrics` → อ่าน `knowledge/daily/` 7 วันล่าสุด, `entries.jsonl`, `experiments.jsonl`, `improvements.jsonl`, `reviews/`
+1. `git pull` → `python -m studio.learning metrics` → `python -m studio.learning summary` (ภาพรวมย่อ) → อ่าน `knowledge/daily/` 7 วันล่าสุด
+   และเฉพาะรายการของสัปดาห์นี้ (ช่อง `date` อยู่ใน 7 วันล่าสุด) จาก `entries.jsonl`, `experiments.jsonl`, `improvements.jsonl` รวมรายการที่ยังค้าง (planned/running/proposed) ไม่ว่าวันไหน
+   และ `reviews/` ที่เขียนสัปดาห์นี้ รายการเก่าที่ปิดแล้วเปิดดูเฉพาะเมื่อต้องอ้างอิงหรือเทียบก่อน/หลัง
 2. เขียน `knowledge/weekly/<YYYY>-W<ww>.md` (ISO week) ต่อบทบาท ตารางเดียว:
    ความรู้ใหม่ (จำนวน entries + หัวข้อ) · ทักษะที่พัฒนา (ต้องชี้ไฟล์ที่เห็นผล) · การทดลองที่ทำ · ผลที่ยืนยัน · ปรับปรุงที่ใช้จริง ·
    คุณภาพก่อน/หลัง (ตัวเลขจาก metrics.json เท่านั้น) · ข้อผิดพลาดที่ลดลง · ประสิทธิภาพ (จำนวนเวอร์ชันเรนเดอร์/งานแก้ซ้ำ) · จุดอ่อนที่เหลือ · แผนสัปดาห์หน้า

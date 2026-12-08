@@ -234,22 +234,23 @@ class MakePlatform:
     def set_ai_label(self, vid: str, also: dict | None = None) -> dict:
         """Turn on YouTube's altered/synthetic content label (AI narration). videos.update with
         part=status replaces every status field, so the current values are read and sent back
-        unchanged with only containsSyntheticMedia flipped; the result is read back from YouTube."""
+        unchanged with only containsSyntheticMedia flipped (plus SHARE_SETTINGS); YouTube reads never show
+        the label, so it is checked in the write response and the rest is read back."""
         _, cur = self.yt_api("GET", "/v3/videos", {"part": "status", "id": vid})
         items = (cur or {}).get("items", [])
         if not items:
             return {"id": vid, "ai_label": None, "error": "not found"}
         st = items[0]["status"]
         also = also if also is not None else SHARE_SETTINGS
-        if st.get("containsSyntheticMedia") is True and all(st.get(k) == v for k, v in also.items()):
-            return {"id": vid, "ai_label": True, "changed": False}
         keep = {k: st[k] for k in ("privacyStatus", "embeddable", "license", "publicStatsViewable", "publishAt") if k in st}
         body = {"id": vid, "status": {**keep, "selfDeclaredMadeForKids": bool(st.get("madeForKids", False)),
                                       "containsSyntheticMedia": True, **also}}
-        code, _ = self.yt_api("PUT", "/v3/videos", {"part": "status"}, body)
+        code, put = self.yt_api("PUT", "/v3/videos", {"part": "status"}, body)
+        # videos.list never returns containsSyntheticMedia; only the write response echoes it
+        echoed = ((put or {}).get("status") or {}).get("containsSyntheticMedia")
         _, back = self.yt_api("GET", "/v3/videos", {"part": "status", "id": vid})
         b = back["items"][0]["status"]
-        return {"id": vid, "ai_label": b.get("containsSyntheticMedia") is True, "changed": True, "http": code,
+        return {"id": vid, "ai_label": echoed is True, "changed": True, "http": code,
                 **{k: b.get(k) for k in also},
                 "privacy_kept": b.get("privacyStatus") == st.get("privacyStatus")
                 and b.get("publishAt") == st.get("publishAt")}

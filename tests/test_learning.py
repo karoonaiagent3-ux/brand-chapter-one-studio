@@ -90,8 +90,9 @@ class ApprovedImprovementsTest(unittest.TestCase):
             calls.append((method, body))
             if method == "PUT":
                 state["st"] = {**body["status"], "madeForKids": body["status"]["selfDeclaredMadeForKids"]}
-                return 200, {}
-            return 200, {"items": [{"status": state["st"]}]}
+                return 200, {"status": dict(state["st"])}
+            shown = {k: v for k, v in state["st"].items() if k != "containsSyntheticMedia"}   # as YouTube reads do
+            return 200, {"items": [{"status": shown}]}
         yt.yt_api = api
         return yt, calls
 
@@ -105,11 +106,10 @@ class ApprovedImprovementsTest(unittest.TestCase):
         self.assertNotIn("uploadStatus", put)
         self.assertTrue(r["ai_label"] and r["privacy_kept"])
 
-    def test_ai_label_already_on_sends_nothing(self):
-        yt, calls = self._fake({"privacyStatus": "public", "containsSyntheticMedia": True,
-                                "embeddable": True, "publicStatsViewable": True})
-        self.assertFalse(yt.set_ai_label("x")["changed"])
-        self.assertFalse([c for c in calls if c[0] == "PUT"])
+    def test_ai_label_trusts_write_echo_not_reads(self):
+        yt, calls = self._fake({"privacyStatus": "public", "embeddable": False, "publicStatsViewable": False})
+        r = yt.set_ai_label("x")
+        self.assertTrue(r["ai_label"] and r["embeddable"] and r["publicStatsViewable"])
 
     def test_meta_has_label_cover_and_one_credits_link(self):
         from studio.publisher import build_meta

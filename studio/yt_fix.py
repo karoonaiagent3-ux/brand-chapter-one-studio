@@ -59,7 +59,16 @@ def main():
             ok = back["items"][0]["snippet"].get("description", "") == desc
             out.setdefault("describe", []).append({"id": vid, "clip": cid, "http": code, "verified": ok})
         for vid in spec.get("ai_label", []):
-            out.setdefault("ai_label", []).append(yt.set_ai_label(vid))
+            try:
+                out.setdefault("ai_label", []).append(yt.set_ai_label(vid))
+            except RuntimeError as e:
+                out.setdefault("ai_label", []).append({"id": vid, "ai_label": None, "error": str(e)[:300]})
+        for vid, st in spec.get("status_probe", {}).items():   # diagnose a refused status update, one field set at a time
+            try:
+                code, b = yt.yt_api("PUT", "/v3/videos", {"part": "status"}, {"id": vid, "status": st})
+                out.setdefault("status_probe", []).append({"id": vid, "sent": st, "http": code})
+            except RuntimeError as e:
+                out.setdefault("status_probe", []).append({"id": vid, "sent": st, "error": str(e)[:300]})
         for vid, cid in spec.get("credits", {}).items():
             from .publisher import credits_url
             line = f"Photo credits: {credits_url(cid)}"

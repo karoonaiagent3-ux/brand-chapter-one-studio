@@ -91,7 +91,7 @@ jobs:
       - name: Publish approved clips (Auto Publish only; Draft waits for the owner)
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          for f in content/*/ticket.json; do id=$(basename $(dirname $f)); python -m studio.cli publish $id; done
+          for f in content/*/ticket.json; do id=$(basename $(dirname $f)); python -m studio.cli publish $id || echo "::warning::publish $id failed"; done
       - name: Save state
         run: |
           git config user.name "bco-studio-bot"; git config user.email "actions@users.noreply.github.com"

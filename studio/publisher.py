@@ -437,7 +437,12 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
             if rec.get("status") in ("scheduled", "public") and now < slot_dt + timedelta(minutes=5):
                 result["platforms"][name] = rec        # nothing to learn before the slot: save Make operations
                 continue
-            st = plat.status(rec["post_id"])
+            try:
+                st = plat.status(rec["post_id"])
+            except Exception as e:   # a slow status read must not stop the other clips from posting
+                result["problems"].append(f"{name}: อ่านสถานะไม่ได้ ({str(e)[:100]})")
+                result["platforms"][name] = rec
+                continue
             rec.update(status=st["status"] if st else "not_found", checked_at=now_iso())
             result["platforms"][name] = rec
             continue

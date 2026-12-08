@@ -1,0 +1,485 @@
+{
+ "content_id": "BCO-005",
+ "script_version": 1,
+ "episode_label": "EP.05 · SAMSUNG",
+ "brand": "Samsung",
+ "language": "en",
+ "hooks": [
+  {
+   "id": "A",
+   "text": "March 1, 1938. A small shop opens in Daegu, Korea. It sells dried fish, vegetables and fruit.",
+   "why": "เปิดด้วยเหตุการณ์+วันที่ (EXP-004) ตามด้วยคำถามขัดความเชื่อใน s02 ตอบใน s12b-s18 (R3 R4 R5)",
+   "chosen": true
+  },
+  {
+   "id": "B",
+   "text": "Samsung waited 31 years before it made a single TV.",
+   "why": "ตัวเลขชัด (R3 R14) แต่เปิดด้วยตัวเลข ภาพจำน้อยกว่า",
+   "chosen": false
+  },
+  {
+   "id": "C",
+   "text": "Samsung is not a made-up tech word. It means three stars.",
+   "why": "ใกล้สูตรเดิม 'X is not Y' (EXP-004 ให้เลี่ยง)",
+   "chosen": false
+  }
+ ],
+ "title_options": [
+  "Samsung Started as a Shop Selling Dried Fish",
+  "Before Phones, Samsung Sold Dried Fish and Fruit",
+  "Three Stars: The Grocery Shop Behind Samsung"
+ ],
+ "thumbnails": [
+  {
+   "id": "A",
+   "style": "year",
+   "year": 1938,
+   "big": "Samsung sold fish",
+   "small": "31 years before its first TV"
+  },
+  {
+   "id": "B",
+   "style": "year",
+   "year": 1938,
+   "big": "Samsung = 3 stars",
+   "small": "A grocery shop in Daegu"
+  }
+ ],
+ "description": "March 1, 1938: a small trading shop opens in Daegu, Korea, selling dried fish, vegetables and fruit. Its name, Samsung, means three stars. How did it end up making televisions? A war, a sugar company, a wool mill, and finally, in 1969, Samsung Electronics and a black-and-white TV.",
+ "tags": [
+  "Samsung",
+  "Samsung history",
+  "Lee Byung-chul",
+  "Daegu",
+  "what Samsung means",
+  "three stars",
+  "brand history",
+  "Brand Chapter One"
+ ],
+ "segments": [
+  {
+   "id": "s01",
+   "sources": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "narration": "March 1, 1938. A small shop opens in Daegu, Korea. It sells dried fish, vegetables and fruit.",
+   "scene": {
+    "type": "cold_open",
+    "kicker": "EP.05  ·  SAMSUNG",
+    "text": "Daegu, 1938. A shop full of dried fish."
+   }
+  },
+  {
+   "id": "s02",
+   "sources": [
+    "R7"
+   ],
+   "narration": "Today, that shop's name is on phones and TVs around the world. So how does a grocery trader end up making televisions?",
+   "scene": {
+    "type": "photo",
+    "file": "File:Korea-Seoul-Noryangjin_Fish_Market-12.jpg",
+    "search": "Noryangjin Fish Market Seoul",
+    "tag": "A KOREAN FISH MARKET",
+    "caption": "A fish market in Seoul today"
+   }
+  },
+  {
+   "id": "s02b",
+   "sources": [],
+   "narration": "Today on Brand Chapter One, we open the very first page of Samsung.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Samsung_headquarters.jpg",
+    "search": "Samsung Town Seoul",
+    "tag": "SAMSUNG TODAY",
+    "caption": "Samsung buildings today"
+   }
+  },
+  {
+   "id": "s03",
+   "sources": [
+    "R1"
+   ],
+   "narration": "Our story starts with a young man born in 1910, in the south of Korea.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 1",
+    "title": "The trading shop",
+    "subtitle": "Korea, 1930s"
+   }
+  },
+  {
+   "id": "s03a",
+   "sources": [
+    "R1",
+    "R2"
+   ],
+   "narration": "His name is Lee Byung-chul. He is born in Uiryeong County, and in 1931 he goes to study at Waseda University, in Japan.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Lee_Byung-chul.jpg",
+    "search": "Lee Byung-chul",
+    "tag": "LEE BYUNG-CHUL",
+    "caption": "Lee Byung-chul, Samsung's founder"
+   }
+  },
+  {
+   "id": "s04",
+   "sources": [
+    "R3",
+    "R5",
+    "R6"
+   ],
+   "narration": "In 1938, during Japanese colonial rule, Lee opens a trading business in the city of Daegu. He is twenty-eight years old.",
+   "scene": {
+    "type": "year",
+    "year": 1938,
+    "from_year": 1910,
+    "tag": "DAEGU, KOREA",
+    "caption": "Lee opens a trading shop"
+   }
+  },
+  {
+   "id": "s04b",
+   "sources": [
+    "R5"
+   ],
+   "narration": "This is Daegu today. Back in 1938, Samsung was one small shop here.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Daegu_from_Migliore.jpg",
+    "search": "Daegu city skyline",
+    "tag": "DAEGU",
+    "caption": "Daegu today"
+   }
+  },
+  {
+   "id": "s05",
+   "sources": [
+    "R4"
+   ],
+   "narration": "What does it trade? Not electronics. Samsung's own history says it was a small trading company, selling dried fish, vegetables and fruit. No screens. No chips. Food.",
+   "scene": {
+    "type": "fact",
+    "label": "SAMSUNG · 1938",
+    "headline": "No electronics",
+    "body": "Dried fish, vegetables, fruit",
+    "note": "A small trading company"
+   }
+  },
+  {
+   "id": "s05b",
+   "sources": [
+    "R4",
+    "R9"
+   ],
+   "narration": "And some of its goods go north, into China.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Korea-Sokcho-Squid.Market-01.jpg",
+    "search": "dried squid market Korea",
+    "tag": "DRIED GOODS",
+    "caption": "Squid at a market in Sokcho, Korea"
+   }
+  },
+  {
+   "id": "s06",
+   "sources": [
+    "R7"
+   ],
+   "narration": "Now, the name. Lee calls his shop Samsung Sanghoe. In Korean, Samsung means three stars. Not a person. Not a place. A picture of something big, and bright.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 2",
+    "title": "Three stars",
+    "subtitle": "1938"
+   }
+  },
+  {
+   "id": "s07",
+   "sources": [
+    "R7"
+   ],
+   "narration": "In Samsung's own words, three stands for big, plentiful and strong. And a star is bright, lofty, and shines forever.",
+   "scene": {
+    "type": "quote",
+    "quote": "Three: large, plentiful, strong. Star: bright, lofty, eternally shining.",
+    "by": "How Samsung explains its name"
+   }
+  },
+  {
+   "id": "s08",
+   "sources": [
+    "R8"
+   ],
+   "narration": "Those three stars stayed in Samsung's logos until 1993. After that, the stars left the logo. The name stayed.",
+   "scene": {
+    "type": "stat",
+    "value": "Until 1993",
+    "label": "Three stars in Samsung's logos"
+   }
+  },
+  {
+   "id": "s09",
+   "sources": [
+    "R11"
+   ],
+   "narration": "Then, in 1950, war comes to Korea. Much of the business is destroyed, or cut off behind the front line.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 3",
+    "title": "Starting again",
+    "subtitle": "1950"
+   }
+  },
+  {
+   "id": "s09b",
+   "sources": [
+    "R11"
+   ],
+   "narration": "Lee moves what he can south, to the port city of Busan. Twelve years after that first shop, he has to start again.",
+   "scene": {
+    "type": "photo",
+    "search": "Busan port 1950s",
+    "tag": "BUSAN",
+    "caption": "Busan"
+   }
+  },
+  {
+   "id": "s10",
+   "sources": [
+    "R12"
+   ],
+   "narration": "In 1953, he starts again with something people need every day. Sugar. The company is called Cheil Sugar.",
+   "scene": {
+    "type": "year",
+    "year": 1953,
+    "from_year": 1950,
+    "tag": "CHEIL SUGAR",
+    "caption": "Sugar"
+   }
+  },
+  {
+   "id": "s10b",
+   "sources": [
+    "R12"
+   ],
+   "narration": "Today it is known as CJ CheilJedang.",
+   "scene": {
+    "type": "photo",
+    "search": "sugar refinery",
+    "tag": "SUGAR",
+    "caption": "Sugar"
+   }
+  },
+  {
+   "id": "s11",
+   "sources": [
+    "R13"
+   ],
+   "narration": "One year later, in 1954, comes wool. Cheil Wool Textile.",
+   "scene": {
+    "type": "fact",
+    "label": "1954",
+    "headline": "Wool",
+    "body": "Cheil Wool Textile",
+    "note": "After sugar came fabric"
+   }
+  },
+  {
+   "id": "s11b",
+   "sources": [
+    "R13"
+   ],
+   "narration": "Fish, fruit, sugar, cloth. Still not a single television.",
+   "scene": {
+    "type": "photo",
+    "search": "wool spinning mill machine",
+    "tag": "WOOL",
+    "caption": "Spinning wool into yarn"
+   }
+  },
+  {
+   "id": "s12",
+   "sources": [
+    "R3",
+    "R14"
+   ],
+   "narration": "That changes thirty-one years after the first shop. Remember the question from the start? Here is the answer.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 4",
+    "title": "The first TV",
+    "subtitle": "1969"
+   }
+  },
+  {
+   "id": "s12b",
+   "sources": [
+    "R14"
+   ],
+   "narration": "In January 1969, Samsung Electronics is founded. With a Japanese partner, Sanyo, it sets up in the city of Suwon.",
+   "scene": {
+    "type": "stat",
+    "value": "31 years",
+    "label": "From dried fish to electronics"
+   }
+  },
+  {
+   "id": "s13",
+   "sources": [
+    "R14"
+   ],
+   "narration": "The city of Suwon. This is where Samsung Electronics set up.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Samsung_Electronics_Suwon.JPG",
+    "search": "Samsung Digital City Suwon",
+    "tag": "SUWON",
+    "caption": "Samsung Electronics in Suwon"
+   }
+  },
+  {
+   "id": "s14",
+   "sources": [
+    "R15"
+   ],
+   "narration": "In 1970, Samsung-Sanyo launches a black-and-white TV. Model P-3202.",
+   "scene": {
+    "type": "fact",
+    "label": "SAMSUNG-SANYO · 1970",
+    "headline": "Model P-3202",
+    "body": "A black-and-white TV",
+    "note": "Among Samsung's first electronics"
+   }
+  },
+  {
+   "id": "s14b",
+   "sources": [
+    "R15"
+   ],
+   "narration": "Black and white. A small screen. A long way from fish and fruit.",
+   "scene": {
+    "type": "photo",
+    "search": "vintage black and white television set 1970",
+    "tag": "1970",
+    "caption": "A black-and-white TV set"
+   }
+  },
+  {
+   "id": "s15",
+   "sources": [
+    "R16"
+   ],
+   "narration": "In the 1970s, Samsung says, it gained its first global recognition, by mass producing home appliances.",
+   "scene": {
+    "type": "fact",
+    "label": "THE 1970s",
+    "headline": "Home appliances",
+    "body": "Made in large numbers",
+    "note": "Samsung's first global recognition"
+   }
+  },
+  {
+   "id": "s15b",
+   "sources": [
+    "R16"
+   ],
+   "narration": "Samsung's US history page starts its story in 1969. Everything before that, the fish, the sugar, the wool, is the chapter most people never hear.",
+   "scene": {
+    "type": "photo",
+    "search": "Samsung Innovation Museum",
+    "tag": "SAMSUNG",
+    "caption": "Samsung electronics on display"
+   }
+  },
+  {
+   "id": "s16",
+   "sources": [
+    "R18"
+   ],
+   "narration": "Lee Byung-chul dies in 1987. His son, Lee Kun-hee, becomes chairman that same year.",
+   "scene": {
+    "type": "year",
+    "year": 1987,
+    "from_year": 1969,
+    "tag": "A NEW CHAIRMAN",
+    "caption": "Lee Kun-hee takes over"
+   }
+  },
+  {
+   "id": "s17",
+   "sources": [
+    "R17"
+   ],
+   "narration": "In the 1990s, Samsung says it gave the world its first 64-megabit memory chip. Digital TV and an MP3 phone, too, it says.",
+   "scene": {
+    "type": "photo",
+    "search": "Samsung DRAM chip",
+    "tag": "MEMORY CHIPS",
+    "caption": "A Samsung memory chip"
+   }
+  },
+  {
+   "id": "s18",
+   "sources": [
+    "R3",
+    "R14",
+    "R15"
+   ],
+   "narration": "So, how does a grocery trader end up making televisions? Slowly. Shop. War. Sugar. Wool. And then, in 1969, electronics.",
+   "scene": {
+    "type": "timeline",
+    "title": "THE FIRST CHAPTER",
+    "items": [
+     {
+      "year": 1938,
+      "label": "Trading shop, Daegu"
+     },
+     {
+      "year": 1953,
+      "label": "Cheil Sugar"
+     },
+     {
+      "year": 1954,
+      "label": "Cheil Wool"
+     },
+     {
+      "year": 1969,
+      "label": "Samsung Electronics"
+     },
+     {
+      "year": 1970,
+      "label": "First B&W TV"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s19",
+   "sources": [
+    "R7",
+    "R10"
+   ],
+   "narration": "The trading business from 1938 still exists, as Samsung C&T. And the name still means the same thing. Three stars.",
+   "scene": {
+    "type": "photo",
+    "search": "Samsung C&T building Seoul",
+    "tag": "SAMSUNG C&T",
+    "caption": "A Samsung building in Seoul"
+   }
+  },
+  {
+   "id": "s20",
+   "sources": [],
+   "narration": "Which famous brand should we open next? Tell us in the comments. And subscribe, so you do not miss the next first chapter.",
+   "scene": {
+    "type": "outro",
+    "cta": "Subscribe to Brand Chapter One",
+    "next": "Next: another famous brand, and a first page you may never have heard"
+   }
+  }
+ ]
+}

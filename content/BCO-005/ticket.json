@@ -1,0 +1,186 @@
+{
+  "content_id": "BCO-005",
+  "title": "Samsung: a grocery trader called Three Stars",
+  "created_at": "2026-12-09T03:38:54+07:00",
+  "status": "active",
+  "hold_reason": null,
+  "brief": {
+    "brand": "Samsung",
+    "format": "long_16x9",
+    "target_seconds": "180-240",
+    "audience": "Global, English-speaking, ages 15-55 (config/studio.json)",
+    "goal": "เล่าจุดเริ่มต้น Samsung: ร้านค้าส่งของแห้งใน Daegu 1 มี.ค. 1938 ชื่อแปลว่า 'สามดาว' จนถึงเข้าสู่อิเล็กทรอนิกส์ 1969 และทีวีขาวดำเครื่องแรก 1970 ให้คนดูอยากดูจนจบ (โหมด Draft รอเจ้าของอนุมัติ)",
+    "deadline": "2026-12-09 19:00 Asia/Bangkok (เผยแพร่เมื่อเจ้าของอนุมัติเท่านั้น)",
+    "budget_cap_thb": 0,
+    "owners": {
+      "research": "researcher",
+      "script": "scriptwriter",
+      "graphics": "art_director",
+      "voice": "voice_producer",
+      "edit": "video_editor"
+    },
+    "why_this_topic": "ลำดับถัดไปใน backlog ยังไม่เคยทำ มีแหล่งต้นทางจากบริษัท (samsung.com heritage, Samsung Global Strategy Group history, Samsung profile, Samsung C&T newsroom, Ho-Am Foundation) และมีรูป Commons ของ Daegu, ตลาดปลา, อาคาร Samsung Suwon/Seoul, ผู้ก่อตั้ง"
+  },
+  "versions": {
+    "script": 1,
+    "render": 0
+  },
+  "stages": {
+    "brief": {
+      "status": "done",
+      "owner": "executive_producer",
+      "updated_at": "2026-12-09T03:38:54+07:00",
+      "note": "เลือก Samsung: แหล่งต้นทางจาก Samsung หลายหน้า + Ho-Am Foundation มีรูป Commons หลายรูป · ใบงานเดิม 001-004 เผยแพร่แล้ว ไม่มีค้าง QC/อนุมัติ",
+      "outputs": {}
+    },
+    "research": {
+      "status": "done",
+      "owner": "researcher",
+      "updated_at": "2026-12-09T03:40:53+07:00",
+      "note": "แกน Samsung (SGSG, Profile2013, Heritage, US-History, CNT-80) + Ho-Am Foundation; 19 ข้ออ้าง · EXP-003 lateral check R9/R11 ทำแล้ว · ขัดกัน: สินค้าแรก (ปลาแห้ง/บะหมี่) ปลายทาง (จีน/แมนจูเรีย) โรงสี 1936 (Taegu/Masan)",
+      "outputs": {
+        "research": "content/BCO-005/research.md"
+      }
+    },
+    "story": {
+      "status": "done",
+      "owner": "story_analyst",
+      "updated_at": "2026-12-09T03:40:53+07:00",
+      "note": "แนะนำมุม A (ร้านปลาแห้งสามดาว) + B (31 ปีก่อนทีวี) + C (ความหมายชื่อ) · EXP-004: เปิดด้วยเหตุการณ์+วันที่ ไม่ใช้สูตร 'X did not start with Y'",
+      "outputs": {
+        "story": "content/BCO-005/story.md"
+      }
+    },
+    "script": {
+      "status": "done",
+      "owner": "scriptwriter",
+      "updated_at": "2026-12-09T03:40:53+07:00",
+      "note": "v1 อังกฤษ 526 คำ 30 ช่วง ฉากรูป 13/30 (43%) · EXP-002 ตาราง claim→R# ทำแล้ว แต่ตรวจรอบแรกยังแก้ 6 จุด · รอดึงรูปและเปิดดู review.jpg",
+      "outputs": {
+        "script": "content/BCO-005/script.json"
+      }
+    },
+    "script_review": {
+      "status": "pending",
+      "owner": "fact_rights_reviewer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "graphics": {
+      "status": "pending",
+      "owner": "art_director",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "voice": {
+      "status": "pending",
+      "owner": "voice_producer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "edit": {
+      "status": "pending",
+      "owner": "video_editor",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "final_factcheck": {
+      "status": "pending",
+      "owner": "fact_rights_reviewer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "final_qc": {
+      "status": "pending",
+      "owner": "final_qc",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "approval": {
+      "status": "pending",
+      "owner": "executive_producer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "publish": {
+      "status": "pending",
+      "owner": "publisher",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "analytics_24h": {
+      "status": "pending",
+      "owner": "growth_analyst",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "analytics_7d": {
+      "status": "pending",
+      "owner": "growth_analyst",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    }
+  },
+  "approvals": [],
+  "budget": {
+    "cap_thb": 0,
+    "spent_thb": 0.0,
+    "lines": []
+  },
+  "usage": {},
+  "rights": [],
+  "publish": {
+    "platforms": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-09T03:38:54+07:00",
+      "actor": "executive_producer",
+      "event": "ticket_created",
+      "detail": "เปิดใบงาน BCO-005: Samsung: a grocery trader called Three Stars"
+    },
+    {
+      "at": "2026-12-09T03:38:54+07:00",
+      "actor": "executive_producer",
+      "event": "stage_done",
+      "detail": "brief",
+      "note": "เลือก Samsung: แหล่งต้นทางจาก Samsung หลายหน้า + Ho-Am Foundation มีรูป Commons หลายรูป · ใบงานเดิม 001-004 เผยแพร่แล้ว ไม่มีค้าง QC/อนุมัติ",
+      "handoff_to": "researcher"
+    },
+    {
+      "at": "2026-12-09T03:40:53+07:00",
+      "actor": "researcher",
+      "event": "stage_done",
+      "detail": "research",
+      "note": "แกน Samsung (SGSG, Profile2013, Heritage, US-History, CNT-80) + Ho-Am Foundation; 19 ข้ออ้าง · EXP-003 lateral check R9/R11 ทำแล้ว · ขัดกัน: สินค้าแรก (ปลาแห้ง/บะหมี่) ปลายทาง (จีน/แมนจูเรีย) โรงสี 1936 (Taegu/Masan)",
+      "handoff_to": "story_analyst"
+    },
+    {
+      "at": "2026-12-09T03:40:53+07:00",
+      "actor": "story_analyst",
+      "event": "stage_done",
+      "detail": "story",
+      "note": "แนะนำมุม A (ร้านปลาแห้งสามดาว) + B (31 ปีก่อนทีวี) + C (ความหมายชื่อ) · EXP-004: เปิดด้วยเหตุการณ์+วันที่ ไม่ใช้สูตร 'X did not start with Y'",
+      "handoff_to": "scriptwriter"
+    },
+    {
+      "at": "2026-12-09T03:40:53+07:00",
+      "actor": "scriptwriter",
+      "event": "stage_done",
+      "detail": "script",
+      "note": "v1 อังกฤษ 526 คำ 30 ช่วง ฉากรูป 13/30 (43%) · EXP-002 ตาราง claim→R# ทำแล้ว แต่ตรวจรอบแรกยังแก้ 6 จุด · รอดึงรูปและเปิดดู review.jpg",
+      "handoff_to": "fact_rights_reviewer"
+    }
+  ],
+  "updated_at": "2026-12-09T03:40:53+07:00"
+}

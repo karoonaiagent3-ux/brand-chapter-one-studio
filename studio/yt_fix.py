@@ -4,6 +4,9 @@ delete them, reading every change back from YouTube before reporting it.
   python -m studio.yt_fix list
   python -m studio.yt_fix apply '{"private": ["id1"], "delete": ["id2"]}'
   python -m studio.yt_fix apply '{"describe": {"videoId": "BCO-003"}}'   (rewrite the description from build_meta)
+  python -m studio.yt_fix apply '{"ai_label": ["videoId"]}'              (turn on the altered/synthetic label, privacy untouched)
+  python -m studio.yt_fix apply '{"credits": {"videoId": "BCO-003"}}'    (put the one credits-page link in the description, nothing else changes)
+  python -m studio.yt_fix apply '{"thumb": {"videoId": "BCO-003"}}'      (upload the chosen cover through Make route yt_thumb)
 """
 from __future__ import annotations
 import json, sys
@@ -55,6 +58,39 @@ def main():
             code2, back = yt.yt_api("GET", "/v3/videos", {"part": "snippet", "id": vid})
             ok = back["items"][0]["snippet"].get("description", "") == desc
             out.setdefault("describe", []).append({"id": vid, "clip": cid, "http": code, "verified": ok})
+        for vid in spec.get("ai_label", []):
+            out.setdefault("ai_label", []).append(yt.set_ai_label(vid))
+        for vid, cid in spec.get("credits", {}).items():
+            from .publisher import credits_url
+            line = f"Photo credits: {credits_url(cid)}"
+            code, cur = yt.yt_api("GET", "/v3/videos", {"part": "snippet", "id": vid})
+            sn = cur["items"][0]["snippet"]
+            old = sn.get("description", "")
+            if line in old:
+                out.setdefault("credits", []).append({"id": vid, "clip": cid, "changed": False, "verified": True})
+                continue
+            rows = old.split("\n")
+            at = next((i for i, r in enumerate(rows) if r.startswith(("Photos:", "ภาพ:"))), None)
+            if at is not None:
+                rows[at] = line
+            else:                                         # before the hashtag line at the end
+                at = next((i for i in range(len(rows) - 1, -1, -1) if rows[i].startswith("#")), len(rows))
+                rows.insert(at, line)
+            desc = "\n".join(rows)
+            body = {"id": vid, "snippet": {k: v for k, v in {"title": sn["title"], "categoryId": sn["categoryId"],
+                    "description": desc, "tags": sn.get("tags"), "defaultLanguage": sn.get("defaultLanguage")}.items() if v is not None}}
+            code, _ = yt.yt_api("PUT", "/v3/videos", {"part": "snippet"}, body)
+            _, back = yt.yt_api("GET", "/v3/videos", {"part": "snippet", "id": vid})
+            b = back["items"][0]["snippet"]
+            out.setdefault("credits", []).append({"id": vid, "clip": cid, "http": code, "changed": True,
+                                                  "verified": b.get("description") == desc and b.get("title") == sn["title"]})
+        for vid, cid in spec.get("thumb", {}).items():
+            from .ticket import Ticket
+            from .publisher import build_meta, ROOT
+            t = Ticket.load(cid)
+            script = json.loads((ROOT / "content" / cid / "script.json").read_text(encoding="utf-8"))
+            img = build_meta(t, script, "youtube")["thumbnail"]
+            out.setdefault("thumb", []).append({"clip": cid, "image": img, **(yt.set_thumbnail(vid, img) if img else {"error": "no cover"})})
         for vid in spec.get("delete", []):
             code, body = yt.yt_api("DELETE", "/v3/videos", {"id": vid})
             out.setdefault("delete", []).append({"id": vid, "http": code, "body": str(body)[:300]})

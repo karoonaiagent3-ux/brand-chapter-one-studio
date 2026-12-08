@@ -72,7 +72,7 @@
                 "publishAt": "{{1.publish_at}}",
                 "description": "{{1.description}}",
                 "selfDeclaredMadeForKids": false,
-                "containsSyntheticMedia": false,
+                "containsSyntheticMedia": true,
                 "tags": "{{1.tags}}",
                 "notifySubscribers": true
               },
@@ -289,6 +289,81 @@
                 "designer": {
                   "x": 900,
                   "y": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 13,
+              "module": "http:DownloadFile",
+              "version": 4,
+              "filter": {
+                "name": "YouTube: thumbnail",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.action}}",
+                      "b": "yt_thumb",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "parameters": {
+                "authenticationType": "noAuth"
+              },
+              "mapper": {
+                "url": "{{1.image_url}}",
+                "stopOnHttpError": true,
+                "shareCookies": false
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 600
+                }
+              }
+            },
+            {
+              "id": 14,
+              "module": "youtube:setVideoThumbnail",
+              "version": 4,
+              "parameters": {
+                "__IMTCONN__": 13673089
+              },
+              "mapper": {
+                "videoId": "{{1.video_id}}",
+                "thumbnailData": "{{13.data}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 600
+                }
+              }
+            },
+            {
+              "id": 15,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": "200",
+                "body": "{\"ok\":true,\"thumb\":\"{{ifempty(14.maxres.url; 14.high.url)}}\"}",
+                "headers": [
+                  {
+                    "key": "content-type",
+                    "value": "application/json"
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 600
                 }
               }
             }

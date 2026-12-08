@@ -76,3 +76,56 @@ class AnalyticsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ApprovedImprovementsTest(unittest.TestCase):
+    """IMP-005/006/007, owner approved 8 Dec 2026."""
+
+    def _fake(self, status):
+        from studio.publisher import MakePlatform
+        yt = MakePlatform.__new__(MakePlatform)
+        yt.name, calls, state = "youtube", [], {"st": dict(status)}
+
+        def api(method, path, qs, body=None):
+            calls.append((method, body))
+            if method == "PUT":
+                state["st"] = {**body["status"], "madeForKids": body["status"]["selfDeclaredMadeForKids"]}
+                return 200, {}
+            return 200, {"items": [{"status": state["st"]}]}
+        yt.yt_api = api
+        return yt, calls
+
+    def test_ai_label_keeps_privacy_and_schedule(self):
+        yt, calls = self._fake({"privacyStatus": "private", "publishAt": "2026-12-09T12:00:00Z", "uploadStatus": "processed",
+                                "license": "youtube", "embeddable": True, "publicStatsViewable": True, "madeForKids": False})
+        r = yt.set_ai_label("x")
+        put = [b for m, b in calls if m == "PUT"][0]["status"]
+        self.assertTrue(put["containsSyntheticMedia"])
+        self.assertEqual(put["publishAt"], "2026-12-09T12:00:00Z")
+        self.assertNotIn("uploadStatus", put)
+        self.assertTrue(r["ai_label"] and r["privacy_kept"])
+
+    def test_ai_label_already_on_sends_nothing(self):
+        yt, calls = self._fake({"privacyStatus": "public", "containsSyntheticMedia": True})
+        self.assertFalse(yt.set_ai_label("x")["changed"])
+        self.assertFalse([c for c in calls if c[0] == "PUT"])
+
+    def test_meta_has_label_cover_and_one_credits_link(self):
+        from studio.publisher import build_meta
+        from studio.ticket import Ticket
+        root = Path(__file__).resolve().parents[1]
+        tp = root / "content/BCO-003/ticket.json"     # built directly: other tests patch Ticket.load
+        t = Ticket(json.loads(tp.read_text(encoding="utf-8")), tp)
+        meta = build_meta(t, json.loads((root / "content/BCO-003/script.json").read_text(encoding="utf-8")), "youtube")
+        self.assertTrue(meta["synthetic_content_label"])
+        self.assertTrue(meta["thumbnail"].endswith("BCO-003-thumb-A.jpg"))
+        self.assertEqual(meta["description"].count("/credits/BCO-003"), 1)
+        self.assertNotIn("commons.wikimedia.org", meta["description"])
+
+    def test_blueprint_label_and_thumb_route(self):
+        root = Path(__file__).resolve().parents[1]
+        b = json.loads((root / "make/bco-publisher.blueprint.json").read_text(encoding="utf-8"))
+        mods = json.dumps(b)
+        self.assertIn('"containsSyntheticMedia": true', mods)
+        self.assertIn("youtube:setVideoThumbnail", mods)
+        self.assertIn('"b": "yt_thumb"', mods)

@@ -127,6 +127,20 @@ def release_url(path: str) -> str:
     raise RuntimeError("GitHub ไม่ได้ให้ลิงก์ดาวน์โหลดชั่วคราว")
 
 
+def repo_file_url(path: str) -> str:
+    """A short-lived download link for a file kept in the private repo (a cover image): the
+    contents API answers a private repo with a raw link that carries a temporary token."""
+    tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not tok:
+        raise RuntimeError("ไม่มี GH_TOKEN สำหรับสร้างลิงก์ไฟล์ให้ Make")
+    h = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", "User-Agent": "bco-studio"}
+    meta = json.loads(urllib.request.urlopen(urllib.request.Request(
+        f"https://api.github.com/repos/{REPO}/contents/{path}?ref=main", headers=h), timeout=30).read())
+    if not meta.get("download_url"):
+        raise RuntimeError(f"GitHub ไม่ได้ให้ลิงก์ของ {path}")
+    return meta["download_url"]
+
+
 class MakePlatform:
     """One Make scenario (free plan, started by a Custom Webhook) holds the YouTube and
     Facebook connections. Actions: yt_upload, yt_api (find/status/delete), fb_upload, fb_info.
@@ -199,11 +213,54 @@ class MakePlatform:
             p = r["post"]
             st = self._yt_status({"privacyStatus": p.get("privacy"), "publishAt": p.get("publish_at"),
                                   "uploadStatus": p.get("upload_status")})
-            return {"id": p["id"], "status": st, "url": f"https://youtu.be/{p['id']}", "publish_at": p.get("publish_at") or None}
+            out = {"id": p["id"], "status": st, "url": f"https://youtu.be/{p['id']}", "publish_at": p.get("publish_at") or None}
+            for step, fn in (("ai_label", lambda: self.set_ai_label(p["id"])),
+                             ("thumbnail", lambda: self.set_thumbnail(p["id"], meta["thumbnail"]) if meta.get("thumbnail") else None)):
+                try:
+                    out[step] = fn()
+                except Exception as e:   # the video is already up: report, don't fail the publish
+                    out[step] = {"error": str(e)[:300]}
+            return out
         r = self._call({"action": "fb_upload", "video_url": url, "title": meta["title"],
                         "description": meta["description"]}, timeout=600)
         pid = r["post"]["id"]
         return {"id": pid, "status": "public", "url": f"https://www.facebook.com/{pid}", "publish_at": None}
+
+    # ---- after-upload steps (owner approved 8 Dec: IMP-005 thumbnails, IMP-007 AI label)
+    def set_ai_label(self, vid: str) -> dict:
+        """Turn on YouTube's altered/synthetic content label (AI narration). videos.update with
+        part=status replaces every status field, so the current values are read and sent back
+        unchanged with only containsSyntheticMedia flipped; the result is read back from YouTube."""
+        _, cur = self.yt_api("GET", "/v3/videos", {"part": "status", "id": vid})
+        items = (cur or {}).get("items", [])
+        if not items:
+            return {"id": vid, "ai_label": None, "error": "not found"}
+        st = items[0]["status"]
+        if st.get("containsSyntheticMedia") is True:
+            return {"id": vid, "ai_label": True, "changed": False}
+        keep = {k: st[k] for k in ("privacyStatus", "embeddable", "license", "publicStatsViewable", "publishAt") if k in st}
+        body = {"id": vid, "status": {**keep, "selfDeclaredMadeForKids": bool(st.get("madeForKids", False)),
+                                      "containsSyntheticMedia": True}}
+        code, _ = self.yt_api("PUT", "/v3/videos", {"part": "status"}, body)
+        _, back = self.yt_api("GET", "/v3/videos", {"part": "status", "id": vid})
+        b = back["items"][0]["status"]
+        return {"id": vid, "ai_label": b.get("containsSyntheticMedia") is True, "changed": True, "http": code,
+                "privacy_kept": b.get("privacyStatus") == st.get("privacyStatus")
+                and b.get("publishAt") == st.get("publishAt")}
+
+    def set_thumbnail(self, vid: str, image: str) -> dict:
+        """Upload the designed cover through the Make route 'yt_thumb' (Set a Video Thumbnail).
+        Needs that route in the scenario and a phone-verified channel; any failure is reported,
+        never retried blindly, and never blocks the upload."""
+        try:
+            r = self._call({"action": "yt_thumb", "video_id": vid, "image_url": repo_file_url(image),
+                            "file_name": Path(image).name}, timeout=180)
+        except RuntimeError as e:
+            msg = str(e)
+            if "ไม่ใช่ JSON" in msg and "Accepted" in msg:
+                msg = "ยังไม่มีเส้นทาง yt_thumb ใน Make scenario"
+            return {"id": vid, "thumbnail": False, "error": msg[:300]}
+        return {"id": vid, "thumbnail": bool(r.get("ok")), "url": r.get("thumb")}
 
     def status(self, post_id):
         if self.name != "youtube":
@@ -265,8 +322,13 @@ def build_meta(t: Ticket, script: dict, platform_name: str) -> dict:
     # The post text carries no source or credit list (owner's request, 7 Dec). Sources stay in
     # research.md; every photo is credited on screen under the photo, as its licence asks.
     cpath = ROOT / "content" / t.id / "images" / "credits.json"
-    photo_line = ([("Photos: Wikimedia Commons, credited on screen" if lang == "en"
-                    else "ภาพ: Wikimedia Commons ให้เครดิตไว้บนจอ")] if cpath.exists() else [])
+    # One link to a public credits page in TASL form (title, author, source, licence); owner approved
+    # this on 8 Dec (IMP-006) in place of a list in the post.
+    curl = credits_url(t.id)
+    photo_line = ([(f"Photo credits: {curl}" if lang == "en" else f"เครดิตภาพ: {curl}")] if cpath.exists() else [])
+    thumbs = sorted((ROOT / "content" / t.id / "thumbnails").glob(f"{t.id}-thumb-*.jpg"))
+    pick = t.data.get("chosen_thumbnail") or "A"
+    thumb = next((str(x.relative_to(ROOT)) for x in thumbs if x.stem.endswith(f"-thumb-{pick}")), None)
     desc = "\n".join([
         script.get("description", ""),
         "",
@@ -278,7 +340,12 @@ def build_meta(t: Ticket, script: dict, platform_name: str) -> dict:
     ]).strip()
     return {"title": title[:100], "description": desc, "marker": marker,
             "tags": script.get("tags", []), "language": lang,
-            "made_for_kids": False, "synthetic_content_label": False}
+            "made_for_kids": False, "synthetic_content_label": True, "thumbnail": thumb}
+
+
+def credits_url(cid: str) -> str:
+    base = os.environ.get("DASHBOARD_URL") or "https://bco-office.karoonaiagent3.workers.dev"
+    return f"{base.rstrip('/')}/credits/{cid}"
 
 
 def _now() -> datetime:
@@ -391,7 +458,8 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
             post = plat.upload(video, meta, None if pc.get("post_at_slot") else publish_at)
             attempt["outcome"] = "accepted"
             rec.update(post_id=post["id"], status=post["status"], url=post["url"], publish_at=post.get("publish_at"),
-                       render_version=rv, simulated=post.get("simulated", False), confirmed_at=now_iso())
+                       render_version=rv, simulated=post.get("simulated", False), confirmed_at=now_iso(),
+                       **{k: post[k] for k in ("ai_label", "thumbnail") if post.get(k)})
         except PlatformTimeout as e:
             attempt["outcome"] = "timeout"
             attempt["error"] = str(e)

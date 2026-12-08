@@ -14,12 +14,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from studio.dashboard import data_uri  # noqa: E402
 from studio.cli import export  # noqa: E402
+from studio.learning import summary as learning_summary  # noqa: E402
 
 src = (ROOT / "dashboard/src/index.html").read_text(encoding="utf-8")
 css = re.search(r"<style>(.*?)</style>", src, re.S).group(1)
 js = src[src.index("const ROLES=["):src.index("function clipCard")]
 page = (ROOT / "artifact/office.template.html").read_text(encoding="utf-8")
 state = export()
+state["learning"] = learning_summary()  # Continuous Improvement section (knowledge/)
 for c in state["clips"]:
     c["history"] = c["history"][-60:]
 page = (page.replace("/*OFFICE_CSS*/", css)

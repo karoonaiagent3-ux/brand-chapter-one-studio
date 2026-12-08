@@ -42,6 +42,12 @@ input[type=range]{width:100%;accent-color:var(--o);height:32px}
 .src{font-size:12.5px;color:var(--muted)}
 .grid2{display:grid;gap:14px}.wrap{max-width:1240px}@media(min-width:980px){.grid2{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:start}}
 a{color:var(--ink)}
+.learn h2{font:600 20px/1.3 Kanit,sans-serif;margin:0 0 4px}.learn h3{font:600 15px Kanit,sans-serif;margin:14px 0 6px}
+.lt{width:100%;border-collapse:collapse;font-size:13.5px}.lt th,.lt td{text-align:left;padding:6px 8px;border-bottom:1px solid #e3ddd1;vertical-align:top}
+.lt th{font-weight:600;color:var(--muted);font-size:12.5px}.lt .num{font:500 13px "IBM Plex Mono",monospace;white-space:nowrap}
+.lscroll{overflow-x:auto}.lgrid{display:grid;gap:12px}@media(min-width:980px){.lgrid{grid-template-columns:1fr 1fr}}
+.fp{display:inline-flex;gap:3px}.fp i{width:12px;height:12px;border:1.5px solid var(--ink);display:inline-block}.fp i.y{background:var(--ok);border-color:var(--ok)}.fp i.n{background:var(--bad);border-color:var(--bad)}.fp i.u{background:transparent;border-style:dashed}
+.lpre{white-space:pre-wrap;font-size:13px;background:#faf8f3;border:1px solid #e3ddd1;padding:8px 10px;max-height:220px;overflow:auto}
 </style>
 </head>
 <body>
@@ -70,6 +76,7 @@ a{color:var(--ink)}
     </section>
     <section class="side" id="side"></section>
   </div>
+  <section class="card learn" id="learn" aria-label="Continuous Improvement"></section>
   <div class="src" id="src"></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -161,6 +168,28 @@ function parse(payload){
 let refresh=null;
 function apply(st,at){if(st&&st.clips){Object.assign(REAL,st);REAL.clips=st.clips;src="make";stamp=st.generated_at||at;showSrc();render()}}
 $("#rf").onclick=async()=>{const b=$("#rf");b.classList.add("spin");render();setTimeout(()=>b.classList.remove("spin"),500);toast("อัปเดตเวลาแล้ว")};
+function learning(){
+  const L=(REAL||{}).learning, el=$("#learn");
+  if(!L){el.innerHTML=`<h2>Continuous Improvement</h2><p class="k">ยังไม่มีข้อมูลระบบเรียนรู้ในภาพนี้</p>`;return}
+  const d=x=>x?new Date(x+"T00:00:00+07:00").toLocaleDateString("th-TH",{day:"numeric",month:"short",timeZone:"Asia/Bangkok"}):"-";
+  const fp=c=>`<span class="fp" title="${esc(L.rubric.map(r=>r.th).join(" · "))}">${Object.values(c.first_pass.checks).map(v=>`<i class="${v===null?"u":v?"y":"n"}"></i>`).join("")}</span> <span class="num">${c.first_pass.passed}/${c.first_pass.known}</span>`;
+  let h=`<div class="row" style="justify-content:space-between"><h2>Continuous Improvement</h2><span class="k">ตัวเลขจาก knowledge/metrics.json ณ ${esc(new Date(L.metrics_at).toLocaleString("th-TH",{timeZone:"Asia/Bangkok",dateStyle:"medium",timeStyle:"short"}))}</span></div>
+  <div class="row k">ความรู้สะสม <b>${L.kb.entries}</b> รายการ (บทเรียนจากคลิปเรา ${L.kb.lessons}) · แหล่งอ้างอิง ${L.kb.sources} · รีวิวหลังผลิต ${L.kb.reviews} คลิป</div>
+  <h3>Agent: สถานะการเรียนรู้</h3><div class="lscroll"><table class="lt"><tr><th>บทบาท</th><th>เรียนล่าสุด</th><th>หัวข้อล่าสุด</th><th>สะสม</th><th>ใช้จริง</th><th>เป้าถัดไป</th></tr>
+  ${L.roles.map(r=>`<tr><td><b>${esc(r.th)}</b></td><td class="num">${d(r.last_date)}</td><td>${esc(r.last_topic||"-")}</td><td class="num">${r.entries}</td><td class="num">${r.adopted}</td><td class="k">${esc(r.next||"-")}</td></tr>`).join("")}</table></div>
+  <h3>Quality trend (first-pass: ผ่านกี่ข้อจาก 5 ข้อที่ตรวจได้ ช่องประ = ไม่มีข้อมูล)</h3><div class="lscroll"><table class="lt"><tr><th>คลิป</th><th>First-pass</th><th>แก้บทรอบแรก</th><th>เวอร์ชันเรนเดอร์</th><th>ฉากรูปจริง</th><th>โครงเหมือนคลิปก่อน</th></tr>
+  ${L.quality_trend.map(c=>`<tr><td class="num">${esc(c.id)}</td><td>${fp(c)}</td><td class="num">${c.fixes??"-"}</td><td class="num">${c.renders}</td><td class="num">${c.photo_share==null?"-":Math.round(c.photo_share*100)+"%"}</td><td class="num">${c.structure_similarity??"-"}</td></tr>`).join("")}</table></div>
+  <p class="k">เกณฑ์: ${L.rubric.map((r,i)=>`${i+1}) ${esc(r.th)}`).join(" · ")}</p>
+  <h3>Performance trend</h3><p class="k">${esc(L.performance_note)}</p>
+  <div class="lgrid"><div><h3>การทดลองที่กำลังทำ</h3>${L.experiments.length?L.experiments.map(x=>`<div class="note"><b>${esc(x.id)}</b> · ${esc(x.hypothesis)}<br><span class="k">วัด: ${esc(x.metric)} · เป้า: ${esc(x.target)}</span></div>`).join(""):`<p class="k">ไม่มี</p>`}
+  ${L.experiments_done.map(x=>`<div class="note" style="border-left-color:var(--ok)"><b>${esc(x.id)}</b> เสร็จ · ${esc(x.result||"")}</div>`).join("")}</div>
+  <div><h3>รออนุมัติ</h3>${L.improvements_pending.map(m=>`<div class="row" style="margin-top:6px">${pill(m.needs_owner?"รอเจ้าของ":"รอหัวหน้าทีม",m.needs_owner?"bad":"warn")}<span>${esc(m.title)}</span></div>`).join("")||`<p class="k">ไม่มี</p>`}
+  <h3>นำไปใช้แล้ว</h3>${L.improvements_done.map(m=>`<div class="row" style="margin-top:6px">${pill("ใช้แล้ว","ok")}<span>${esc(m.title)}</span></div>`).join("")||`<p class="k">ยังไม่มี</p>`}</div></div>
+  <h3>Weekly Improvement Summary</h3>${L.weekly?`<div class="lpre">${esc(L.weekly.head)}</div>`:`<p class="k">ยังไม่มี (รอบแรกวันอาทิตย์)</p>`}
+  ${L.daily?`<h3>รายงานวันนี้ (${esc(L.daily.file)})</h3><div class="lpre">${esc(L.daily.head)}</div>`:""}`;
+  el.innerHTML=h;
+}
+learning();
 render();showSrc();
 }
 </script>

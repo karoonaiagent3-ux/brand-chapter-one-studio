@@ -1,63 +1,18 @@
 {
- "ai_label": [
-  {
-   "id": "m1jHTN_hi6E",
-   "ai_label": true,
-   "changed": true,
-   "http": 200,
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "privacy_kept": true
-  },
-  {
-   "id": "RX2HZSjg5Xg",
-   "ai_label": true,
-   "changed": true,
-   "http": 200,
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "privacy_kept": true
-  },
-  {
-   "id": "tpyOEXDFu6A",
-   "ai_label": true,
-   "changed": true,
-   "http": 200,
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "privacy_kept": true
-  },
-  {
-   "id": "QdFZwaMTHaQ",
-   "ai_label": true,
-   "changed": true,
-   "http": 200,
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "privacy_kept": true
-  },
-  {
-   "id": "vdep0yCKs7M",
-   "ai_label": true,
-   "changed": true,
-   "http": 200,
-   "embeddable": true,
-   "publicStatsViewable": true,
-   "privacy_kept": true
-  }
- ],
  "credits": [
   {
    "id": "QdFZwaMTHaQ",
    "clip": "BCO-002",
-   "changed": false,
-   "error": "credits page not reachable"
+   "http": 200,
+   "changed": true,
+   "verified": true
   },
   {
    "id": "vdep0yCKs7M",
    "clip": "BCO-003",
-   "changed": false,
-   "error": "credits page not reachable"
+   "http": 200,
+   "changed": true,
+   "verified": true
   }
  ],
  "uploads_now": [

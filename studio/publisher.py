@@ -437,6 +437,10 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
             if rec.get("status") in ("scheduled", "public") and now < slot_dt + timedelta(minutes=5):
                 result["platforms"][name] = rec        # nothing to learn before the slot: save Make operations
                 continue
+            ca = rec.get("checked_at") or rec.get("confirmed_at")
+            if rec.get("status") == "public" and ca and now - datetime.fromisoformat(ca) < timedelta(hours=24):
+                result["platforms"][name] = rec        # public and read back today: save Make operations (free plan)
+                continue
             try:
                 st = plat.status(rec["post_id"])
             except Exception as e:   # a slow status read must not stop the other clips from posting

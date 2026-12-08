@@ -64,6 +64,7 @@ class AnalyticsTest(unittest.TestCase):
         with mock.patch.object(analytics, "query", side_effect=resp):
             r = analytics.fetch("t", {"video_id": "x", "published_at": "2026-12-06T12:00:00Z", "seconds": 150}, "2026-12-08")
         self.assertEqual(r["totals"]["views"], 10)
+        self.assertEqual(r["watch_ratio_at_30s"], 0.6)  # 30 s of 150 s = 0.2 of the video
 
     def test_empty_rows_are_not_zero(self):
         from unittest import mock
@@ -71,7 +72,6 @@ class AnalyticsTest(unittest.TestCase):
         with mock.patch.object(analytics, "query", side_effect=[{"columnHeaders": [], "rows": []}, {"rows": []}]):
             r = analytics.fetch("t", {"video_id": "x", "published_at": "2026-12-06T12:00:00Z", "seconds": 150}, "2026-12-08")
         self.assertIsNone(r["totals"])
-        self.assertEqual(r["watch_ratio_at_30s"], 0.6)  # 30 s of 150 s = 0.2 of the video
 
 
 if __name__ == "__main__":

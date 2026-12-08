@@ -138,6 +138,20 @@ def norm(s: str) -> str:
     return re.sub(r"[\s\.,!?\"'“”:·\-–—()ๆ]", "", s).lower()
 
 
+_NUMW = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+         "seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million "
+         "billion first second third fourth fifth sixth seventh eighth ninth tenth twelfth twentieth thirtieth and a").split()
+_NUMRE = re.compile(r"\b(?:\d[\d,\.]*(?:st|nd|rd|th|s)?|(?:%s)(?:[-\s]+(?:%s))*)\b" % ("|".join(_NUMW), "|".join(_NUMW)), re.I)
+
+
+def norm_en_nonum(s: str) -> str:
+    """English speech check without numbers: TTS says 'six thousand five hundred', ASR writes '6,500'
+    (and the reverse). Numbers are checked on screen and by fact-check, so drop them on both sides."""
+    s = re.sub(r"\bmetres?\b", "meter", s, flags=re.I)
+    s = re.sub(r"\bmeters\b", "meter", s, flags=re.I)
+    return norm(_NUMRE.sub(" ", s))
+
+
 def check_captions(manifest, script, srt_path, issues):
     srt = srt_path.read_text(encoding="utf-8")
     cap_text = " ".join(b.split("\n", 2)[2].strip() for b in srt.strip().split("\n\n") if b.count("\n") >= 2)
@@ -188,7 +202,15 @@ def check_speech(video, manifest, model_name, issues, workdir: Path):
         sm = difflib.SequenceMatcher(None, want, norm(txt), autojunk=False)
         hit = sum(n for _, _, n in sm.get_matching_blocks())
         hit_total += hit; len_total += len(want)
-        results.append({"segment": sg["id"], "start": sg["start"], "similarity": round(hit / max(1, len(want)), 3), "heard": txt})
+        sim = hit / max(1, len(want))
+        if lang == "en" and sim < 0.85:
+            raw_want = next((x["narration"] for x in script_segs if x["id"] == sg["id"]), "")
+            w2, h2 = norm_en_nonum(raw_want), norm_en_nonum(txt)
+            sm2 = difflib.SequenceMatcher(None, w2, h2, autojunk=False)
+            sim2 = sum(n for _, _, n in sm2.get_matching_blocks()) / max(1, len(w2))
+            if sim2 > sim:
+                sim = sim2
+        results.append({"segment": sg["id"], "start": sg["start"], "similarity": round(sim, 3), "heard": txt})
     avg = hit_total / max(1, len_total)
     for r in results:
         # Thai ASR misspells names and numbers; flag only segments clearly not heard.

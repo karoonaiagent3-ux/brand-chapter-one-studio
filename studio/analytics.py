@@ -62,8 +62,8 @@ def published_videos() -> list[dict]:
 def fetch(token: str, v: dict, today: str) -> dict:
     start = (v["published_at"] or today)[:10]
     tot = query(token, startDate=start, endDate=today, metrics=",".join(METRICS), filters=f"video=={v['video_id']}")
-    row = (tot.get("rows") or [[None] * len(METRICS)])[0]
-    totals = dict(zip([h["name"] for h in tot.get("columnHeaders", [])] or METRICS, row))
+    rows = tot.get("rows") or []
+    totals = dict(zip([h["name"] for h in tot.get("columnHeaders", [])] or METRICS, rows[0])) if rows else None
     ret = query(token, startDate=start, endDate=today, metrics="audienceWatchRatio,relativeRetentionPerformance",
                 dimensions="elapsedVideoTimeRatio", filters=f"video=={v['video_id']}")
     curve = [[r[0], r[1], r[2]] for r in ret.get("rows") or []]
@@ -110,6 +110,16 @@ def main() -> int:
         print("YouTube Analytics not connected (YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN missing): nothing written")
         return 0
     data.pop("auth_error", None)
+    # Which channel did the owner authorize? List that channel's own videos (last 90 days).
+    try:
+        top = query(token, startDate=(now - timedelta(days=90)).date().isoformat(), endDate=today,
+                    metrics="views", dimensions="video", sort="-views", maxResults=50)
+        mine = [r[0] for r in top.get("rows") or []]
+        ours = {v["video_id"] for v in vids}
+        data["channel_check"] = {"videos_seen": len(mine), "bco_videos_seen": len(ours & set(mine)),
+                                 "note": "0 จาก BCO = ยังไม่มีข้อมูล (YouTube ประมวลผลช้า) หรือ token อนุญาตช่องอื่น ไม่ใช่ Brand Chapter One"}
+    except Exception as e:
+        data["channel_check"] = {"error": str(e)[:200]}
     data.update(source="YouTube Analytics API v2 (yt-analytics.readonly)", fetched_at=now.isoformat(timespec="seconds"),
                 note="YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ")
     errors = []
@@ -121,11 +131,13 @@ def main() -> int:
             continue
         rec = data["videos"].setdefault(v["content_id"], {"video_id": v["video_id"], "snapshots": {}})
         rec.update(video_id=v["video_id"], published_at=v["published_at"], latest=r["totals"],
+                   status="ok" if r["totals"] else "no rows yet",
                    retention=r["retention"], watch_ratio_at_30s=r["watch_ratio_at_30s"], as_of=today)
         if v["published_at"]:
             age_h = (now - datetime.fromisoformat(v["published_at"].replace("Z", "+00:00"))).total_seconds() / 3600
             rec["age_hours"] = round(age_h, 1)
-        rec["snapshots"][today] = r["totals"]
+        if r["totals"]:
+            rec["snapshots"][today] = r["totals"]
     data["errors"] = errors
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"updated {len(data['videos'])} videos" + (f"; errors: {errors}" if errors else ""))

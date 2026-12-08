@@ -408,8 +408,11 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
     eo = t.stage("edit")["outputs"]
     pub = t.data["publish"]
     # the slot is fixed the first time this version is sent, so a late run never moves it to tomorrow
+    # owner asked in chat to post this exact render as soon as it is approved, not at the next 19:00
+    post_now = pub.get("post_now_render") == rv
     if pub.get("slot_render_version") != rv or not pub.get("slot"):
-        pub.update(slot=next_slot(cfg, exclude=t.id), slot_render_version=rv)
+        slot = (_now() + timedelta(minutes=6)).replace(microsecond=0).isoformat() if post_now else next_slot(cfg, exclude=t.id)
+        pub.update(slot=slot, slot_render_version=rv)
     publish_at = pub["slot"]
     now = _now()
     slot_dt = datetime.fromisoformat(publish_at)
@@ -424,7 +427,7 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
         if pc.get("video_key") and not eo.get(pc["video_key"]):
             result["problems"].append(f"{name}: ไม่มีไฟล์ {pc['video_key']} ในไฟล์ v{rv}")
             continue
-        if rec.get("post_id") is None and pc.get("post_at_slot") and now < slot_dt - timedelta(minutes=2):
+        if rec.get("post_id") is None and pc.get("post_at_slot") and not post_now and now < slot_dt - timedelta(minutes=2):
             # Facebook has no scheduling in the free Make scenario: the 19:00 job posts it then
             rec["waiting_for_slot"] = publish_at
             result["platforms"][name] = rec

@@ -16,3 +16,18 @@ Facebook does not pass the file through Make (Facebook fetches the link itself).
 
 Publishing switches from the simulator to Make only after `python -m studio.make_check`
 passes (control → make_test), which writes `state/make_ready.json`.
+
+## Changes approved 8 Dec 2026 (IMP-005, IMP-007): make them in the Make editor
+
+Importing the blueprint again would drop the webhook (its `hook` is empty in the file), so these
+are made by hand in the existing scenario:
+
+1. **Upload a Video** (module 4): *Contains synthetic media* = **Yes**.
+2. **Make an API Call** (module 6): add header `Content-Type` = `application/json`. Writes through
+   `yt_api` (PUT, e.g. the AI label on published videos) failed with "Scenario failed to complete"
+   on 8 Dec while GETs worked; a missing JSON content type is the likely cause (not yet confirmed).
+3. **New route `yt_thumb`**: router → add route with filter `action` = `yt_thumb` →
+   HTTP *Get a file* (URL `{{1.image_url}}`) → YouTube *Set a Video Thumbnail*
+   (Video ID `{{1.video_id}}`, Thumbnail data = the HTTP file) → Webhook response
+   `{"ok":true}` with header `content-type: application/json`.
+   Custom thumbnails need a phone-verified channel (youtube.com/verify).

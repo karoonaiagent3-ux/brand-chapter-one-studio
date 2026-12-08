@@ -132,7 +132,12 @@
                 "url": "{{1.path}}",
                 "method": "{{1.method}}",
                 "qs": "{{1.qs}}",
-                "headers": [],
+                "headers": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
                 "body": "{{1.body}}"
               },
               "metadata": {

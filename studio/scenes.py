@@ -311,7 +311,8 @@ class Brick(Scene):
 class Stat(Scene):
     def prepare(self):
         H, W = self.S, self.W
-        self.num = self.sprite("n", self.s["value"], "display_heavy", int(H * 0.24), C["orange"], max_w=self.mw(0.84))
+        # keep the value on one line ("6,500 m²" wrapped in 9:16): no break, shrink to fit instead
+        self.num = self.sprite("n", self.s["value"].replace(" ", "\u00a0"), "display_heavy", int(H * 0.24), C["orange"], max_w=self.mw(0.84))
         self.lab = self.sprite("l", self.s["label"], "heading", int(H * 0.06), C["ink"], max_w=self.mw(0.6))
 
     def draw(self, t, dur):

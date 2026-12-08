@@ -1,0 +1,298 @@
+{
+  "content_id": "BCO-004",
+  "render_version": 3,
+  "script_version": 1,
+  "file": "content/BCO-004/renders/BCO-004-long-v3.mp4",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "seconds": 186.37
+  },
+  "picture": {
+    "black_segments": [],
+    "freeze_starts": []
+  },
+  "sound": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbfs": -1.3,
+    "silences": [],
+    "jump_points": []
+  },
+  "music_vs_voice": {
+    "checked": true,
+    "voice_lufs": -20.2,
+    "bed_lufs_after_gain": -32.0
+  },
+  "captions": {
+    "caption_count": 105,
+    "matches_script": true
+  },
+  "onscreen_text": {
+    "strings": 79,
+    "missing_glyphs": 0
+  },
+  "photos": {
+    "s02": {
+      "ok": true,
+      "file": "File:IKEA-Museum-August-2016.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Kigsz"
+    },
+    "s03b": {
+      "ok": true,
+      "file": "File:Agunnaryds kyrka 2.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Pklarsson"
+    },
+    "s04b": {
+      "ok": true,
+      "file": "File:Mockeln (Smaland).jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Christian Koehn ( fragwürdig )"
+    },
+    "s10": {
+      "ok": true,
+      "file": "File:Ikeagatan, Älmhult.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "(WT-sv) Väsk at Swedish Wikivoyage"
+    },
+    "s13b": {
+      "ok": true,
+      "file": "File:Ikea almhult.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Unknown author"
+    },
+    "s17": {
+      "ok": true,
+      "file": "File:IKEA-Museum-August-2016.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Kigsz"
+    },
+    "s18": {
+      "ok": true,
+      "file": "File:Ikea Kungen 1965a.jpg",
+      "license": "Public domain",
+      "artist": "Unknown author Unknown author"
+    },
+    "s19": {
+      "ok": true,
+      "file": "File:Ingvar Kamprad Haparanda June 2010.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Ministry of Enterprise, Energy and Communications of Sweden /Sandra Baqirjazid"
+    }
+  },
+  "speech": {
+    "checked": true,
+    "model": "medium",
+    "avg_similarity": 0.96,
+    "segments": [
+      {
+        "segment": "s01",
+        "start": 0.35,
+        "similarity": 1.0,
+        "heard": "IKEA is not a Swedish word, it is a teenager's name, and the place he grew up."
+      },
+      {
+        "segment": "s02",
+        "start": 5.301,
+        "similarity": 0.978,
+        "heard": "So whose name is it? And how did a boy selling matches end up with one of the world's best known furniture brands? Today on Brand Chapter 1, we open the very first page of IKEA."
+      },
+      {
+        "segment": "s03",
+        "start": 14.982,
+        "similarity": 0.979,
+        "heard": "Our story starts in 1926 in Smaland in the south of Sweden."
+      },
+      {
+        "segment": "s03a",
+        "start": 19.284,
+        "similarity": 0.911,
+        "heard": "A boy named Ingvar Kamm Pratt is born in the town of Almholt. He grows up on a farm called Elmteret, near a place called a Gunneret."
+      },
+      {
+        "segment": "s03b",
+        "start": 26.355,
+        "similarity": 0.909,
+        "heard": "Remember those two names. Elntred, a gunnery. They come back later."
+      },
+      {
+        "segment": "s04",
+        "start": 30.873,
+        "similarity": 0.989,
+        "heard": "At around five years old, Ingvar starts selling matches to his neighbors. He rides his bike from house to house."
+      },
+      {
+        "segment": "s04b",
+        "start": 36.731,
+        "similarity": 0.969,
+        "heard": "Then come Christmas cards, seats, pins. He even sells fish from a nearby lake. He is a salesman long before he runs a company."
+      },
+      {
+        "segment": "s05",
+        "start": 44.951,
+        "similarity": 0.917,
+        "heard": "In 1943, at just 17, he registers his own trading company. IKEA's own timeline says a small sum from his father helped him start."
+      },
+      {
+        "segment": "s06",
+        "start": 53.428,
+        "similarity": 0.93,
+        "heard": "And here is the answer. I for Ingvar. K for Camp Rat. E for Elmterit, the farm. A for a Gunnerit, the parish he came from. His name plus his home address."
+      },
+      {
+        "segment": "s07",
+        "start": 64.767,
+        "similarity": 0.989,
+        "heard": "But the first IKEA did not sell furniture. It sold small things by mail order. Pins. Wallets. Watches. Nylon stockings."
+      },
+      {
+        "segment": "s08",
+        "start": 73.701,
+        "similarity": 0.992,
+        "heard": "then he notices something. A rival is doing well selling furniture. In IKEA Museum's words, Ingvar realized that his future did not lie in selling pens."
+      },
+      {
+        "segment": "s09",
+        "start": 82.707,
+        "similarity": 0.97,
+        "heard": "In 1948, IKEA adds furniture. By the early 1950s, it is printing a yearly catalog."
+      },
+      {
+        "segment": "s10",
+        "start": 89.364,
+        "similarity": 0.983,
+        "heard": "In March 1953, IKEA opens a furniture showroom in Almholt, inside an old joinery building. Now people can see the furniture before they order."
+      },
+      {
+        "segment": "s11",
+        "start": 98.188,
+        "similarity": 0.94,
+        "heard": "And in the 1950s, IKEA starts packing furniture flat to cut shipping costs and damage. Its first flat-packed piece is a side table cauldron."
+      },
+      {
+        "segment": "s12",
+        "start": 107.059,
+        "similarity": 1.0,
+        "heard": "There is a famous story that a designer sawed the table's legs off so it would fit in a car. IKEA itself calls that story folklore. So we will too."
+      },
+      {
+        "segment": "s13",
+        "start": 115.281,
+        "similarity": 1.0,
+        "heard": "Low prices made rivals unhappy. In the late 1950s, competitors pressured Swedish manufacturers to stop supplying IKEA."
+      },
+      {
+        "segment": "s13b",
+        "start": 123.137,
+        "similarity": 1.0,
+        "heard": "Ingvar later said, our suppliers were boycotted. IKEA was even banned from a trade fair."
+      },
+      {
+        "segment": "s14",
+        "start": 128.532,
+        "similarity": 1.0,
+        "heard": "So IKEA looked abroad, to suppliers first in Denmark and Poland."
+      },
+      {
+        "segment": "s15",
+        "start": 132.701,
+        "similarity": 0.945,
+        "heard": "Then, on the 28th of October, 1958, the first IKEA store opens in Almalt, 6,500 square meters."
+      },
+      {
+        "segment": "s16",
+        "start": 141.118,
+        "similarity": 1.0,
+        "heard": "Most of it is showroom. You browse the furniture and you can take some of it home the same day, flat."
+      },
+      {
+        "segment": "s17",
+        "start": 146.508,
+        "similarity": 1.0,
+        "heard": "That first store closed in 2012. Today, the same building is the IKEA Museum."
+      },
+      {
+        "segment": "s18",
+        "start": 151.924,
+        "similarity": 1.0,
+        "heard": "In 1965, a store opens outside Stockholm at Kungens Kurva. At the time, it is the largest furniture store in Northern Europe."
+      },
+      {
+        "segment": "s19",
+        "start": 160.069,
+        "similarity": 0.857,
+        "heard": "Ingvar Kamprad died in 2018, at 91, at his home in Almholt, the same town where he was born."
+      },
+      {
+        "segment": "s19b",
+        "start": 166.938,
+        "similarity": 1.0,
+        "heard": "from matches, to mail order, to furniture, to a store in a small Swedish town."
+      },
+      {
+        "segment": "s20",
+        "start": 171.633,
+        "similarity": 1.0,
+        "heard": "So next time you see those four letters, remember, they are not a word. They are a boy, a farm, and a village in Sweden."
+      },
+      {
+        "segment": "s21",
+        "start": 178.717,
+        "similarity": 0.97,
+        "heard": "If you enjoyed this first chapter, subscribe to Brand Chapter 1. Next time, we open the first page of another famous brand."
+      }
+    ],
+    "transcript": "IKEA is not a Swedish word, it is a teenager's name, and the place he grew up. So whose name is it? And how did a boy selling matches end up with one of the world's best known furniture brands? Today on Brand Chapter 1, we open the very first page of IKEA. Our story starts in 1926 in Smaland in the south of Sweden. A boy named Ingvar Kamm Pratt is born in the town of Almholt. He grows up on a farm called Elmteret, near a place called a Gunneret. Remember those two names. Elntred, a gunnery. They come back later. At around five years old, Ingvar starts selling matches to his neighbors. He rides his bike from house to house. Then come Christmas cards, seats, pins. He even sells fish from a nearby lake. He is a salesman long before he runs a company. In 1943, at just 17, he registers his own trading company. IKEA's own timeline says a small sum from his father helped him start. And here is the answer. I for Ingvar. K for Camp Rat. E for Elmterit, the farm. A for a Gunnerit, the parish he came from. His name plus his home address. But the first IKEA did not sell furniture. It sold small things by mail order. Pins. Wallets. Watches. Nylon stockings. then he notices something. A rival is doing well selling furniture. In IKEA Museum's words, Ingvar realized that his future did not lie in selling pens. In 1948, IKEA adds furniture. By the early 1950s, it is printing a yearly catalog. In March 1953, IKEA opens a furniture showroom in Almholt, inside an old joinery building. Now people can see the furniture before they order. And in the 1950s, IKEA starts packing furniture flat to cut shipping costs and damage. Its first flat-packed piece is a side table cauldron. There is a famous story that a designer sawed the table's legs off so it would fit in a car. IKEA itself calls that story folklore. So we will too. Low prices made rivals unhappy. In the late 1950s, competitors pressured Swedish manufacturers to stop supplying IKEA. Ingvar later said, our suppliers were boycotted. IKEA was even banned from a trade fair. So IKEA looked abroad, to suppliers first in Denmark and Poland. Then, on the 28th of October, 1958, the first IKEA store opens in Almalt, 6,500 square meters. Most of it is showroom. You browse the furniture and you can take some of it home the same day, flat. That first store closed in 2012. Today, the same building is the IKEA Museum. In 1965, a store opens outside Stockholm at Kungens Kurva. At the time, it is the largest furniture store in Northern Europe. Ingvar Kamprad died in 2018, at 91, at his home in Almholt, the same town where he was born. from matches, to mail order, to furniture, to a store in a small Swedish town. So next time you see those four letters, remember, they are not a word. They are a boy, a farm, and a village in Sweden. If you enjoyed this first chapter, subscribe to Brand Chapter 1. Next time, we open the first page of another famous brand.",
+    "method": "per-segment"
+  },
+  "contact_sheet": "content/BCO-004/renders/BCO-004-long-v3-contact.jpg",
+  "youtube_upload_copy": {
+    "file": "content/BCO-004/renders/BCO-004-long-v3-yt.mp4",
+    "bytes": 4265362,
+    "limit": 4600000,
+    "ssim_vs_master": 0.986348,
+    "height": 720
+  },
+  "layout": {
+    "scenes": 26,
+    "overflow": [],
+    "captions_too_wide": []
+  },
+  "variants": {
+    "vertical_9x16": {
+      "file": "content/BCO-004/renders/BCO-004-vertical-v3.mp4",
+      "platforms": [
+        "facebook"
+      ],
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "seconds": 186.37
+      },
+      "picture": {
+        "black_segments": [],
+        "freeze_starts": []
+      },
+      "audio_identical_to_main": true,
+      "layout": {
+        "scenes": 26,
+        "overflow": [],
+        "captions_too_wide": []
+      },
+      "contact_sheet": "content/BCO-004/renders/BCO-004-long-v3-vertical_9x16-contact.jpg"
+    }
+  },
+  "visual_review": {
+    "status": "pending",
+    "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
+  },
+  "automated_verdict": "PASS",
+  "issues": []
+}

@@ -1,20 +1,4 @@
 {
- "thumb": [
-  {
-   "clip": "BCO-001",
-   "image": "content/BCO-001/thumbnails/BCO-001-thumb-A.jpg",
-   "id": "tpyOEXDFu6A",
-   "thumbnail": true,
-   "url": null
-  },
-  {
-   "clip": "BCO-002",
-   "image": "content/BCO-002/thumbnails/BCO-002-thumb-A.jpg",
-   "id": "QdFZwaMTHaQ",
-   "thumbnail": true,
-   "url": null
-  }
- ],
  "uploads_now": [
   {
    "id": "vdep0yCKs7M",

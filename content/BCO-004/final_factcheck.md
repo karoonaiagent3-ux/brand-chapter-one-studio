@@ -1,4 +1,4 @@
-# BCO-004 Final fact-check: render v1 (script v1)
+# BCO-004 Final fact-check: render v3 (script v1)
 
 Verdict: **PASS** (checked 8 Dec 2026, 10:30 run)
 
@@ -26,3 +26,6 @@ Compared on-screen text (render manifest scenes.onscreen, 26 scenes) and caption
 
 Thumbnails: "1943", "It's a name and a home", "A name, a farm, a parish" match R4 and R6.
 No claims outside research.md. No material from other channels used.
+
+
+Re-checked for v3 (8 Dec 21:17): narration unchanged; only change is the s16 label text shortened to "first store · 4,000 m² showroom" (same facts, R15).

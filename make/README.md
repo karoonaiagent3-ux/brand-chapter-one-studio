@@ -32,3 +32,6 @@ are made by hand in the existing scenario:
    (Video ID `{{1.video_id}}`, Thumbnail data = the HTTP file) → Webhook response
    `{"ok":true}` with header `content-type: application/json`.
    Custom thumbnails need a phone-verified channel (youtube.com/verify).
+   Route added in the editor on 8 Dec (modules 13, 14, 16). First test on BCO-003 reached YouTube and got
+   [403] "doesn't have permissions to upload and set custom video thumbnails": the BCO channel itself
+   still needs intermediate features (Studio > Settings > Channel > Feature eligibility).

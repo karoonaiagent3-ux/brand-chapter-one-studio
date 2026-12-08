@@ -1,0 +1,98 @@
+{
+ "videos": {
+  "BCO-001": {
+   "video_id": "tpyOEXDFu6A",
+   "snapshots": {
+    "2026-12-08": {
+     "views": null,
+     "estimatedMinutesWatched": null,
+     "averageViewDuration": null,
+     "averageViewPercentage": null,
+     "likes": null,
+     "comments": null,
+     "shares": null,
+     "subscribersGained": null
+    }
+   },
+   "published_at": "2026-12-06T12:00:00.000Z",
+   "latest": {
+    "views": null,
+    "estimatedMinutesWatched": null,
+    "averageViewDuration": null,
+    "averageViewPercentage": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "subscribersGained": null
+   },
+   "retention": [],
+   "watch_ratio_at_30s": null,
+   "as_of": "2026-12-08",
+   "age_hours": 42.5
+  },
+  "BCO-002": {
+   "video_id": "QdFZwaMTHaQ",
+   "snapshots": {
+    "2026-12-08": {
+     "views": null,
+     "estimatedMinutesWatched": null,
+     "averageViewDuration": null,
+     "averageViewPercentage": null,
+     "likes": null,
+     "comments": null,
+     "shares": null,
+     "subscribersGained": null
+    }
+   },
+   "published_at": "2026-12-06T12:00:00.000Z",
+   "latest": {
+    "views": null,
+    "estimatedMinutesWatched": null,
+    "averageViewDuration": null,
+    "averageViewPercentage": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "subscribersGained": null
+   },
+   "retention": [],
+   "watch_ratio_at_30s": null,
+   "as_of": "2026-12-08",
+   "age_hours": 42.5
+  },
+  "BCO-003": {
+   "video_id": "vdep0yCKs7M",
+   "snapshots": {
+    "2026-12-08": {
+     "views": null,
+     "estimatedMinutesWatched": null,
+     "averageViewDuration": null,
+     "averageViewPercentage": null,
+     "likes": null,
+     "comments": null,
+     "shares": null,
+     "subscribersGained": null
+    }
+   },
+   "published_at": "2026-12-07T12:00:00.000Z",
+   "latest": {
+    "views": null,
+    "estimatedMinutesWatched": null,
+    "averageViewDuration": null,
+    "averageViewPercentage": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "subscribersGained": null
+   },
+   "retention": [],
+   "watch_ratio_at_30s": null,
+   "as_of": "2026-12-08",
+   "age_hours": 18.5
+  }
+ },
+ "source": "YouTube Analytics API v2 (yt-analytics.readonly)",
+ "fetched_at": "2026-12-08T13:32:57+07:00",
+ "note": "YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ",
+ "errors": []
+}

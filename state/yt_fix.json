@@ -4,8 +4,8 @@
    "clip": "BCO-003",
    "image": "content/BCO-003/thumbnails/BCO-003-thumb-A.jpg",
    "id": "vdep0yCKs7M",
-   "thumbnail": false,
-   "error": "Make ตอบ 500: Scenario failed to complete."
+   "thumbnail": true,
+   "url": null
   }
  ],
  "uploads_now": [

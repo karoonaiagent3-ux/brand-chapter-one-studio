@@ -140,11 +140,11 @@ export default {
     }
     if (p.startsWith("/credits/")) {   // public photo-credits page (TASL), linked once from each video description
       const id = p.slice(9);
-      if (!/^BCO-\d{3}$/.test(id) || !env.GH_READ_TOKEN) return new Response("not found", { status: 404 });
-      const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/contents/content/${id}/images/credits.json`, {
-        headers: { authorization: "Bearer " + env.GH_READ_TOKEN, accept: "application/vnd.github.raw", "user-agent": "bco-dashboard" } });
-      if (!r.ok) return new Response("not found", { status: 404 });
-      return new Response(creditsPage(id, await r.json()), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" } });
+      if (!/^BCO-\d{3}$/.test(id)) return new Response("not found", { status: 404 });
+      const row = await env.DB.prepare("SELECT v FROM kv WHERE k='state'").first();   // synced by every control run
+      const credits = row && (JSON.parse(row.v).public_credits || {})[id];
+      if (!credits || !Object.keys(credits).length) return new Response("not found", { status: 404 });
+      return new Response(creditsPage(id, credits), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" } });
     }
     // ---- owner endpoints
     if (!(await isOwner(req, env))) return p.startsWith("/api") ? json({ error: "login" }, 401) : Response.redirect(url.origin + "/login", 302);

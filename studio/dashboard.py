@@ -44,8 +44,20 @@ def snapshot():
     return out
 
 
+def public_credits() -> dict:
+    """Photo credits (TASL fields only) for the public /credits/<ID> page on the office worker."""
+    out = {}
+    for f in sorted((ROOT / "content").glob("BCO-*/images/credits.json")):
+        raw = json.loads(f.read_text(encoding="utf-8"))
+        out[f.parent.parent.name] = {k: {x: v.get(x, "") for x in ("file", "page", "license", "license_url", "artist")}
+                                     for k, v in raw.items() if isinstance(v, dict) and v.get("file")}
+    return out
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["state"]:
-        (DASH / "state.json").write_text(json.dumps(export(), ensure_ascii=False), encoding="utf-8")
+        st = export()
+        st["public_credits"] = public_credits()
+        (DASH / "state.json").write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
     else:
         print(snapshot())

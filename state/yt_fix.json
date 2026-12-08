@@ -1,13 +1,24 @@
 {
- "ai_label": [
+ "status_get": [
   {
    "id": "m1jHTN_hi6E",
-   "ai_label": false,
-   "changed": true,
-   "http": 200,
+   "uploadStatus": "processed",
+   "privacyStatus": "public",
+   "license": "youtube",
    "embeddable": true,
    "publicStatsViewable": true,
-   "privacy_kept": true
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  },
+  {
+   "id": "vdep0yCKs7M",
+   "uploadStatus": "processed",
+   "privacyStatus": "public",
+   "license": "youtube",
+   "embeddable": false,
+   "publicStatsViewable": false,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
   }
  ],
  "uploads_now": [

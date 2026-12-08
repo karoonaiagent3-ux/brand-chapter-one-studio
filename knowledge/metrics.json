@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T02:09:42+00:00",
+ "generated_at": "2026-12-08T05:01:28+00:00",
  "rubric": [
   {
    "key": "script_fixes_le_2",
@@ -27,7 +27,7 @@
    "source": "renders/<ID>-long-v1.srt"
   }
  ],
- "performance_note": "ยังไม่มีข้อมูล Performance ที่ยืนยันได้: ยังไม่ได้เชื่อม YouTube Analytics API (ต้องให้เจ้าของอนุญาต OAuth)",
+ "performance_note": "ยังไม่มีข้อมูล Performance: รอเชื่อม YouTube Analytics API (knowledge/analytics_setup.md)",
  "clips": [
   {
    "content_id": "BCO-001",
@@ -215,7 +215,7 @@
   {
    "content_id": "BCO-004",
    "title": "IKEA: a teenager's name and the place he grew up",
-   "status": "active",
+   "status": "revise",
    "created_at": "2026-12-08T03:38:34+07:00",
    "language": "en",
    "segments": 26,
@@ -226,7 +226,7 @@
    "script_review_round1_fixes": 7,
    "qc_runs": 1,
    "qc_runs_not_pass": 1,
-   "gate_revise_or_hold": 0,
+   "gate_revise_or_hold": 1,
    "qc_v1": {
     "verdict": "REVISE",
     "issues": 1,

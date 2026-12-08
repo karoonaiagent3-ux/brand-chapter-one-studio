@@ -1,0 +1,32 @@
+name: analytics
+# Read-only YouTube Analytics for published clips -> knowledge/performance.json
+# Runs 23:20 Asia/Bangkok, before the 23:47 learning run. Does nothing until the owner adds the secrets.
+on:
+  schedule:
+    - cron: "20 16 * * *"
+  workflow_dispatch:
+concurrency: {group: analytics, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Fetch YouTube Analytics
+        run: python -m studio.analytics
+      - name: Save
+        run: |
+          [ -f knowledge/performance.json ] || exit 0
+          python -m studio.learning metrics
+          git config user.name "bco-studio-bot"; git config user.email "actions@users.noreply.github.com"
+          git add knowledge/performance.json knowledge/metrics.json
+          git commit -m "analytics snapshot [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1

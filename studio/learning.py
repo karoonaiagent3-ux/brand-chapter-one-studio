@@ -165,6 +165,19 @@ def _scene_types(script: dict) -> list[str]:
     return [(s.get("scene") or {}).get("type", "?") for s in script.get("segments", [])]
 
 
+def _performance(cid: str) -> dict | None:
+    """Copied from knowledge/performance.json (YouTube Analytics API); never estimated."""
+    p = KB / "performance.json"
+    if not p.exists():
+        return None
+    v = json.loads(p.read_text(encoding="utf-8")).get("videos", {}).get(cid)
+    if not v or not v.get("latest"):
+        return None
+    keys = ("views", "averageViewDuration", "averageViewPercentage", "likes", "comments", "shares", "subscribersGained")
+    return {"as_of": v.get("as_of"), "age_hours": v.get("age_hours"), "watch_ratio_at_30s": v.get("watch_ratio_at_30s"),
+            **{k: v["latest"].get(k) for k in keys}}
+
+
 FIRST_PASS_RUBRIC = [
     ("script_fixes_le_2", "ตรวจบทรอบแรกแก้ไม่เกิน 2 จุด", "script_review.md บรรทัด 'แก้ N จุด'"),
     ("qc_v1_pass", "QC อัตโนมัติของเรนเดอร์ v1 = PASS", "renders/<ID>-long-v1-qc.json automated_verdict"),
@@ -227,8 +240,17 @@ def clip_metrics(cdir: Path, prev_types: list[str] | None) -> dict:
         "structure_similarity_to_previous": similarity,
         "first_pass": {"checks": checks, "passed": sum(known), "known": len(known), "of": len(checks)},
         "youtube": {"status": yt.get("status"), "url": yt.get("url")} if yt else None,
-        "performance": None,  # no verified analytics feed yet (see knowledge/README.md)
+        "performance": _performance(cid),  # None until YouTube Analytics is connected (studio/analytics.py)
     }
+
+
+def _performance_note() -> str:
+    p = KB / "performance.json"
+    if not p.exists():
+        return "ยังไม่มีข้อมูล Performance: รอเชื่อม YouTube Analytics API (knowledge/analytics_setup.md)"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    return (f"จาก {d.get('source')} ดึงเมื่อ {d.get('fetched_at')} · {d.get('note', '')} · "
+            "ห้ามใช้ยอดวิวอย่างเดียวตัดสินคุณภาพ ข้อมูลยังน้อยเกินจะสรุปว่าอะไรได้ผล")
 
 
 def metrics(write: bool = True) -> dict:
@@ -242,7 +264,7 @@ def metrics(write: bool = True) -> dict:
         clips.append(m)
     out = {"generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
            "rubric": [{"key": k, "th": th, "source": src} for k, th, src in FIRST_PASS_RUBRIC],
-           "performance_note": "ยังไม่มีข้อมูล Performance ที่ยืนยันได้: ยังไม่ได้เชื่อม YouTube Analytics API (ต้องให้เจ้าของอนุญาต OAuth)",
+           "performance_note": _performance_note(),
            "clips": clips}
     if write:
         (KB / "metrics.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -284,6 +306,7 @@ def summary() -> dict:
         "quality_trend": [{"id": c["content_id"], "first_pass": c["first_pass"], "fixes": c["script_review_round1_fixes"],
                            "renders": c["render_versions"], "photo_share": c["photo_share"],
                            "structure_similarity": c["structure_similarity_to_previous"]} for c in met["clips"]],
+        "performance": [{"id": c["content_id"], **c["performance"]} for c in met["clips"] if c.get("performance")],
         "rubric": met["rubric"], "performance_note": met["performance_note"],
         "weekly": {"file": weekly[-1].name, "head": head(weekly[-1])} if weekly else None,
         "daily": {"file": daily[-1].name, "head": head(daily[-1], 3)} if daily else None,

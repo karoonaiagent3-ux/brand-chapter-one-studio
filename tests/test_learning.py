@@ -41,5 +41,31 @@ class LearningTest(unittest.TestCase):
             self.assertEqual(s["over_20cps"], 1)
 
 
+
+class AnalyticsTest(unittest.TestCase):
+    def test_without_secrets_writes_nothing(self):
+        import os
+        from studio import analytics
+        for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
+            os.environ.pop(k, None)
+        self.assertIsNone(analytics.access_token())
+
+    def test_published_videos_are_real_public_uploads(self):
+        from studio import analytics
+        for v in analytics.published_videos():
+            self.assertTrue(v["video_id"])
+            self.assertTrue(v["content_id"].startswith("BCO-"))
+
+    def test_intro_ratio_from_curve(self):
+        from unittest import mock
+        from studio import analytics
+        resp = [{"columnHeaders": [{"name": m} for m in analytics.METRICS], "rows": [[10, 5, 60, 33.0, 1, 0, 0, 0]]},
+                {"rows": [[0.1, 0.8, 0.5], [0.2, 0.6, 0.5], [0.5, 0.3, 0.5]]}]
+        with mock.patch.object(analytics, "query", side_effect=resp):
+            r = analytics.fetch("t", {"video_id": "x", "published_at": "2026-12-06T12:00:00Z", "seconds": 150}, "2026-12-08")
+        self.assertEqual(r["totals"]["views"], 10)
+        self.assertEqual(r["watch_ratio_at_30s"], 0.6)  # 30 s of 150 s = 0.2 of the video
+
+
 if __name__ == "__main__":
     unittest.main()

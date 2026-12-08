@@ -77,11 +77,13 @@ def main():
             line = f"Photo credits: {credits_url(cid)}"
             import urllib.request
             try:                                           # never link to a page that isn't up
-                ok = urllib.request.urlopen(credits_url(cid), timeout=30).status == 200
-            except Exception:
-                ok = False
+                req = urllib.request.Request(credits_url(cid), headers={"User-Agent": "Mozilla/5.0 (bco-studio link check)"})
+                ok = urllib.request.urlopen(req, timeout=30).status == 200
+            except Exception as e:
+                ok, why = False, str(e)[:120]
             if not ok:
-                out.setdefault("credits", []).append({"id": vid, "clip": cid, "changed": False, "error": "credits page not reachable"})
+                out.setdefault("credits", []).append({"id": vid, "clip": cid, "changed": False,
+                                                      "error": "credits page not reachable: " + locals().get("why", "")})
                 continue
             code, cur = yt.yt_api("GET", "/v3/videos", {"part": "snippet", "id": vid})
             sn = cur["items"][0]["snippet"]

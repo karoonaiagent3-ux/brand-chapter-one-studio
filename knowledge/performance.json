@@ -18,8 +18,8 @@
    "latest": null,
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-08",
-   "age_hours": 42.6,
+   "as_of": "2026-12-09",
+   "age_hours": 53.5,
    "status": "no rows yet"
   },
   "BCO-002": {
@@ -40,8 +40,8 @@
    "latest": null,
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-08",
-   "age_hours": 42.6,
+   "as_of": "2026-12-09",
+   "age_hours": 53.5,
    "status": "no rows yet"
   },
   "BCO-003": {
@@ -62,13 +62,24 @@
    "latest": null,
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-08",
-   "age_hours": 18.6,
+   "as_of": "2026-12-09",
+   "age_hours": 29.5,
    "status": "no rows yet"
+  },
+  "BCO-004": {
+   "video_id": "xh-liVddV8A",
+   "snapshots": {},
+   "published_at": "2026-12-08T15:01:47.000Z",
+   "latest": null,
+   "status": "no rows yet",
+   "retention": [],
+   "watch_ratio_at_30s": null,
+   "as_of": "2026-12-09",
+   "age_hours": 2.4
   }
  },
  "source": "YouTube Analytics API v2 (yt-analytics.readonly)",
- "fetched_at": "2026-12-08T13:35:06+07:00",
+ "fetched_at": "2026-12-09T00:27:33+07:00",
  "note": "YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ",
  "errors": [],
  "channel_check": {

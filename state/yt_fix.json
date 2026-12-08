@@ -1,18 +1,11 @@
 {
- "credits": [
+ "thumb": [
   {
-   "id": "QdFZwaMTHaQ",
-   "clip": "BCO-002",
-   "http": 200,
-   "changed": true,
-   "verified": true
-  },
-  {
-   "id": "vdep0yCKs7M",
    "clip": "BCO-003",
-   "http": 200,
-   "changed": true,
-   "verified": true
+   "image": "content/BCO-003/thumbnails/BCO-003-thumb-A.jpg",
+   "id": "vdep0yCKs7M",
+   "thumbnail": false,
+   "error": "Make ตอบ 500: Scenario failed to complete."
   }
  ],
  "uploads_now": [

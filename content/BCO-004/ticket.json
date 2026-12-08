@@ -2,8 +2,8 @@
   "content_id": "BCO-004",
   "title": "IKEA: a teenager's name and the place he grew up",
   "created_at": "2026-12-08T03:38:34+07:00",
-  "status": "hold",
-  "hold_reason": "Make EU1 outage 8 Dec: owner may upload by hand; auto-send paused to avoid a double post",
+  "status": "approved",
+  "hold_reason": null,
   "brief": {
     "brand": "IKEA",
     "format": "long_16x9",
@@ -585,7 +585,7 @@
       "detail": "auto-send paused during Make EU1 outage (owner choosing manual upload)"
     }
   ],
-  "updated_at": "2026-12-08T21:39:08+07:00",
+  "updated_at": "2026-12-08T22:00:55+07:00",
   "owner_approval_request": {
     "message_id": "<179673967782.2259.16324257589099597798.BCO-004-r3@bco.studio>",
     "message_ids": [

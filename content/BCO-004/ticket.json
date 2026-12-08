@@ -2,7 +2,7 @@
   "content_id": "BCO-004",
   "title": "IKEA: a teenager's name and the place he grew up",
   "created_at": "2026-12-08T03:38:34+07:00",
-  "status": "queued",
+  "status": "published",
   "hold_reason": null,
   "brief": {
     "brand": "IKEA",
@@ -138,13 +138,13 @@
     "publish": {
       "status": "done",
       "owner": "publisher",
-      "updated_at": "2026-12-08T22:02:44+07:00",
+      "updated_at": "2026-12-08T22:04:20+07:00",
       "note": null,
       "outputs": {
         "platforms": {
           "youtube": {
             "post_id": "xh-liVddV8A",
-            "status": "scheduled",
+            "status": "public",
             "url": "https://youtu.be/xh-liVddV8A",
             "simulated": false
           },
@@ -277,7 +277,7 @@
           }
         ],
         "post_id": "xh-liVddV8A",
-        "status": "scheduled",
+        "status": "public",
         "url": "https://youtu.be/xh-liVddV8A",
         "publish_at": "2026-12-08T15:01:47.000Z",
         "render_version": 3,
@@ -296,7 +296,8 @@
           "id": "xh-liVddV8A",
           "thumbnail": true,
           "url": null
-        }
+        },
+        "checked_at": "2026-12-08T22:04:20+07:00"
       },
       "facebook": {
         "attempts": [
@@ -656,9 +657,23 @@
       "detail": "publish",
       "note": null,
       "handoff_to": "growth_analyst"
+    },
+    {
+      "at": "2026-12-08T22:04:07+07:00",
+      "actor": "publisher",
+      "event": "stage_started",
+      "detail": "publish"
+    },
+    {
+      "at": "2026-12-08T22:04:20+07:00",
+      "actor": "publisher",
+      "event": "stage_done",
+      "detail": "publish",
+      "note": null,
+      "handoff_to": "growth_analyst"
     }
   ],
-  "updated_at": "2026-12-08T22:02:44+07:00",
+  "updated_at": "2026-12-08T22:04:20+07:00",
   "owner_approval_request": {
     "message_id": "<179673967782.2259.16324257589099597798.BCO-004-r3@bco.studio>",
     "message_ids": [

@@ -19,6 +19,7 @@ jobs:
       - name: Fetch photos
         env: {ID: "${{ inputs.content_id }}"}
         run: |
+          mkdir -p content/$ID/images
           python -m studio.images content/$ID | tee content/$ID/images/fetch_report.json
           python - <<'P'
           import json, os

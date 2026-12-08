@@ -1,0 +1,274 @@
+{
+ "generated_at": "2026-12-08T02:04:05+00:00",
+ "rubric": [
+  {
+   "key": "script_fixes_le_2",
+   "th": "ตรวจบทรอบแรกแก้ไม่เกิน 2 จุด",
+   "source": "script_review.md บรรทัด 'แก้ N จุด'"
+  },
+  {
+   "key": "qc_v1_pass",
+   "th": "QC อัตโนมัติของเรนเดอร์ v1 = PASS",
+   "source": "renders/<ID>-long-v1-qc.json automated_verdict"
+  },
+  {
+   "key": "speech_v1_ge_092",
+   "th": "เสียงพูดตรงบท ≥ 0.92 ใน v1",
+   "source": "renders/<ID>-long-v1-qc.json speech.avg_similarity"
+  },
+  {
+   "key": "photo_share_ge_033",
+   "th": "ฉากรูปจริง ≥ 1/3 ของฉากทั้งหมด",
+   "source": "script.json segments[].scene.type"
+  },
+  {
+   "key": "captions_v1_le_5pct_fast",
+   "th": "ซับเร็วเกิน 20 ตัวอักษร/วิ ไม่เกิน 5% ใน v1",
+   "source": "renders/<ID>-long-v1.srt"
+  }
+ ],
+ "performance_note": "ยังไม่มีข้อมูล Performance ที่ยืนยันได้: ยังไม่ได้เชื่อม YouTube Analytics API (ต้องให้เจ้าของอนุญาต OAuth)",
+ "clips": [
+  {
+   "content_id": "BCO-001",
+   "title": "LEGO Wasn't the First to Invent the Plastic Brick",
+   "status": "published",
+   "created_at": "2026-12-05T10:25:32+07:00",
+   "language": "en",
+   "segments": 19,
+   "words": 528,
+   "photo_share": 0.0,
+   "script_versions": 2,
+   "render_versions": 5,
+   "script_review_round1_fixes": null,
+   "qc_runs": 5,
+   "qc_runs_not_pass": 0,
+   "gate_revise_or_hold": 0,
+   "qc_v1": {
+    "verdict": "PASS",
+    "issues": 0,
+    "speech": 0.87
+   },
+   "qc_latest": {
+    "render": 5,
+    "verdict": "PASS",
+    "speech": 0.987,
+    "lufs": -14.0
+   },
+   "captions_v1": {
+    "events": 85,
+    "over_20cps": 0,
+    "over_20cps_share": 0.0,
+    "max_cps": 18.6,
+    "lines_over_42": 1,
+    "events_over_2_lines": 0
+   },
+   "captions_latest": {
+    "events": 101,
+    "over_20cps": 9,
+    "over_20cps_share": 0.089,
+    "max_cps": 20.5,
+    "lines_over_42": 0,
+    "events_over_2_lines": 0
+   },
+   "structure_similarity_to_previous": null,
+   "first_pass": {
+    "checks": {
+     "script_fixes_le_2": null,
+     "qc_v1_pass": true,
+     "speech_v1_ge_092": null,
+     "photo_share_ge_033": false,
+     "captions_v1_le_5pct_fast": true
+    },
+    "passed": 2,
+    "known": 3,
+    "of": 5
+   },
+   "youtube": {
+    "status": "public",
+    "url": "https://youtu.be/tpyOEXDFu6A"
+   },
+   "performance": null
+  },
+  {
+   "content_id": "BCO-002",
+   "title": "Nintendo Sold Playing Cards for 88 Years Before Its First Console",
+   "status": "published",
+   "created_at": "2026-12-06T03:34:53+07:00",
+   "language": "en",
+   "segments": 23,
+   "words": 554,
+   "photo_share": 0.304,
+   "script_versions": 2,
+   "render_versions": 4,
+   "script_review_round1_fixes": 5,
+   "qc_runs": 4,
+   "qc_runs_not_pass": 1,
+   "gate_revise_or_hold": 0,
+   "qc_v1": {
+    "verdict": "PASS",
+    "issues": 0,
+    "speech": 0.868
+   },
+   "qc_latest": {
+    "render": 4,
+    "verdict": "PASS",
+    "speech": 0.988,
+    "lufs": -14.0
+   },
+   "captions_v1": {
+    "events": 88,
+    "over_20cps": 0,
+    "over_20cps_share": 0.0,
+    "max_cps": 19.3,
+    "lines_over_42": 2,
+    "events_over_2_lines": 0
+   },
+   "captions_latest": {
+    "events": 106,
+    "over_20cps": 16,
+    "over_20cps_share": 0.151,
+    "max_cps": 22.7,
+    "lines_over_42": 0,
+    "events_over_2_lines": 0
+   },
+   "structure_similarity_to_previous": 0.333,
+   "first_pass": {
+    "checks": {
+     "script_fixes_le_2": false,
+     "qc_v1_pass": true,
+     "speech_v1_ge_092": null,
+     "photo_share_ge_033": false,
+     "captions_v1_le_5pct_fast": true
+    },
+    "passed": 2,
+    "known": 4,
+    "of": 5
+   },
+   "youtube": {
+    "status": "public",
+    "url": "https://youtu.be/QdFZwaMTHaQ"
+   },
+   "performance": null
+  },
+  {
+   "content_id": "BCO-003",
+   "title": "Toyota: from automatic looms to cars",
+   "status": "published",
+   "created_at": "2026-12-07T03:31:43+07:00",
+   "language": "en",
+   "segments": 25,
+   "words": 535,
+   "photo_share": 0.28,
+   "script_versions": 2,
+   "render_versions": 2,
+   "script_review_round1_fixes": 4,
+   "qc_runs": 2,
+   "qc_runs_not_pass": 1,
+   "gate_revise_or_hold": 1,
+   "qc_v1": {
+    "verdict": "HOLD",
+    "issues": 3,
+    "speech": 0.984
+   },
+   "qc_latest": {
+    "render": 2,
+    "verdict": "PASS",
+    "speech": 0.984,
+    "lufs": -14.0
+   },
+   "captions_v1": {
+    "events": 101,
+    "over_20cps": 6,
+    "over_20cps_share": 0.059,
+    "max_cps": 25.3,
+    "lines_over_42": 0,
+    "events_over_2_lines": 0
+   },
+   "captions_latest": {
+    "events": 101,
+    "over_20cps": 6,
+    "over_20cps_share": 0.059,
+    "max_cps": 25.3,
+    "lines_over_42": 0,
+    "events_over_2_lines": 0
+   },
+   "structure_similarity_to_previous": 0.5,
+   "first_pass": {
+    "checks": {
+     "script_fixes_le_2": false,
+     "qc_v1_pass": false,
+     "speech_v1_ge_092": true,
+     "photo_share_ge_033": false,
+     "captions_v1_le_5pct_fast": false
+    },
+    "passed": 1,
+    "known": 5,
+    "of": 5
+   },
+   "youtube": {
+    "status": "public",
+    "url": "https://youtu.be/vdep0yCKs7M"
+   },
+   "performance": null
+  },
+  {
+   "content_id": "BCO-004",
+   "title": "IKEA: a teenager's name and the place he grew up",
+   "status": "active",
+   "created_at": "2026-12-08T03:38:34+07:00",
+   "language": "en",
+   "segments": 26,
+   "words": 538,
+   "photo_share": 0.308,
+   "script_versions": 1,
+   "render_versions": 1,
+   "script_review_round1_fixes": 7,
+   "qc_runs": 1,
+   "qc_runs_not_pass": 1,
+   "gate_revise_or_hold": 0,
+   "qc_v1": {
+    "verdict": "REVISE",
+    "issues": 1,
+    "speech": 0.961
+   },
+   "qc_latest": {
+    "render": 1,
+    "verdict": "REVISE",
+    "speech": 0.961,
+    "lufs": -14.0
+   },
+   "captions_v1": {
+    "events": 105,
+    "over_20cps": 0,
+    "over_20cps_share": 0.0,
+    "max_cps": 19.9,
+    "lines_over_42": 0,
+    "events_over_2_lines": 0
+   },
+   "captions_latest": {
+    "events": 105,
+    "over_20cps": 0,
+    "over_20cps_share": 0.0,
+    "max_cps": 19.9,
+    "lines_over_42": 0,
+    "events_over_2_lines": 0
+   },
+   "structure_similarity_to_previous": 0.627,
+   "first_pass": {
+    "checks": {
+     "script_fixes_le_2": false,
+     "qc_v1_pass": false,
+     "speech_v1_ge_092": true,
+     "photo_share_ge_033": false,
+     "captions_v1_le_5pct_fast": true
+    },
+    "passed": 2,
+    "known": 5,
+    "of": 5
+   },
+   "youtube": null,
+   "performance": null
+  }
+ ]
+}

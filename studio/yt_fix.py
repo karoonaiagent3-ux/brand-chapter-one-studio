@@ -63,6 +63,14 @@ def main():
         for vid, cid in spec.get("credits", {}).items():
             from .publisher import credits_url
             line = f"Photo credits: {credits_url(cid)}"
+            import urllib.request
+            try:                                           # never link to a page that isn't up
+                ok = urllib.request.urlopen(credits_url(cid), timeout=30).status == 200
+            except Exception:
+                ok = False
+            if not ok:
+                out.setdefault("credits", []).append({"id": vid, "clip": cid, "changed": False, "error": "credits page not reachable"})
+                continue
             code, cur = yt.yt_api("GET", "/v3/videos", {"part": "snippet", "id": vid})
             sn = cur["items"][0]["snippet"]
             old = sn.get("description", "")

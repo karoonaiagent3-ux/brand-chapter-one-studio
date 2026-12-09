@@ -1111,10 +1111,10 @@
   "upload_copy": {
     "key": "video_youtube_upload",
     "video": "content/BCO-005/renders/BCO-005-long-v2-yt.mp4",
-    "video_kbps": 99,
-    "bytes": 4285596,
-    "height": 540,
-    "ssim": 0.9868
+    "video_kbps": 113,
+    "bytes": 4582959,
+    "height": 720,
+    "ssim": 0.9899
   },
   "variants": {
     "vertical_9x16": {

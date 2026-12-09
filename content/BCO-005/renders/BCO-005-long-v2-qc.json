@@ -22,9 +22,7 @@
     "jump_points": []
   },
   "music_vs_voice": {
-    "checked": true,
-    "voice_lufs": -20.1,
-    "bed_lufs_after_gain": -31.4
+    "checked": false
   },
   "captions": {
     "caption_count": 102,
@@ -105,7 +103,7 @@
         "segment": "s01",
         "start": 0.35,
         "similarity": 0.986,
-        "heard": "March 1st, 1938. A small shop opens in Taegu, Korea. It sells dried fish, vegetables and fruit."
+        "heard": "March 1st, 1938. A small shop opens in Taegu, Korea. It sells dried fish, vegetables, and fruit."
       },
       {
         "segment": "s02",
@@ -129,7 +127,7 @@
         "segment": "s03a",
         "start": 22.743,
         "similarity": 0.935,
-        "heard": "His name is Lee Byungchul. He is born in Yuriyon County and in 1931 he goes to study at Wazita University in Japan."
+        "heard": "His name is Lee Byungchul. He is born in Yuriyon County, and in 1931 he goes to study at Wazita University in Japan."
       },
       {
         "segment": "s04",
@@ -153,7 +151,7 @@
         "segment": "s05b",
         "start": 51.163,
         "similarity": 1.0,
-        "heard": "no screens, no chips, food, and some of its goods go north into China."
+        "heard": "no screens, no chips, food, and some of its goods go north, into China."
       },
       {
         "segment": "s06",
@@ -189,7 +187,7 @@
         "segment": "s10",
         "start": 94.685,
         "similarity": 0.988,
-        "heard": "In 1953, he starts again with something people need every day, sugar. The company is called Child Sugar."
+        "heard": "In 1953, he starts again with something people need every day. Sugar. The company is called Child Sugar."
       },
       {
         "segment": "s10b",
@@ -249,7 +247,7 @@
         "segment": "s15b",
         "start": 147.772,
         "similarity": 1.0,
-        "heard": "Samsung's U.S. history page starts its story in 1969. The fish, the sugar, the wool. That is the chapter most people never hear."
+        "heard": "Samsung's U.S. history page starts its story in 1969. The fish, the sugar, the wool, that is the chapter most people never hear."
       },
       {
         "segment": "s16",
@@ -273,7 +271,7 @@
         "segment": "s19",
         "start": 181.435,
         "similarity": 0.989,
-        "heard": "The trading business from 1938 still exists as Samsung CNT, and the name still means the same thing. Three stars."
+        "heard": "The trading business from 1938 still exists as Samsung CNT, and the name still means the same thing, three stars."
       },
       {
         "segment": "s20",
@@ -282,7 +280,7 @@
         "heard": "Which famous brand should we open next? Tell us in the comments. And subscribe, so you do not miss the next first chapter."
       }
     ],
-    "transcript": "March 1st, 1938. A small shop opens in Taegu, Korea. It sells dried fish, vegetables and fruit. Today, that shop's name is on phones and TVs around the world. So how does a grocery trader end up making televisions? Today on Brand Chapter 1, we open the very first page of Samsung. Our story starts with a young man born in 1910 in the South of Korea. His name is Lee Byungchul. He is born in Yuriyon County and in 1931 he goes to study at Wazita University in Japan. In 1938, during Japanese colonial rule, Lee opens a trading business in the city of Taegyu. He is 28 years old. This is Teigu today. Back in 1938, Samsung was one small shop here. What does it trade? Not electronics. Samsung's own history says it was a small trading company selling dried fish, vegetables, and fruit. no screens, no chips, food, and some of its goods go north into China. Now the name. Lee calls his shop Samsung Sangho. In Korean, Samsung means three stars. Not a person. Not a place. A picture of something big and bright. In Samsung's own words, three stands for big, plentiful, and strong, and a star is bright, lofty, and shines forever. Those three stars stayed in Samsung's logos until 1993. After that, the stars left the logo. The name stayed. Then, in 1950, work comes to Korea. Much of the businesses destroyed were cut off behind the front line. Lee moves what he can south to the port city of Busan. 12 years after that first shop, he has to start again. In 1953, he starts again with something people need every day, sugar. The company is called Child Sugar. Today it is known as CJ Child Jet On. One year later, in 1954, comes wool, child wool textile. Fish, fruit, sugar, cloth, still not a single television. That changes 31 years after the first chop. Remember the question from the start? Here's the answer. In January 1969, Samsung Electronics is founded. With a Japanese partner, Sanayo, it sets up in the city of Suwon. the city of Siwan. This is where Samsung Electronics set up. In 1970, Samsung Sanyo launches a black and white TV, model P3202. Black and white. A small screen. A long way from fish and fruit. In the 1970s, Samsung says it gained its first global recognition by mass producing home appliances. Samsung's U.S. history page starts its story in 1969. The fish, the sugar, the wool. That is the chapter most people never hear. Lee Byung-chul dies in 1987. His son, Lee Koon-hee, becomes chairman that same year. In the 1990s, Samsung says it gave the world its first 64-megabit memory chip, digital TV, and an MP3 phone, too, it says. So, how does a grocery trader end up making televisions? Slowly. Shop. War. Sugar. Wool. And then, in 1969, electronics. The trading business from 1938 still exists as Samsung CNT, and the name still means the same thing. Three stars. Which famous brand should we open next? Tell us in the comments. And subscribe, so you do not miss the next first chapter.",
+    "transcript": "March 1st, 1938. A small shop opens in Taegu, Korea. It sells dried fish, vegetables, and fruit. Today, that shop's name is on phones and TVs around the world. So how does a grocery trader end up making televisions? Today on Brand Chapter 1, we open the very first page of Samsung. Our story starts with a young man born in 1910 in the South of Korea. His name is Lee Byungchul. He is born in Yuriyon County, and in 1931 he goes to study at Wazita University in Japan. In 1938, during Japanese colonial rule, Lee opens a trading business in the city of Taegyu. He is 28 years old. This is Teigu today. Back in 1938, Samsung was one small shop here. What does it trade? Not electronics. Samsung's own history says it was a small trading company selling dried fish, vegetables, and fruit. no screens, no chips, food, and some of its goods go north, into China. Now the name. Lee calls his shop Samsung Sangho. In Korean, Samsung means three stars. Not a person. Not a place. A picture of something big and bright. In Samsung's own words, three stands for big, plentiful, and strong, and a star is bright, lofty, and shines forever. Those three stars stayed in Samsung's logos until 1993. After that, the stars left the logo. The name stayed. Then, in 1950, work comes to Korea. Much of the businesses destroyed were cut off behind the front line. Lee moves what he can south to the port city of Busan. 12 years after that first shop, he has to start again. In 1953, he starts again with something people need every day. Sugar. The company is called Child Sugar. Today it is known as CJ Child Jet On. One year later, in 1954, comes wool, child wool textile. Fish, fruit, sugar, cloth, still not a single television. That changes 31 years after the first chop. Remember the question from the start? Here's the answer. In January 1969, Samsung Electronics is founded. With a Japanese partner, Sanayo, it sets up in the city of Suwon. the city of Siwan. This is where Samsung Electronics set up. In 1970, Samsung Sanyo launches a black and white TV, model P3202. Black and white. A small screen. A long way from fish and fruit. In the 1970s, Samsung says it gained its first global recognition by mass producing home appliances. Samsung's U.S. history page starts its story in 1969. The fish, the sugar, the wool, that is the chapter most people never hear. Lee Byung-chul dies in 1987. His son, Lee Koon-hee, becomes chairman that same year. In the 1990s, Samsung says it gave the world its first 64-megabit memory chip, digital TV, and an MP3 phone, too, it says. So, how does a grocery trader end up making televisions? Slowly. Shop. War. Sugar. Wool. And then, in 1969, electronics. The trading business from 1938 still exists as Samsung CNT, and the name still means the same thing, three stars. Which famous brand should we open next? Tell us in the comments. And subscribe, so you do not miss the next first chapter.",
     "method": "per-segment"
   },
   "contact_sheet": "content/BCO-005/renders/BCO-005-long-v2-contact.jpg",
@@ -329,12 +327,6 @@
     "status": "pending",
     "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
   },
-  "automated_verdict": "REVISE",
-  "issues": [
-    {
-      "severity": "REVISE",
-      "timecode": "00:00.00",
-      "detail": "ไฟล์ส่ง YouTube ความละเอียดต่ำเกินไป (540p)"
-    }
-  ]
+  "automated_verdict": "PASS",
+  "issues": []
 }

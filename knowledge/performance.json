@@ -12,15 +12,34 @@
      "comments": null,
      "shares": null,
      "subscribersGained": null
+    },
+    "2026-12-10": {
+     "views": 0,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "subscribersGained": 0
     }
    },
    "published_at": "2026-12-06T12:00:00.000Z",
-   "latest": null,
+   "latest": {
+    "views": 0,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-09",
-   "age_hours": 53.5,
-   "status": "no rows yet"
+   "as_of": "2026-12-10",
+   "age_hours": 77.9,
+   "status": "ok"
   },
   "BCO-002": {
    "video_id": "QdFZwaMTHaQ",
@@ -34,15 +53,34 @@
      "comments": null,
      "shares": null,
      "subscribersGained": null
+    },
+    "2026-12-10": {
+     "views": 0,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "subscribersGained": 0
     }
    },
    "published_at": "2026-12-06T12:00:00.000Z",
-   "latest": null,
+   "latest": {
+    "views": 0,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-09",
-   "age_hours": 53.5,
-   "status": "no rows yet"
+   "as_of": "2026-12-10",
+   "age_hours": 77.9,
+   "status": "ok"
   },
   "BCO-003": {
    "video_id": "vdep0yCKs7M",
@@ -62,8 +100,8 @@
    "latest": null,
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-09",
-   "age_hours": 29.5,
+   "as_of": "2026-12-10",
+   "age_hours": 53.9,
    "status": "no rows yet"
   },
   "BCO-004": {
@@ -74,12 +112,23 @@
    "status": "no rows yet",
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-09",
-   "age_hours": 2.4
+   "as_of": "2026-12-10",
+   "age_hours": 26.8
+  },
+  "BCO-005": {
+   "video_id": "lv6KV59DWRw",
+   "snapshots": {},
+   "published_at": "2026-12-09T12:00:00.000Z",
+   "latest": null,
+   "status": "no rows yet",
+   "retention": [],
+   "watch_ratio_at_30s": null,
+   "as_of": "2026-12-10",
+   "age_hours": 5.9
   }
  },
  "source": "YouTube Analytics API v2 (yt-analytics.readonly)",
- "fetched_at": "2026-12-09T00:27:33+07:00",
+ "fetched_at": "2026-12-10T00:51:59+07:00",
  "note": "YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ",
  "errors": [],
  "channel_check": {

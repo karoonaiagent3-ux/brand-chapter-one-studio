@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T16:50:56+00:00",
+ "generated_at": "2026-12-09T17:52:01+00:00",
  "rubric": [
   {
    "key": "script_fixes_le_2",
@@ -27,7 +27,7 @@
    "source": "renders/<ID>-long-v1.srt"
   }
  ],
- "performance_note": "จาก YouTube Analytics API v2 (yt-analytics.readonly) ดึงเมื่อ 2026-12-09T00:27:33+07:00 · YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ · ห้ามใช้ยอดวิวอย่างเดียวตัดสินคุณภาพ ข้อมูลยังน้อยเกินจะสรุปว่าอะไรได้ผล",
+ "performance_note": "จาก YouTube Analytics API v2 (yt-analytics.readonly) ดึงเมื่อ 2026-12-10T00:51:59+07:00 · YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ · ห้ามใช้ยอดวิวอย่างเดียวตัดสินคุณภาพ ข้อมูลยังน้อยเกินจะสรุปว่าอะไรได้ผล",
  "clips": [
   {
    "content_id": "BCO-001",
@@ -88,7 +88,18 @@
     "status": "public",
     "url": "https://youtu.be/tpyOEXDFu6A"
    },
-   "performance": null
+   "performance": {
+    "as_of": "2026-12-10",
+    "age_hours": 77.9,
+    "watch_ratio_at_30s": null,
+    "views": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   }
   },
   {
    "content_id": "BCO-002",
@@ -149,7 +160,18 @@
     "status": "public",
     "url": "https://youtu.be/QdFZwaMTHaQ"
    },
-   "performance": null
+   "performance": {
+    "as_of": "2026-12-10",
+    "age_hours": 77.9,
+    "watch_ratio_at_30s": null,
+    "views": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   }
   },
   {
    "content_id": "BCO-003",

@@ -225,7 +225,7 @@ def clip_metrics(cdir: Path, prev_types: list[str] | None) -> dict:
         # the 0.92 bar is for English narration (agents/final_review.md); early Thai renders are not scored
         "speech_v1_ge_092": None if not q1 or not (q1.get("speech") or {}).get("checked")
         or re.search(r"[\u0e00-\u0e7f]", q1["speech"].get("transcript", "")) else q1["speech"]["avg_similarity"] >= 0.92,
-        "photo_share_ge_033": None if photo_share is None else photo_share >= 1 / 3,
+        "photo_share_ge_033": None if not types else types.count("photo") * 3 >= len(types),  # exact, not the rounded share
         "captions_v1_le_5pct_fast": None if not cap1 else cap1["over_20cps_share"] <= 0.05,
     }
     known = [v for v in checks.values() if v is not None]

@@ -31,6 +31,12 @@ class LearningTest(unittest.TestCase):
             fp = c["first_pass"]
             self.assertLessEqual(fp["passed"], fp["known"])
 
+    def test_photo_share_exact_third_passes(self):
+        # BCO-005 has 10 photo scenes of 30: exactly 1/3 must pass, the rounded 0.333 must not fail it
+        c = next(c for c in learning.metrics(write=False)["clips"] if c["content_id"] == "BCO-005")
+        self.assertEqual(c["photo_share"], 0.333)
+        self.assertTrue(c["first_pass"]["checks"]["photo_share_ge_033"])
+
     def test_caption_stats(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "a.srt"

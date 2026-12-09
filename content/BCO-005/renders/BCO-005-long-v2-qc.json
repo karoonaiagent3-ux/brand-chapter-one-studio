@@ -1,0 +1,340 @@
+{
+  "content_id": "BCO-005",
+  "render_version": 2,
+  "script_version": 1,
+  "file": "content/BCO-005/renders/BCO-005-long-v2.mp4",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "seconds": 196.67
+  },
+  "picture": {
+    "black_segments": [],
+    "freeze_starts": []
+  },
+  "sound": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbfs": -1.3,
+    "silences": [],
+    "jump_points": []
+  },
+  "music_vs_voice": {
+    "checked": true,
+    "voice_lufs": -20.1,
+    "bed_lufs_after_gain": -31.4
+  },
+  "captions": {
+    "caption_count": 102,
+    "matches_script": true
+  },
+  "onscreen_text": {
+    "strings": 86,
+    "missing_glyphs": 0
+  },
+  "photos": {
+    "s02": {
+      "ok": true,
+      "file": "File:Korea-Seoul-Noryangjin Fish Market-12.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Gaël Chardon"
+    },
+    "s02b": {
+      "ok": true,
+      "file": "File:Samsung headquarters.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Oskar Alexanderson"
+    },
+    "s03a": {
+      "ok": true,
+      "file": "File:Lee Byung-chul.jpg",
+      "license": "Public domain",
+      "artist": "Unknown author Unknown author"
+    },
+    "s04b": {
+      "ok": true,
+      "file": "File:Daegu from Migliore.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Unknown author"
+    },
+    "s05b": {
+      "ok": true,
+      "file": "File:Korea-Sokcho-Squid.Market-01.jpg",
+      "license": "CC BY 2.0",
+      "artist": "by mera136"
+    },
+    "s09b": {
+      "ok": true,
+      "file": "File:Korean dock workers unloading grain, Busan, April 1952 (16867782778).jpg",
+      "license": "Public domain",
+      "artist": "National Museum of the U.S. Navy"
+    },
+    "s10b": {
+      "ok": true,
+      "file": "File:The Sugar Land Refinery.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jim Evans"
+    },
+    "s11b": {
+      "ok": true,
+      "file": "File:Slater Mill - Spinning Frame.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Bestbudbrian"
+    },
+    "s13": {
+      "ok": true,
+      "file": "File:Samsung Electronics Suwon.JPG",
+      "license": "CC BY-SA 4.0",
+      "artist": "hyolee2"
+    },
+    "s17": {
+      "ok": true,
+      "file": "File:Package bot - Samsung K4H560838E - John McMaster.jpg",
+      "license": "CC BY 4.0",
+      "artist": "John McMaster"
+    }
+  },
+  "speech": {
+    "checked": true,
+    "model": "medium",
+    "avg_similarity": 0.976,
+    "segments": [
+      {
+        "segment": "s01",
+        "start": 0.35,
+        "similarity": 0.986,
+        "heard": "March 1st, 1938. A small shop opens in Taegu, Korea. It sells dried fish, vegetables and fruit."
+      },
+      {
+        "segment": "s02",
+        "start": 7.699,
+        "similarity": 1.0,
+        "heard": "Today, that shop's name is on phones and TVs around the world. So how does a grocery trader end up making televisions?"
+      },
+      {
+        "segment": "s02b",
+        "start": 14.351,
+        "similarity": 0.943,
+        "heard": "Today on Brand Chapter 1, we open the very first page of Samsung."
+      },
+      {
+        "segment": "s03",
+        "start": 18.381,
+        "similarity": 1.0,
+        "heard": "Our story starts with a young man born in 1910 in the South of Korea."
+      },
+      {
+        "segment": "s03a",
+        "start": 22.743,
+        "similarity": 0.935,
+        "heard": "His name is Lee Byungchul. He is born in Yuriyon County and in 1931 he goes to study at Wazita University in Japan."
+      },
+      {
+        "segment": "s04",
+        "start": 30.532,
+        "similarity": 0.874,
+        "heard": "In 1938, during Japanese colonial rule, Lee opens a trading business in the city of Taegyu. He is 28 years old."
+      },
+      {
+        "segment": "s04b",
+        "start": 38.02,
+        "similarity": 0.962,
+        "heard": "This is Teigu today. Back in 1938, Samsung was one small shop here."
+      },
+      {
+        "segment": "s05",
+        "start": 42.917,
+        "similarity": 1.0,
+        "heard": "What does it trade? Not electronics. Samsung's own history says it was a small trading company selling dried fish, vegetables, and fruit."
+      },
+      {
+        "segment": "s05b",
+        "start": 51.163,
+        "similarity": 1.0,
+        "heard": "no screens, no chips, food, and some of its goods go north into China."
+      },
+      {
+        "segment": "s06",
+        "start": 56.662,
+        "similarity": 0.992,
+        "heard": "Now the name. Lee calls his shop Samsung Sangho. In Korean, Samsung means three stars. Not a person. Not a place. A picture of something big and bright."
+      },
+      {
+        "segment": "s07",
+        "start": 66.865,
+        "similarity": 1.0,
+        "heard": "In Samsung's own words, three stands for big, plentiful, and strong, and a star is bright, lofty, and shines forever."
+      },
+      {
+        "segment": "s08",
+        "start": 74.236,
+        "similarity": 1.0,
+        "heard": "Those three stars stayed in Samsung's logos until 1993. After that, the stars left the logo. The name stayed."
+      },
+      {
+        "segment": "s09",
+        "start": 81.627,
+        "similarity": 0.962,
+        "heard": "Then, in 1950, work comes to Korea. Much of the businesses destroyed were cut off behind the front line."
+      },
+      {
+        "segment": "s09b",
+        "start": 88.452,
+        "similarity": 0.932,
+        "heard": "Lee moves what he can south to the port city of Busan. 12 years after that first shop, he has to start again."
+      },
+      {
+        "segment": "s10",
+        "start": 94.685,
+        "similarity": 0.988,
+        "heard": "In 1953, he starts again with something people need every day, sugar. The company is called Child Sugar."
+      },
+      {
+        "segment": "s10b",
+        "start": 101.452,
+        "similarity": 0.862,
+        "heard": "Today it is known as CJ Child Jet On."
+      },
+      {
+        "segment": "s11",
+        "start": 103.869,
+        "similarity": 0.977,
+        "heard": "One year later, in 1954, comes wool, child wool textile."
+      },
+      {
+        "segment": "s11b",
+        "start": 108.501,
+        "similarity": 1.0,
+        "heard": "Fish, fruit, sugar, cloth, still not a single television."
+      },
+      {
+        "segment": "s12",
+        "start": 112.741,
+        "similarity": 0.875,
+        "heard": "That changes 31 years after the first chop. Remember the question from the start? Here's the answer."
+      },
+      {
+        "segment": "s12b",
+        "start": 118.403,
+        "similarity": 1.0,
+        "heard": "In January 1969, Samsung Electronics is founded. With a Japanese partner, Sanayo, it sets up in the city of Suwon."
+      },
+      {
+        "segment": "s13",
+        "start": 126.548,
+        "similarity": 0.958,
+        "heard": "the city of Siwan. This is where Samsung Electronics set up."
+      },
+      {
+        "segment": "s14",
+        "start": 130.212,
+        "similarity": 1.0,
+        "heard": "In 1970, Samsung Sanyo launches a black and white TV, model P3202."
+      },
+      {
+        "segment": "s14b",
+        "start": 136.585,
+        "similarity": 1.0,
+        "heard": "Black and white. A small screen. A long way from fish and fruit."
+      },
+      {
+        "segment": "s15",
+        "start": 140.859,
+        "similarity": 1.0,
+        "heard": "In the 1970s, Samsung says it gained its first global recognition by mass producing home appliances."
+      },
+      {
+        "segment": "s15b",
+        "start": 147.772,
+        "similarity": 1.0,
+        "heard": "Samsung's U.S. history page starts its story in 1969. The fish, the sugar, the wool. That is the chapter most people never hear."
+      },
+      {
+        "segment": "s16",
+        "start": 156.143,
+        "similarity": 0.984,
+        "heard": "Lee Byung-chul dies in 1987. His son, Lee Koon-hee, becomes chairman that same year."
+      },
+      {
+        "segment": "s17",
+        "start": 162.097,
+        "similarity": 1.0,
+        "heard": "In the 1990s, Samsung says it gave the world its first 64-megabit memory chip, digital TV, and an MP3 phone, too, it says."
+      },
+      {
+        "segment": "s18",
+        "start": 171.107,
+        "similarity": 1.0,
+        "heard": "So, how does a grocery trader end up making televisions? Slowly. Shop. War. Sugar. Wool. And then, in 1969, electronics."
+      },
+      {
+        "segment": "s19",
+        "start": 181.435,
+        "similarity": 0.989,
+        "heard": "The trading business from 1938 still exists as Samsung CNT, and the name still means the same thing. Three stars."
+      },
+      {
+        "segment": "s20",
+        "start": 189.108,
+        "similarity": 1.0,
+        "heard": "Which famous brand should we open next? Tell us in the comments. And subscribe, so you do not miss the next first chapter."
+      }
+    ],
+    "transcript": "March 1st, 1938. A small shop opens in Taegu, Korea. It sells dried fish, vegetables and fruit. Today, that shop's name is on phones and TVs around the world. So how does a grocery trader end up making televisions? Today on Brand Chapter 1, we open the very first page of Samsung. Our story starts with a young man born in 1910 in the South of Korea. His name is Lee Byungchul. He is born in Yuriyon County and in 1931 he goes to study at Wazita University in Japan. In 1938, during Japanese colonial rule, Lee opens a trading business in the city of Taegyu. He is 28 years old. This is Teigu today. Back in 1938, Samsung was one small shop here. What does it trade? Not electronics. Samsung's own history says it was a small trading company selling dried fish, vegetables, and fruit. no screens, no chips, food, and some of its goods go north into China. Now the name. Lee calls his shop Samsung Sangho. In Korean, Samsung means three stars. Not a person. Not a place. A picture of something big and bright. In Samsung's own words, three stands for big, plentiful, and strong, and a star is bright, lofty, and shines forever. Those three stars stayed in Samsung's logos until 1993. After that, the stars left the logo. The name stayed. Then, in 1950, work comes to Korea. Much of the businesses destroyed were cut off behind the front line. Lee moves what he can south to the port city of Busan. 12 years after that first shop, he has to start again. In 1953, he starts again with something people need every day, sugar. The company is called Child Sugar. Today it is known as CJ Child Jet On. One year later, in 1954, comes wool, child wool textile. Fish, fruit, sugar, cloth, still not a single television. That changes 31 years after the first chop. Remember the question from the start? Here's the answer. In January 1969, Samsung Electronics is founded. With a Japanese partner, Sanayo, it sets up in the city of Suwon. the city of Siwan. This is where Samsung Electronics set up. In 1970, Samsung Sanyo launches a black and white TV, model P3202. Black and white. A small screen. A long way from fish and fruit. In the 1970s, Samsung says it gained its first global recognition by mass producing home appliances. Samsung's U.S. history page starts its story in 1969. The fish, the sugar, the wool. That is the chapter most people never hear. Lee Byung-chul dies in 1987. His son, Lee Koon-hee, becomes chairman that same year. In the 1990s, Samsung says it gave the world its first 64-megabit memory chip, digital TV, and an MP3 phone, too, it says. So, how does a grocery trader end up making televisions? Slowly. Shop. War. Sugar. Wool. And then, in 1969, electronics. The trading business from 1938 still exists as Samsung CNT, and the name still means the same thing. Three stars. Which famous brand should we open next? Tell us in the comments. And subscribe, so you do not miss the next first chapter.",
+    "method": "per-segment"
+  },
+  "contact_sheet": "content/BCO-005/renders/BCO-005-long-v2-contact.jpg",
+  "youtube_upload_copy": {
+    "file": "content/BCO-005/renders/BCO-005-long-v2-yt.mp4",
+    "bytes": 4285596,
+    "limit": 4600000,
+    "ssim_vs_master": 0.986755,
+    "height": 540
+  },
+  "layout": {
+    "scenes": 30,
+    "overflow": [],
+    "captions_too_wide": []
+  },
+  "variants": {
+    "vertical_9x16": {
+      "file": "content/BCO-005/renders/BCO-005-vertical-v2.mp4",
+      "platforms": [
+        "facebook"
+      ],
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "seconds": 196.67
+      },
+      "picture": {
+        "black_segments": [],
+        "freeze_starts": []
+      },
+      "audio_identical_to_main": true,
+      "layout": {
+        "scenes": 30,
+        "overflow": [],
+        "captions_too_wide": []
+      },
+      "contact_sheet": "content/BCO-005/renders/BCO-005-long-v2-vertical_9x16-contact.jpg"
+    }
+  },
+  "visual_review": {
+    "status": "pending",
+    "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
+  },
+  "automated_verdict": "REVISE",
+  "issues": [
+    {
+      "severity": "REVISE",
+      "timecode": "00:00.00",
+      "detail": "ไฟล์ส่ง YouTube ความละเอียดต่ำเกินไป (540p)"
+    }
+  ]
+}

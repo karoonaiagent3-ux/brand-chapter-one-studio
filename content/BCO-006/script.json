@@ -1,0 +1,487 @@
+{
+ "content_id": "BCO-006",
+ "script_version": 1,
+ "episode_label": "EP.06 · ADIDAS & PUMA",
+ "brand": "Adidas / Puma",
+ "language": "en",
+ "hooks": [
+  {
+   "id": "A",
+   "text": "July 1, 1924. In a German town called Herzogenaurach, two brothers put their family name on a shoe company.",
+   "why": "เปิดด้วยเหตุการณ์+วันที่บนรูปจริง (playbook ข้อ 7) คำถามขัดความเชื่อใน s02 ตอบใน s18-s19 (R6 R1)",
+   "chosen": true
+  },
+  {
+   "id": "B",
+   "text": "adidas almost had a different name: Addas.",
+   "why": "ข้อมูลใหม่ (R14) แต่เปิดเฉพาะฝั่ง adidas",
+   "chosen": false
+  },
+  {
+   "id": "C",
+   "text": "Two rival brands. One laundry room.",
+   "why": "สั้นจำง่าย แต่ไม่มีวันที่/เหตุการณ์ (EXP-004)",
+   "chosen": false
+  }
+ ],
+ "title_options": [
+  "adidas and Puma Began as One Company",
+  "Two Brothers, One Laundry: The Start of adidas and Puma",
+  "RUDA and Addas: The First Names of Puma and adidas"
+ ],
+ "thumbnails": [
+  {
+   "id": "A",
+   "style": "year",
+   "year": 1924,
+   "big": "1 company, 2 rivals",
+   "small": "adidas & Puma began as brothers"
+  },
+  {
+   "id": "B",
+   "style": "year",
+   "year": 1949,
+   "big": "Addas → adidas",
+   "small": "RUDA → Puma"
+  }
+ ],
+ "description": "July 1, 1924: brothers Adi and Rudolf Dassler register a shoe company in Herzogenaurach, Germany, after starting in their mother's old laundry. After the war they split. Rudolf's company became RUDA, then Puma. Adi's first choice, Addas, was rejected, so he added an i: adidas. Sources: adidas and PUMA company history pages, HISTORY.com, CNBC, NPR.",
+ "tags": [
+  "adidas",
+  "Puma",
+  "adidas history",
+  "Puma history",
+  "Adi Dassler",
+  "Rudolf Dassler",
+  "Herzogenaurach",
+  "brand history",
+  "Brand Chapter One"
+ ],
+ "segments": [
+  {
+   "id": "s01",
+   "sources": [
+    "R6",
+    "R1"
+   ],
+   "narration": "July 1, 1924. In a German town called Herzogenaurach, two brothers put their family name on a shoe company.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Herzogenaurach-022-32.jpg",
+    "search": "Herzogenaurach Altstadt",
+    "tag": "HERZOGENAURACH",
+    "caption": "Herzogenaurach, Germany"
+   }
+  },
+  {
+   "id": "s02",
+   "sources": [
+    "R12",
+    "R13",
+    "R16"
+   ],
+   "narration": "Today, that same town is home to two rival brands. adidas, and Puma. So how did one family company become both?",
+   "scene": {
+    "type": "cold_open",
+    "kicker": "EP.06  ·  ADIDAS & PUMA",
+    "text": "One shoe company. Two rival brands."
+   }
+  },
+  {
+   "id": "s02b",
+   "sources": [],
+   "narration": "Today on Brand Chapter One, we open the very first page of adidas and Puma.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Aerial Herzogenaurach Adidas Headquarters.jpg",
+    "search": "adidas headquarters Herzogenaurach",
+    "tag": "HERZOGENAURACH TODAY",
+    "caption": "adidas headquarters from the air"
+   }
+  },
+  {
+   "id": "s03",
+   "sources": [
+    "R1",
+    "R5"
+   ],
+   "narration": "The younger brother, Adolf Dassler, was born in that town in 1900. He was known as Adi.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 1",
+    "title": "The laundry room",
+    "subtitle": "Herzogenaurach, 1919"
+   }
+  },
+  {
+   "id": "s03a",
+   "sources": [
+    "R2"
+   ],
+   "narration": "His father was a tailor. His mother ran the family laundry.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Adi dassler young.jpg",
+    "search": "Adi Dassler young",
+    "tag": "ADI DASSLER",
+    "caption": "Adi Dassler as a young man"
+   }
+  },
+  {
+   "id": "s04",
+   "sources": [
+    "R3"
+   ],
+   "narration": "After military service, in 1919, Adi turned the old laundry into a small workshop. And he started making shoes.",
+   "scene": {
+    "type": "year",
+    "year": 1919,
+    "from_year": 1900,
+    "tag": "THE OLD LAUNDRY",
+    "caption": "Adi's first workshop"
+   }
+  },
+  {
+   "id": "s04b",
+   "sources": [
+    "R4"
+   ],
+   "narration": "Not everyday shoes. His first specialist sports shoes, adidas says, were running shoes with spikes, made for track and field.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Türmersturm Herzogenaurach.jpg",
+    "search": "Herzogenaurach tower old town",
+    "tag": "THE HOME TOWN",
+    "caption": "A tower in Herzogenaurach's old town"
+   }
+  },
+  {
+   "id": "s05",
+   "sources": [
+    "R5"
+   ],
+   "narration": "His older brother, Rudolf, joined him. Adi made the shoes. Rudolf, Puma says, took care of sales and the business side.",
+   "scene": {
+    "type": "stat",
+    "value": "2",
+    "label": "Brothers: one makes, one sells"
+   }
+  },
+  {
+   "id": "s06",
+   "sources": [
+    "R6"
+   ],
+   "narration": "In 1924, they registered the company. Its name: Gebrueder Dassler. It means: Dassler Brothers.",
+   "scene": {
+    "type": "quote",
+    "quote": "Gebrüder Dassler",
+    "by": "\"Dassler Brothers\" · registered 1 July 1924"
+   }
+  },
+  {
+   "id": "s06b",
+   "sources": [
+    "R6"
+   ],
+   "narration": "Both adidas and Puma tell this part of the story. It is a page they share.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Hauptstraße 34 Herzogenaurach 20180219 001.jpg",
+    "search": "Hauptstrasse Herzogenaurach",
+    "tag": "ONE TOWN",
+    "caption": "A street in Herzogenaurach"
+   }
+  },
+  {
+   "id": "s07",
+   "sources": [
+    "R7"
+   ],
+   "narration": "Then came the Olympics. At Amsterdam in 1928, adidas says, Adi gave German runner Lina Radke a pair of his spikes.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 2",
+    "title": "Olympic shoes",
+    "subtitle": "1928 to 1936"
+   }
+  },
+  {
+   "id": "s07b",
+   "sources": [
+    "R7"
+   ],
+   "narration": "She won the 800 metres, in a world record time. adidas says athletes in Dassler shoes also won gold in 1932, and again in 1936.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Lina Radke 1928.jpg",
+    "search": "Lina Radke 1928 Amsterdam",
+    "tag": "LINA RADKE",
+    "caption": "Lina Radke, German runner"
+   }
+  },
+  {
+   "id": "s08",
+   "sources": [
+    "R8"
+   ],
+   "narration": "At the 1936 Games in Berlin, Jesse Owens reportedly ran in Dassler shoes. Even adidas calls the evidence inconclusive.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Jesse Owens 1936.jpg",
+    "search": "Jesse Owens 1936",
+    "tag": "JESSE OWENS",
+    "caption": "Jesse Owens in 1936"
+   }
+  },
+  {
+   "id": "s09",
+   "sources": [
+    "R9",
+    "R10"
+   ],
+   "narration": "But behind the success, the brothers were falling out. Accounts point to family, to the war, to the business. Nobody knows for sure.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 3",
+    "title": "The split",
+    "subtitle": "After the war"
+   }
+  },
+  {
+   "id": "s09b",
+   "sources": [
+    "R9"
+   ],
+   "narration": "Even a former Puma boss said he did not know the real reason.",
+   "scene": {
+    "type": "stat",
+    "value": "?",
+    "label": "Why the brothers split"
+   }
+  },
+  {
+   "id": "s10",
+   "sources": [
+    "R10",
+    "R11"
+   ],
+   "narration": "After the war, they went their separate ways. In January 1948, Rudolf registered his own shoe company. He called it RUDA.",
+   "scene": {
+    "type": "year",
+    "year": 1948,
+    "from_year": 1924,
+    "tag": "RUDOLF'S COMPANY",
+    "caption": "RU + DA = RUDA"
+   }
+  },
+  {
+   "id": "s10b",
+   "sources": [
+    "R11"
+   ],
+   "narration": "R-U for Rudolf. D-A for Dassler.",
+   "scene": {
+    "type": "quote",
+    "quote": "RUdolf DAssler → RUDA",
+    "by": "Rudolf's company name, January 1948"
+   }
+  },
+  {
+   "id": "s11",
+   "sources": [
+    "R12"
+   ],
+   "narration": "But the name did not stay. By October 1948, Rudolf had registered a new trademark: Puma.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Puma-herzogenaurach.JPG",
+    "search": "Puma Herzogenaurach",
+    "tag": "PUMA",
+    "caption": "Puma in Herzogenaurach"
+   }
+  },
+  {
+   "id": "s12",
+   "sources": [
+    "R13",
+    "R14"
+   ],
+   "narration": "Adi did the same thing, with his own name. First he chose Addas.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 4",
+    "title": "Two new names",
+    "subtitle": "1948 to 1949"
+   }
+  },
+  {
+   "id": "s12b",
+   "sources": [
+    "R14"
+   ],
+   "narration": "It was rejected. adidas says it was too close to a children's shoe brand. So Adi added one letter by hand: an i.",
+   "scene": {
+    "type": "fact",
+    "label": "FIRST TRY",
+    "headline": "Addas",
+    "body": "Rejected",
+    "note": "Then Adi added an \"i\""
+   }
+  },
+  {
+   "id": "s13",
+   "sources": [
+    "R13"
+   ],
+   "narration": "On August 18, 1949, he registered his new company in the same town. adidas. It started with forty-seven employees.",
+   "scene": {
+    "type": "fact",
+    "label": "18 AUGUST 1949",
+    "headline": "adidas",
+    "body": "47 employees",
+    "note": "Registered in Herzogenaurach"
+   }
+  },
+  {
+   "id": "s13b",
+   "sources": [
+    "R15"
+   ],
+   "narration": "That same year, adidas registered a shoe with three stripes on the side.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Adi.dassler Skulptur.jpg",
+    "search": "Adi Dassler sculpture",
+    "tag": "ADI DASSLER",
+    "caption": "A sculpture of Adi Dassler"
+   }
+  },
+  {
+   "id": "s14",
+   "sources": [
+    "R19"
+   ],
+   "narration": "Five years later, West Germany won the 1954 World Cup final in Bern. Three goals to two, against Hungary. The players, adidas says, wore its boots with screw-in studs.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Fussball-Weltmeisterschaft 1954 (Com M03-0108-005-0010).jpg",
+    "search": "Fussball-Weltmeisterschaft 1954 Schweiz",
+    "tag": "WORLD CUP, 1954",
+    "caption": "The 1954 World Cup in Switzerland"
+   }
+  },
+  {
+   "id": "s15",
+   "sources": [
+    "R16"
+   ],
+   "narration": "Back home, the rivalry split the town in two. A former Puma boss said the town was literally divided.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Herzogenaurach - Blick auf das Adidas Headquarter - geo.hlipp.de - 43451.jpg",
+    "search": "Herzogenaurach adidas",
+    "tag": "ONE TOWN, TWO SIDES",
+    "caption": "Herzogenaurach, looking toward adidas"
+   }
+  },
+  {
+   "id": "s16",
+   "sources": [
+    "R18"
+   ],
+   "narration": "Rudolf died in 1974. Adi, in 1978. By most accounts, they never made peace.",
+   "scene": {
+    "type": "year",
+    "year": 1978,
+    "from_year": 1974,
+    "tag": "THE BROTHERS",
+    "caption": "Never reconciled"
+   }
+  },
+  {
+   "id": "s17",
+   "sources": [
+    "R17"
+   ],
+   "narration": "Their companies did, for one day. On September 21, 2009, staff from adidas and Puma played football together, on mixed teams.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Adidas-factory-outlet-Herzogenaurach.jpg",
+    "search": "adidas Herzogenaurach",
+    "tag": "HERZOGENAURACH",
+    "caption": "An adidas building in Herzogenaurach"
+   }
+  },
+  {
+   "id": "s17b",
+   "sources": [
+    "R17"
+   ],
+   "narration": "Both bosses played on the same side.",
+   "scene": {
+    "type": "stat",
+    "value": "2009",
+    "label": "adidas and Puma staff, one match"
+   }
+  },
+  {
+   "id": "s18",
+   "sources": [
+    "R3",
+    "R6",
+    "R11",
+    "R12",
+    "R13"
+   ],
+   "narration": "So, how did one family company become adidas and Puma? Two brothers, a laundry, and a split that nobody fully explains.",
+   "scene": {
+    "type": "timeline",
+    "title": "THE FIRST CHAPTER",
+    "items": [
+     {
+      "year": 1919,
+      "label": "Workshop in the laundry"
+     },
+     {
+      "year": 1924,
+      "label": "Gebrüder Dassler"
+     },
+     {
+      "year": 1948,
+      "label": "RUDA, then Puma"
+     },
+     {
+      "year": 1949,
+      "label": "adidas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s19",
+   "sources": [
+    "R14",
+    "R12"
+   ],
+   "narration": "The answer is in the names. RUDA became Puma. Addas became adidas. And the first chapter of both began in one mother's laundry.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Herzogenaurach-022-32.jpg",
+    "search": "Herzogenaurach",
+    "tag": "WHERE IT BEGAN",
+    "caption": "Herzogenaurach, Germany"
+   }
+  },
+  {
+   "id": "s20",
+   "sources": [],
+   "narration": "Thanks for watching Brand Chapter One. Subscribe for the next first chapter, of another brand you think you know.",
+   "scene": {
+    "type": "outro",
+    "cta": "Subscribe to Brand Chapter One",
+    "next": "Next: another famous brand, and a first page you may never have heard"
+   }
+  }
+ ]
+}

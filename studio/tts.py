@@ -18,6 +18,8 @@ from .media import run, duration
 
 ROOT = Path(__file__).resolve().parent.parent
 PRON = json.loads((ROOT / "brand" / "pronunciation.json").read_text(encoding="utf-8"))
+_pe = ROOT / "brand" / "pronunciation_en.json"
+PRON_EN = json.loads(_pe.read_text(encoding="utf-8")) if _pe.exists() else {}   # English voice: spellings that read better
 SR = 48000
 
 
@@ -25,7 +27,10 @@ def spoken(text: str, lang: str = "th") -> str:
     """The Thai voice needs Thai spellings of English names; any other voice reads the script
     as written (a non-Thai voice skips Thai letters, which silently drops the names)."""
     if lang != "th":
-        return text
+        out = text
+        for k in sorted(PRON_EN, key=len, reverse=True):
+            out = re.sub(r"\b" + re.escape(k) + r"\b", PRON_EN[k], out)
+        return out
     out = text
     for k in sorted(PRON, key=len, reverse=True):
         out = re.sub(re.escape(k), PRON[k], out)

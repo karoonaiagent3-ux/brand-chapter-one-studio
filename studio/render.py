@@ -129,7 +129,7 @@ def upload_copy(src: Path, dst: Path, seconds: float, spec: dict, work: Path) ->
     1080p, so if 1080p falls below the quality floor the copy is made at 720p instead (QC
     measures SSIM against the master at the copy's size)."""
     best = None
-    for height in (1080, 720):
+    for height in (1080, 720, 540):   # each step down keeps more of the picture at Make's 5 MB
         # the 720p fallback also gives the voice-and-music track 64 kbps AAC, for more picture bits
         akb = spec["audio_kbps"] if height == 1080 else min(64, spec["audio_kbps"])
         kb = (spec["max_bytes"] * 8 * 0.97 / seconds / 1000) - akb - 4

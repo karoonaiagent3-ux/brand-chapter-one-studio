@@ -35,7 +35,7 @@
    "style": "year",
    "year": 1924,
    "big": "1 company, 2 rivals",
-   "small": "adidas & Puma began as brothers"
+   "small": "Two brothers, one shoe firm"
   },
   {
    "id": "B",
@@ -67,10 +67,10 @@
    "narration": "July 1, 1924. In a German town called Herzogenaurach, two brothers put their family name on a shoe company.",
    "scene": {
     "type": "photo",
-    "file": "File:Herzogenaurach-022-32.jpg",
-    "search": "Herzogenaurach Altstadt",
+    "file": "File:Hauptstraße 34 Herzogenaurach 20180219 001.jpg",
+    "search": "Hauptstrasse Herzogenaurach",
     "tag": "HERZOGENAURACH",
-    "caption": "Herzogenaurach, Germany"
+    "caption": "Old houses in Herzogenaurach, Germany"
    }
   },
   {
@@ -187,10 +187,10 @@
    "narration": "Both adidas and Puma tell this part of the story. It is a page they share.",
    "scene": {
     "type": "photo",
-    "file": "File:Hauptstraße 34 Herzogenaurach 20180219 001.jpg",
-    "search": "Hauptstrasse Herzogenaurach",
+    "file": "File:Herzogenaurach-022-32.jpg",
+    "search": "Herzogenaurach",
     "tag": "ONE TOWN",
-    "caption": "A street in Herzogenaurach"
+    "caption": "A train in Herzogenaurach"
    }
   },
   {
@@ -298,7 +298,7 @@
     "file": "File:Puma-herzogenaurach.JPG",
     "search": "Puma Herzogenaurach",
     "tag": "PUMA",
-    "caption": "Puma in Herzogenaurach"
+    "caption": "A Puma building in Herzogenaurach"
    }
   },
   {
@@ -410,7 +410,7 @@
     "file": "File:Adidas-factory-outlet-Herzogenaurach.jpg",
     "search": "adidas Herzogenaurach",
     "tag": "HERZOGENAURACH",
-    "caption": "An adidas building in Herzogenaurach"
+    "caption": "adidas factory outlet, Herzogenaurach"
    }
   },
   {
@@ -467,10 +467,10 @@
    "narration": "The answer is in the names. RUDA became Puma. Addas became adidas. And the first chapter of both began in one mother's laundry.",
    "scene": {
     "type": "photo",
-    "file": "File:Herzogenaurach-022-32.jpg",
-    "search": "Herzogenaurach",
+    "file": "File:Hauptstraße 34 Herzogenaurach 20180219 001.jpg",
+    "search": "Hauptstrasse Herzogenaurach",
     "tag": "WHERE IT BEGAN",
-    "caption": "Herzogenaurach, Germany"
+    "caption": "Old houses in Herzogenaurach"
    }
   },
   {

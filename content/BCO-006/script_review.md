@@ -45,3 +45,11 @@ EXP-005: ทำตาราง claim→R# บนบทฉบับสุดท�
 
 ## ข้อห้ามที่ตรวจแล้ว
 - ไม่มีคำว่า biggest/greatest/ที่สุด · ไม่อ้างไวรัล · ไม่เล่าตำนานสาเหตุทะเลาะเป็นข้อเท็จจริง · ไม่แตะประเด็นการเมืองสมัยสงคราม
+
+## ตรวจรูปจริง (images/review.jpg) · 2026-12-10 03:47
+ดึงได้ครบ 13/13 ใบอนุญาตผ่านทุกรูป (PD 4, CC0 1, CC BY-SA 8) เปิด review.jpg ดูทุกรูปแล้ว:
+- s01/s19 เดิม "Herzogenaurach-022-32" เป็นรถไฟดีเซลหน้าอาคาร ไม่ใช่ภาพเมืองที่สื่อ "ต้นเรื่อง" → สลับ: s01/s19 ใช้รูปบ้านโครงไม้ Hauptstraße 34 (caption "Old houses in Herzogenaurach") · s06b ใช้รูปรถไฟ caption "A train in Herzogenaurach" (ไม่อ้างว่าเป็นสถานี)
+- s11 caption → "A Puma building in Herzogenaurach" · s17 → "adidas factory outlet, Herzogenaurach" (บอกตามที่เห็นในรูป มีป้ายบนอาคาร ไม่ใช่ไฟล์โลโก้)
+- s03a Adi ตอนหนุ่ม (PD ผู้ถ่ายไม่ทราบชื่อ) · s07b Lina Radke (PD ผู้ถ่ายไม่ทราบชื่อ) → บันทึกความเสี่ยงใน rights.json
+- s14 ภาพการแข่งขันฟุตบอลโลก 1954 (ETH/Comet Photo, CC BY-SA 4.0) caption ไม่ระบุว่าเป็นนัดชิง ✔
+แก้เฉพาะ caption/การสลับไฟล์ ไม่กระทบข้อเท็จจริงในบรรยาย → ผล PASS เดิมคงอยู่

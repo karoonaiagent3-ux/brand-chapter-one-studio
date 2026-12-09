@@ -70,11 +70,17 @@
       }
     },
     "graphics": {
-      "status": "pending",
+      "status": "done",
       "owner": "art_director",
-      "updated_at": null,
-      "note": null,
-      "outputs": {}
+      "updated_at": "2026-12-10T03:44:21+07:00",
+      "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ · รูป Commons 13/13 เปิดดู review.jpg แล้ว แก้ caption 3 ฉาก สลับไฟล์ 3 ฉาก",
+      "outputs": {
+        "thumbnails": [
+          "content/BCO-006/thumbnails/BCO-006-thumb-A.jpg",
+          "content/BCO-006/thumbnails/BCO-006-thumb-B.jpg"
+        ],
+        "rights": "content/BCO-006/rights.json"
+      }
     },
     "voice": {
       "status": "pending",
@@ -211,7 +217,15 @@
       "detail": "script_review",
       "note": null,
       "handoff_to": "art_director, voice_producer"
+    },
+    {
+      "at": "2026-12-10T03:44:21+07:00",
+      "actor": "art_director",
+      "event": "stage_done",
+      "detail": "graphics",
+      "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ · รูป Commons 13/13 เปิดดู review.jpg แล้ว แก้ caption 3 ฉาก สลับไฟล์ 3 ฉาก",
+      "handoff_to": "video_editor"
     }
   ],
-  "updated_at": "2026-12-10T03:42:08+07:00"
+  "updated_at": "2026-12-10T03:44:21+07:00"
 }

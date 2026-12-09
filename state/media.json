@@ -78,5 +78,13 @@
   "content/BCO-005/renders/BCO-005-vertical-v3.mp4": {
     "size": 31322194,
     "sha": "003b812ad2175dad"
+  },
+  "content/BCO-006/thumbnails/BCO-006-thumb-A.jpg": {
+    "size": 108912,
+    "sha": "b8b78139b6f829e7"
+  },
+  "content/BCO-006/thumbnails/BCO-006-thumb-B.jpg": {
+    "size": 103159,
+    "sha": "fa70fdde93e17f1d"
   }
 }

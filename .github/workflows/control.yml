@@ -16,7 +16,7 @@ on:
     - cron: "15 */3 * * *"
     - cron: "30 11 * * *"   # 18:30 Asia/Bangkok: queue tonight's 19:00 clip
 concurrency: {group: control, cancel-in-progress: false}
-permissions: {contents: write}
+permissions: {contents: write, actions: write}
 jobs:
   control:
     runs-on: ubuntu-latest
@@ -92,6 +92,15 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           for f in content/*/ticket.json; do id=$(basename $(dirname $f)); python -m studio.cli publish $id || echo "::warning::publish $id failed"; done
+      - name: Make sure tonight's Facebook job is running (GitHub's own cron has skipped it)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          due=$(python -c "import json,glob;print(sum(1 for f in glob.glob('content/*/ticket.json') if (lambda fb: fb.get('waiting_for_slot') and not fb.get('post_id'))(json.load(open(f))['publish']['platforms'].get('facebook',{}))))")
+          h=$(TZ=Asia/Bangkok date +%H)
+          if [ "$due" != "0" ] && [ "$h" -ge 17 ] && [ "$h" -lt 19 ]; then
+            busy=$(gh api "repos/${{ github.repository }}/actions/workflows/facebook-1900.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length')
+            [ "$busy" = "0" ] && gh api -X POST "repos/${{ github.repository }}/actions/workflows/facebook-1900.yml/dispatches" -f ref=main && echo "started facebook-1900" || echo "facebook-1900 already running"
+          fi
       - name: Save state
         run: |
           git config user.name "bco-studio-bot"; git config user.email "actions@users.noreply.github.com"

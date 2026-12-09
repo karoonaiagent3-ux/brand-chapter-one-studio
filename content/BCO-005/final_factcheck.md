@@ -30,3 +30,5 @@ Disputed items from research.md (noodles, Manchuria, 1936 rice mill, 40 staff, "
 
 
 Re-checked for render v2 (9 Dec 16:35): script v1 unchanged; only the voice for s10/s10b was re-made (pronunciation) and the upload copy re-encoded. On-screen text and captions identical to v1.
+
+Render v3 (9 Dec 17:10): s07 now says "large, plentiful and strong" as R7 has it; the wording fix above is done.

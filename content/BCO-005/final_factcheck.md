@@ -27,3 +27,6 @@ Compared on-screen text (render manifest scenes.onscreen, 30 scenes) and caption
 
 Thumbnails: "1938", "Samsung sold fish", "31 years before electronics", "Samsung = 3 stars", "A grocery shop in Daegu" match R3, R4, R5, R7, R14.
 Disputed items from research.md (noodles, Manchuria, 1936 rice mill, 40 staff, "largest wool plant") are not used. No material from other channels used.
+
+
+Re-checked for render v2 (9 Dec 16:35): script v1 unchanged; only the voice for s10/s10b was re-made (pronunciation) and the upload copy re-encoded. On-screen text and captions identical to v1.

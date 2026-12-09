@@ -2,7 +2,7 @@
   "content_id": "BCO-005",
   "title": "Samsung: a grocery trader called Three Stars",
   "created_at": "2026-12-09T03:38:54+07:00",
-  "status": "revise",
+  "status": "active",
   "hold_reason": null,
   "brief": {
     "brand": "Samsung",
@@ -117,21 +117,23 @@
       }
     },
     "final_qc": {
-      "status": "in_progress",
+      "status": "done",
       "owner": "final_qc",
-      "updated_at": "2026-12-09T16:23:40+07:00",
-      "note": "v1 REVISE ตามผลอัตโนมัติ: 00:00 ไฟล์ส่ง YouTube SSIM 0.9799 < 0.985; 01:41.45 s10b ได้ยิน 'CJ Child's Day' (83%) ต้องแก้การออกเสียง CheilJedang แล้วเรนเดอร์ v2",
+      "updated_at": "2026-12-09T16:30:19+07:00",
+      "note": "v2 PASS",
       "outputs": {
         "automated_report": "content/BCO-005/renders/BCO-005-long-v2-qc.json",
         "automated_verdict": "PASS"
       }
     },
     "approval": {
-      "status": "pending",
+      "status": "done",
       "owner": "executive_producer",
-      "updated_at": null,
+      "updated_at": "2026-12-09T16:30:19+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "render_version": 2
+      }
     },
     "publish": {
       "status": "pending",
@@ -189,6 +191,36 @@
       "notes": [
         "v1 REVISE ตามผลอัตโนมัติ: 00:00 ไฟล์ส่ง YouTube SSIM 0.9799 < 0.985; 01:41.45 s10b ได้ยิน 'CJ Child's Day' (83%) ต้องแก้การออกเสียง CheilJedang แล้วเรนเดอร์ v2"
       ]
+    },
+    {
+      "at": "2026-12-09T16:30:19+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "final_factcheck",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 2,
+      "evidence": "content/BCO-005/final_factcheck.md",
+      "notes": []
+    },
+    {
+      "at": "2026-12-09T16:30:19+07:00",
+      "role": "final_qc",
+      "gate": "final_qc",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 2,
+      "evidence": "content/BCO-005/final_qc.md",
+      "notes": []
+    },
+    {
+      "at": "2026-12-09T16:30:19+07:00",
+      "role": "executive_producer",
+      "gate": "approval",
+      "verdict": "APPROVE",
+      "script_version": 1,
+      "render_version": 2,
+      "evidence": "QC และ Fact-check ผ่านครบในเวอร์ชันเดียวกัน",
+      "notes": []
     }
   ],
   "budget": {
@@ -389,7 +421,47 @@
       "actor": "final_qc",
       "event": "stage_started",
       "detail": "final_qc"
+    },
+    {
+      "at": "2026-12-09T16:30:19+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "final_factcheck: PASS",
+      "script_version": 1,
+      "render_version": 2
+    },
+    {
+      "at": "2026-12-09T16:30:19+07:00",
+      "actor": "final_qc",
+      "event": "verdict",
+      "detail": "final_qc: PASS",
+      "script_version": 1,
+      "render_version": 2
+    },
+    {
+      "at": "2026-12-09T16:30:19+07:00",
+      "actor": "final_qc",
+      "event": "stage_done",
+      "detail": "final_qc",
+      "note": "v2 PASS",
+      "handoff_to": "executive_producer"
+    },
+    {
+      "at": "2026-12-09T16:30:19+07:00",
+      "actor": "executive_producer",
+      "event": "verdict",
+      "detail": "approval: APPROVE",
+      "script_version": 1,
+      "render_version": 2
+    },
+    {
+      "at": "2026-12-09T16:30:19+07:00",
+      "actor": "executive_producer",
+      "event": "stage_done",
+      "detail": "approval",
+      "note": null,
+      "handoff_to": "publisher"
     }
   ],
-  "updated_at": "2026-12-09T16:29:51+07:00"
+  "updated_at": "2026-12-09T16:30:19+07:00"
 }

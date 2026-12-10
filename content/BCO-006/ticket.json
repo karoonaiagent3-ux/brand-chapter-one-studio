@@ -22,7 +22,7 @@
     "why_this_topic": "ลำดับถัดไปใน backlog ยังไม่เคยทำ มีแหล่งต้นทางจากทั้งสองบริษัท (adidas-group.com history, about.puma.com history) และมีรูป Commons ของ Herzogenaurach, รองเท้าเก่า, ผู้ก่อตั้ง"
   },
   "versions": {
-    "script": 0,
+    "script": 1,
     "render": 0
   },
   "stages": {
@@ -151,6 +151,16 @@
       "notes": [
         "รอบ 1 แก้ 5 จุด (คำขยาย 3, ข้อสรุปเกินแหล่ง 1, รูปชวนเข้าใจผิด 1) · รูปต้องตรวจ review.jpg ก่อนเรนเดอร์"
       ]
+    },
+    {
+      "at": "2026-12-10T19:12:42+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "script_review",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 0,
+      "evidence": "content/BCO-006/script_review.md (re-recorded for script v1: the 03:42 verdict was saved before the version number was set)",
+      "notes": []
     }
   ],
   "budget": {
@@ -225,7 +235,15 @@
       "detail": "graphics",
       "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ · รูป Commons 13/13 เปิดดู review.jpg แล้ว แก้ caption 3 ฉาก สลับไฟล์ 3 ฉาก",
       "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-10T19:12:42+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "script_review: PASS",
+      "script_version": 1,
+      "render_version": 0
     }
   ],
-  "updated_at": "2026-12-10T03:44:21+07:00"
+  "updated_at": "2026-12-10T19:12:42+07:00"
 }

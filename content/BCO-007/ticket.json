@@ -1,0 +1,222 @@
+{
+  "content_id": "BCO-007",
+  "title": "Rolex: a name made to be said in any language",
+  "created_at": "2026-12-11T03:41:38+07:00",
+  "status": "active",
+  "hold_reason": null,
+  "brief": {
+    "brand": "Rolex",
+    "format": "long_16x9",
+    "target_seconds": "180-240",
+    "audience": "Global, English-speaking, ages 15-55 (config/studio.json)",
+    "goal": "เล่าจุดเริ่มต้น Rolex: Hans Wilsdorf ตั้ง Wilsdorf & Davis ในลอนดอนปี 1905 ได้ชื่อ Rolex ปี 1908 (คำที่ไม่มีความหมายที่พิสูจน์ได้ เลือกเพราะสั้น ออกเสียงง่าย) พิสูจน์ความแม่นยำ 1910/1914 ย้ายเจนีวา 1919 และ Oyster 1926 ให้คนดูอยากดูจนจบ (โหมด Draft รอเจ้าของอนุมัติ)",
+    "deadline": "2026-12-11 19:00 Asia/Bangkok (เผยแพร่เมื่อเจ้าของอนุมัติเท่านั้น)",
+    "budget_cap_thb": 0,
+    "owners": {
+      "research": "researcher",
+      "script": "scriptwriter",
+      "graphics": "art_director",
+      "voice": "voice_producer",
+      "edit": "video_editor"
+    },
+    "why_this_topic": "ลำดับถัดไปใน backlog ยังไม่เคยทำ มีแหล่งต้นทางจาก rolex.com (history 1905-1919, Oyster story) และมีรูป Commons ของ Cheapside, รถโดยสารลอนดอน, Wilsdorf, Oyster, Kew, Gleitze"
+  },
+  "versions": {
+    "script": 1,
+    "render": 0
+  },
+  "stages": {
+    "brief": {
+      "status": "done",
+      "owner": "executive_producer",
+      "updated_at": "2026-12-11T03:41:38+07:00",
+      "note": "เลือก Rolex ลำดับแรกใน backlog · ใบงานค้าง: BCO-006 HOLD (เครดิต Make หมด รอเจ้าของอัปโหลดเอง) 1 ใบ ไม่เกิน 2 จึงเปิดใบใหม่ได้",
+      "outputs": {}
+    },
+    "research": {
+      "status": "done",
+      "owner": "researcher",
+      "updated_at": "2026-12-11T03:41:38+07:00",
+      "note": "แหล่งต้นทาง rolex.com (1905-1919, Oyster story) + Britannica + WP + BI · 18 ข้ออ้าง · EXP-003 lateral check R10 (เหตุผลชื่อ) 3 แหล่ง ใช้ได้ในระดับ 'usually given' · ไม่ใช้ Kulmbach/ปีมูลนิธิ/เหตุผลภาษี · หน้า Rolex 1926-1945 เปิดไม่ได้",
+      "outputs": {
+        "research": "content/BCO-007/research.md"
+      }
+    },
+    "story": {
+      "status": "done",
+      "owner": "story_analyst",
+      "updated_at": "2026-12-11T03:41:38+07:00",
+      "note": "แนะนำมุม A (คำที่ไม่มีความหมาย) + B (พิสูจน์ความแม่นยำ) · playbook 6: ฉากแรกรูปจริง Cheapside + ปี 1908 คำถามขัดความเชื่อ s02 ตอบ s16",
+      "outputs": {
+        "story": "content/BCO-007/story.md"
+      }
+    },
+    "script": {
+      "status": "done",
+      "owner": "scriptwriter",
+      "updated_at": "2026-12-11T03:41:38+07:00",
+      "note": "v1 อังกฤษ 535 คำ 33 ช่วง ฉากรูป 15/33 (45%) · EXP-006 ตาราง claim→R# + ค้นคำขยาย: ตรวจรอบแรกแก้ 4 จุด (BCO-006 = 5) · EXP-007 ไม่มีฉาก ≤3.5 วิที่มี ≥12 คำ (ประมาณจากจำนวนคำ) การ์ดยาวสุด 22 คำ",
+      "outputs": {
+        "script": "content/BCO-007/script.json"
+      }
+    },
+    "script_review": {
+      "status": "done",
+      "owner": "fact_rights_reviewer",
+      "updated_at": "2026-12-11T03:41:38+07:00",
+      "note": null,
+      "outputs": {
+        "evidence": "content/BCO-007/script_review.md"
+      }
+    },
+    "graphics": {
+      "status": "pending",
+      "owner": "art_director",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "voice": {
+      "status": "pending",
+      "owner": "voice_producer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "edit": {
+      "status": "pending",
+      "owner": "video_editor",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "final_factcheck": {
+      "status": "pending",
+      "owner": "fact_rights_reviewer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "final_qc": {
+      "status": "pending",
+      "owner": "final_qc",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "approval": {
+      "status": "pending",
+      "owner": "executive_producer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "publish": {
+      "status": "pending",
+      "owner": "publisher",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "analytics_24h": {
+      "status": "pending",
+      "owner": "growth_analyst",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "analytics_7d": {
+      "status": "pending",
+      "owner": "growth_analyst",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    }
+  },
+  "approvals": [
+    {
+      "at": "2026-12-11T03:41:38+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "script_review",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 0,
+      "evidence": "content/BCO-007/script_review.md",
+      "notes": []
+    }
+  ],
+  "budget": {
+    "cap_thb": 0,
+    "spent_thb": 0.0,
+    "lines": []
+  },
+  "usage": {},
+  "rights": [],
+  "publish": {
+    "platforms": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-11T03:41:38+07:00",
+      "actor": "executive_producer",
+      "event": "ticket_created",
+      "detail": "เปิดใบงาน BCO-007: Rolex: a name made to be said in any language"
+    },
+    {
+      "at": "2026-12-11T03:41:38+07:00",
+      "actor": "executive_producer",
+      "event": "stage_done",
+      "detail": "brief",
+      "note": "เลือก Rolex ลำดับแรกใน backlog · ใบงานค้าง: BCO-006 HOLD (เครดิต Make หมด รอเจ้าของอัปโหลดเอง) 1 ใบ ไม่เกิน 2 จึงเปิดใบใหม่ได้",
+      "handoff_to": "researcher"
+    },
+    {
+      "at": "2026-12-11T03:41:38+07:00",
+      "actor": "researcher",
+      "event": "stage_done",
+      "detail": "research",
+      "note": "แหล่งต้นทาง rolex.com (1905-1919, Oyster story) + Britannica + WP + BI · 18 ข้ออ้าง · EXP-003 lateral check R10 (เหตุผลชื่อ) 3 แหล่ง ใช้ได้ในระดับ 'usually given' · ไม่ใช้ Kulmbach/ปีมูลนิธิ/เหตุผลภาษี · หน้า Rolex 1926-1945 เปิดไม่ได้",
+      "handoff_to": "story_analyst"
+    },
+    {
+      "at": "2026-12-11T03:41:38+07:00",
+      "actor": "story_analyst",
+      "event": "stage_done",
+      "detail": "story",
+      "note": "แนะนำมุม A (คำที่ไม่มีความหมาย) + B (พิสูจน์ความแม่นยำ) · playbook 6: ฉากแรกรูปจริง Cheapside + ปี 1908 คำถามขัดความเชื่อ s02 ตอบ s16",
+      "handoff_to": "scriptwriter"
+    },
+    {
+      "at": "2026-12-11T03:41:38+07:00",
+      "actor": "system",
+      "event": "version_bumped",
+      "detail": "script",
+      "version": 1
+    },
+    {
+      "at": "2026-12-11T03:41:38+07:00",
+      "actor": "scriptwriter",
+      "event": "stage_done",
+      "detail": "script",
+      "note": "v1 อังกฤษ 535 คำ 33 ช่วง ฉากรูป 15/33 (45%) · EXP-006 ตาราง claim→R# + ค้นคำขยาย: ตรวจรอบแรกแก้ 4 จุด (BCO-006 = 5) · EXP-007 ไม่มีฉาก ≤3.5 วิที่มี ≥12 คำ (ประมาณจากจำนวนคำ) การ์ดยาวสุด 22 คำ",
+      "handoff_to": "fact_rights_reviewer"
+    },
+    {
+      "at": "2026-12-11T03:41:38+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "script_review: PASS",
+      "script_version": 1,
+      "render_version": 0
+    },
+    {
+      "at": "2026-12-11T03:41:38+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "stage_done",
+      "detail": "script_review",
+      "note": null,
+      "handoff_to": "art_director, voice_producer"
+    }
+  ],
+  "updated_at": "2026-12-11T03:41:38+07:00"
+}

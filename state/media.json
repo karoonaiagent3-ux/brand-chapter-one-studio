@@ -86,5 +86,13 @@
   "content/BCO-006/thumbnails/BCO-006-thumb-B.jpg": {
     "size": 103159,
     "sha": "fa70fdde93e17f1d"
+  },
+  "content/BCO-006/renders/BCO-006-long-v1.mp4": {
+    "size": 31490878,
+    "sha": "34247f9e1e6f44b1"
+  },
+  "content/BCO-006/renders/BCO-006-vertical-v1.mp4": {
+    "size": 28700929,
+    "sha": "41c62f321dc66442"
   }
 }

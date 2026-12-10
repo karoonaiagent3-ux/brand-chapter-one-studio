@@ -60,15 +60,15 @@ def voice_segments(segments: list[dict], voice_cfg: dict, workdir: Path, placeho
                 run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", f"{secs:.2f}", str(wav)])
             else:
                 mp3 = wav.with_suffix(".mp3")
-                for attempt in range(4):
+                for attempt in range(7):
                     try:
                         asyncio.run(_edge(text, voice_cfg["voice"], voice_cfg["rate"], voice_cfg["pitch"], mp3))
                         if mp3.exists() and mp3.stat().st_size > 1000:
                             break
                     except Exception as e:  # network hiccups: retry with backoff
-                        if attempt == 3:
+                        if attempt == 6:
                             raise RuntimeError(f"Edge TTS failed on {seg['id']}: {e}")
-                    import time; time.sleep(2 * (attempt + 1))
+                    import time; time.sleep(min(60, 4 * 2 ** attempt))  # 4,8,16,32,60,60 s: Edge sometimes drops a run for a minute
                 # trim leading/trailing silence the service adds, then resample
                 run(["ffmpeg", "-y", "-i", str(mp3), "-af",
                      "silenceremove=start_periods=1:start_threshold=-50dB,areverse,"

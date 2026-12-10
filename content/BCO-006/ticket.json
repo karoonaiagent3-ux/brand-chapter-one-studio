@@ -83,9 +83,9 @@
       }
     },
     "voice": {
-      "status": "pending",
+      "status": "in_progress",
       "owner": "voice_producer",
-      "updated_at": null,
+      "updated_at": "2026-12-10T19:13:56+07:00",
       "note": null,
       "outputs": {}
     },
@@ -243,7 +243,13 @@
       "detail": "script_review: PASS",
       "script_version": 1,
       "render_version": 0
+    },
+    {
+      "at": "2026-12-10T19:13:56+07:00",
+      "actor": "voice_producer",
+      "event": "stage_started",
+      "detail": "voice"
     }
   ],
-  "updated_at": "2026-12-10T19:12:42+07:00"
+  "updated_at": "2026-12-10T19:13:56+07:00"
 }

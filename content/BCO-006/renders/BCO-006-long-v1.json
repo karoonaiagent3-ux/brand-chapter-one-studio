@@ -1,0 +1,1157 @@
+{
+  "content_id": "BCO-006",
+  "render_version": 1,
+  "script_version": 1,
+  "format": "long_16x9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "seconds": 194.53,
+  "placeholder_voice": false,
+  "segments": [
+    {
+      "id": "s01",
+      "start": 0.35,
+      "end": 7.321
+    },
+    {
+      "id": "s02",
+      "start": 7.641,
+      "end": 14.61
+    },
+    {
+      "id": "s02b",
+      "start": 14.93,
+      "end": 19.226
+    },
+    {
+      "id": "s03",
+      "start": 19.546,
+      "end": 25.089
+    },
+    {
+      "id": "s03a",
+      "start": 25.409,
+      "end": 28.532
+    },
+    {
+      "id": "s04",
+      "start": 28.852,
+      "end": 35.757
+    },
+    {
+      "id": "s04b",
+      "start": 36.077,
+      "end": 42.932
+    },
+    {
+      "id": "s05",
+      "start": 43.252,
+      "end": 50.541
+    },
+    {
+      "id": "s06",
+      "start": 50.861,
+      "end": 57.458
+    },
+    {
+      "id": "s06b",
+      "start": 57.778,
+      "end": 61.752
+    },
+    {
+      "id": "s07",
+      "start": 62.072,
+      "end": 69.562
+    },
+    {
+      "id": "s07b",
+      "start": 69.882,
+      "end": 79.416
+    },
+    {
+      "id": "s08",
+      "start": 79.736,
+      "end": 87.209
+    },
+    {
+      "id": "s09",
+      "start": 87.529,
+      "end": 94.782
+    },
+    {
+      "id": "s09b",
+      "start": 95.102,
+      "end": 97.914
+    },
+    {
+      "id": "s10",
+      "start": 98.234,
+      "end": 105.722
+    },
+    {
+      "id": "s10b",
+      "start": 106.042,
+      "end": 108.14
+    },
+    {
+      "id": "s11",
+      "start": 108.46,
+      "end": 114.558
+    },
+    {
+      "id": "s12",
+      "start": 114.878,
+      "end": 118.335
+    },
+    {
+      "id": "s12b",
+      "start": 118.655,
+      "end": 125.493
+    },
+    {
+      "id": "s13",
+      "start": 125.813,
+      "end": 133.839
+    },
+    {
+      "id": "s13b",
+      "start": 134.159,
+      "end": 137.789
+    },
+    {
+      "id": "s14",
+      "start": 138.109,
+      "end": 148.915
+    },
+    {
+      "id": "s15",
+      "start": 149.235,
+      "end": 154.926
+    },
+    {
+      "id": "s16",
+      "start": 155.246,
+      "end": 162.006
+    },
+    {
+      "id": "s17",
+      "start": 162.326,
+      "end": 170.41
+    },
+    {
+      "id": "s17b",
+      "start": 170.73,
+      "end": 172.625
+    },
+    {
+      "id": "s18",
+      "start": 172.945,
+      "end": 180.186
+    },
+    {
+      "id": "s19",
+      "start": 180.506,
+      "end": 187.923
+    },
+    {
+      "id": "s20",
+      "start": 188.243,
+      "end": 193.627
+    }
+  ],
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 7.64,
+      "segment": "s01",
+      "type": "photo",
+      "onscreen": [
+        "HERZOGENAURACH",
+        "Old houses in Herzogenaurach, Germany"
+      ]
+    },
+    {
+      "start": 7.64,
+      "end": 14.93,
+      "segment": "s02",
+      "type": "cold_open",
+      "onscreen": [
+        "EP.06  ·  ADIDAS & PUMA",
+        "One shoe company. Two rival brands."
+      ]
+    },
+    {
+      "start": 14.93,
+      "end": 19.55,
+      "segment": "s02b",
+      "type": "photo",
+      "onscreen": [
+        "HERZOGENAURACH TODAY",
+        "adidas headquarters from the air"
+      ]
+    },
+    {
+      "start": 19.55,
+      "end": 25.41,
+      "segment": "s03",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 1",
+        "The laundry room",
+        "Herzogenaurach, 1919"
+      ]
+    },
+    {
+      "start": 25.41,
+      "end": 28.85,
+      "segment": "s03a",
+      "type": "photo",
+      "onscreen": [
+        "ADI DASSLER",
+        "Adi Dassler as a young man"
+      ]
+    },
+    {
+      "start": 28.85,
+      "end": 36.08,
+      "segment": "s04",
+      "type": "year",
+      "onscreen": [
+        1919,
+        "THE OLD LAUNDRY",
+        "Adi's first workshop"
+      ]
+    },
+    {
+      "start": 36.08,
+      "end": 43.25,
+      "segment": "s04b",
+      "type": "photo",
+      "onscreen": [
+        "THE HOME TOWN",
+        "A tower in Herzogenaurach's old town"
+      ]
+    },
+    {
+      "start": 43.25,
+      "end": 50.86,
+      "segment": "s05",
+      "type": "stat",
+      "onscreen": [
+        "2",
+        "Brothers: one makes, one sells"
+      ]
+    },
+    {
+      "start": 50.86,
+      "end": 57.78,
+      "segment": "s06",
+      "type": "quote",
+      "onscreen": [
+        "Gebrüder Dassler",
+        "\"Dassler Brothers\" · registered 1 July 1924"
+      ]
+    },
+    {
+      "start": 57.78,
+      "end": 62.07,
+      "segment": "s06b",
+      "type": "photo",
+      "onscreen": [
+        "ONE TOWN",
+        "A train in Herzogenaurach"
+      ]
+    },
+    {
+      "start": 62.07,
+      "end": 69.88,
+      "segment": "s07",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 2",
+        "Olympic shoes",
+        "1928 to 1936"
+      ]
+    },
+    {
+      "start": 69.88,
+      "end": 79.74,
+      "segment": "s07b",
+      "type": "photo",
+      "onscreen": [
+        "LINA RADKE",
+        "Lina Radke, German runner"
+      ]
+    },
+    {
+      "start": 79.74,
+      "end": 87.53,
+      "segment": "s08",
+      "type": "photo",
+      "onscreen": [
+        "JESSE OWENS",
+        "Jesse Owens in 1936"
+      ]
+    },
+    {
+      "start": 87.53,
+      "end": 95.1,
+      "segment": "s09",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 3",
+        "The split",
+        "After the war"
+      ]
+    },
+    {
+      "start": 95.1,
+      "end": 98.23,
+      "segment": "s09b",
+      "type": "stat",
+      "onscreen": [
+        "?",
+        "Why the brothers split"
+      ]
+    },
+    {
+      "start": 98.23,
+      "end": 106.04,
+      "segment": "s10",
+      "type": "year",
+      "onscreen": [
+        1948,
+        "RUDOLF'S COMPANY",
+        "RU + DA = RUDA"
+      ]
+    },
+    {
+      "start": 106.04,
+      "end": 108.46,
+      "segment": "s10b",
+      "type": "quote",
+      "onscreen": [
+        "RUdolf DAssler → RUDA",
+        "Rudolf's company name, January 1948"
+      ]
+    },
+    {
+      "start": 108.46,
+      "end": 114.88,
+      "segment": "s11",
+      "type": "photo",
+      "onscreen": [
+        "PUMA",
+        "A Puma building in Herzogenaurach"
+      ]
+    },
+    {
+      "start": 114.88,
+      "end": 118.66,
+      "segment": "s12",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 4",
+        "Two new names",
+        "1948 to 1949"
+      ]
+    },
+    {
+      "start": 118.66,
+      "end": 125.81,
+      "segment": "s12b",
+      "type": "fact",
+      "onscreen": [
+        "FIRST TRY",
+        "Addas",
+        "Rejected",
+        "Then Adi added an \"i\""
+      ]
+    },
+    {
+      "start": 125.81,
+      "end": 134.16,
+      "segment": "s13",
+      "type": "fact",
+      "onscreen": [
+        "18 AUGUST 1949",
+        "adidas",
+        "47 employees",
+        "Registered in Herzogenaurach"
+      ]
+    },
+    {
+      "start": 134.16,
+      "end": 138.11,
+      "segment": "s13b",
+      "type": "photo",
+      "onscreen": [
+        "ADI DASSLER",
+        "A sculpture of Adi Dassler"
+      ]
+    },
+    {
+      "start": 138.11,
+      "end": 149.24,
+      "segment": "s14",
+      "type": "photo",
+      "onscreen": [
+        "WORLD CUP, 1954",
+        "The 1954 World Cup in Switzerland"
+      ]
+    },
+    {
+      "start": 149.24,
+      "end": 155.25,
+      "segment": "s15",
+      "type": "photo",
+      "onscreen": [
+        "ONE TOWN, TWO SIDES",
+        "Herzogenaurach, looking toward adidas"
+      ]
+    },
+    {
+      "start": 155.25,
+      "end": 162.33,
+      "segment": "s16",
+      "type": "year",
+      "onscreen": [
+        1978,
+        "THE BROTHERS",
+        "Never reconciled"
+      ]
+    },
+    {
+      "start": 162.33,
+      "end": 170.73,
+      "segment": "s17",
+      "type": "photo",
+      "onscreen": [
+        "HERZOGENAURACH",
+        "adidas factory outlet, Herzogenaurach"
+      ]
+    },
+    {
+      "start": 170.73,
+      "end": 172.94,
+      "segment": "s17b",
+      "type": "stat",
+      "onscreen": [
+        "2009",
+        "adidas and Puma staff, one match"
+      ]
+    },
+    {
+      "start": 172.94,
+      "end": 180.51,
+      "segment": "s18",
+      "type": "timeline",
+      "onscreen": [
+        "THE FIRST CHAPTER",
+        "1919",
+        "Workshop in the laundry",
+        "1924",
+        "Gebrüder Dassler",
+        "1948",
+        "RUDA, then Puma",
+        "1949",
+        "adidas"
+      ]
+    },
+    {
+      "start": 180.51,
+      "end": 188.24,
+      "segment": "s19",
+      "type": "photo",
+      "onscreen": [
+        "WHERE IT BEGAN",
+        "Old houses in Herzogenaurach"
+      ]
+    },
+    {
+      "start": 188.24,
+      "end": 194.55,
+      "segment": "s20",
+      "type": "outro",
+      "onscreen": [
+        "Subscribe to Brand Chapter One",
+        "Next: another famous brand, and a first page you may never have heard"
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.35,
+      "end": 2.361,
+      "text": "July 1, 1924. In a German town",
+      "segment": "s01"
+    },
+    {
+      "start": 2.361,
+      "end": 4.104,
+      "text": "called Herzogenaurach, two",
+      "segment": "s01"
+    },
+    {
+      "start": 4.104,
+      "end": 6.316,
+      "text": "brothers put their family name on",
+      "segment": "s01"
+    },
+    {
+      "start": 6.316,
+      "end": 7.321,
+      "text": "a shoe company.",
+      "segment": "s01"
+    },
+    {
+      "start": 7.641,
+      "end": 9.706,
+      "text": "Today, that same town is home to",
+      "segment": "s02"
+    },
+    {
+      "start": 9.706,
+      "end": 11.577,
+      "text": "two rival brands. adidas, and",
+      "segment": "s02"
+    },
+    {
+      "start": 11.577,
+      "end": 13.32,
+      "text": "Puma. So how did one family",
+      "segment": "s02"
+    },
+    {
+      "start": 13.32,
+      "end": 14.61,
+      "text": "company become both?",
+      "segment": "s02"
+    },
+    {
+      "start": 14.93,
+      "end": 16.696,
+      "text": "Today on Brand Chapter One, we",
+      "segment": "s02b"
+    },
+    {
+      "start": 16.696,
+      "end": 18.697,
+      "text": "open the very first page of adidas",
+      "segment": "s02b"
+    },
+    {
+      "start": 18.697,
+      "end": 19.226,
+      "text": "and Puma.",
+      "segment": "s02b"
+    },
+    {
+      "start": 19.546,
+      "end": 21.242,
+      "text": "The younger brother, Adolf",
+      "segment": "s03"
+    },
+    {
+      "start": 21.242,
+      "end": 23.393,
+      "text": "Dassler, was born in that town in",
+      "segment": "s03"
+    },
+    {
+      "start": 23.393,
+      "end": 25.089,
+      "text": "1900. He was known as Adi.",
+      "segment": "s03"
+    },
+    {
+      "start": 25.409,
+      "end": 26.917,
+      "text": "His father was a tailor. His",
+      "segment": "s03a"
+    },
+    {
+      "start": 26.917,
+      "end": 28.532,
+      "text": "mother ran the family laundry.",
+      "segment": "s03a"
+    },
+    {
+      "start": 28.852,
+      "end": 30.898,
+      "text": "After military service, in 1919,",
+      "segment": "s04"
+    },
+    {
+      "start": 30.898,
+      "end": 33.008,
+      "text": "Adi turned the old laundry into a",
+      "segment": "s04"
+    },
+    {
+      "start": 33.008,
+      "end": 34.926,
+      "text": "small workshop. And he started",
+      "segment": "s04"
+    },
+    {
+      "start": 34.926,
+      "end": 35.757,
+      "text": "making shoes.",
+      "segment": "s04"
+    },
+    {
+      "start": 36.077,
+      "end": 37.707,
+      "text": "Not everyday shoes. His first",
+      "segment": "s04b"
+    },
+    {
+      "start": 37.707,
+      "end": 39.448,
+      "text": "specialist sports shoes, adidas",
+      "segment": "s04b"
+    },
+    {
+      "start": 39.448,
+      "end": 41.078,
+      "text": "says, were running shoes with",
+      "segment": "s04b"
+    },
+    {
+      "start": 41.078,
+      "end": 42.932,
+      "text": "spikes, made for track and field.",
+      "segment": "s04b"
+    },
+    {
+      "start": 43.252,
+      "end": 45.325,
+      "text": "His older brother, Rudolf, joined",
+      "segment": "s05"
+    },
+    {
+      "start": 45.325,
+      "end": 47.336,
+      "text": "him. Adi made the shoes. Rudolf,",
+      "segment": "s05"
+    },
+    {
+      "start": 47.336,
+      "end": 49.41,
+      "text": "Puma says, took care of sales and",
+      "segment": "s05"
+    },
+    {
+      "start": 49.41,
+      "end": 50.541,
+      "text": "the business side.",
+      "segment": "s05"
+    },
+    {
+      "start": 50.861,
+      "end": 52.891,
+      "text": "In 1924, they registered the",
+      "segment": "s06"
+    },
+    {
+      "start": 52.891,
+      "end": 54.921,
+      "text": "company. Its name: Gebrueder",
+      "segment": "s06"
+    },
+    {
+      "start": 54.921,
+      "end": 56.805,
+      "text": "Dassler. It means: Dassler",
+      "segment": "s06"
+    },
+    {
+      "start": 56.805,
+      "end": 57.458,
+      "text": "Brothers.",
+      "segment": "s06"
+    },
+    {
+      "start": 57.778,
+      "end": 59.434,
+      "text": "Both adidas and Puma tell this",
+      "segment": "s06b"
+    },
+    {
+      "start": 59.434,
+      "end": 61.145,
+      "text": "part of the story. It is a page",
+      "segment": "s06b"
+    },
+    {
+      "start": 61.145,
+      "end": 61.752,
+      "text": "they share.",
+      "segment": "s06b"
+    },
+    {
+      "start": 62.072,
+      "end": 63.827,
+      "text": "Then came the Olympics. At",
+      "segment": "s07"
+    },
+    {
+      "start": 63.827,
+      "end": 65.918,
+      "text": "Amsterdam in 1928, adidas says,",
+      "segment": "s07"
+    },
+    {
+      "start": 65.918,
+      "end": 68.145,
+      "text": "Adi gave German runner Lina Radke",
+      "segment": "s07"
+    },
+    {
+      "start": 68.145,
+      "end": 69.562,
+      "text": "a pair of his spikes.",
+      "segment": "s07"
+    },
+    {
+      "start": 69.882,
+      "end": 72.496,
+      "text": "She won the 800 metres, in a world",
+      "segment": "s07b"
+    },
+    {
+      "start": 72.496,
+      "end": 75.033,
+      "text": "record time. adidas says athletes",
+      "segment": "s07b"
+    },
+    {
+      "start": 75.033,
+      "end": 77.57,
+      "text": "in Dassler shoes also won gold in",
+      "segment": "s07b"
+    },
+    {
+      "start": 77.57,
+      "end": 79.416,
+      "text": "1932, and again in 1936.",
+      "segment": "s07b"
+    },
+    {
+      "start": 79.736,
+      "end": 81.945,
+      "text": "At the 1936 Games in Berlin, Jesse",
+      "segment": "s08"
+    },
+    {
+      "start": 81.945,
+      "end": 83.959,
+      "text": "Owens reportedly ran in Dassler",
+      "segment": "s08"
+    },
+    {
+      "start": 83.959,
+      "end": 85.779,
+      "text": "shoes. Even adidas calls the",
+      "segment": "s08"
+    },
+    {
+      "start": 85.779,
+      "end": 87.209,
+      "text": "evidence inconclusive.",
+      "segment": "s08"
+    },
+    {
+      "start": 87.529,
+      "end": 89.059,
+      "text": "But behind the success, the",
+      "segment": "s09"
+    },
+    {
+      "start": 89.059,
+      "end": 90.532,
+      "text": "brothers were falling out.",
+      "segment": "s09"
+    },
+    {
+      "start": 90.532,
+      "end": 92.346,
+      "text": "Accounts point to family, to the",
+      "segment": "s09"
+    },
+    {
+      "start": 92.346,
+      "end": 94.272,
+      "text": "war, to the business. Nobody knows",
+      "segment": "s09"
+    },
+    {
+      "start": 94.272,
+      "end": 94.782,
+      "text": "for sure.",
+      "segment": "s09"
+    },
+    {
+      "start": 95.102,
+      "end": 96.555,
+      "text": "Even a former Puma boss said he",
+      "segment": "s09b"
+    },
+    {
+      "start": 96.555,
+      "end": 97.914,
+      "text": "did not know the real reason.",
+      "segment": "s09b"
+    },
+    {
+      "start": 98.234,
+      "end": 100.138,
+      "text": "After the war, they went their",
+      "segment": "s10"
+    },
+    {
+      "start": 100.138,
+      "end": 102.105,
+      "text": "separate ways. In January 1948,",
+      "segment": "s10"
+    },
+    {
+      "start": 102.105,
+      "end": 104.008,
+      "text": "Rudolf registered his own shoe",
+      "segment": "s10"
+    },
+    {
+      "start": 104.008,
+      "end": 105.722,
+      "text": "company. He called it RUDA.",
+      "segment": "s10"
+    },
+    {
+      "start": 106.042,
+      "end": 108.14,
+      "text": "R-U for Rudolf. D-A for Dassler.",
+      "segment": "s10b"
+    },
+    {
+      "start": 108.46,
+      "end": 110.516,
+      "text": "But the name did not stay. By",
+      "segment": "s11"
+    },
+    {
+      "start": 110.516,
+      "end": 112.218,
+      "text": "October 1948, Rudolf had",
+      "segment": "s11"
+    },
+    {
+      "start": 112.218,
+      "end": 114.558,
+      "text": "registered a new trademark: Puma.",
+      "segment": "s11"
+    },
+    {
+      "start": 114.878,
+      "end": 116.634,
+      "text": "Adi did the same thing, with his",
+      "segment": "s12"
+    },
+    {
+      "start": 116.634,
+      "end": 118.335,
+      "text": "own name. First he chose Addas.",
+      "segment": "s12"
+    },
+    {
+      "start": 118.655,
+      "end": 120.6,
+      "text": "It was rejected. adidas says it",
+      "segment": "s12b"
+    },
+    {
+      "start": 120.6,
+      "end": 122.733,
+      "text": "was too close to a children's shoe",
+      "segment": "s12b"
+    },
+    {
+      "start": 122.733,
+      "end": 124.803,
+      "text": "brand. So Adi added one letter by",
+      "segment": "s12b"
+    },
+    {
+      "start": 124.803,
+      "end": 125.493,
+      "text": "hand: an i.",
+      "segment": "s12b"
+    },
+    {
+      "start": 125.813,
+      "end": 128.199,
+      "text": "On August 18, 1949, he registered",
+      "segment": "s13"
+    },
+    {
+      "start": 128.199,
+      "end": 130.585,
+      "text": "his new company in the same town.",
+      "segment": "s13"
+    },
+    {
+      "start": 130.585,
+      "end": 132.248,
+      "text": "adidas. It started with",
+      "segment": "s13"
+    },
+    {
+      "start": 132.248,
+      "end": 133.839,
+      "text": "forty-seven employees.",
+      "segment": "s13"
+    },
+    {
+      "start": 134.159,
+      "end": 135.87,
+      "text": "That same year, adidas registered",
+      "segment": "s13b"
+    },
+    {
+      "start": 135.87,
+      "end": 137.53,
+      "text": "a shoe with three stripes on the",
+      "segment": "s13b"
+    },
+    {
+      "start": 137.53,
+      "end": 137.789,
+      "text": "side.",
+      "segment": "s13b"
+    },
+    {
+      "start": 138.109,
+      "end": 140.377,
+      "text": "Five years later, West Germany won",
+      "segment": "s14"
+    },
+    {
+      "start": 140.377,
+      "end": 142.578,
+      "text": "the 1954 World Cup final in Bern.",
+      "segment": "s14"
+    },
+    {
+      "start": 142.578,
+      "end": 144.379,
+      "text": "Three goals to two, against",
+      "segment": "s14"
+    },
+    {
+      "start": 144.379,
+      "end": 146.647,
+      "text": "Hungary. The players, adidas says,",
+      "segment": "s14"
+    },
+    {
+      "start": 146.647,
+      "end": 148.515,
+      "text": "wore its boots with screw-in",
+      "segment": "s14"
+    },
+    {
+      "start": 148.515,
+      "end": 148.915,
+      "text": "studs.",
+      "segment": "s14"
+    },
+    {
+      "start": 149.235,
+      "end": 151.094,
+      "text": "Back home, the rivalry split the",
+      "segment": "s15"
+    },
+    {
+      "start": 151.094,
+      "end": 152.894,
+      "text": "town in two. A former Puma boss",
+      "segment": "s15"
+    },
+    {
+      "start": 152.894,
+      "end": 154.462,
+      "text": "said the town was literally",
+      "segment": "s15"
+    },
+    {
+      "start": 154.462,
+      "end": 154.926,
+      "text": "divided.",
+      "segment": "s15"
+    },
+    {
+      "start": 155.246,
+      "end": 158.394,
+      "text": "Rudolf died in 1974. Adi, in 1978.",
+      "segment": "s16"
+    },
+    {
+      "start": 158.394,
+      "end": 161.45,
+      "text": "By most accounts, they never made",
+      "segment": "s16"
+    },
+    {
+      "start": 161.45,
+      "end": 162.006,
+      "text": "peace.",
+      "segment": "s16"
+    },
+    {
+      "start": 162.326,
+      "end": 164.512,
+      "text": "Their companies did, for one day.",
+      "segment": "s17"
+    },
+    {
+      "start": 164.512,
+      "end": 166.699,
+      "text": "On September 21, 2009, staff from",
+      "segment": "s17"
+    },
+    {
+      "start": 166.699,
+      "end": 168.753,
+      "text": "adidas and Puma played football",
+      "segment": "s17"
+    },
+    {
+      "start": 168.753,
+      "end": 170.41,
+      "text": "together, on mixed teams.",
+      "segment": "s17"
+    },
+    {
+      "start": 170.73,
+      "end": 172.354,
+      "text": "Both bosses played on the same",
+      "segment": "s17b"
+    },
+    {
+      "start": 172.354,
+      "end": 172.625,
+      "text": "side.",
+      "segment": "s17b"
+    },
+    {
+      "start": 172.945,
+      "end": 174.818,
+      "text": "So, how did one family company",
+      "segment": "s18"
+    },
+    {
+      "start": 174.818,
+      "end": 176.503,
+      "text": "become adidas and Puma? Two",
+      "segment": "s18"
+    },
+    {
+      "start": 176.503,
+      "end": 178.501,
+      "text": "brothers, a laundry, and a split",
+      "segment": "s18"
+    },
+    {
+      "start": 178.501,
+      "end": 180.186,
+      "text": "that nobody fully explains.",
+      "segment": "s18"
+    },
+    {
+      "start": 180.506,
+      "end": 182.42,
+      "text": "The answer is in the names. RUDA",
+      "segment": "s19"
+    },
+    {
+      "start": 182.42,
+      "end": 184.394,
+      "text": "became Puma. Addas became adidas.",
+      "segment": "s19"
+    },
+    {
+      "start": 184.394,
+      "end": 186.129,
+      "text": "And the first chapter of both",
+      "segment": "s19"
+    },
+    {
+      "start": 186.129,
+      "end": 187.923,
+      "text": "began in one mother's laundry.",
+      "segment": "s19"
+    },
+    {
+      "start": 188.243,
+      "end": 189.858,
+      "text": "Thanks for watching Brand Chapter",
+      "segment": "s20"
+    },
+    {
+      "start": 189.858,
+      "end": 191.473,
+      "text": "One. Subscribe for the next first",
+      "segment": "s20"
+    },
+    {
+      "start": 191.473,
+      "end": 192.893,
+      "text": "chapter, of another brand you",
+      "segment": "s20"
+    },
+    {
+      "start": 192.893,
+      "end": 193.627,
+      "text": "think you know.",
+      "segment": "s20"
+    }
+  ],
+  "files": {
+    "video": "content/BCO-006/renders/BCO-006-long-v1.mp4",
+    "srt": "content/BCO-006/renders/BCO-006-long-v1.srt",
+    "video_vertical": "content/BCO-006/renders/BCO-006-vertical-v1.mp4",
+    "video_youtube_upload": "content/BCO-006/renders/BCO-006-long-v1-yt.mp4"
+  },
+  "upload_copy": {
+    "key": "video_youtube_upload",
+    "video": "content/BCO-006/renders/BCO-006-long-v1-yt.mp4",
+    "video_kbps": 115,
+    "bytes": 4574760,
+    "height": 720,
+    "ssim": 0.9904
+  },
+  "variants": {
+    "vertical_9x16": {
+      "format": "vertical_9x16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "platforms": [
+        "facebook"
+      ],
+      "video": "content/BCO-006/renders/BCO-006-vertical-v1.mp4",
+      "seconds": 194.53
+    }
+  },
+  "music": {
+    "source": "studio.music (generated in-house)",
+    "license": "owned by channel"
+  },
+  "fonts": [
+    "Kanit (OFL-1.1)",
+    "IBM Plex Sans Thai (OFL-1.1)",
+    "IBM Plex Mono (OFL-1.1)"
+  ]
+}

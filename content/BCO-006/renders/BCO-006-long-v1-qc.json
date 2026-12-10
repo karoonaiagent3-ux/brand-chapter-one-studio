@@ -1,0 +1,352 @@
+{
+  "content_id": "BCO-006",
+  "render_version": 1,
+  "script_version": 1,
+  "file": "content/BCO-006/renders/BCO-006-long-v1.mp4",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "seconds": 194.53
+  },
+  "picture": {
+    "black_segments": [],
+    "freeze_starts": []
+  },
+  "sound": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbfs": -1.4,
+    "silences": [],
+    "jump_points": []
+  },
+  "music_vs_voice": {
+    "checked": true,
+    "voice_lufs": -20.3,
+    "bed_lufs_after_gain": -32.0
+  },
+  "captions": {
+    "caption_count": 106,
+    "matches_script": true
+  },
+  "onscreen_text": {
+    "strings": 78,
+    "missing_glyphs": 0
+  },
+  "photos": {
+    "s01": {
+      "ok": true,
+      "file": "File:Hauptstraße 34 Herzogenaurach 20180219 001.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Tilman2007"
+    },
+    "s02b": {
+      "ok": true,
+      "file": "File:Aerial Herzogenaurach Adidas Headquarters.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Nico Hofmann"
+    },
+    "s03a": {
+      "ok": true,
+      "file": "File:Adi dassler young.jpg",
+      "license": "Public domain",
+      "artist": "Unknown author Unknown author"
+    },
+    "s04b": {
+      "ok": true,
+      "file": "File:Türmersturm Herzogenaurach.jpg",
+      "license": "Public domain",
+      "artist": "Aarp65"
+    },
+    "s06b": {
+      "ok": true,
+      "file": "File:Herzogenaurach-022-32.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Axel Tomforde, Hamburg"
+    },
+    "s07b": {
+      "ok": true,
+      "file": "File:Lina Radke 1928.jpg",
+      "license": "Public domain",
+      "artist": "Unknown author Unknown author"
+    },
+    "s08": {
+      "ok": true,
+      "file": "File:Jesse Owens 1936.jpg",
+      "license": "Public domain",
+      "artist": "Acme News Photos"
+    },
+    "s11": {
+      "ok": true,
+      "file": "File:Puma-herzogenaurach.JPG",
+      "license": "CC0",
+      "artist": "JhonLoz12"
+    },
+    "s13b": {
+      "ok": true,
+      "file": "File:Adi.dassler Skulptur.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Maxim560"
+    },
+    "s14": {
+      "ok": true,
+      "file": "File:Fussball-Weltmeisterschaft 1954 (Com M03-0108-005-0010).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Unknown author Unknown author – Comet Photo AG (Zürich)"
+    },
+    "s15": {
+      "ok": true,
+      "file": "File:Herzogenaurach - Blick auf das Adidas Headquarter - geo.hlipp.de - 43451.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "G Radu on geo.hlipp.de"
+    },
+    "s17": {
+      "ok": true,
+      "file": "File:Adidas-factory-outlet-Herzogenaurach.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "FelixReimann"
+    },
+    "s19": {
+      "ok": true,
+      "file": "File:Hauptstraße 34 Herzogenaurach 20180219 001.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Tilman2007"
+    }
+  },
+  "speech": {
+    "checked": true,
+    "model": "medium",
+    "avg_similarity": 0.988,
+    "segments": [
+      {
+        "segment": "s01",
+        "start": 0.35,
+        "similarity": 0.988,
+        "heard": "July 1st, 1924. In a German town called Herzogenaurich, two brothers put their family name on a shoe company."
+      },
+      {
+        "segment": "s02",
+        "start": 7.641,
+        "similarity": 1.0,
+        "heard": "Today, that same town is home to two rival brands. Adidas and Puma. So how did one family company become both?"
+      },
+      {
+        "segment": "s02b",
+        "start": 14.93,
+        "similarity": 0.949,
+        "heard": "Today on Brand Chapter 1, we open the very first page of Adidas and Puma."
+      },
+      {
+        "segment": "s03",
+        "start": 19.546,
+        "similarity": 1.0,
+        "heard": "The younger brother, Adolf Dassler, was born in that town in 1900. He was known as Adi."
+      },
+      {
+        "segment": "s03a",
+        "start": 25.409,
+        "similarity": 1.0,
+        "heard": "His father was a tailor. His mother ran the family laundry."
+      },
+      {
+        "segment": "s04",
+        "start": 28.852,
+        "similarity": 1.0,
+        "heard": "After military service in 1919, Adi turned the old laundry into a small workshop. And he started making shoes."
+      },
+      {
+        "segment": "s04b",
+        "start": 36.077,
+        "similarity": 1.0,
+        "heard": "not everyday shoes. His first specialist sports shoes, Adidas says, were running shoes with spikes made for track and field."
+      },
+      {
+        "segment": "s05",
+        "start": 43.252,
+        "similarity": 1.0,
+        "heard": "His older brother, Rudolf, joined him. Adi made the shoes. Rudolf, Puma says, took care of sales and the business side."
+      },
+      {
+        "segment": "s06",
+        "start": 50.861,
+        "similarity": 0.987,
+        "heard": "In 1924 they registered the company, its name Gebruder Dassler. It means Dassler brothers."
+      },
+      {
+        "segment": "s06b",
+        "start": 57.778,
+        "similarity": 1.0,
+        "heard": "Both Adidas and Puma tell this part of the story. It is a page they share."
+      },
+      {
+        "segment": "s07",
+        "start": 62.072,
+        "similarity": 0.989,
+        "heard": "Then came the Olympics. At Amsterdam in 1928, Adidas says Adi gave German runner Lena Radke a pair of his spikes."
+      },
+      {
+        "segment": "s07b",
+        "start": 69.882,
+        "similarity": 0.99,
+        "heard": "She won the 800 meters in a world record time. Adidas says athletes in Dassler shoes also won gold in 1932 and again in 1936."
+      },
+      {
+        "segment": "s08",
+        "start": 79.736,
+        "similarity": 1.0,
+        "heard": "At the 1936 games in Berlin, Jesse Owens reportedly ran in Dassler shoes. Even Adidas calls the evidence inconclusive."
+      },
+      {
+        "segment": "s09",
+        "start": 87.529,
+        "similarity": 1.0,
+        "heard": "But behind the success, the brothers were falling out. Accounts point to family, to the war, to the business. Nobody knows for sure."
+      },
+      {
+        "segment": "s09b",
+        "start": 95.102,
+        "similarity": 1.0,
+        "heard": "Even a former Puma boss said he did not know the real reason."
+      },
+      {
+        "segment": "s10",
+        "start": 98.234,
+        "similarity": 1.0,
+        "heard": "After the war, they went their separate ways. In January 1948, Rudolf registered his own shoe company. He called it Ruda."
+      },
+      {
+        "segment": "s10b",
+        "start": 106.042,
+        "similarity": 0.957,
+        "heard": "Are you for Rudolph? DA for Dassler."
+      },
+      {
+        "segment": "s11",
+        "start": 108.46,
+        "similarity": 1.0,
+        "heard": "But the name did not stay. By October 1948, Rudolf had registered a new trademark, Puma."
+      },
+      {
+        "segment": "s12",
+        "start": 114.878,
+        "similarity": 0.959,
+        "heard": "Adi did the same thing with his own name. First he chose Adis."
+      },
+      {
+        "segment": "s12b",
+        "start": 118.655,
+        "similarity": 1.0,
+        "heard": "It was rejected. Adidas says it was too close to a children's shoe brand. So Adi added one letter by hand, an I."
+      },
+      {
+        "segment": "s13",
+        "start": 125.813,
+        "similarity": 0.889,
+        "heard": "On August 18, 1949, he registered his new company in the same town, Adidas. It started with 47 employees."
+      },
+      {
+        "segment": "s13b",
+        "start": 134.159,
+        "similarity": 1.0,
+        "heard": "That same year, Adidas registered a shoe with three stripes on the side."
+      },
+      {
+        "segment": "s14",
+        "start": 138.109,
+        "similarity": 0.985,
+        "heard": "Five years later, West Germany won the 1954 World Cup final in Bern. Three goals to two against Hungary. The players, Adidas says, were its boots with screw and studs."
+      },
+      {
+        "segment": "s15",
+        "start": 149.235,
+        "similarity": 1.0,
+        "heard": "Back home, the rivalry split the town in two. A former Puma boss said the town was literally divided."
+      },
+      {
+        "segment": "s16",
+        "start": 155.246,
+        "similarity": 0.982,
+        "heard": "Rudolph died in 1974, Adi in 1978. By most accounts, they never made peace."
+      },
+      {
+        "segment": "s17",
+        "start": 162.326,
+        "similarity": 1.0,
+        "heard": "their companies did for one day. On September 21st, 2009, staff from Adidas and Puma played football together on mixed teams."
+      },
+      {
+        "segment": "s17b",
+        "start": 170.73,
+        "similarity": 1.0,
+        "heard": "Both bosses played on the same side."
+      },
+      {
+        "segment": "s18",
+        "start": 172.945,
+        "similarity": 1.0,
+        "heard": "So, how did one family company become Adidas and Puma, two brothers, a laundry, and a split that nobody fully explains?"
+      },
+      {
+        "segment": "s19",
+        "start": 180.506,
+        "similarity": 0.98,
+        "heard": "The answer is in the names. Ruta became Puma, Adas became Adidas, and the first chapter of both began in one mother's laundry."
+      },
+      {
+        "segment": "s20",
+        "start": 188.243,
+        "similarity": 0.967,
+        "heard": "Thanks for watching Brand Chapter 1. Subscribe for the next first chapter, of another brand you think you know."
+      }
+    ],
+    "transcript": "July 1st, 1924. In a German town called Herzogenaurich, two brothers put their family name on a shoe company. Today, that same town is home to two rival brands. Adidas and Puma. So how did one family company become both? Today on Brand Chapter 1, we open the very first page of Adidas and Puma. The younger brother, Adolf Dassler, was born in that town in 1900. He was known as Adi. His father was a tailor. His mother ran the family laundry. After military service in 1919, Adi turned the old laundry into a small workshop. And he started making shoes. not everyday shoes. His first specialist sports shoes, Adidas says, were running shoes with spikes made for track and field. His older brother, Rudolf, joined him. Adi made the shoes. Rudolf, Puma says, took care of sales and the business side. In 1924 they registered the company, its name Gebruder Dassler. It means Dassler brothers. Both Adidas and Puma tell this part of the story. It is a page they share. Then came the Olympics. At Amsterdam in 1928, Adidas says Adi gave German runner Lena Radke a pair of his spikes. She won the 800 meters in a world record time. Adidas says athletes in Dassler shoes also won gold in 1932 and again in 1936. At the 1936 games in Berlin, Jesse Owens reportedly ran in Dassler shoes. Even Adidas calls the evidence inconclusive. But behind the success, the brothers were falling out. Accounts point to family, to the war, to the business. Nobody knows for sure. Even a former Puma boss said he did not know the real reason. After the war, they went their separate ways. In January 1948, Rudolf registered his own shoe company. He called it Ruda. Are you for Rudolph? DA for Dassler. But the name did not stay. By October 1948, Rudolf had registered a new trademark, Puma. Adi did the same thing with his own name. First he chose Adis. It was rejected. Adidas says it was too close to a children's shoe brand. So Adi added one letter by hand, an I. On August 18, 1949, he registered his new company in the same town, Adidas. It started with 47 employees. That same year, Adidas registered a shoe with three stripes on the side. Five years later, West Germany won the 1954 World Cup final in Bern. Three goals to two against Hungary. The players, Adidas says, were its boots with screw and studs. Back home, the rivalry split the town in two. A former Puma boss said the town was literally divided. Rudolph died in 1974, Adi in 1978. By most accounts, they never made peace. their companies did for one day. On September 21st, 2009, staff from Adidas and Puma played football together on mixed teams. Both bosses played on the same side. So, how did one family company become Adidas and Puma, two brothers, a laundry, and a split that nobody fully explains? The answer is in the names. Ruta became Puma, Adas became Adidas, and the first chapter of both began in one mother's laundry. Thanks for watching Brand Chapter 1. Subscribe for the next first chapter, of another brand you think you know.",
+    "method": "per-segment"
+  },
+  "contact_sheet": "content/BCO-006/renders/BCO-006-long-v1-contact.jpg",
+  "youtube_upload_copy": {
+    "file": "content/BCO-006/renders/BCO-006-long-v1-yt.mp4",
+    "bytes": 4574760,
+    "limit": 4600000,
+    "ssim_vs_master": 0.990378,
+    "height": 720
+  },
+  "layout": {
+    "scenes": 30,
+    "overflow": [],
+    "captions_too_wide": []
+  },
+  "variants": {
+    "vertical_9x16": {
+      "file": "content/BCO-006/renders/BCO-006-vertical-v1.mp4",
+      "platforms": [
+        "facebook"
+      ],
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "seconds": 194.53
+      },
+      "picture": {
+        "black_segments": [],
+        "freeze_starts": []
+      },
+      "audio_identical_to_main": true,
+      "layout": {
+        "scenes": 30,
+        "overflow": [],
+        "captions_too_wide": []
+      },
+      "contact_sheet": "content/BCO-006/renders/BCO-006-long-v1-vertical_9x16-contact.jpg"
+    }
+  },
+  "visual_review": {
+    "status": "pending",
+    "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
+  },
+  "automated_verdict": "PASS",
+  "issues": []
+}

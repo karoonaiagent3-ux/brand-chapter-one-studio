@@ -23,7 +23,7 @@
   },
   "versions": {
     "script": 1,
-    "render": 0
+    "render": 1
   },
   "stages": {
     "brief": {
@@ -83,16 +83,20 @@
       }
     },
     "voice": {
-      "status": "pending",
+      "status": "done",
       "owner": "voice_producer",
-      "updated_at": null,
+      "updated_at": "2026-12-11T03:51:34+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "engine": "en-US-AndrewNeural",
+        "segments": 33,
+        "seconds": 162.75
+      }
     },
     "edit": {
-      "status": "pending",
+      "status": "in_progress",
       "owner": "video_editor",
-      "updated_at": null,
+      "updated_at": "2026-12-11T03:51:34+07:00",
       "note": null,
       "outputs": {}
     },
@@ -230,7 +234,34 @@
       "detail": "graphics",
       "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ (แก้ปก B จาก 'Born in London' เป็น 'Started in London' เพราะ Wilsdorf เกิดในเยอรมนี) · รูป Commons 15/15 เปิดดู review.jpg แล้ว สลับไฟล์ 1 ฉาก (s09b โลโก้มงกุฎ) แก้ caption 2 ฉาก · playbook 11 หน้าบุคคลเห็นชัด",
       "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-11T03:45:15+07:00",
+      "actor": "voice_producer",
+      "event": "stage_started",
+      "detail": "voice"
+    },
+    {
+      "at": "2026-12-11T03:51:34+07:00",
+      "actor": "voice_producer",
+      "event": "stage_done",
+      "detail": "voice",
+      "note": null,
+      "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-11T03:51:34+07:00",
+      "actor": "video_editor",
+      "event": "stage_started",
+      "detail": "edit"
+    },
+    {
+      "at": "2026-12-11T03:51:34+07:00",
+      "actor": "system",
+      "event": "version_bumped",
+      "detail": "render",
+      "version": 1
     }
   ],
-  "updated_at": "2026-12-11T03:44:00+07:00"
+  "updated_at": "2026-12-11T03:51:34+07:00"
 }

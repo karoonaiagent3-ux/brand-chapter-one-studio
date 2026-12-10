@@ -70,11 +70,17 @@
       }
     },
     "graphics": {
-      "status": "pending",
+      "status": "done",
       "owner": "art_director",
-      "updated_at": null,
-      "note": null,
-      "outputs": {}
+      "updated_at": "2026-12-11T03:44:00+07:00",
+      "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ (แก้ปก B จาก 'Born in London' เป็น 'Started in London' เพราะ Wilsdorf เกิดในเยอรมนี) · รูป Commons 15/15 เปิดดู review.jpg แล้ว สลับไฟล์ 1 ฉาก (s09b โลโก้มงกุฎ) แก้ caption 2 ฉาก · playbook 11 หน้าบุคคลเห็นชัด",
+      "outputs": {
+        "thumbnails": [
+          "content/BCO-007/thumbnails/BCO-007-thumb-A.jpg",
+          "content/BCO-007/thumbnails/BCO-007-thumb-B.jpg"
+        ],
+        "rights": "content/BCO-007/rights.json"
+      }
     },
     "voice": {
       "status": "pending",
@@ -216,7 +222,15 @@
       "detail": "script_review",
       "note": null,
       "handoff_to": "art_director, voice_producer"
+    },
+    {
+      "at": "2026-12-11T03:44:00+07:00",
+      "actor": "art_director",
+      "event": "stage_done",
+      "detail": "graphics",
+      "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ (แก้ปก B จาก 'Born in London' เป็น 'Started in London' เพราะ Wilsdorf เกิดในเยอรมนี) · รูป Commons 15/15 เปิดดู review.jpg แล้ว สลับไฟล์ 1 ฉาก (s09b โลโก้มงกุฎ) แก้ caption 2 ฉาก · playbook 11 หน้าบุคคลเห็นชัด",
+      "handoff_to": "video_editor"
     }
   ],
-  "updated_at": "2026-12-11T03:41:38+07:00"
+  "updated_at": "2026-12-11T03:44:00+07:00"
 }

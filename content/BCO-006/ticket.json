@@ -2,8 +2,8 @@
   "content_id": "BCO-006",
   "title": "Adidas and Puma: two brothers, one shoe factory",
   "created_at": "2026-12-10T03:36:57+07:00",
-  "status": "approved",
-  "hold_reason": null,
+  "status": "hold",
+  "hold_reason": "Make credits used up (10 Dec): owner may upload by hand; auto-send paused so the queue does not post twice",
   "brief": {
     "brand": "Adidas / Puma",
     "format": "long_16x9",
@@ -446,9 +446,15 @@
       "actor": "publisher",
       "event": "stage_started",
       "detail": "publish"
+    },
+    {
+      "at": "2026-12-10T20:54:19+07:00",
+      "actor": "publisher",
+      "event": "hold",
+      "detail": "Make credits used up; auto-send paused"
     }
   ],
-  "updated_at": "2026-12-10T20:20:33+07:00",
+  "updated_at": "2026-12-10T20:54:19+07:00",
   "owner_approval_request": {
     "message_id": "<179690863106.2136.9694832797055174263.BCO-006-r1@bco.studio>",
     "message_ids": [

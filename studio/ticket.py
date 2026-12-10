@@ -209,6 +209,12 @@ class Ticket:
     def record_verdict(self, role: str, gate: str, verdict: str, evidence: str = "",
                        notes: list | None = None) -> None:
         assert verdict in VERDICTS, verdict
+        if gate == "script_review":   # the verdict belongs to the script on disk (BCO-006 was saved as v0 and render refused)
+            sp = self.dir / "script.json"
+            if sp.exists():
+                sv = json.loads(sp.read_text(encoding="utf-8")).get("script_version")
+                if isinstance(sv, int) and sv > self.data["versions"]["script"]:
+                    self.data["versions"]["script"] = sv
         self.data["approvals"].append({
             "at": now_iso(), "role": role, "gate": gate, "verdict": verdict,
             "script_version": self.data["versions"]["script"],

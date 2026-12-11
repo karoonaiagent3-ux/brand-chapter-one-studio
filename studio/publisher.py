@@ -11,15 +11,17 @@ Rules this module enforces:
   * Stopping Auto Publish freezes the queue and tries to cancel every post already
     scheduled on a platform, recording the real cancel result per post.
 
-Platforms are reached through Make (webhooks to scenarios that hold the YouTube and
-Facebook connections), so no platform secrets live in this repo. A file-backed
-simulator stands in until the owner connects the accounts in Make.
+Platforms are reached directly from GitHub Actions (DirectPlatform: YouTube Data API with
+an OAuth refresh token, Facebook Graph API with a Page token, both kept as repo secrets).
+The older Make route (MakePlatform) is kept as a fallback. A file-backed simulator stands
+in until the accounts are connected and the private test has passed.
 """
 from __future__ import annotations
 
 import json
 import os
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -296,11 +298,129 @@ class MakePlatform:
                 **({} if gone else {"error": "YouTube ยังมีวิดีโอนี้อยู่หลังสั่งลบ"})}
 
 
+YT_API = "https://www.googleapis.com/youtube"
+YT_UPLOAD = "https://www.googleapis.com/upload/youtube/v3"
+FB_PAGE_ID_DEFAULT = "1548894991632221"   # Brand Chapter One page, as read back by the Make test on 6 Dec
+
+
+def direct_creds(name: str | None = None) -> bool:
+    yt = all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
+    fb = bool(os.environ.get("FB_PAGE_TOKEN"))
+    return {"youtube": yt, "facebook": fb}.get(name, yt and fb)
+
+
+class DirectPlatform(MakePlatform):
+    """Talks to YouTube and Facebook straight from the runner, answering the same actions the
+    Make scenario answered (yt_upload, yt_api, yt_thumb, fb_upload, fb_info) in the same shape,
+    so find/status/cancel/AI label/thumbnail work unchanged and no Make credits are used.
+    Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, FB_PAGE_TOKEN (+ optional FB_PAGE_ID)."""
+
+    def __init__(self, name: str):
+        self.name = name
+        self.can_find = name == "youtube"
+        self._tok = None
+        if not direct_creds(name):
+            need = "YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN" if name == "youtube" else "FB_PAGE_TOKEN"
+            raise RuntimeError(f"ยังไม่ได้ตั้ง secret {need} ใน GitHub")
+        self.page = os.environ.get("FB_PAGE_ID") or FB_PAGE_ID_DEFAULT
+        self.graph = f"https://graph.facebook.com/{os.environ.get('FB_GRAPH_VERSION', 'v26.0')}"
+
+    # ---- plumbing
+    @staticmethod
+    def _http(req, timeout, who):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.status, dict(r.headers), r.read()
+        except TimeoutError as e:
+            raise PlatformTimeout(str(e))
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"{who} ตอบ {e.code}: {e.read().decode(errors='replace')[:300]}")
+        except urllib.error.URLError as e:
+            if isinstance(e.reason, TimeoutError) or "timed out" in str(e.reason):
+                raise PlatformTimeout(str(e))
+            raise
+
+    def _token(self) -> str:
+        if not self._tok:
+            data = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"],
+                                           "client_secret": os.environ["YT_CLIENT_SECRET"],
+                                           "refresh_token": os.environ["YT_REFRESH_TOKEN"],
+                                           "grant_type": "refresh_token"}).encode()
+            _, _, b = self._http(urllib.request.Request("https://oauth2.googleapis.com/token", data=data), 30, "Google OAuth")
+            self._tok = json.loads(b)["access_token"]
+        return self._tok
+
+    def _yt(self, method, url, body: bytes | None = None, ctype="application/json", timeout=90, extra=None):
+        h = {"Authorization": f"Bearer {self._token()}", **(extra or {})}
+        if body is not None:
+            h["Content-Type"] = ctype
+        return self._http(urllib.request.Request(url, data=body, headers=h, method=method), timeout, "YouTube")
+
+    def _fetch(self, url: str, timeout=300) -> bytes:
+        return self._http(urllib.request.Request(url, headers={"User-Agent": "bco-studio"}), timeout, "ดาวน์โหลดไฟล์")[2]
+
+    def _fb(self, method, path, params: dict, timeout=90):
+        q = urllib.parse.urlencode({**params, "access_token": os.environ["FB_PAGE_TOKEN"]})
+        url = f"{self.graph}/{path}"
+        req = urllib.request.Request(url, data=q.encode(), method="POST") if method == "POST" \
+            else urllib.request.Request(f"{url}?{q}")
+        return json.loads(self._http(req, timeout, "Facebook")[2])
+
+    # ---- the scenario's routes
+    def _call(self, payload: dict, timeout=90):
+        a = payload["action"]
+        if a == "yt_api":
+            qs = urllib.parse.urlencode({x["key"]: x["value"] for x in payload.get("qs", [])})
+            body = payload.get("body") or None
+            code, _, b = self._yt(payload["method"], f"{YT_API}{payload['path']}?{qs}",
+                                  body.encode() if body else None, timeout=timeout)
+            return {"ok": True, "status": code, "body": json.loads(b) if b.strip() else {}}
+        if a == "yt_upload":
+            data = self._fetch(payload["video_url"])
+            status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}
+            if payload.get("publish_at"):
+                status["publishAt"] = payload["publish_at"]
+            meta = {"snippet": {"title": payload["title"], "description": payload["description"],
+                                "tags": payload.get("tags") or [], "categoryId": "27"}, "status": status}
+            _, h, _ = self._yt("POST", f"{YT_UPLOAD}/videos?uploadType=resumable&part=snippet,status&notifySubscribers=true",
+                               json.dumps(meta).encode(), "application/json; charset=UTF-8", 60,
+                               {"X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(data))})
+            loc = next((v for k, v in h.items() if k.lower() == "location"), None)
+            if not loc:
+                raise RuntimeError("YouTube ไม่ได้ให้ลิงก์อัปโหลด")
+            _, _, b = self._yt("PUT", loc, data, "video/mp4", timeout)
+            v = json.loads(b)
+            return {"ok": True, "post": {"id": v["id"], "privacy": v["status"].get("privacyStatus"),
+                                         "publish_at": v["status"].get("publishAt"),
+                                         "upload_status": v["status"].get("uploadStatus")}}
+        if a == "yt_thumb":
+            img = self._fetch(payload["image_url"], 60)
+            ctype = "image/png" if payload.get("file_name", "").endswith(".png") else "image/jpeg"
+            _, _, b = self._yt("POST", f"{YT_UPLOAD}/thumbnails/set?videoId={payload['video_id']}&uploadType=media",
+                               img, ctype, timeout)
+            items = json.loads(b).get("items") or [{}]
+            best = items[0].get("maxres") or items[0].get("high") or items[0].get("default") or {}
+            return {"ok": True, "thumb": best.get("url")}
+        if a == "fb_upload":
+            r = self._fb("POST", f"{self.page}/videos", {"file_url": payload["video_url"], "title": payload["title"],
+                                                         "description": payload["description"]}, timeout)
+            return {"ok": True, "post": {"id": r["id"]}}
+        if a == "fb_info":
+            return {"ok": True, "page": self._fb("GET", self.page, {"fields": "id,name,link"})}
+        raise RuntimeError(f"ไม่รู้จักคำสั่ง {a}")
+
+
 def backend() -> str:
-    """'make' once the webhook secret exists AND the private test passed (state/make_ready.json,
-    written by studio.make_check). PUBLISH_BACKEND, if set to something else, wins."""
+    """'direct' once the YouTube/Facebook secrets exist AND the private test passed
+    (state/direct_ready.json, written by studio.publish_check); that wins over Make.
+    Otherwise 'make' on the same terms (state/make_ready.json), else the simulator.
+    PUBLISH_BACKEND=direct|make|simulated forces one."""
     env = os.environ.get("PUBLISH_BACKEND", "simulated")
-    if env != "simulated":
+    if env not in ("simulated", "make"):
+        return env
+    if direct_creds() and (STATE / "direct_ready.json").exists():
+        return "direct"
+    if env == "make":
         return env
     if os.environ.get("MAKE_PUBLISHER_WEBHOOK") and (STATE / "make_ready.json").exists():
         return "make"
@@ -308,7 +428,13 @@ def backend() -> str:
 
 
 def platform(name: str):
-    return SimulatedPlatform(name) if backend() == "simulated" else MakePlatform(name)
+    b = backend()
+    return SimulatedPlatform(name) if b == "simulated" else DirectPlatform(name) if b == "direct" else MakePlatform(name)
+
+
+def live_platform(name: str):
+    """For owner tools (yt_fix, checks): the real account, directly if the secrets exist, else via Make."""
+    return DirectPlatform(name) if direct_creds(name) else MakePlatform(name)
 
 
 # ------------------------------------------------------------------ metadata
@@ -401,7 +527,7 @@ def publish(t: Ticket, owner_override: bool = False) -> dict:
         result["problems"].append("โหมด Draft: รอเจ้าของตอบอีเมลอนุมัติ")
         return result
     if backend() == "simulated" and not os.environ.get("ALLOW_SIMULATED_PUBLISH"):
-        result["problems"].append("ยังไม่ได้เชื่อม YouTube/Facebook ใน Make: เก็บการอนุมัติไว้ จะลงเมื่อเชื่อมเสร็จ")
+        result["problems"].append("ยังไม่ได้เชื่อม YouTube/Facebook (secret ใน GitHub + ทดสอบ publish_test): เก็บการอนุมัติไว้ จะลงเมื่อเชื่อมเสร็จ")
         return result
     script = json.loads((t.dir / "script.json").read_text(encoding="utf-8"))
     rv = t.data["versions"]["render"]

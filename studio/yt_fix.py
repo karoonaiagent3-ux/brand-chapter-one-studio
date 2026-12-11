@@ -6,11 +6,11 @@ delete them, reading every change back from YouTube before reporting it.
   python -m studio.yt_fix apply '{"describe": {"videoId": "BCO-003"}}'   (rewrite the description from build_meta)
   python -m studio.yt_fix apply '{"ai_label": ["videoId"]}'              (turn on the altered/synthetic label, privacy untouched)
   python -m studio.yt_fix apply '{"credits": {"videoId": "BCO-003"}}'    (put the one credits-page link in the description, nothing else changes)
-  python -m studio.yt_fix apply '{"thumb": {"videoId": "BCO-003"}}'      (upload the chosen cover through Make route yt_thumb)
+  python -m studio.yt_fix apply '{"thumb": {"videoId": "BCO-003"}}'      (upload the chosen cover (direct, or through Make route yt_thumb))
 """
 from __future__ import annotations
 import json, sys
-from .publisher import MakePlatform
+from .publisher import live_platform
 
 
 def uploads(yt) -> list[dict]:
@@ -31,7 +31,7 @@ def uploads(yt) -> list[dict]:
 
 
 def main():
-    yt = MakePlatform("youtube")
+    yt = live_platform("youtube")
     out = {}
     if sys.argv[1] == "apply":
         spec = json.loads(sys.argv[2])

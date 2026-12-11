@@ -23,7 +23,7 @@
   },
   "versions": {
     "script": 1,
-    "render": 1
+    "render": 2
   },
   "stages": {
     "brief": {
@@ -85,7 +85,7 @@
     "voice": {
       "status": "done",
       "owner": "voice_producer",
-      "updated_at": "2026-12-11T03:51:34+07:00",
+      "updated_at": "2026-12-11T11:02:54+07:00",
       "note": null,
       "outputs": {
         "engine": "en-US-AndrewNeural",
@@ -94,11 +94,18 @@
       }
     },
     "edit": {
-      "status": "in_progress",
+      "status": "done",
       "owner": "video_editor",
-      "updated_at": "2026-12-11T03:51:34+07:00",
+      "updated_at": "2026-12-11T11:15:05+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "render_version": 2,
+        "video": "content/BCO-007/renders/BCO-007-long-v2.mp4",
+        "srt": "content/BCO-007/renders/BCO-007-long-v2.srt",
+        "seconds": 174.23,
+        "video_vertical": "content/BCO-007/renders/BCO-007-vertical-v2.mp4",
+        "video_youtube_upload": "content/BCO-007/renders/BCO-007-long-v2-yt.mp4"
+      }
     },
     "final_factcheck": {
       "status": "pending",
@@ -108,11 +115,14 @@
       "outputs": {}
     },
     "final_qc": {
-      "status": "pending",
+      "status": "in_progress",
       "owner": "final_qc",
-      "updated_at": null,
+      "updated_at": "2026-12-11T11:15:05+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "automated_report": "content/BCO-007/renders/BCO-007-long-v2-qc.json",
+        "automated_verdict": "PASS"
+      }
     },
     "approval": {
       "status": "pending",
@@ -261,7 +271,48 @@
       "event": "version_bumped",
       "detail": "render",
       "version": 1
+    },
+    {
+      "at": "2026-12-11T11:02:24+07:00",
+      "actor": "voice_producer",
+      "event": "stage_started",
+      "detail": "voice"
+    },
+    {
+      "at": "2026-12-11T11:02:54+07:00",
+      "actor": "voice_producer",
+      "event": "stage_done",
+      "detail": "voice",
+      "note": null,
+      "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-11T11:02:54+07:00",
+      "actor": "video_editor",
+      "event": "stage_started",
+      "detail": "edit"
+    },
+    {
+      "at": "2026-12-11T11:02:54+07:00",
+      "actor": "system",
+      "event": "version_bumped",
+      "detail": "render",
+      "version": 2
+    },
+    {
+      "at": "2026-12-11T11:15:05+07:00",
+      "actor": "video_editor",
+      "event": "stage_done",
+      "detail": "edit",
+      "note": null,
+      "handoff_to": "fact_rights_reviewer, final_qc"
+    },
+    {
+      "at": "2026-12-11T11:15:05+07:00",
+      "actor": "final_qc",
+      "event": "stage_started",
+      "detail": "final_qc"
     }
   ],
-  "updated_at": "2026-12-11T03:51:34+07:00"
+  "updated_at": "2026-12-11T11:18:56+07:00"
 }

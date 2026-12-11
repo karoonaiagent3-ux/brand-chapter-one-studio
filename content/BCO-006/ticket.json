@@ -2,8 +2,8 @@
   "content_id": "BCO-006",
   "title": "Adidas and Puma: two brothers, one shoe factory",
   "created_at": "2026-12-10T03:36:57+07:00",
-  "status": "hold",
-  "hold_reason": "Make credits used up (10 Dec): owner may upload by hand; auto-send paused so the queue does not post twice",
+  "status": "active",
+  "hold_reason": null,
   "brief": {
     "brand": "Adidas / Puma",
     "format": "long_16x9",
@@ -229,7 +229,8 @@
   "publish": {
     "platforms": {
       "youtube": {
-        "attempts": [
+        "attempts": [],
+        "make_attempts": [
           {
             "at": "2026-12-10T20:17:13+07:00",
             "render_version": 1,
@@ -240,7 +241,8 @@
         ]
       },
       "facebook": {
-        "attempts": [
+        "attempts": [],
+        "make_attempts": [
           {
             "at": "2026-12-10T20:17:14+07:00",
             "render_version": 1,
@@ -251,9 +253,7 @@
         ]
       }
     },
-    "post_now_render": 1,
-    "slot": "2026-12-10T20:23:13+07:00",
-    "slot_render_version": 1
+    "post_now_render": 1
   },
   "history": [
     {
@@ -452,9 +452,15 @@
       "actor": "publisher",
       "event": "hold",
       "detail": "Make credits used up; auto-send paused"
+    },
+    {
+      "at": "2026-12-11T11:23:02+07:00",
+      "actor": "owner",
+      "event": "resumed",
+      "detail": "Make credits ran out; owner asked in chat (11 Dec) to post again now via the direct YouTube/Facebook route"
     }
   ],
-  "updated_at": "2026-12-10T20:54:19+07:00",
+  "updated_at": "2026-12-11T11:23:02+07:00",
   "owner_approval_request": {
     "message_id": "<179690863106.2136.9694832797055174263.BCO-006-r1@bco.studio>",
     "message_ids": [

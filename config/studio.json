@@ -62,7 +62,7 @@
       "enabled": true,
       "connected": false,
       "video_key": "video_youtube_upload",
-      "note": "5 MB copy for Make's free plan; scheduled on YouTube for 19:00"
+      "note": "5 MB copy (Make's old limit; also used by the private publish test); scheduled on YouTube for 19:00"
     },
     "facebook": {
       "enabled": true,

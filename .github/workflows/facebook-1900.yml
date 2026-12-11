@@ -1,4 +1,4 @@
-# Facebook has no scheduling in the free Make scenario, so this job posts tonight's
+# Facebook posts go out by link with no scheduling, so this job posts tonight's
 # approved 9:16 clip at 19:00 Asia/Bangkok. GitHub's scheduled runs start up to ~45 min
 # late (they ran 19:35-19:39 on 5-6 Dec), so it is scheduled at 18:05 with a backup at 18:35,
 # waits until 19:00:00, then runs the normal publisher (which only acts on clips the
@@ -19,6 +19,11 @@ jobs:
       PUBLISH_BACKEND: ${{ vars.PUBLISH_BACKEND || 'simulated' }}
       MAKE_PUBLISHER_WEBHOOK: ${{ secrets.MAKE_PUBLISHER_WEBHOOK }}
       MAKE_WEBHOOK_KEY: ${{ secrets.MAKE_WEBHOOK_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4

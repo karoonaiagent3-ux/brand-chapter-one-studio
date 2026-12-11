@@ -11,6 +11,7 @@ on:
       post_now: {description: "Owner-approved one-off: ID:RENDER:GITREF, posts that older checked version now", type: string, default: ""}
       check_extra: {description: "Read back the real status of one-off posts", type: boolean, default: false}
       yt_fix: {description: "list, or apply JSON {private, delete, ai_label, credits, thumb}", type: string, default: ""}
+      publish_test: {description: "Private test of the direct YouTube/Facebook connection (YouTube private upload then delete; Facebook page check only). A pass switches publishing off Make", type: boolean, default: false}
       make_test: {description: "Private test of the Make scenario (YouTube private upload then delete; Facebook page check only)", type: boolean, default: false}
   schedule:
     - cron: "15 */3 * * *"
@@ -27,6 +28,11 @@ jobs:
       PUBLISH_BACKEND: ${{ vars.PUBLISH_BACKEND || 'simulated' }}
       MAKE_PUBLISHER_WEBHOOK: ${{ secrets.MAKE_PUBLISHER_WEBHOOK }}
       MAKE_WEBHOOK_KEY: ${{ secrets.MAKE_WEBHOOK_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +42,7 @@ jobs:
       - run: pip install -q pillow numpy
       - name: Pull one clip before it posts
         if: ${{ inputs.cancel_clip != '' }}
-        env: {MAKE_PUBLISHER_WEBHOOK: "${{ secrets.MAKE_PUBLISHER_WEBHOOK }}", GH_TOKEN: "${{ github.token }}", CLIP: "${{ inputs.cancel_clip }}"}
+        env: {GH_TOKEN: "${{ github.token }}", CLIP: "${{ inputs.cancel_clip }}"}
         run: python -c "import json,os;from studio.publisher import cancel_and_hold;print(json.dumps(cancel_and_hold(os.environ['CLIP'],'เปลี่ยนเป็นภาษาอังกฤษก่อนโพสต์'),ensure_ascii=False))" | tee state/cancel_report.json
       - name: Post an older checked version now
         if: ${{ inputs.post_now != '' }}
@@ -67,7 +73,7 @@ jobs:
         if: ${{ inputs.yt_fix != '' }}
         env: {SPEC: "${{ inputs.yt_fix }}", GH_TOKEN: "${{ github.token }}"}
         run: |
-          if [ "$SPEC" = "probe" ]; then python -c "from studio.publisher import MakePlatform;import json;print(json.dumps(MakePlatform('youtube').yt_api('DELETE','/v3/videos',{'id':'xxxxxxxxxxx'})))"; elif [ "$SPEC" = "list" ]; then python -m studio.yt_fix list; else python -m studio.yt_fix apply "$SPEC"; fi | tee state/yt_fix.json
+          if [ "$SPEC" = "probe" ]; then python -c "from studio.publisher import live_platform;import json;print(json.dumps(live_platform('youtube').yt_api('DELETE','/v3/videos',{'id':'xxxxxxxxxxx'})))"; elif [ "$SPEC" = "list" ]; then python -m studio.yt_fix list; else python -m studio.yt_fix apply "$SPEC"; fi | tee state/yt_fix.json
       - name: Pull and apply owner commands
         if: ${{ always() }}
         run: |
@@ -84,6 +90,10 @@ jobs:
           [ "${{ inputs.mail_test }}" = "true" ] && python -m studio.mailer test
           if [ "${{ inputs.resend_approval }}" = "true" ]; then if [ -f /tmp/media_ok ]; then python -m studio.mailer resend; else echo "::warning::preview link check failed: approval email not resent"; fi; fi
           python -m studio.mailer run
+      - name: Private test of the direct YouTube/Facebook connection
+        if: ${{ inputs.publish_test }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: mkdir -p state && python -m studio.publish_check | tee state/publish_check.json
       - name: Private test of the Make scenario
         if: ${{ inputs.make_test }}
         env: {GH_TOKEN: "${{ github.token }}"}

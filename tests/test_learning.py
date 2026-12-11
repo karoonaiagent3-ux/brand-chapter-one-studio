@@ -136,3 +136,80 @@ class ApprovedImprovementsTest(unittest.TestCase):
         self.assertIn('"containsSyntheticMedia": true', mods)
         self.assertIn("youtube:setVideoThumbnail", mods)
         self.assertIn('"b": "yt_thumb"', mods)
+
+
+class DirectPlatformTest(unittest.TestCase):
+    """Publishing straight to YouTube/Facebook from Actions (Make credits ran out, 11 Dec 2026)."""
+
+    def setUp(self):
+        import os
+        self.env = {"YT_CLIENT_ID": "c", "YT_CLIENT_SECRET": "s", "YT_REFRESH_TOKEN": "r", "FB_PAGE_TOKEN": "p"}
+        self._old = {k: os.environ.get(k) for k in self.env}
+        os.environ.update(self.env)
+
+    def tearDown(self):
+        import os
+        for k, v in self._old.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+
+    def _plat(self, name, answers):
+        import json
+        from studio import publisher
+        p = publisher.DirectPlatform(name)
+        seen = []
+
+        def http(req, timeout, who):
+            seen.append((req.get_method(), req.full_url, req.data))
+            for key, (code, headers, body) in answers.items():
+                if key in req.full_url:
+                    return code, headers, json.dumps(body).encode() if body is not None else b""
+            raise AssertionError(req.full_url)
+        p._http = http
+        return p, seen
+
+    def test_youtube_upload_is_private_and_scheduled(self):
+        import json
+        p, seen = self._plat("youtube", {
+            "oauth2": (200, {}, {"access_token": "t"}),
+            "release": (200, {}, None),
+            "uploadType=resumable": (200, {"Location": "https://upload.example/session"}, {}),
+            "upload.example/session": (200, {}, {"id": "vid1", "status": {"privacyStatus": "private",
+                                                                          "publishAt": "2026-12-11T12:00:00Z", "uploadStatus": "uploaded"}}),
+        })
+        r = p._call({"action": "yt_upload", "video_url": "https://release/x.mp4", "title": "T", "description": "D #BCO-006r1",
+                     "tags": ["a"], "publish_at": "2026-12-11T12:00:00Z"}, timeout=10)
+        self.assertEqual(r["post"], {"id": "vid1", "privacy": "private", "publish_at": "2026-12-11T12:00:00Z", "upload_status": "uploaded"})
+        meta = json.loads(next(d for m, u, d in seen if "resumable" in u))
+        self.assertEqual(meta["status"]["privacyStatus"], "private")
+        self.assertEqual(meta["status"]["publishAt"], "2026-12-11T12:00:00Z")
+        self.assertEqual(meta["snippet"]["categoryId"], "27")
+
+    def test_yt_api_delete_and_status_shape(self):
+        p, seen = self._plat("youtube", {"oauth2": (200, {}, {"access_token": "t"}),
+                                         "/v3/videos?id=v": (204, {}, None)})
+        code, body = p.yt_api("DELETE", "/v3/videos", {"id": "v"})
+        self.assertEqual((code, body), (204, {}))
+        self.assertEqual(seen[-1][0], "DELETE")
+
+    def test_facebook_upload_by_link(self):
+        p, seen = self._plat("facebook", {"/videos": (200, {}, {"id": "fb9"})})
+        r = p._call({"action": "fb_upload", "video_url": "https://release/v.mp4", "title": "T", "description": "D"})
+        self.assertEqual(r["post"]["id"], "fb9")
+        self.assertIn(b"file_url=https", seen[0][2])
+
+    def test_direct_wins_after_private_test(self):
+        import os, tempfile
+        from pathlib import Path
+        from studio import publisher
+        old_state, old_be = publisher.STATE, os.environ.get("PUBLISH_BACKEND")
+        with tempfile.TemporaryDirectory() as d:
+            publisher.STATE = Path(d)
+            os.environ["PUBLISH_BACKEND"] = "simulated"
+            try:
+                self.assertEqual(publisher.backend(), "simulated")
+                (Path(d) / "direct_ready.json").write_text("{}")
+                self.assertEqual(publisher.backend(), "direct")
+                self.assertIsInstance(publisher.platform("youtube"), publisher.DirectPlatform)
+            finally:
+                publisher.STATE = old_state
+                os.environ.pop("PUBLISH_BACKEND") if old_be is None else os.environ.__setitem__("PUBLISH_BACKEND", old_be)

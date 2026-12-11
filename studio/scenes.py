@@ -385,10 +385,13 @@ class Photo(Scene):
         iw, ih = self.img.size
         z = 1.0 + 0.08 * min(1.0, t / max(dur, 0.1))
         scale = max(bw / iw, bh / ih) * z
-        cw, ch = bw / scale, bh / scale
+        # bw / (bw / iw) can come out a hair above iw in floating point (e.g. 832 -> 832.0000000000001
+        # at t=0), which made left = iw - cw slightly negative and Pillow refused the box. Clamp the
+        # crop to the source so any image size, tiny ones included, gives a valid box.
+        cw, ch = min(bw / scale, iw), min(bh / scale, ih)
         fx = 0.5 + 0.04 * (t / max(dur, 0.1) - 0.5) * (1 if zlib.crc32(str(self.s.get("_img")).encode()) % 2 else -1)
         cx, cy = iw * fx, ih * 0.5
-        left = min(max(0, cx - cw / 2), iw - cw); top = min(max(0, cy - ch / 2), ih - ch)
+        left = max(0.0, min(cx - cw / 2, iw - cw)); top = max(0.0, min(cy - ch / 2, ih - ch))
         return self.img.resize((bw, bh), Image.LANCZOS, box=(left, top, left + cw, top + ch))
 
     def draw(self, t, dur):

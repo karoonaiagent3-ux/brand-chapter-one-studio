@@ -1,0 +1,35 @@
+{
+ "backend": "direct",
+ "facebook_page": {
+  "id": "1548894991632221",
+  "name": "Brand Chapter One",
+  "link": "https://www.facebook.com/1548894991632221"
+ },
+ "youtube": {
+  "uploaded": {
+   "id": "EL8C0jOs7CU",
+   "status": "private",
+   "url": "https://youtu.be/EL8C0jOs7CU",
+   "publish_at": null,
+   "ai_label": {
+    "id": "EL8C0jOs7CU",
+    "ai_label": true,
+    "changed": true,
+    "http": 200,
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "privacy_kept": true
+   },
+   "thumbnail": null
+  },
+  "status_read_back": {
+   "id": "EL8C0jOs7CU",
+   "status": "private",
+   "url": "https://youtu.be/EL8C0jOs7CU",
+   "publish_at": null
+  },
+  "deleted": true,
+  "private_only": true
+ },
+ "ok": true
+}

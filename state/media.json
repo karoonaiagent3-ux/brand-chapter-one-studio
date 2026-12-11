@@ -102,5 +102,13 @@
   "content/BCO-007/thumbnails/BCO-007-thumb-B.jpg": {
     "size": 109694,
     "sha": "a2b3b412d216ffa3"
+  },
+  "content/BCO-007/renders/BCO-007-long-v2.mp4": {
+    "size": 35707707,
+    "sha": "35ae934bffc09abb"
+  },
+  "content/BCO-007/renders/BCO-007-vertical-v2.mp4": {
+    "size": 32254331,
+    "sha": "4bbe283844d74547"
   }
 }

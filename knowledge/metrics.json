@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T17:54:56+00:00",
+ "generated_at": "2026-12-11T17:53:23+00:00",
  "rubric": [
   {
    "key": "script_fixes_le_2",
@@ -27,7 +27,7 @@
    "source": "renders/<ID>-long-v1.srt"
   }
  ],
- "performance_note": "จาก YouTube Analytics API v2 (yt-analytics.readonly) ดึงเมื่อ 2026-12-11T00:54:53+07:00 · YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ · ห้ามใช้ยอดวิวอย่างเดียวตัดสินคุณภาพ ข้อมูลยังน้อยเกินจะสรุปว่าอะไรได้ผล",
+ "performance_note": "จาก YouTube Analytics API v2 (yt-analytics.readonly) ดึงเมื่อ 2026-12-12T00:53:21+07:00 · YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ · ห้ามใช้ยอดวิวอย่างเดียวตัดสินคุณภาพ ข้อมูลยังน้อยเกินจะสรุปว่าอะไรได้ผล",
  "clips": [
   {
    "content_id": "BCO-001",
@@ -89,12 +89,12 @@
     "url": "https://youtu.be/tpyOEXDFu6A"
    },
    "performance": {
-    "as_of": "2026-12-11",
-    "age_hours": 101.9,
+    "as_of": "2026-12-12",
+    "age_hours": 125.9,
     "watch_ratio_at_30s": null,
-    "views": 0,
-    "averageViewDuration": 0,
-    "averageViewPercentage": 0,
+    "views": 2,
+    "averageViewDuration": 13,
+    "averageViewPercentage": 7.93,
     "likes": 0,
     "comments": 0,
     "shares": 0,
@@ -161,12 +161,12 @@
     "url": "https://youtu.be/QdFZwaMTHaQ"
    },
    "performance": {
-    "as_of": "2026-12-11",
-    "age_hours": 101.9,
+    "as_of": "2026-12-12",
+    "age_hours": 125.9,
     "watch_ratio_at_30s": null,
-    "views": 0,
-    "averageViewDuration": 0,
-    "averageViewPercentage": 0,
+    "views": 5,
+    "averageViewDuration": 39,
+    "averageViewPercentage": 21.06,
     "likes": 0,
     "comments": 0,
     "shares": 0,
@@ -233,12 +233,12 @@
     "url": "https://youtu.be/vdep0yCKs7M"
    },
    "performance": {
-    "as_of": "2026-12-11",
-    "age_hours": 77.9,
+    "as_of": "2026-12-12",
+    "age_hours": 101.9,
     "watch_ratio_at_30s": null,
-    "views": 0,
-    "averageViewDuration": 0,
-    "averageViewPercentage": 0,
+    "views": 3,
+    "averageViewDuration": 7,
+    "averageViewPercentage": 4.23,
     "likes": 0,
     "comments": 0,
     "shares": 0,
@@ -304,7 +304,18 @@
     "status": "public",
     "url": "https://youtu.be/xh-liVddV8A"
    },
-   "performance": null
+   "performance": {
+    "as_of": "2026-12-12",
+    "age_hours": 74.9,
+    "watch_ratio_at_30s": null,
+    "views": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   }
   },
   {
    "content_id": "BCO-005",
@@ -370,7 +381,7 @@
   {
    "content_id": "BCO-006",
    "title": "Adidas and Puma: two brothers, one shoe factory",
-   "status": "hold",
+   "status": "published",
    "created_at": "2026-12-10T03:36:57+07:00",
    "language": "en",
    "segments": 30,
@@ -423,9 +434,56 @@
     "of": 5
    },
    "youtube": {
-    "status": null,
-    "url": null
+    "status": "public",
+    "url": "https://youtu.be/qOZXDkmkR8o"
    },
+   "performance": null
+  },
+  {
+   "content_id": "BCO-007",
+   "title": "Rolex: a name made to be said in any language",
+   "status": "active",
+   "created_at": "2026-12-11T03:41:38+07:00",
+   "language": "en",
+   "segments": 33,
+   "words": 535,
+   "photo_share": 0.455,
+   "script_versions": 1,
+   "render_versions": 2,
+   "script_review_round1_fixes": 4,
+   "qc_runs": 1,
+   "qc_runs_not_pass": 0,
+   "gate_revise_or_hold": 0,
+   "qc_v1": null,
+   "qc_latest": {
+    "render": 2,
+    "verdict": "PASS",
+    "speech": 0.989,
+    "lufs": -14.0
+   },
+   "captions_v1": null,
+   "captions_latest": {
+    "events": 107,
+    "over_20cps": 13,
+    "over_20cps_share": 0.121,
+    "max_cps": 26.5,
+    "lines_over_42": 0,
+    "events_over_2_lines": 0
+   },
+   "structure_similarity_to_previous": 0.603,
+   "first_pass": {
+    "checks": {
+     "script_fixes_le_2": false,
+     "qc_v1_pass": null,
+     "speech_v1_ge_092": null,
+     "photo_share_ge_033": true,
+     "captions_v1_le_5pct_fast": null
+    },
+    "passed": 1,
+    "known": 2,
+    "of": 5
+   },
+   "youtube": null,
    "performance": null
   }
  ]

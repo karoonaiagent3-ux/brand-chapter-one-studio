@@ -32,14 +32,24 @@
      "comments": 0,
      "shares": 0,
      "subscribersGained": 0
+    },
+    "2026-12-12": {
+     "views": 2,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 13,
+     "averageViewPercentage": 7.93,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "subscribersGained": 0
     }
    },
    "published_at": "2026-12-06T12:00:00.000Z",
    "latest": {
-    "views": 0,
+    "views": 2,
     "estimatedMinutesWatched": 0,
-    "averageViewDuration": 0,
-    "averageViewPercentage": 0,
+    "averageViewDuration": 13,
+    "averageViewPercentage": 7.93,
     "likes": 0,
     "comments": 0,
     "shares": 0,
@@ -47,8 +57,8 @@
    },
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-11",
-   "age_hours": 101.9,
+   "as_of": "2026-12-12",
+   "age_hours": 125.9,
    "status": "ok"
   },
   "BCO-002": {
@@ -83,14 +93,24 @@
      "comments": 0,
      "shares": 0,
      "subscribersGained": 0
+    },
+    "2026-12-12": {
+     "views": 5,
+     "estimatedMinutesWatched": 3,
+     "averageViewDuration": 39,
+     "averageViewPercentage": 21.06,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "subscribersGained": 0
     }
    },
    "published_at": "2026-12-06T12:00:00.000Z",
    "latest": {
-    "views": 0,
-    "estimatedMinutesWatched": 0,
-    "averageViewDuration": 0,
-    "averageViewPercentage": 0,
+    "views": 5,
+    "estimatedMinutesWatched": 3,
+    "averageViewDuration": 39,
+    "averageViewPercentage": 21.06,
     "likes": 0,
     "comments": 0,
     "shares": 0,
@@ -98,8 +118,8 @@
    },
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-11",
-   "age_hours": 101.9,
+   "as_of": "2026-12-12",
+   "age_hours": 125.9,
    "status": "ok"
   },
   "BCO-003": {
@@ -124,9 +144,50 @@
      "comments": 0,
      "shares": 0,
      "subscribersGained": 0
+    },
+    "2026-12-12": {
+     "views": 3,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 7,
+     "averageViewPercentage": 4.23,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "subscribersGained": 0
     }
    },
    "published_at": "2026-12-07T12:00:00.000Z",
+   "latest": {
+    "views": 3,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 7,
+    "averageViewPercentage": 4.23,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "retention": [],
+   "watch_ratio_at_30s": null,
+   "as_of": "2026-12-12",
+   "age_hours": 101.9,
+   "status": "ok"
+  },
+  "BCO-004": {
+   "video_id": "xh-liVddV8A",
+   "snapshots": {
+    "2026-12-12": {
+     "views": 0,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "subscribersGained": 0
+    }
+   },
+   "published_at": "2026-12-08T15:01:47.000Z",
    "latest": {
     "views": 0,
     "estimatedMinutesWatched": 0,
@@ -137,22 +198,11 @@
     "shares": 0,
     "subscribersGained": 0
    },
+   "status": "ok",
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-11",
-   "age_hours": 77.9,
-   "status": "ok"
-  },
-  "BCO-004": {
-   "video_id": "xh-liVddV8A",
-   "snapshots": {},
-   "published_at": "2026-12-08T15:01:47.000Z",
-   "latest": null,
-   "status": "no rows yet",
-   "retention": [],
-   "watch_ratio_at_30s": null,
-   "as_of": "2026-12-11",
-   "age_hours": 50.9
+   "as_of": "2026-12-12",
+   "age_hours": 74.9
   },
   "BCO-005": {
    "video_id": "lv6KV59DWRw",
@@ -162,17 +212,28 @@
    "status": "no rows yet",
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-11",
-   "age_hours": 29.9
+   "as_of": "2026-12-12",
+   "age_hours": 53.9
+  },
+  "BCO-006": {
+   "video_id": "qOZXDkmkR8o",
+   "snapshots": {},
+   "published_at": "2026-12-11T04:29:53Z",
+   "latest": null,
+   "status": "no rows yet",
+   "retention": [],
+   "watch_ratio_at_30s": null,
+   "as_of": "2026-12-12",
+   "age_hours": 13.4
   }
  },
  "source": "YouTube Analytics API v2 (yt-analytics.readonly)",
- "fetched_at": "2026-12-11T00:54:53+07:00",
+ "fetched_at": "2026-12-12T00:53:21+07:00",
  "note": "YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ",
  "errors": [],
  "channel_check": {
-  "videos_seen": 0,
-  "bco_videos_seen": 0,
+  "videos_seen": 4,
+  "bco_videos_seen": 3,
   "note": "0 จาก BCO = ยังไม่มีข้อมูล (YouTube ประมวลผลช้า) หรือ token อนุญาตช่องอื่น ไม่ใช่ Brand Chapter One"
  }
 }

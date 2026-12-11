@@ -138,6 +138,9 @@ export default {
       if (false) { const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/contents/brand/logo.png`, { headers: { authorization: "Bearer " + env.GH_READ_TOKEN, accept: "application/vnd.github.raw", "user-agent": "bco-office" } }); return new Response(r.body, { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } }); }
       if (p === "/manifest.webmanifest") return new Response(JSON.stringify({ name: "Brand Chapter One Office", short_name: "BCO Office", start_url: "/", display: "standalone", background_color: "#F6F3EC", theme_color: "#121212", icons: [{ src: "/icon.png", sizes: "512x512", type: "image/png" }] }), { headers: { "content-type": "application/manifest+json" } });
     }
+    if (p === "/about" || p === "/privacy") {   // public: Google OAuth consent screen needs a home page and privacy policy
+      return new Response(PRIVACY_PAGE, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=86400" } });
+    }
     if (p.startsWith("/credits/")) {   // public photo-credits page (TASL), linked once from each video description
       const id = p.slice(9);
       if (!/^BCO-\d{3}$/.test(id)) return new Response("not found", { status: 404 });
@@ -181,3 +184,18 @@ export default {
     return json({ error: "not found" }, 404);
   },
 };
+
+const PRIVACY_PAGE = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Brand Chapter One: about and privacy</title>
+<body style="font-family:system-ui;max-width:680px;margin:40px auto;padding:0 20px;line-height:1.6;color:#121212;background:#F6F3EC">
+<h1>Brand Chapter One</h1>
+<p>Brand Chapter One is a YouTube and Facebook channel of short documentaries about how well-known brands began.
+This site and its tools are used only by the channel's owner to produce and publish the channel's own videos.</p>
+<h2>Privacy policy</h2>
+<p>The tools sign in with Google and Facebook only to the channel owner's own accounts. They use that access to upload the channel's own videos,
+set their titles, descriptions, thumbnails and schedule, and read the channel's own view statistics.</p>
+<p>They do not collect, store or share any data about viewers or any other person. Access tokens are kept as encrypted secrets
+in the owner's private repository and are never published or sold. The owner can revoke access at any time in their Google or Facebook account settings.</p>
+<p>Questions can be sent through the Brand Chapter One YouTube channel or Facebook page.</p>
+<hr><p lang="th">นโยบายความเป็นส่วนตัว: เครื่องมือนี้ใช้เฉพาะบัญชีของเจ้าของช่องเพื่อลงคลิปและอ่านสถิติของช่องเอง ไม่เก็บหรือแบ่งปันข้อมูลของผู้ชมหรือบุคคลอื่น</p>
+</body></html>`;

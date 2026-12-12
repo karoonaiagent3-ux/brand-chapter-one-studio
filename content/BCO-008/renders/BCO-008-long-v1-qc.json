@@ -1,0 +1,376 @@
+{
+  "content_id": "BCO-008",
+  "render_version": 1,
+  "script_version": 1,
+  "file": "content/BCO-008/renders/BCO-008-long-v1.mp4",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "seconds": 200.27
+  },
+  "picture": {
+    "black_segments": [],
+    "freeze_starts": []
+  },
+  "sound": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbfs": -1.4,
+    "silences": [],
+    "jump_points": []
+  },
+  "music_vs_voice": {
+    "checked": true,
+    "voice_lufs": -20.1,
+    "bed_lufs_after_gain": -32.4
+  },
+  "captions": {
+    "caption_count": 123,
+    "matches_script": true
+  },
+  "onscreen_text": {
+    "strings": 102,
+    "missing_glyphs": 0
+  },
+  "photos": {
+    "s01": {
+      "ok": true,
+      "file": "File:Lamborghini Carioca Traktor (51964743748).jpg",
+      "license": "CC BY 2.0",
+      "artist": "Thomas Vogt from Paderborn, Deutschland"
+    },
+    "s02b": {
+      "ok": true,
+      "file": "File:Lamborghini 350 GT 1964.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Simon Davison"
+    },
+    "s03a": {
+      "ok": true,
+      "file": "File:Rocca di Cento e nuvole.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Fedetails"
+    },
+    "s08": {
+      "ok": true,
+      "file": "File:Ferrari 250 GT Berlinetta Tour Auto 2014 Circuit de Dijon Prenois 06.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "François de Dijon"
+    },
+    "s10b": {
+      "ok": true,
+      "file": "File:1965-ish-Maranello-Ferrari-factory.jpg",
+      "license": "Public domain",
+      "artist": "Unknown author Unknown author"
+    },
+    "s14a": {
+      "ok": true,
+      "file": "File:1960s Giotto Bizzarini.jpg",
+      "license": "Public domain",
+      "artist": "Unknown photographer"
+    },
+    "s15b": {
+      "ok": true,
+      "file": "File:Lamborghini, Sant'Agata Bolognese, Bologna.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Fabrizio Pivari ( Pivari.com )"
+    },
+    "s16b": {
+      "ok": true,
+      "file": "File:1965 Lamborghini 350 GT Interior.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Prova MO"
+    },
+    "s17b": {
+      "ok": true,
+      "file": "File:1971 Lamborghini Miura P400 SV.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Chelsea Jay"
+    },
+    "s18b": {
+      "ok": true,
+      "file": "File:Lamborghini Trattori.jpg",
+      "license": "Public domain",
+      "artist": "Gabriele Bellotti (contact Lellovski77 )"
+    },
+    "s19": {
+      "ok": true,
+      "file": "File:Ferruccio lamborghini.jpg",
+      "license": "Public domain",
+      "artist": "Unknown author Unknown author"
+    },
+    "s20": {
+      "ok": true,
+      "file": "File:Lamborghini Carioca Traktor (51964743748).jpg",
+      "license": "CC BY 2.0",
+      "artist": "Thomas Vogt from Paderborn, Deutschland"
+    }
+  },
+  "speech": {
+    "checked": true,
+    "model": "medium",
+    "avg_similarity": 0.977,
+    "segments": [
+      {
+        "segment": "s01",
+        "start": 0.35,
+        "similarity": 1.0,
+        "heard": "February 3, 1948. Cento, Italy. A farmer's son shows the public attractor he built from old army parts."
+      },
+      {
+        "segment": "s02",
+        "start": 8.45,
+        "similarity": 0.992,
+        "heard": "His name is Ferriccio Lamborghini and there is a story that his car company began with an insult from Enzo Ferrari. Is that really how it started?"
+      },
+      {
+        "segment": "s02b",
+        "start": 16.381,
+        "similarity": 0.947,
+        "heard": "Today on Brand Chapter 1, we open the very first page of Lamborghini."
+      },
+      {
+        "segment": "s03",
+        "start": 20.544,
+        "similarity": 1.0,
+        "heard": "Ferruccio was born in 1916 in a village near the town of Cento in northern Italy. His parents worked the land and grew grapes."
+      },
+      {
+        "segment": "s03a",
+        "start": 28.136,
+        "similarity": 1.0,
+        "heard": "but he was more interested in engines than in farm work."
+      },
+      {
+        "segment": "s04",
+        "start": 30.794,
+        "similarity": 1.0,
+        "heard": "During the Second World War, he worked as a mechanic for the Italian Air Force, keeping vehicles running on the island of Rhodes."
+      },
+      {
+        "segment": "s05",
+        "start": 37.473,
+        "similarity": 1.0,
+        "heard": "When the war ended, Italian farms needed tractors. And a government agency was selling off old military vehicles and parts."
+      },
+      {
+        "segment": "s05b",
+        "start": 44.541,
+        "similarity": 0.989,
+        "heard": "Ferriccio bought engines and parts from that surplus and built a tractor around them. He called it the Carioca."
+      },
+      {
+        "segment": "s06",
+        "start": 50.245,
+        "similarity": 1.0,
+        "heard": "In 1948, Lamborghini Trattori was born. By 1950, it was making about 200 tractors a year, with 30 workers."
+      },
+      {
+        "segment": "s06b",
+        "start": 58.381,
+        "similarity": 0.983,
+        "heard": "So the name Lamborghini first meant something you drove across the field."
+      },
+      {
+        "segment": "s07",
+        "start": 61.901,
+        "similarity": 0.987,
+        "heard": "In 1959, he started his second company. It made oil burners for heating and later air conditioners."
+      },
+      {
+        "segment": "s08",
+        "start": 68.021,
+        "similarity": 0.982,
+        "heard": "By the early 1960s, Ferriccio ran two companies. And he owned Ferraris."
+      },
+      {
+        "segment": "s09",
+        "start": 73.041,
+        "similarity": 0.984,
+        "heard": "Here's the story you may have heard, but listen closely to who is telling it."
+      },
+      {
+        "segment": "s09a",
+        "start": 76.803,
+        "similarity": 0.987,
+        "heard": "In 1991, Ferriccio gave an interview to the British magazine Thoroughbred and Classic Cars."
+      },
+      {
+        "segment": "s10",
+        "start": 82.361,
+        "similarity": 1.0,
+        "heard": "He said his Ferraris kept having clutch problems."
+      },
+      {
+        "segment": "s10b",
+        "start": 84.844,
+        "similarity": 0.982,
+        "heard": "He said he went to Maranello again and again to have a clutch rebuild."
+      },
+      {
+        "segment": "s11",
+        "start": 88.077,
+        "similarity": 1.0,
+        "heard": "So, as he told it, he went to Enzo Ferrari and said, Ferrari, your cars are rubbish."
+      },
+      {
+        "segment": "s11b",
+        "start": 93.574,
+        "similarity": 1.0,
+        "heard": "And Enzo, in Ferruccio's telling, answered with this."
+      },
+      {
+        "segment": "s12",
+        "start": 96.59,
+        "similarity": 1.0,
+        "heard": "Lamborghini you may be able to drive a tractor, but you will never be able to handle a Ferrari properly"
+      },
+      {
+        "segment": "s12b",
+        "start": 102.175,
+        "similarity": 1.0,
+        "heard": "Ferruccio said that was the point when he decided to make a perfect car."
+      },
+      {
+        "segment": "s13",
+        "start": 105.665,
+        "similarity": 1.0,
+        "heard": "It is a great story, but there is no independent record that this argument happened. The details and the words change from one telling to the next."
+      },
+      {
+        "segment": "s13b",
+        "start": 113.137,
+        "similarity": 0.99,
+        "heard": "A retired Lamborghini test driver says he heard Ferriccio tell it many times. So we know he told it. We just can't check it."
+      },
+      {
+        "segment": "s14",
+        "start": 120.104,
+        "similarity": 0.987,
+        "heard": "Here is what the record does show. Late in 1962, Ferriccio told his team he wanted to build cars."
+      },
+      {
+        "segment": "s14a",
+        "start": 125.838,
+        "similarity": 0.986,
+        "heard": "To design the engine, he hired Giotto Bizzarini, an engineer who had worked at Ferrari."
+      },
+      {
+        "segment": "s15",
+        "start": 130.458,
+        "similarity": 0.978,
+        "heard": "On May 7, 1963, Automobili Lamborghini was founded in Sandigata Bolognese, a few kilometers from his hometown."
+      },
+      {
+        "segment": "s15b",
+        "start": 138.045,
+        "similarity": 1.0,
+        "heard": "Building the first part of the factory took eight months."
+      },
+      {
+        "segment": "s16",
+        "start": 140.836,
+        "similarity": 0.984,
+        "heard": "That October, a prototype called the 350G EV was shown at the Turin Motor Show."
+      },
+      {
+        "segment": "s16b",
+        "start": 145.947,
+        "similarity": 1.0,
+        "heard": "A year later, in 1964, the 350 GT went on sale. It was the company's first production car."
+      },
+      {
+        "segment": "s17",
+        "start": 153.137,
+        "similarity": 1.0,
+        "heard": "Ferruccio was born in late April under the sign of Taurus the bull so he chose a bull as the symbol of his car company"
+      },
+      {
+        "segment": "s17b",
+        "start": 159.902,
+        "similarity": 0.946,
+        "heard": "In 1966 came the Miura, named after a breed of Spanish fighting wolves."
+      },
+      {
+        "segment": "s18",
+        "start": 164.686,
+        "similarity": 0.905,
+        "heard": "In 1972, he sold 51% of the car company. Two years later, he left business and retired to private life."
+      },
+      {
+        "segment": "s18b",
+        "start": 171.887,
+        "similarity": 1.0,
+        "heard": "His tractor business was sold as well. Tractors carrying the Lamborghini name are still made today."
+      },
+      {
+        "segment": "s19",
+        "start": 177.328,
+        "similarity": 0.986,
+        "heard": "Ferriccio died in 1993. Five years later, Automobili Lamborghini joined the Audi Group."
+      },
+      {
+        "segment": "s20",
+        "start": 183.233,
+        "similarity": 0.954,
+        "heard": "So, did Lamborghini begin with an insult from Ferrari? That is the story Ferruccio told. But his first chapter was written 15 years earlier on a farm tractor built from old army parts."
+      },
+      {
+        "segment": "s21",
+        "start": 193.982,
+        "similarity": 0.967,
+        "heard": "Thanks for watching Brand Chapter 1. Subscribe for the next first chapter, of another brand you think you know."
+      }
+    ],
+    "transcript": "February 3, 1948. Cento, Italy. A farmer's son shows the public attractor he built from old army parts. His name is Ferriccio Lamborghini and there is a story that his car company began with an insult from Enzo Ferrari. Is that really how it started? Today on Brand Chapter 1, we open the very first page of Lamborghini. Ferruccio was born in 1916 in a village near the town of Cento in northern Italy. His parents worked the land and grew grapes. but he was more interested in engines than in farm work. During the Second World War, he worked as a mechanic for the Italian Air Force, keeping vehicles running on the island of Rhodes. When the war ended, Italian farms needed tractors. And a government agency was selling off old military vehicles and parts. Ferriccio bought engines and parts from that surplus and built a tractor around them. He called it the Carioca. In 1948, Lamborghini Trattori was born. By 1950, it was making about 200 tractors a year, with 30 workers. So the name Lamborghini first meant something you drove across the field. In 1959, he started his second company. It made oil burners for heating and later air conditioners. By the early 1960s, Ferriccio ran two companies. And he owned Ferraris. Here's the story you may have heard, but listen closely to who is telling it. In 1991, Ferriccio gave an interview to the British magazine Thoroughbred and Classic Cars. He said his Ferraris kept having clutch problems. He said he went to Maranello again and again to have a clutch rebuild. So, as he told it, he went to Enzo Ferrari and said, Ferrari, your cars are rubbish. And Enzo, in Ferruccio's telling, answered with this. Lamborghini you may be able to drive a tractor, but you will never be able to handle a Ferrari properly Ferruccio said that was the point when he decided to make a perfect car. It is a great story, but there is no independent record that this argument happened. The details and the words change from one telling to the next. A retired Lamborghini test driver says he heard Ferriccio tell it many times. So we know he told it. We just can't check it. Here is what the record does show. Late in 1962, Ferriccio told his team he wanted to build cars. To design the engine, he hired Giotto Bizzarini, an engineer who had worked at Ferrari. On May 7, 1963, Automobili Lamborghini was founded in Sandigata Bolognese, a few kilometers from his hometown. Building the first part of the factory took eight months. That October, a prototype called the 350G EV was shown at the Turin Motor Show. A year later, in 1964, the 350 GT went on sale. It was the company's first production car. Ferruccio was born in late April under the sign of Taurus the bull so he chose a bull as the symbol of his car company In 1966 came the Miura, named after a breed of Spanish fighting wolves. In 1972, he sold 51% of the car company. Two years later, he left business and retired to private life. His tractor business was sold as well. Tractors carrying the Lamborghini name are still made today. Ferriccio died in 1993. Five years later, Automobili Lamborghini joined the Audi Group. So, did Lamborghini begin with an insult from Ferrari? That is the story Ferruccio told. But his first chapter was written 15 years earlier on a farm tractor built from old army parts. Thanks for watching Brand Chapter 1. Subscribe for the next first chapter, of another brand you think you know.",
+    "method": "per-segment"
+  },
+  "contact_sheet": "content/BCO-008/renders/BCO-008-long-v1-contact.jpg",
+  "youtube_upload_copy": {
+    "file": "content/BCO-008/renders/BCO-008-long-v1-yt.mp4",
+    "bytes": 4592087,
+    "limit": 4600000,
+    "ssim_vs_master": 0.986822,
+    "height": 720
+  },
+  "layout": {
+    "scenes": 35,
+    "overflow": [],
+    "captions_too_wide": []
+  },
+  "variants": {
+    "vertical_9x16": {
+      "file": "content/BCO-008/renders/BCO-008-vertical-v1.mp4",
+      "platforms": [
+        "facebook"
+      ],
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "seconds": 200.27
+      },
+      "picture": {
+        "black_segments": [],
+        "freeze_starts": []
+      },
+      "audio_identical_to_main": true,
+      "layout": {
+        "scenes": 35,
+        "overflow": [],
+        "captions_too_wide": []
+      },
+      "contact_sheet": "content/BCO-008/renders/BCO-008-long-v1-vertical_9x16-contact.jpg"
+    }
+  },
+  "visual_review": {
+    "status": "pending",
+    "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
+  },
+  "automated_verdict": "PASS",
+  "issues": []
+}

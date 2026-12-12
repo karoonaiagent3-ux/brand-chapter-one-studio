@@ -69,7 +69,8 @@
     "type": "photo",
     "search": "Lamborghini tractor vintage",
     "tag": "CENTO, 1948",
-    "caption": "An early Lamborghini tractor"
+    "caption": "A Lamborghini Carioca tractor",
+    "file": "File:Lamborghini Carioca Traktor (51964743748).jpg"
    }
   },
   {
@@ -118,7 +119,7 @@
    "narration": "But he was more interested in engines than in farm work.",
    "scene": {
     "type": "photo",
-    "search": "Cento Ferrara piazza",
+    "search": "Cento Emilia-Romagna Rocca",
     "tag": "CENTO",
     "caption": "Cento, Italy"
    }
@@ -159,10 +160,11 @@
    ],
    "narration": "Ferruccio bought engines and parts from that surplus, and built a tractor around them. He called it the Carioca.",
    "scene": {
-    "type": "photo",
-    "search": "Lamborghini Carioca tractor",
-    "tag": "THE CARIOCA",
-    "caption": "A Lamborghini tractor"
+    "type": "fact",
+    "label": "THE CARIOCA",
+    "headline": "Built from surplus",
+    "body": "Army engines and parts",
+    "note": "On a simple frame"
    }
   },
   {
@@ -189,7 +191,7 @@
    "narration": "So the name Lamborghini first meant something you drove across a field.",
    "scene": {
     "type": "photo",
-    "search": "Lamborghini trattore d'epoca",
+    "search": "Lamborghini Trattori DL",
     "tag": "ON THE FARM",
     "caption": "A Lamborghini tractor"
    }
@@ -219,7 +221,8 @@
     "type": "photo",
     "search": "Ferrari 250 GT 1960",
     "tag": "HIS CARS",
-    "caption": "A Ferrari sports car"
+    "caption": "A Ferrari sports car",
+    "file": "File:Ferrari 250 GT Berlinetta Tour Auto 2014 Circuit de Dijon Prenois 06.jpg"
    }
   },
   {
@@ -271,7 +274,8 @@
     "type": "photo",
     "search": "Maranello Ferrari factory",
     "tag": "MARANELLO",
-    "caption": "Maranello, Italy"
+    "caption": "The Ferrari factory in Maranello",
+    "file": "File:1965-ish-Maranello-Ferrari-factory.jpg"
    }
   },
   {
@@ -293,10 +297,11 @@
    ],
    "narration": "And Enzo, in Ferruccio's telling, answered with this.",
    "scene": {
-    "type": "photo",
-    "search": "Enzo Ferrari",
-    "tag": "ENZO FERRARI",
-    "caption": "Enzo Ferrari"
+    "type": "fact",
+    "label": "ENZO FERRARI",
+    "headline": "His reply",
+    "body": "As Ferruccio told it",
+    "note": "No one else recorded it"
    }
   },
   {
@@ -374,7 +379,8 @@
     "type": "photo",
     "search": "Giotto Bizzarrini",
     "tag": "GIOTTO BIZZARRINI",
-    "caption": "Giotto Bizzarrini"
+    "caption": "Giotto Bizzarrini",
+    "file": "File:1960s Giotto Bizzarini.jpg"
    }
   },
   {
@@ -401,7 +407,8 @@
     "type": "photo",
     "search": "Sant'Agata Bolognese Lamborghini",
     "tag": "SANT'AGATA",
-    "caption": "Sant'Agata Bolognese"
+    "caption": "Sant'Agata Bolognese",
+    "file": "File:Lamborghini, Sant'Agata Bolognese, Bologna.jpg"
    }
   },
   {
@@ -412,7 +419,7 @@
    "narration": "That October, a prototype called the 350 GTV was shown at the Turin Motor Show.",
    "scene": {
     "type": "photo",
-    "search": "Lamborghini 350 GTV",
+    "search": "Lamborghini 350 GTV prototype",
     "tag": "350 GTV",
     "caption": "Lamborghini 350 GTV"
    }
@@ -427,7 +434,8 @@
     "type": "photo",
     "search": "Lamborghini 350 GT 1965",
     "tag": "350 GT",
-    "caption": "A Lamborghini 350 GT"
+    "caption": "Inside a Lamborghini 350 GT",
+    "file": "File:1965 Lamborghini 350 GT Interior.jpg"
    }
   },
   {
@@ -455,7 +463,8 @@
     "type": "photo",
     "search": "Lamborghini Miura P400",
     "tag": "MIURA, 1966",
-    "caption": "A Lamborghini Miura"
+    "caption": "A Lamborghini Miura",
+    "file": "File:1971 Lamborghini Miura P400 SV.jpg"
    }
   },
   {
@@ -495,7 +504,7 @@
    "narration": "His tractor business was sold as well. Tractors carrying the Lamborghini name are still made today.",
    "scene": {
     "type": "photo",
-    "search": "Lamborghini tractor field modern",
+    "search": "Lamborghini Trattori tractor",
     "tag": "STILL MADE",
     "caption": "A Lamborghini tractor"
    }
@@ -511,7 +520,8 @@
     "type": "photo",
     "search": "Ferruccio Lamborghini",
     "tag": "FERRUCCIO LAMBORGHINI",
-    "caption": "Ferruccio Lamborghini"
+    "caption": "Ferruccio Lamborghini",
+    "file": "File:Ferruccio lamborghini.jpg"
    }
   },
   {
@@ -526,7 +536,8 @@
     "type": "photo",
     "search": "Lamborghini tractor vintage",
     "tag": "WHERE IT BEGAN",
-    "caption": "An early Lamborghini tractor"
+    "caption": "A Lamborghini Carioca tractor",
+    "file": "File:Lamborghini Carioca Traktor (51964743748).jpg"
    }
   },
   {

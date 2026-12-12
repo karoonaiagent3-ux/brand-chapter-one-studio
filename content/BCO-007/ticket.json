@@ -23,7 +23,7 @@
   },
   "versions": {
     "script": 1,
-    "render": 3
+    "render": 4
   },
   "stages": {
     "brief": {
@@ -85,7 +85,7 @@
     "voice": {
       "status": "done",
       "owner": "voice_producer",
-      "updated_at": "2026-12-12T08:42:24+07:00",
+      "updated_at": "2026-12-12T09:37:59+07:00",
       "note": null,
       "outputs": {
         "engine": "en-US-AndrewNeural",
@@ -96,15 +96,15 @@
     "edit": {
       "status": "done",
       "owner": "video_editor",
-      "updated_at": "2026-12-12T09:04:17+07:00",
+      "updated_at": "2026-12-12T09:51:20+07:00",
       "note": null,
       "outputs": {
-        "render_version": 3,
-        "video": "content/BCO-007/renders/BCO-007-long-v3.mp4",
-        "srt": "content/BCO-007/renders/BCO-007-long-v3.srt",
+        "render_version": 4,
+        "video": "content/BCO-007/renders/BCO-007-long-v4.mp4",
+        "srt": "content/BCO-007/renders/BCO-007-long-v4.srt",
         "seconds": 174.27,
-        "video_vertical": "content/BCO-007/renders/BCO-007-vertical-v3.mp4",
-        "video_youtube_upload": "content/BCO-007/renders/BCO-007-long-v3-yt.mp4"
+        "video_vertical": "content/BCO-007/renders/BCO-007-vertical-v4.mp4",
+        "video_youtube_upload": "content/BCO-007/renders/BCO-007-long-v4-yt.mp4"
       }
     },
     "final_factcheck": {
@@ -117,10 +117,10 @@
     "final_qc": {
       "status": "in_progress",
       "owner": "final_qc",
-      "updated_at": "2026-12-12T09:04:17+07:00",
+      "updated_at": "2026-12-12T09:51:20+07:00",
       "note": null,
       "outputs": {
-        "automated_report": "content/BCO-007/renders/BCO-007-long-v3-qc.json",
+        "automated_report": "content/BCO-007/renders/BCO-007-long-v4-qc.json",
         "automated_verdict": "PASS"
       }
     },
@@ -365,7 +365,48 @@
       "actor": "final_qc",
       "event": "final_qc_note",
       "detail": "v3: s14 รูปคมแล้ว แต่ครอปกลางภาพตัดหน้า Gleitze ออก (playbook 11) → เพิ่ม focus_y 0.32 แล้วเรนเดอร์ v4 · speech v3 0.993 PASS"
+    },
+    {
+      "at": "2026-12-12T09:37:38+07:00",
+      "actor": "voice_producer",
+      "event": "stage_started",
+      "detail": "voice"
+    },
+    {
+      "at": "2026-12-12T09:37:59+07:00",
+      "actor": "voice_producer",
+      "event": "stage_done",
+      "detail": "voice",
+      "note": null,
+      "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-12T09:37:59+07:00",
+      "actor": "video_editor",
+      "event": "stage_started",
+      "detail": "edit"
+    },
+    {
+      "at": "2026-12-12T09:37:59+07:00",
+      "actor": "system",
+      "event": "version_bumped",
+      "detail": "render",
+      "version": 4
+    },
+    {
+      "at": "2026-12-12T09:51:20+07:00",
+      "actor": "video_editor",
+      "event": "stage_done",
+      "detail": "edit",
+      "note": null,
+      "handoff_to": "fact_rights_reviewer, final_qc"
+    },
+    {
+      "at": "2026-12-12T09:51:20+07:00",
+      "actor": "final_qc",
+      "event": "stage_started",
+      "detail": "final_qc"
     }
   ],
-  "updated_at": "2026-12-12T09:36:23+07:00"
+  "updated_at": "2026-12-12T09:55:33+07:00"
 }

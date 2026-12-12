@@ -2,7 +2,7 @@
   "content_id": "BCO-007",
   "title": "Rolex: a name made to be said in any language",
   "created_at": "2026-12-11T03:41:38+07:00",
-  "status": "approved",
+  "status": "published",
   "hold_reason": null,
   "brief": {
     "brand": "Rolex",
@@ -137,11 +137,26 @@
       }
     },
     "publish": {
-      "status": "in_progress",
+      "status": "done",
       "owner": "publisher",
-      "updated_at": "2026-12-12T17:36:04+07:00",
+      "updated_at": "2026-12-12T19:10:08+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "platforms": {
+          "youtube": {
+            "post_id": "MFJrS9D38F4",
+            "status": "public",
+            "url": "https://youtu.be/MFJrS9D38F4",
+            "simulated": false
+          },
+          "facebook": {
+            "post_id": "1525931582736015",
+            "status": "public",
+            "url": "https://www.facebook.com/1525931582736015",
+            "simulated": false
+          }
+        }
+      }
     },
     "analytics_24h": {
       "status": "pending",
@@ -229,7 +244,7 @@
           }
         ],
         "post_id": "MFJrS9D38F4",
-        "status": "scheduled",
+        "status": "public",
         "url": "https://youtu.be/MFJrS9D38F4",
         "publish_at": "2026-12-12T12:00:00Z",
         "render_version": 4,
@@ -248,11 +263,25 @@
           "id": "MFJrS9D38F4",
           "thumbnail": true,
           "url": "https://i9.ytimg.com/vi/MFJrS9D38F4/maxresdefault.jpg?sqp=CLT48tgG&rs=AOn4CLBwLjg84Fvfdu972oHmCoCgKJ8QTQ"
-        }
+        },
+        "checked_at": "2026-12-12T19:10:02+07:00"
       },
       "facebook": {
-        "attempts": [],
-        "waiting_for_slot": "2026-12-12T19:00:00+07:00"
+        "attempts": [
+          {
+            "at": "2026-12-12T19:10:02+07:00",
+            "render_version": 4,
+            "marker": "#BCO-007r4",
+            "outcome": "accepted"
+          }
+        ],
+        "post_id": "1525931582736015",
+        "status": "public",
+        "url": "https://www.facebook.com/1525931582736015",
+        "publish_at": null,
+        "render_version": 4,
+        "simulated": false,
+        "confirmed_at": "2026-12-12T19:10:08+07:00"
       }
     },
     "slot": "2026-12-12T19:00:00+07:00",
@@ -587,9 +616,23 @@
       "actor": "publisher",
       "event": "stage_started",
       "detail": "publish"
+    },
+    {
+      "at": "2026-12-12T19:10:02+07:00",
+      "actor": "publisher",
+      "event": "stage_started",
+      "detail": "publish"
+    },
+    {
+      "at": "2026-12-12T19:10:08+07:00",
+      "actor": "publisher",
+      "event": "stage_done",
+      "detail": "publish",
+      "note": null,
+      "handoff_to": "growth_analyst"
     }
   ],
-  "updated_at": "2026-12-12T17:36:04+07:00",
+  "updated_at": "2026-12-12T19:10:08+07:00",
   "owner_approval_request": {
     "message_id": "<BCO-007-r4-chat-approval@bco.local>",
     "message_ids": [

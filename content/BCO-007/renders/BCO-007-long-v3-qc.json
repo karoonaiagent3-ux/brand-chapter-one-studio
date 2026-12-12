@@ -1,0 +1,382 @@
+{
+  "content_id": "BCO-007",
+  "render_version": 3,
+  "script_version": 1,
+  "file": "content/BCO-007/renders/BCO-007-long-v3.mp4",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "seconds": 174.27
+  },
+  "picture": {
+    "black_segments": [],
+    "freeze_starts": []
+  },
+  "sound": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbfs": -1.3,
+    "silences": [],
+    "jump_points": []
+  },
+  "music_vs_voice": {
+    "checked": true,
+    "voice_lufs": -20.1,
+    "bed_lufs_after_gain": -32.4
+  },
+  "captions": {
+    "caption_count": 107,
+    "matches_script": true
+  },
+  "onscreen_text": {
+    "strings": 89,
+    "missing_glyphs": 0
+  },
+  "photos": {
+    "s01": {
+      "ok": true,
+      "file": "File:Cheapside London England.jpg",
+      "license": "Public domain",
+      "artist": "Snapshots Of The Past"
+    },
+    "s02b": {
+      "ok": true,
+      "file": "File:Rolex Oyster.jpg",
+      "license": "CC BY 3.0 de",
+      "artist": "Museumsfoto"
+    },
+    "s03a": {
+      "ok": true,
+      "file": "File:La Chaux-de-Fonds (NE).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jérémy Toma"
+    },
+    "s04b": {
+      "ok": true,
+      "file": "File:Hans Wilsdorf.jpg",
+      "license": "Public domain",
+      "artist": "Unknown author Unknown author"
+    },
+    "s05b": {
+      "ok": true,
+      "file": "File:CH Biel Altstadt-5.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "GoodRJ"
+    },
+    "s06b": {
+      "ok": true,
+      "file": "File:London General Omnibus Company (c.1903).jpg",
+      "license": "Public domain",
+      "artist": "unknown, possibly Appleton's magazine"
+    },
+    "s08b": {
+      "ok": true,
+      "file": "File:Cheapside, London.JPG",
+      "license": "CC BY 3.0",
+      "artist": "Tbmurray"
+    },
+    "s09b": {
+      "ok": true,
+      "file": "File:Rolex Oyster.jpg",
+      "license": "CC BY 3.0 de",
+      "artist": "Museumsfoto"
+    },
+    "s11": {
+      "ok": true,
+      "file": "File:King's Observatory, Kew, the observatory dome with telescope.jpg",
+      "license": "CC0",
+      "artist": "AndyScott"
+    },
+    "s12a": {
+      "ok": true,
+      "file": "File:UniversitaetBern-SammlungRyhiner GegendUmGenf1770-1780-31x44cm Ryh 3225 16.jpg",
+      "license": "Public domain",
+      "artist": "Unknown author Unknown author"
+    },
+    "s13": {
+      "ok": true,
+      "file": "File:Rolex Oyster del 1926, il primo orologio impermeabile della storia.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Clyde94"
+    },
+    "s14": {
+      "ok": true,
+      "file": "File:Miss Gleitze (CNews) - btv1b53201206j.jpg",
+      "license": "Public domain",
+      "artist": "Agence Rol. Agence photographique (commanditaire) Central News (Agence photographique). Agence photographique pour le do"
+    },
+    "s14b": {
+      "ok": true,
+      "file": "File:Crossing the English Channel (Le Manche). White cliffs of Dover in background.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Timitrius from Great Britain"
+    },
+    "s17": {
+      "ok": true,
+      "file": "File:Hans Wilsdorf, fondatore di Rolex e Tudor.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Clyde94"
+    },
+    "s18": {
+      "ok": true,
+      "file": "File:Cheapside London England.jpg",
+      "license": "Public domain",
+      "artist": "Snapshots Of The Past"
+    }
+  },
+  "speech": {
+    "checked": true,
+    "model": "medium",
+    "avg_similarity": 0.993,
+    "segments": [
+      {
+        "segment": "s01",
+        "start": 0.35,
+        "similarity": 1.0,
+        "heard": "1908. London. A watch dealer named Hans Wilsdorf is riding a horse-drawn bus along a street called Cheapside."
+      },
+      {
+        "segment": "s02",
+        "start": 7.542,
+        "similarity": 1.0,
+        "heard": "He needs a name for his watches. Today, that name is Rolex. But what does the word Rolex actually mean?"
+      },
+      {
+        "segment": "s02b",
+        "start": 13.683,
+        "similarity": 0.941,
+        "heard": "Today on Brand Chapter 1, we open the very first page of Rolex."
+      },
+      {
+        "segment": "s03",
+        "start": 17.693,
+        "similarity": 1.0,
+        "heard": "Hans Wilsdorf was born in Germany. As a young man, he moved to Switzerland."
+      },
+      {
+        "segment": "s03a",
+        "start": 21.993,
+        "similarity": 0.957,
+        "heard": "He took a job in the Swiss town of La Chaux D'Affon, at a company that exported watches."
+      },
+      {
+        "segment": "s04",
+        "start": 26.606,
+        "similarity": 1.0,
+        "heard": "Then he moved to London. In 1905, at the age of 24, he started a company there that sold watches."
+      },
+      {
+        "segment": "s04b",
+        "start": 32.83,
+        "similarity": 1.0,
+        "heard": "His partner was his brother-in-law, Alfred Davis. The company was called Wilsdorf and Davis."
+      },
+      {
+        "segment": "s05",
+        "start": 38.324,
+        "similarity": 1.0,
+        "heard": "Back then, the pocket watch set the standard for precision. Wilsdorf dreamed of a precise watch worn on the wrist."
+      },
+      {
+        "segment": "s05b",
+        "start": 44.369,
+        "similarity": 0.971,
+        "heard": "so he used small, precise movements made by a Swiss watch company in the town of Vienna."
+      },
+      {
+        "segment": "s06",
+        "start": 49.29,
+        "similarity": 1.0,
+        "heard": "but his watches still needed a name."
+      },
+      {
+        "segment": "s06a",
+        "start": 51.178,
+        "similarity": 1.0,
+        "heard": "Wilsdorf said he tried combining the letters of the alphabet in every possible way. Nothing felt right."
+      },
+      {
+        "segment": "s06b",
+        "start": 56.621,
+        "similarity": 0.985,
+        "heard": "Then, he said, on a horse-drawn bus in Cheapside, the genie whispered a word in his ear."
+      },
+      {
+        "segment": "s07",
+        "start": 61.638,
+        "similarity": 1.0,
+        "heard": "The word was Rolex. He registered it as a trademark that same year, 1908."
+      },
+      {
+        "segment": "s08",
+        "start": 66.865,
+        "similarity": 1.0,
+        "heard": "So what does Rolex mean? There is no proven meaning."
+      },
+      {
+        "segment": "s08b",
+        "start": 69.759,
+        "similarity": 1.0,
+        "heard": "There are theories. One says it comes from a French phrase for exquisite watchmaking. Another says it sounds like a watch being wound. None is proven."
+      },
+      {
+        "segment": "s09",
+        "start": 77.843,
+        "similarity": 1.0,
+        "heard": "The reason usually given is simpler. Wilsdorf wanted a short name, easy to say in any language."
+      },
+      {
+        "segment": "s09b",
+        "start": 83.312,
+        "similarity": 1.0,
+        "heard": "and a name that looked good on a watch dial. Five letters fit neatly there."
+      },
+      {
+        "segment": "s10",
+        "start": 87.165,
+        "similarity": 1.0,
+        "heard": "A good name was a start. Now the watches had to prove they were precise."
+      },
+      {
+        "segment": "s10a",
+        "start": 91.248,
+        "similarity": 1.0,
+        "heard": "In 1910, Rolex says one of its wristwatches became the first in the world to get the Swiss certificate of chronometric precision."
+      },
+      {
+        "segment": "s11",
+        "start": 98.449,
+        "similarity": 1.0,
+        "heard": "In 1914, Kew Observatory in Britain gave a Rolex wristwatch a Class A precision certificate."
+      },
+      {
+        "segment": "s11b",
+        "start": 104.144,
+        "similarity": 1.0,
+        "heard": "Until then, Rolex says that rating had been kept for marine chronometers."
+      },
+      {
+        "segment": "s12",
+        "start": 108.601,
+        "similarity": 1.0,
+        "heard": "then the company moved."
+      },
+      {
+        "segment": "s12a",
+        "start": 109.788,
+        "similarity": 1.0,
+        "heard": "In 1919, Rolex moved to Geneva, a city known around the world for watchmaking."
+      },
+      {
+        "segment": "s12b",
+        "start": 115.162,
+        "similarity": 0.94,
+        "heard": "In 1920, Manna's Rolex essay was registered there. Geneva is still home to Rolex today."
+      },
+      {
+        "segment": "s13",
+        "start": 120.837,
+        "similarity": 1.0,
+        "heard": "In 1926 came the Oyster, a waterproof wristwatch. Its bezel, case back and crown screwed tight against the case."
+      },
+      {
+        "segment": "s13b",
+        "start": 127.953,
+        "similarity": 1.0,
+        "heard": "Wilsdorf said that, like an oyster, it could stay underwater without harm to its parts."
+      },
+      {
+        "segment": "s14",
+        "start": 132.883,
+        "similarity": 0.987,
+        "heard": "In 1927, swimmer Mercedes Gleitzu wore an oyster during an attempt to swim the English Channel."
+      },
+      {
+        "segment": "s14b",
+        "start": 138.35,
+        "similarity": 1.0,
+        "heard": "Rolex then told her story in a front-page advert."
+      },
+      {
+        "segment": "s15",
+        "start": 141.086,
+        "similarity": 1.0,
+        "heard": "and in 1931 Rolex introduced the perpetual rotor so wearers no longer had to wind the watch by hand."
+      },
+      {
+        "segment": "s16",
+        "start": 147.925,
+        "similarity": 1.0,
+        "heard": "So, what does Rolex actually mean? No proven meaning. The reason usually given. Short, easy to say, and good on a dial."
+      },
+      {
+        "segment": "s17",
+        "start": 155.733,
+        "similarity": 1.0,
+        "heard": "Wilsdorf died in 1960. After that, a foundation he had set up took control of the company, which is still privately held."
+      },
+      {
+        "segment": "s18",
+        "start": 163.273,
+        "similarity": 1.0,
+        "heard": "And the first chapter of Rolex began with a word that came to him on a bus ride through London."
+      },
+      {
+        "segment": "s19",
+        "start": 167.974,
+        "similarity": 0.967,
+        "heard": "Thanks for watching Brand Chapter 1. Subscribe for the next first chapter, of another brand you think you know."
+      }
+    ],
+    "transcript": "1908. London. A watch dealer named Hans Wilsdorf is riding a horse-drawn bus along a street called Cheapside. He needs a name for his watches. Today, that name is Rolex. But what does the word Rolex actually mean? Today on Brand Chapter 1, we open the very first page of Rolex. Hans Wilsdorf was born in Germany. As a young man, he moved to Switzerland. He took a job in the Swiss town of La Chaux D'Affon, at a company that exported watches. Then he moved to London. In 1905, at the age of 24, he started a company there that sold watches. His partner was his brother-in-law, Alfred Davis. The company was called Wilsdorf and Davis. Back then, the pocket watch set the standard for precision. Wilsdorf dreamed of a precise watch worn on the wrist. so he used small, precise movements made by a Swiss watch company in the town of Vienna. but his watches still needed a name. Wilsdorf said he tried combining the letters of the alphabet in every possible way. Nothing felt right. Then, he said, on a horse-drawn bus in Cheapside, the genie whispered a word in his ear. The word was Rolex. He registered it as a trademark that same year, 1908. So what does Rolex mean? There is no proven meaning. There are theories. One says it comes from a French phrase for exquisite watchmaking. Another says it sounds like a watch being wound. None is proven. The reason usually given is simpler. Wilsdorf wanted a short name, easy to say in any language. and a name that looked good on a watch dial. Five letters fit neatly there. A good name was a start. Now the watches had to prove they were precise. In 1910, Rolex says one of its wristwatches became the first in the world to get the Swiss certificate of chronometric precision. In 1914, Kew Observatory in Britain gave a Rolex wristwatch a Class A precision certificate. Until then, Rolex says that rating had been kept for marine chronometers. then the company moved. In 1919, Rolex moved to Geneva, a city known around the world for watchmaking. In 1920, Manna's Rolex essay was registered there. Geneva is still home to Rolex today. In 1926 came the Oyster, a waterproof wristwatch. Its bezel, case back and crown screwed tight against the case. Wilsdorf said that, like an oyster, it could stay underwater without harm to its parts. In 1927, swimmer Mercedes Gleitzu wore an oyster during an attempt to swim the English Channel. Rolex then told her story in a front-page advert. and in 1931 Rolex introduced the perpetual rotor so wearers no longer had to wind the watch by hand. So, what does Rolex actually mean? No proven meaning. The reason usually given. Short, easy to say, and good on a dial. Wilsdorf died in 1960. After that, a foundation he had set up took control of the company, which is still privately held. And the first chapter of Rolex began with a word that came to him on a bus ride through London. Thanks for watching Brand Chapter 1. Subscribe for the next first chapter, of another brand you think you know.",
+    "method": "per-segment"
+  },
+  "contact_sheet": "content/BCO-007/renders/BCO-007-long-v3-contact.jpg",
+  "youtube_upload_copy": {
+    "file": "content/BCO-007/renders/BCO-007-long-v3-yt.mp4",
+    "bytes": 4557815,
+    "limit": 4600000,
+    "ssim_vs_master": 0.988183,
+    "height": 720
+  },
+  "layout": {
+    "scenes": 33,
+    "overflow": [],
+    "captions_too_wide": []
+  },
+  "variants": {
+    "vertical_9x16": {
+      "file": "content/BCO-007/renders/BCO-007-vertical-v3.mp4",
+      "platforms": [
+        "facebook"
+      ],
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "seconds": 174.27
+      },
+      "picture": {
+        "black_segments": [],
+        "freeze_starts": []
+      },
+      "audio_identical_to_main": true,
+      "layout": {
+        "scenes": 33,
+        "overflow": [],
+        "captions_too_wide": []
+      },
+      "contact_sheet": "content/BCO-007/renders/BCO-007-long-v3-vertical_9x16-contact.jpg"
+    }
+  },
+  "visual_review": {
+    "status": "pending",
+    "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
+  },
+  "automated_verdict": "PASS",
+  "issues": []
+}

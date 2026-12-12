@@ -1,0 +1,1213 @@
+{
+  "content_id": "BCO-007",
+  "render_version": 3,
+  "script_version": 1,
+  "format": "long_16x9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "seconds": 174.27,
+  "placeholder_voice": false,
+  "segments": [
+    {
+      "id": "s01",
+      "start": 0.35,
+      "end": 7.222
+    },
+    {
+      "id": "s02",
+      "start": 7.542,
+      "end": 13.363
+    },
+    {
+      "id": "s02b",
+      "start": 13.683,
+      "end": 17.373
+    },
+    {
+      "id": "s03",
+      "start": 17.693,
+      "end": 21.673
+    },
+    {
+      "id": "s03a",
+      "start": 21.993,
+      "end": 26.286
+    },
+    {
+      "id": "s04",
+      "start": 26.606,
+      "end": 32.51
+    },
+    {
+      "id": "s04b",
+      "start": 32.83,
+      "end": 38.004
+    },
+    {
+      "id": "s05",
+      "start": 38.324,
+      "end": 44.049
+    },
+    {
+      "id": "s05b",
+      "start": 44.369,
+      "end": 48.97
+    },
+    {
+      "id": "s06",
+      "start": 49.29,
+      "end": 50.858
+    },
+    {
+      "id": "s06a",
+      "start": 51.178,
+      "end": 56.301
+    },
+    {
+      "id": "s06b",
+      "start": 56.621,
+      "end": 61.318
+    },
+    {
+      "id": "s07",
+      "start": 61.638,
+      "end": 66.545
+    },
+    {
+      "id": "s08",
+      "start": 66.865,
+      "end": 69.439
+    },
+    {
+      "id": "s08b",
+      "start": 69.759,
+      "end": 77.523
+    },
+    {
+      "id": "s09",
+      "start": 77.843,
+      "end": 82.992
+    },
+    {
+      "id": "s09b",
+      "start": 83.312,
+      "end": 86.845
+    },
+    {
+      "id": "s10",
+      "start": 87.165,
+      "end": 90.928
+    },
+    {
+      "id": "s10a",
+      "start": 91.248,
+      "end": 98.129
+    },
+    {
+      "id": "s11",
+      "start": 98.449,
+      "end": 103.824
+    },
+    {
+      "id": "s11b",
+      "start": 104.144,
+      "end": 108.281
+    },
+    {
+      "id": "s12",
+      "start": 108.601,
+      "end": 109.468
+    },
+    {
+      "id": "s12a",
+      "start": 109.788,
+      "end": 114.842
+    },
+    {
+      "id": "s12b",
+      "start": 115.162,
+      "end": 120.517
+    },
+    {
+      "id": "s13",
+      "start": 120.837,
+      "end": 127.633
+    },
+    {
+      "id": "s13b",
+      "start": 127.953,
+      "end": 132.563
+    },
+    {
+      "id": "s14",
+      "start": 132.883,
+      "end": 138.03
+    },
+    {
+      "id": "s14b",
+      "start": 138.35,
+      "end": 140.766
+    },
+    {
+      "id": "s15",
+      "start": 141.086,
+      "end": 147.605
+    },
+    {
+      "id": "s16",
+      "start": 147.925,
+      "end": 155.413
+    },
+    {
+      "id": "s17",
+      "start": 155.733,
+      "end": 162.953
+    },
+    {
+      "id": "s18",
+      "start": 163.273,
+      "end": 167.654
+    },
+    {
+      "id": "s19",
+      "start": 167.974,
+      "end": 173.358
+    }
+  ],
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 7.54,
+      "segment": "s01",
+      "type": "photo",
+      "onscreen": [
+        "CHEAPSIDE, LONDON",
+        "Cheapside, a street in the City of London"
+      ]
+    },
+    {
+      "start": 7.54,
+      "end": 13.68,
+      "segment": "s02",
+      "type": "cold_open",
+      "onscreen": [
+        "EP.07  ·  ROLEX",
+        "Five letters. What do they mean?"
+      ]
+    },
+    {
+      "start": 13.68,
+      "end": 17.69,
+      "segment": "s02b",
+      "type": "photo",
+      "onscreen": [
+        "ROLEX TODAY",
+        "A Rolex Oyster wristwatch"
+      ]
+    },
+    {
+      "start": 17.69,
+      "end": 21.99,
+      "segment": "s03",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 1",
+        "A watch on the wrist",
+        "Switzerland to London"
+      ]
+    },
+    {
+      "start": 21.99,
+      "end": 26.61,
+      "segment": "s03a",
+      "type": "photo",
+      "onscreen": [
+        "LA CHAUX-DE-FONDS",
+        "La Chaux-de-Fonds, Switzerland"
+      ]
+    },
+    {
+      "start": 26.61,
+      "end": 32.83,
+      "segment": "s04",
+      "type": "year",
+      "onscreen": [
+        1905,
+        "LONDON",
+        "Wilsdorf's watch company"
+      ]
+    },
+    {
+      "start": 32.83,
+      "end": 38.32,
+      "segment": "s04b",
+      "type": "photo",
+      "onscreen": [
+        "HANS WILSDORF",
+        "Hans Wilsdorf"
+      ]
+    },
+    {
+      "start": 38.32,
+      "end": 44.37,
+      "segment": "s05",
+      "type": "fact",
+      "onscreen": [
+        "THE DREAM",
+        "On the wrist",
+        "Not in the pocket",
+        "Pocket watches set the standard"
+      ]
+    },
+    {
+      "start": 44.37,
+      "end": 49.29,
+      "segment": "s05b",
+      "type": "photo",
+      "onscreen": [
+        "BIENNE, SWITZERLAND",
+        "Biel/Bienne, Switzerland"
+      ]
+    },
+    {
+      "start": 49.29,
+      "end": 51.18,
+      "segment": "s06",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 2",
+        "The name",
+        "London, 1908"
+      ]
+    },
+    {
+      "start": 51.18,
+      "end": 56.62,
+      "segment": "s06a",
+      "type": "quote",
+      "onscreen": [
+        "I tried combining the letters of the alphabet in every possible way.",
+        "Hans Wilsdorf, as told by Rolex"
+      ]
+    },
+    {
+      "start": 56.62,
+      "end": 61.64,
+      "segment": "s06b",
+      "type": "photo",
+      "onscreen": [
+        "A LONDON OMNIBUS",
+        "A London General Omnibus Company bus, around 1903"
+      ]
+    },
+    {
+      "start": 61.64,
+      "end": 66.86,
+      "segment": "s07",
+      "type": "fact",
+      "onscreen": [
+        "THE WORD",
+        "ROLEX",
+        "5 letters",
+        "Trademark registered in 1908"
+      ]
+    },
+    {
+      "start": 66.86,
+      "end": 69.76,
+      "segment": "s08",
+      "type": "stat",
+      "onscreen": [
+        "0",
+        "Proven meanings"
+      ]
+    },
+    {
+      "start": 69.76,
+      "end": 77.84,
+      "segment": "s08b",
+      "type": "photo",
+      "onscreen": [
+        "CHEAPSIDE TODAY",
+        "Cheapside, London"
+      ]
+    },
+    {
+      "start": 77.84,
+      "end": 83.31,
+      "segment": "s09",
+      "type": "fact",
+      "onscreen": [
+        "WHY ROLEX",
+        "Short",
+        "Easy to say",
+        "In any language"
+      ]
+    },
+    {
+      "start": 83.31,
+      "end": 87.16,
+      "segment": "s09b",
+      "type": "photo",
+      "onscreen": [
+        "ON THE DIAL",
+        "An early Rolex Oyster wristwatch"
+      ]
+    },
+    {
+      "start": 87.16,
+      "end": 91.25,
+      "segment": "s10",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 3",
+        "Proving it",
+        "1910 to 1914"
+      ]
+    },
+    {
+      "start": 91.25,
+      "end": 98.45,
+      "segment": "s10a",
+      "type": "year",
+      "onscreen": [
+        1910,
+        "BIENNE",
+        "Swiss chronometer certificate"
+      ]
+    },
+    {
+      "start": 98.45,
+      "end": 104.14,
+      "segment": "s11",
+      "type": "photo",
+      "onscreen": [
+        "KEW OBSERVATORY",
+        "The observatory dome at Kew, with its telescope"
+      ]
+    },
+    {
+      "start": 104.14,
+      "end": 108.6,
+      "segment": "s11b",
+      "type": "fact",
+      "onscreen": [
+        "KEW, 1914",
+        "Class A",
+        "For a wristwatch",
+        "Until then: marine chronometers"
+      ]
+    },
+    {
+      "start": 108.6,
+      "end": 109.79,
+      "segment": "s12",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 4",
+        "Geneva",
+        "1919"
+      ]
+    },
+    {
+      "start": 109.79,
+      "end": 115.16,
+      "segment": "s12a",
+      "type": "photo",
+      "onscreen": [
+        "GENEVA",
+        "An 18th-century map of the Geneva area"
+      ]
+    },
+    {
+      "start": 115.16,
+      "end": 120.84,
+      "segment": "s12b",
+      "type": "year",
+      "onscreen": [
+        1920,
+        "GENEVA",
+        "Montres Rolex S.A. registered"
+      ]
+    },
+    {
+      "start": 120.84,
+      "end": 127.95,
+      "segment": "s13",
+      "type": "photo",
+      "onscreen": [
+        "THE OYSTER",
+        "An early Rolex Oyster"
+      ]
+    },
+    {
+      "start": 127.95,
+      "end": 132.88,
+      "segment": "s13b",
+      "type": "quote",
+      "onscreen": [
+        "Like an oyster, it can remain an unlimited time under water without detriment to its parts.",
+        "Hans Wilsdorf"
+      ]
+    },
+    {
+      "start": 132.88,
+      "end": 138.35,
+      "segment": "s14",
+      "type": "photo",
+      "onscreen": [
+        "MERCEDES GLEITZE",
+        "Mercedes Gleitze, swimmer"
+      ]
+    },
+    {
+      "start": 138.35,
+      "end": 141.09,
+      "segment": "s14b",
+      "type": "photo",
+      "onscreen": [
+        "THE ENGLISH CHANNEL",
+        "A ferry on the English Channel, near Dover"
+      ]
+    },
+    {
+      "start": 141.09,
+      "end": 147.93,
+      "segment": "s15",
+      "type": "year",
+      "onscreen": [
+        1931,
+        "PERPETUAL",
+        "Self-winding rotor"
+      ]
+    },
+    {
+      "start": 147.93,
+      "end": 155.73,
+      "segment": "s16",
+      "type": "timeline",
+      "onscreen": [
+        "THE FIRST CHAPTER",
+        "1905",
+        "Wilsdorf & Davis",
+        "1908",
+        "The name Rolex",
+        "1919",
+        "Move to Geneva",
+        "1926",
+        "The Oyster"
+      ]
+    },
+    {
+      "start": 155.73,
+      "end": 163.27,
+      "segment": "s17",
+      "type": "photo",
+      "onscreen": [
+        "HANS WILSDORF",
+        "Hans Wilsdorf"
+      ]
+    },
+    {
+      "start": 163.27,
+      "end": 167.97,
+      "segment": "s18",
+      "type": "photo",
+      "onscreen": [
+        "WHERE IT BEGAN",
+        "Cheapside, London"
+      ]
+    },
+    {
+      "start": 167.97,
+      "end": 174.28,
+      "segment": "s19",
+      "type": "outro",
+      "onscreen": [
+        "Subscribe to Brand Chapter One",
+        "Next: another famous brand, and a first page you may never have heard"
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.35,
+      "end": 2.554,
+      "text": "1908. London. A watch dealer named",
+      "segment": "s01"
+    },
+    {
+      "start": 2.554,
+      "end": 4.175,
+      "text": "Hans Wilsdorf is riding a",
+      "segment": "s01"
+    },
+    {
+      "start": 4.175,
+      "end": 6.12,
+      "text": "horse-drawn bus along a street",
+      "segment": "s01"
+    },
+    {
+      "start": 6.12,
+      "end": 7.222,
+      "text": "called Cheapside.",
+      "segment": "s01"
+    },
+    {
+      "start": 7.542,
+      "end": 9.405,
+      "text": "He needs a name for his watches.",
+      "segment": "s02"
+    },
+    {
+      "start": 9.405,
+      "end": 11.151,
+      "text": "Today, that name is Rolex. But",
+      "segment": "s02"
+    },
+    {
+      "start": 11.151,
+      "end": 13.072,
+      "text": "what does the word Rolex actually",
+      "segment": "s02"
+    },
+    {
+      "start": 13.072,
+      "end": 13.363,
+      "text": "mean?",
+      "segment": "s02"
+    },
+    {
+      "start": 13.683,
+      "end": 15.413,
+      "text": "Today on Brand Chapter One, we",
+      "segment": "s02b"
+    },
+    {
+      "start": 15.413,
+      "end": 17.373,
+      "text": "open the very first page of Rolex.",
+      "segment": "s02b"
+    },
+    {
+      "start": 17.693,
+      "end": 19.547,
+      "text": "Hans Wilsdorf was born in Germany.",
+      "segment": "s03"
+    },
+    {
+      "start": 19.547,
+      "end": 21.019,
+      "text": "As a young man, he moved to",
+      "segment": "s03"
+    },
+    {
+      "start": 21.019,
+      "end": 21.673,
+      "text": "Switzerland.",
+      "segment": "s03"
+    },
+    {
+      "start": 21.993,
+      "end": 23.671,
+      "text": "He took a job in the Swiss town of",
+      "segment": "s03a"
+    },
+    {
+      "start": 23.671,
+      "end": 25.2,
+      "text": "La Chaux-de-Fonds, at a company",
+      "segment": "s03a"
+    },
+    {
+      "start": 25.2,
+      "end": 26.286,
+      "text": "that exported watches.",
+      "segment": "s03a"
+    },
+    {
+      "start": 26.606,
+      "end": 28.657,
+      "text": "Then he moved to London. In 1905,",
+      "segment": "s04"
+    },
+    {
+      "start": 28.657,
+      "end": 30.521,
+      "text": "at the age of 24, he started a",
+      "segment": "s04"
+    },
+    {
+      "start": 30.521,
+      "end": 32.51,
+      "text": "company there that sold watches.",
+      "segment": "s04"
+    },
+    {
+      "start": 32.83,
+      "end": 33.935,
+      "text": "His partner was his",
+      "segment": "s04b"
+    },
+    {
+      "start": 33.935,
+      "end": 35.853,
+      "text": "brother-in-law, Alfred Davis. The",
+      "segment": "s04b"
+    },
+    {
+      "start": 35.853,
+      "end": 37.655,
+      "text": "company was called Wilsdorf and",
+      "segment": "s04b"
+    },
+    {
+      "start": 37.655,
+      "end": 38.004,
+      "text": "Davis.",
+      "segment": "s04b"
+    },
+    {
+      "start": 38.324,
+      "end": 39.923,
+      "text": "Back then, the pocket watch set",
+      "segment": "s05"
+    },
+    {
+      "start": 39.923,
+      "end": 41.316,
+      "text": "the standard for precision.",
+      "segment": "s05"
+    },
+    {
+      "start": 41.316,
+      "end": 42.811,
+      "text": "Wilsdorf dreamed of a precise",
+      "segment": "s05"
+    },
+    {
+      "start": 42.811,
+      "end": 44.049,
+      "text": "watch worn on the wrist.",
+      "segment": "s05"
+    },
+    {
+      "start": 44.369,
+      "end": 45.691,
+      "text": "So he used small, precise",
+      "segment": "s05b"
+    },
+    {
+      "start": 45.691,
+      "end": 47.384,
+      "text": "movements, made by a Swiss watch",
+      "segment": "s05b"
+    },
+    {
+      "start": 47.384,
+      "end": 48.97,
+      "text": "company in the town of Bienne.",
+      "segment": "s05b"
+    },
+    {
+      "start": 49.29,
+      "end": 50.634,
+      "text": "But his watches still needed a",
+      "segment": "s06"
+    },
+    {
+      "start": 50.634,
+      "end": 50.858,
+      "text": "name.",
+      "segment": "s06"
+    },
+    {
+      "start": 51.178,
+      "end": 52.817,
+      "text": "Wilsdorf said he tried combining",
+      "segment": "s06a"
+    },
+    {
+      "start": 52.817,
+      "end": 54.354,
+      "text": "the letters of the alphabet in",
+      "segment": "s06a"
+    },
+    {
+      "start": 54.354,
+      "end": 55.993,
+      "text": "every possible way. Nothing felt",
+      "segment": "s06a"
+    },
+    {
+      "start": 55.993,
+      "end": 56.301,
+      "text": "right.",
+      "segment": "s06a"
+    },
+    {
+      "start": 56.621,
+      "end": 58.354,
+      "text": "Then, he said, on a horse-drawn",
+      "segment": "s06b"
+    },
+    {
+      "start": 58.354,
+      "end": 59.752,
+      "text": "bus in Cheapside, a genie",
+      "segment": "s06b"
+    },
+    {
+      "start": 59.752,
+      "end": 61.318,
+      "text": "whispered a word in his ear.",
+      "segment": "s06b"
+    },
+    {
+      "start": 61.638,
+      "end": 63.919,
+      "text": "The word was Rolex. He registered",
+      "segment": "s07"
+    },
+    {
+      "start": 63.919,
+      "end": 66.199,
+      "text": "it as a trademark that same year,",
+      "segment": "s07"
+    },
+    {
+      "start": 66.199,
+      "end": 66.545,
+      "text": "1908.",
+      "segment": "s07"
+    },
+    {
+      "start": 66.865,
+      "end": 68.53,
+      "text": "So what does Rolex mean? There is",
+      "segment": "s08"
+    },
+    {
+      "start": 68.53,
+      "end": 69.439,
+      "text": "no proven meaning.",
+      "segment": "s08"
+    },
+    {
+      "start": 69.759,
+      "end": 71.407,
+      "text": "There are theories. One says it",
+      "segment": "s08b"
+    },
+    {
+      "start": 71.407,
+      "end": 73.003,
+      "text": "comes from a French phrase for",
+      "segment": "s08b"
+    },
+    {
+      "start": 73.003,
+      "end": 74.598,
+      "text": "exquisite watchmaking. Another",
+      "segment": "s08b"
+    },
+    {
+      "start": 74.598,
+      "end": 76.353,
+      "text": "says it sounds like a watch being",
+      "segment": "s08b"
+    },
+    {
+      "start": 76.353,
+      "end": 77.523,
+      "text": "wound. None is proven.",
+      "segment": "s08b"
+    },
+    {
+      "start": 77.843,
+      "end": 79.338,
+      "text": "The reason usually given is",
+      "segment": "s09"
+    },
+    {
+      "start": 79.338,
+      "end": 81.109,
+      "text": "simpler. Wilsdorf wanted a short",
+      "segment": "s09"
+    },
+    {
+      "start": 81.109,
+      "end": 82.992,
+      "text": "name, easy to say in any language.",
+      "segment": "s09"
+    },
+    {
+      "start": 83.312,
+      "end": 84.861,
+      "text": "And a name that looked good on a",
+      "segment": "s09b"
+    },
+    {
+      "start": 84.861,
+      "end": 86.216,
+      "text": "watch dial. Five letters fit",
+      "segment": "s09b"
+    },
+    {
+      "start": 86.216,
+      "end": 86.845,
+      "text": "neatly there.",
+      "segment": "s09b"
+    },
+    {
+      "start": 87.165,
+      "end": 88.885,
+      "text": "A good name was a start. Now the",
+      "segment": "s10"
+    },
+    {
+      "start": 88.885,
+      "end": 90.498,
+      "text": "watches had to prove they were",
+      "segment": "s10"
+    },
+    {
+      "start": 90.498,
+      "end": 90.928,
+      "text": "precise.",
+      "segment": "s10"
+    },
+    {
+      "start": 91.248,
+      "end": 92.941,
+      "text": "In 1910, Rolex says, one of its",
+      "segment": "s10a"
+    },
+    {
+      "start": 92.941,
+      "end": 94.688,
+      "text": "wristwatches became the first in",
+      "segment": "s10a"
+    },
+    {
+      "start": 94.688,
+      "end": 96.108,
+      "text": "the world to get the Swiss",
+      "segment": "s10a"
+    },
+    {
+      "start": 96.108,
+      "end": 97.583,
+      "text": "Certificate of Chronometric",
+      "segment": "s10a"
+    },
+    {
+      "start": 97.583,
+      "end": 98.129,
+      "text": "Precision.",
+      "segment": "s10a"
+    },
+    {
+      "start": 98.449,
+      "end": 100.061,
+      "text": "In 1914, Kew Observatory in",
+      "segment": "s11"
+    },
+    {
+      "start": 100.061,
+      "end": 102.032,
+      "text": "Britain gave a Rolex wristwatch a",
+      "segment": "s11"
+    },
+    {
+      "start": 102.032,
+      "end": 103.824,
+      "text": "class A precision certificate.",
+      "segment": "s11"
+    },
+    {
+      "start": 104.144,
+      "end": 105.753,
+      "text": "Until then, Rolex says, that",
+      "segment": "s11b"
+    },
+    {
+      "start": 105.753,
+      "end": 107.534,
+      "text": "rating had been kept for marine",
+      "segment": "s11b"
+    },
+    {
+      "start": 107.534,
+      "end": 108.281,
+      "text": "chronometers.",
+      "segment": "s11b"
+    },
+    {
+      "start": 108.601,
+      "end": 109.468,
+      "text": "Then the company moved.",
+      "segment": "s12"
+    },
+    {
+      "start": 109.788,
+      "end": 111.983,
+      "text": "In 1919, Rolex moved to Geneva, a",
+      "segment": "s12a"
+    },
+    {
+      "start": 111.983,
+      "end": 114.044,
+      "text": "city known around the world for",
+      "segment": "s12a"
+    },
+    {
+      "start": 114.044,
+      "end": 114.842,
+      "text": "watchmaking.",
+      "segment": "s12a"
+    },
+    {
+      "start": 115.162,
+      "end": 117.139,
+      "text": "In 1920, Montres Rolex S.A. was",
+      "segment": "s12b"
+    },
+    {
+      "start": 117.139,
+      "end": 119.242,
+      "text": "registered there. Geneva is still",
+      "segment": "s12b"
+    },
+    {
+      "start": 119.242,
+      "end": 120.517,
+      "text": "home to Rolex today.",
+      "segment": "s12b"
+    },
+    {
+      "start": 120.837,
+      "end": 122.458,
+      "text": "In 1926 came the Oyster, a",
+      "segment": "s13"
+    },
+    {
+      "start": 122.458,
+      "end": 124.515,
+      "text": "waterproof wristwatch. Its bezel,",
+      "segment": "s13"
+    },
+    {
+      "start": 124.515,
+      "end": 126.573,
+      "text": "case back and crown screwed tight",
+      "segment": "s13"
+    },
+    {
+      "start": 126.573,
+      "end": 127.633,
+      "text": "against the case.",
+      "segment": "s13"
+    },
+    {
+      "start": 127.953,
+      "end": 129.4,
+      "text": "Wilsdorf said that, like an",
+      "segment": "s13b"
+    },
+    {
+      "start": 129.4,
+      "end": 131.169,
+      "text": "oyster, it could stay under water",
+      "segment": "s13b"
+    },
+    {
+      "start": 131.169,
+      "end": 132.563,
+      "text": "without harm to its parts.",
+      "segment": "s13b"
+    },
+    {
+      "start": 132.883,
+      "end": 134.709,
+      "text": "In 1927, swimmer Mercedes Gleitze",
+      "segment": "s14"
+    },
+    {
+      "start": 134.709,
+      "end": 136.48,
+      "text": "wore an Oyster during an attempt",
+      "segment": "s14"
+    },
+    {
+      "start": 136.48,
+      "end": 138.03,
+      "text": "to swim the English Channel.",
+      "segment": "s14"
+    },
+    {
+      "start": 138.35,
+      "end": 139.86,
+      "text": "Rolex then told her story in a",
+      "segment": "s14b"
+    },
+    {
+      "start": 139.86,
+      "end": 140.766,
+      "text": "front-page advert.",
+      "segment": "s14b"
+    },
+    {
+      "start": 141.086,
+      "end": 143.259,
+      "text": "And in 1931, Rolex introduced the",
+      "segment": "s15"
+    },
+    {
+      "start": 143.259,
+      "end": 145.235,
+      "text": "Perpetual rotor, so wearers no",
+      "segment": "s15"
+    },
+    {
+      "start": 145.235,
+      "end": 147.276,
+      "text": "longer had to wind the watch by",
+      "segment": "s15"
+    },
+    {
+      "start": 147.276,
+      "end": 147.605,
+      "text": "hand.",
+      "segment": "s15"
+    },
+    {
+      "start": 147.925,
+      "end": 150.12,
+      "text": "So, what does Rolex actually mean?",
+      "segment": "s16"
+    },
+    {
+      "start": 150.12,
+      "end": 151.992,
+      "text": "No proven meaning. The reason",
+      "segment": "s16"
+    },
+    {
+      "start": 151.992,
+      "end": 154.186,
+      "text": "usually given: short, easy to say,",
+      "segment": "s16"
+    },
+    {
+      "start": 154.186,
+      "end": 155.413,
+      "text": "and good on a dial.",
+      "segment": "s16"
+    },
+    {
+      "start": 155.733,
+      "end": 157.813,
+      "text": "Wilsdorf died in 1960. After that,",
+      "segment": "s17"
+    },
+    {
+      "start": 157.813,
+      "end": 159.71,
+      "text": "a foundation he had set up took",
+      "segment": "s17"
+    },
+    {
+      "start": 159.71,
+      "end": 161.668,
+      "text": "control of the company, which is",
+      "segment": "s17"
+    },
+    {
+      "start": 161.668,
+      "end": 162.953,
+      "text": "still privately held.",
+      "segment": "s17"
+    },
+    {
+      "start": 163.273,
+      "end": 164.686,
+      "text": "And the first chapter of Rolex",
+      "segment": "s18"
+    },
+    {
+      "start": 164.686,
+      "end": 166.288,
+      "text": "began with a word that came to him",
+      "segment": "s18"
+    },
+    {
+      "start": 166.288,
+      "end": 167.654,
+      "text": "on a bus ride through London.",
+      "segment": "s18"
+    },
+    {
+      "start": 167.974,
+      "end": 169.589,
+      "text": "Thanks for watching Brand Chapter",
+      "segment": "s19"
+    },
+    {
+      "start": 169.589,
+      "end": 171.204,
+      "text": "One. Subscribe for the next first",
+      "segment": "s19"
+    },
+    {
+      "start": 171.204,
+      "end": 172.624,
+      "text": "chapter, of another brand you",
+      "segment": "s19"
+    },
+    {
+      "start": 172.624,
+      "end": 173.358,
+      "text": "think you know.",
+      "segment": "s19"
+    }
+  ],
+  "files": {
+    "video": "content/BCO-007/renders/BCO-007-long-v3.mp4",
+    "srt": "content/BCO-007/renders/BCO-007-long-v3.srt",
+    "video_vertical": "content/BCO-007/renders/BCO-007-vertical-v3.mp4",
+    "video_youtube_upload": "content/BCO-007/renders/BCO-007-long-v3-yt.mp4"
+  },
+  "upload_copy": {
+    "key": "video_youtube_upload",
+    "video": "content/BCO-007/renders/BCO-007-long-v3-yt.mp4",
+    "video_kbps": 136,
+    "bytes": 4557815,
+    "height": 720,
+    "ssim": 0.9882
+  },
+  "variants": {
+    "vertical_9x16": {
+      "format": "vertical_9x16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "platforms": [
+        "facebook"
+      ],
+      "video": "content/BCO-007/renders/BCO-007-vertical-v3.mp4",
+      "seconds": 174.27
+    }
+  },
+  "music": {
+    "source": "studio.music (generated in-house)",
+    "license": "owned by channel"
+  },
+  "fonts": [
+    "Kanit (OFL-1.1)",
+    "IBM Plex Sans Thai (OFL-1.1)",
+    "IBM Plex Mono (OFL-1.1)"
+  ]
+}

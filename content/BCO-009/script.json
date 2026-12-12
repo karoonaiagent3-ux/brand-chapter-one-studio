@@ -376,10 +376,11 @@
    ],
    "narration": "In 1982, Nokia showed a car phone for the NMT mobile network. It was called the Mobira Senator, and it weighed almost ten kilos.",
    "scene": {
-    "type": "photo",
-    "search": "NMT car phone",
-    "tag": "1982",
-    "caption": "An early car phone"
+    "type": "fact",
+    "label": "1982",
+    "headline": "A car phone",
+    "body": "Mobira Senator, NMT network",
+    "note": "Almost ten kilos"
    }
   },
   {
@@ -458,10 +459,26 @@
    ],
    "narration": "Around 1990, the tyres and the boots became separate companies again. Nokia focused on telecommunications.",
    "scene": {
-    "type": "photo",
-    "search": "Nokia, Finland",
-    "tag": "NOKIA, FINLAND",
-    "caption": "Nokia, Finland"
+    "type": "timeline",
+    "title": "SPLITTING UP",
+    "items": [
+     {
+      "year": 1967,
+      "label": "Merged"
+     },
+     {
+      "year": 1988,
+      "label": "Tyres leave"
+     },
+     {
+      "year": 1990,
+      "label": "Boots leave"
+     },
+     {
+      "year": 1998,
+      "label": "Phones"
+     }
+    ]
    }
   },
   {
@@ -471,11 +488,11 @@
    ],
    "narration": "By 1998, by Nokia's own account, it was the world's leading maker of mobile phones. It stayed there for more than ten years.",
    "scene": {
-    "type": "year",
-    "year": 1998,
-    "from_year": 1990,
-    "tag": "WORLD",
-    "caption": "Leading phone maker, by Nokia's account"
+    "type": "photo",
+    "file": "File:Nokia 1011 museum.jpg",
+    "search": "Nokia 1011",
+    "tag": "1998",
+    "caption": "A Nokia mobile phone"
    }
   },
   {

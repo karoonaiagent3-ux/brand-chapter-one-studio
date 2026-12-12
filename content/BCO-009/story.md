@@ -14,7 +14,7 @@ Story Analyst · อ่านจาก Research Pack R1–R19
 ## วิธีเปิด (playbook ข้อ 6 + ข้อ 12 / EXP-009)
 ฉากแรกเป็น**รูปจริง** (แก่ง Tammerkoski เมือง Tampere) บรรยายเหตุการณ์+ปี: "1865. Tampere, Finland. A mining engineer gets permission to build a mill that will grind logs into wood pulp."
 คำถามขัดความเชื่อใน 10 วินาที: "You may have heard that Nokia started out making rubber boots. It didn't." ตอบก่อนจบ (บทที่ 2 + ฉากสรุป): รองเท้าบูทมาจากอีกบริษัทที่ยืมชื่อเมือง และรวมกับ Nokia ในปี 1967
-**EXP-009:** 7 ฉากแรกของ BCO-008 = photo, cold_open, photo, chapter, photo, fact, fact → รอบนี้ photo, year, cold_open, photo, chapter, photo, fact (ต่างกัน 5 ตำแหน่ง ฉากแรกยังเป็นรูปจริง)
+**EXP-009:** 7 ฉากแรกของ BCO-008 = photo, cold_open, photo, chapter, photo, fact, fact → รอบนี้ photo, year, cold_open, photo, chapter, fact, fact (ต่างกัน 4 ตำแหน่ง ฉากแรกยังเป็นรูปจริง; s03a เปลี่ยนเป็นกราฟิกหลังดึงรูป)
 
 ## ข้ออ้างที่บทต้องรักษาความหมาย
 - Cityman = "the first hand-held phone for NMT networks" (R14) ห้ามพูด "world's first mobile phone" หรือ "Nokia's first phone"

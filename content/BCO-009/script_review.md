@@ -48,3 +48,8 @@ EXP-008 (playbook 9): ตาราง claim→R# + คอลัมน์ 'ระ
 
 ## หมายเหตุให้ทีมผลิต
 - ชื่อไม่ใช่อังกฤษ (playbook 8): Tampere, Tammerkoski, Fredrik Idestam, Freiberg, Nokianvirta, Leo Mechelin, Eduard Polón, Arvid Wickström, Mobira, Harri Holkeri, Kaarina Suonio, Radiolinja (บนจอ) → Voice Producer เปิดผล speech ของ s01 s03 s03a s04 s06 s07 s08a s10 s18 s18b ใน qc.json v1
+
+## ตรวจซ้ำหลังดึงรูป (3 รอบ, ไม่แตะคำบรรยาย)
+- เปลี่ยนเฉพาะฉาก ไม่เปลี่ยนคำบรรยายหรือแหล่ง: s03a s09b s15 s17 s19 เป็นฉากกราฟิก · s05 s07b s20 ใช้ไฟล์ที่ตรวจแล้ว (แต่ละไฟล์ ≤ 2 ฉาก) · s19b เป็นรูป Nokia 1011 (ไฟล์เดียวกับ s02b)
+- caption ทุกรูปบอกแค่สิ่งที่เห็น ไม่มีปีจากชื่อไฟล์ · s08a บอกตรงๆ ว่าไม่ใช่สินค้า Nokia · ฉากกราฟิกใหม่ใช้ข้อความจาก R3 R13 R15 R17 เท่านั้น
+- ฉากรูปสุดท้าย 11/31 = 35% · ใบอนุญาต CC BY / CC BY-SA / CC0 ทุกรูป (credits.json)

@@ -1,0 +1,89 @@
+{
+ "content_id": "BCO-009",
+ "items": [
+  {
+   "asset": "กราฟิกโมชั่นทุกฉาก (ตัวอักษร ปี ตัวเลข ไทม์ไลน์)",
+   "source": "สร้างด้วยโค้ด studio/design.py, studio/scenes.py",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "video",
+    "thumbnail A",
+    "thumbnail B"
+   ]
+  },
+  {
+   "asset": "รูปถ่ายในฉาก photo (s01 s02b s05 s06 s07b s08a s10 s16b s18b s19b s20 ตามที่ดึงได้จริง)",
+   "source": "Wikimedia Commons ผ่าน studio/images.py (ผู้สร้าง/ใบอนุญาตรายรูปใน images/credits.json)",
+   "license": "Public domain / CC BY / CC BY-SA เท่านั้น ต้องใส่เครดิตบนจอและในคำอธิบาย",
+   "used_in": [
+    "video"
+   ]
+  },
+  {
+   "asset": "โลโก้ Brand Chapter One",
+   "source": "เจ้าของช่องส่งมา (brand/logo.png)",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "video outro",
+    "thumbnails"
+   ]
+  },
+  {
+   "asset": "ฟอนต์ Kanit",
+   "source": "Google Fonts / Cadson Demak",
+   "license": "SIL OFL 1.1",
+   "used_in": [
+    "video",
+    "thumbnails"
+   ]
+  },
+  {
+   "asset": "ฟอนต์ IBM Plex Sans Thai, IBM Plex Mono",
+   "source": "Google Fonts / IBM",
+   "license": "SIL OFL 1.1",
+   "used_in": [
+    "video captions/labels"
+   ]
+  },
+  {
+   "asset": "ดนตรีประกอบ",
+   "source": "สร้างด้วยโค้ด studio/music.py",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "video"
+   ]
+  },
+  {
+   "asset": "เสียงบรรยาย",
+   "source": "Microsoft Edge TTS en-US-AndrewNeural",
+   "license": "บริการฟรี ไม่มีสัญญาเชิงพาณิชย์อย่างเป็นทางการ (บันทึกความเสี่ยงไว้)",
+   "used_in": [
+    "video"
+   ]
+  },
+  {
+   "asset": "ชื่อ Nokia, Mobira, Nokian (เป็นข้อความ)",
+   "source": "อ้างถึงในบริบทเล่าประวัติ",
+   "license": "nominative editorial use; ไม่ใช้ไฟล์โลโก้ Nokia เป็นภาพ ชื่อบนตัวเครื่องโทรศัพท์ปรากฏเล็กๆ ในรูปสินค้า (s02b s19b Nokia 1011, s16b Mobira Cityman) เท่านั้น",
+   "used_in": [
+    "video",
+    "thumbnails",
+    "title"
+   ]
+  },
+  {
+   "asset": "รูปบุคคล s18b (Harri Holkeri, 1981)",
+   "source": "Wikimedia Commons (Kuvasiskot)",
+   "license": "CC BY 4.0 ตาม credits.json",
+   "used_in": [
+    "video"
+   ]
+  }
+ ],
+ "notes": [
+  "ไม่ใช้โลโก้ Nokia เป็นภาพหลัก · ปกทั้ง 2 แบบเป็นกราฟิกตัวอักษรของช่อง",
+  "s03a (กลุ่มคนในรูป 'Den Lundstenska ligan' ระบุตัว Idestam ไม่ได้) s05 รอบแรก (นักเรียน Tampere 1890s ไม่เกี่ยว) s07b (สิงโต) s09b (ม้า) s17 (รูปปั้นผู้นำ 3 คน) s19 (Nokia Arena อยู่ใน Tampere ไม่ใช่เมือง Nokia) ไม่ตรง → เปลี่ยนเป็นฉากกราฟิกหรือใช้ไฟล์ที่ตรวจแล้ว",
+  "s08a เป็นรองเท้ายางยุค 1830 ในพิพิธภัณฑ์ (บราซิล) caption บอกตรงๆ ว่าไม่ใช่สินค้า Nokia",
+  "ไม่มีรูป Commons ของ Fredrik Idestam, Leo Mechelin, Mobira Senator หรือเมือง Nokia ที่ค้นได้ตรง → ใช้ฉากกราฟิก"
+ ]
+}

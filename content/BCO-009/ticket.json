@@ -46,7 +46,7 @@
       "status": "done",
       "owner": "story_analyst",
       "updated_at": "2026-12-13T03:36:54+07:00",
-      "note": "แนะนำมุม A (ไม่ใช่รองเท้าบูท) · playbook 6 ฉากแรกรูปแก่ง Tammerkoski + 1865 คำถาม s02 · EXP-009: 7 ฉากแรกต่างจาก BCO-008 5 ตำแหน่ง",
+      "note": "แนะนำมุม A (ไม่ใช่รองเท้าบูท) · playbook 6 ฉากแรกรูปแก่ง Tammerkoski + 1865 คำถาม s02 · EXP-009: 7 ฉากแรกต่างจาก BCO-008 4 ตำแหน่ง",
       "outputs": {
         "story": "content/BCO-009/story.md"
       }
@@ -70,11 +70,17 @@
       }
     },
     "graphics": {
-      "status": "pending",
+      "status": "done",
       "owner": "art_director",
-      "updated_at": null,
-      "note": null,
-      "outputs": {}
+      "updated_at": "2026-12-13T03:41:31+07:00",
+      "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ · รูป Commons 11/31 (35%) เปิด review.jpg 3 รอบ เปลี่ยนเป็นกราฟิก 5 ฉาก (s03a s09b s15 s17 s19) ใช้ไฟล์ซ้ำที่ตรวจแล้ว 3 ฉาก · ไม่มีรูปที่โลโก้เด่น (ชื่อบนตัวเครื่องเล็ก) · playbook 11: s18b เห็นหน้าเต็ม ไม่มีไฟล์ใดเกิน 2 ฉาก",
+      "outputs": {
+        "thumbnails": [
+          "content/BCO-009/thumbnails/BCO-009-thumb-A.jpg",
+          "content/BCO-009/thumbnails/BCO-009-thumb-B.jpg"
+        ],
+        "rights": "content/BCO-009/rights.json"
+      }
     },
     "voice": {
       "status": "pending",
@@ -234,7 +240,21 @@
       "detail": "script_review",
       "note": null,
       "handoff_to": "art_director, voice_producer"
+    },
+    {
+      "at": "2026-12-13T03:41:31+07:00",
+      "actor": "art_director",
+      "event": "stage_started",
+      "detail": "graphics"
+    },
+    {
+      "at": "2026-12-13T03:41:31+07:00",
+      "actor": "art_director",
+      "event": "stage_done",
+      "detail": "graphics",
+      "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ · รูป Commons 11/31 (35%) เปิด review.jpg 3 รอบ เปลี่ยนเป็นกราฟิก 5 ฉาก (s03a s09b s15 s17 s19) ใช้ไฟล์ซ้ำที่ตรวจแล้ว 3 ฉาก · ไม่มีรูปที่โลโก้เด่น (ชื่อบนตัวเครื่องเล็ก) · playbook 11: s18b เห็นหน้าเต็ม ไม่มีไฟล์ใดเกิน 2 ฉาก",
+      "handoff_to": "video_editor"
     }
   ],
-  "updated_at": "2026-12-13T03:36:54+07:00"
+  "updated_at": "2026-12-13T03:41:31+07:00"
 }

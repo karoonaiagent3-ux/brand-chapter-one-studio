@@ -15,14 +15,6 @@
     "artist": "Unknown",
     "wanted": "File:Nokia 1011 museum.jpg"
   },
-  "s03a": {
-    "file": "File:\"Den Lundstenska ligan\".jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%22Den_Lundstenska_ligan%22.jpg",
-    "license": "Public domain",
-    "license_url": "",
-    "artist": "Unknown author Unknown author",
-    "wanted": "search:Fredrik Idestam"
-  },
   "s05": {
     "file": "File:Tammerkoski 01.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Tammerkoski_01.jpg",
@@ -55,14 +47,6 @@
     "artist": "Daderot",
     "wanted": "File:Pre-vulcanized rubber overshoes, 1830s, Brazil - Bata Shoe Museum - DSC00753.JPG"
   },
-  "s09b": {
-    "file": "File:Ewr8.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Ewr8.jpg",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "artist": "Lilolilalo 17",
-    "wanted": "search:Nokia rubber boots"
-  },
   "s10": {
     "file": "File:900 pair telephone cable.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:900_pair_telephone_cable.jpg",
@@ -78,14 +62,6 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "artist": "Fennoradio",
     "wanted": "File:Mobira Cityman 450.JPG"
-  },
-  "s17": {
-    "file": "File:Väter der Einheit.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:V%C3%A4ter_der_Einheit.jpg",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "artist": "Assenmacher",
-    "wanted": "search:Mikhail Gorbachev portrait"
   },
   "s18b": {
     "file": "File:Harri-Holkeri-1981 (cropped).jpg",

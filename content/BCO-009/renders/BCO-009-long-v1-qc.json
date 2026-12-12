@@ -1,0 +1,346 @@
+{
+  "content_id": "BCO-009",
+  "render_version": 1,
+  "script_version": 1,
+  "file": "content/BCO-009/renders/BCO-009-long-v1.mp4",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "seconds": 203.43
+  },
+  "picture": {
+    "black_segments": [],
+    "freeze_starts": []
+  },
+  "sound": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbfs": -1.3,
+    "silences": [],
+    "jump_points": []
+  },
+  "music_vs_voice": {
+    "checked": true,
+    "voice_lufs": -20.1,
+    "bed_lufs_after_gain": -32.7
+  },
+  "captions": {
+    "caption_count": 117,
+    "matches_script": true
+  },
+  "onscreen_text": {
+    "strings": 98,
+    "missing_glyphs": 0
+  },
+  "photos": {
+    "s01": {
+      "ok": true,
+      "file": "File:Tammerkoski in Tampere Nov2011 001.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Methem (Mikko J. Putkonen)"
+    },
+    "s02b": {
+      "ok": true,
+      "file": "File:Nokia 1011 museum.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Unknown"
+    },
+    "s05": {
+      "ok": true,
+      "file": "File:Tammerkoski 01.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "F.Velcker"
+    },
+    "s06": {
+      "ok": true,
+      "file": "File:Nokianvirta 4.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "kallerna"
+    },
+    "s07b": {
+      "ok": true,
+      "file": "File:Nokianvirta 4.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "kallerna"
+    },
+    "s08a": {
+      "ok": true,
+      "file": "File:Pre-vulcanized rubber overshoes, 1830s, Brazil - Bata Shoe Museum - DSC00753.JPG",
+      "license": "CC0",
+      "artist": "Daderot"
+    },
+    "s10": {
+      "ok": true,
+      "file": "File:900 pair telephone cable.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Vivien Guéant"
+    },
+    "s16b": {
+      "ok": true,
+      "file": "File:Mobira Cityman 450.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Fennoradio"
+    },
+    "s18b": {
+      "ok": true,
+      "file": "File:Harri-Holkeri-1981 (cropped).jpg",
+      "license": "CC BY 4.0",
+      "artist": "Kuvasiskot"
+    },
+    "s19b": {
+      "ok": true,
+      "file": "File:Nokia 1011 museum.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Unknown"
+    },
+    "s20": {
+      "ok": true,
+      "file": "File:Tammerkoski in Tampere Nov2011 001.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Methem (Mikko J. Putkonen)"
+    }
+  },
+  "speech": {
+    "checked": true,
+    "model": "medium",
+    "avg_similarity": 0.969,
+    "segments": [
+      {
+        "segment": "s01",
+        "start": 0.35,
+        "similarity": 0.963,
+        "heard": "1865. Tampere, Finland. A mining engineer gets permission to build a mill that will grind logs into a pulp beside a rushing river."
+      },
+      {
+        "segment": "s01b",
+        "start": 8.759,
+        "similarity": 1.0,
+        "heard": "That pulp is for making paper, and this mill is where the story of Nokia begins."
+      },
+      {
+        "segment": "s02",
+        "start": 13.288,
+        "similarity": 1.0,
+        "heard": "You may have heard that Nokia started out making rubber boots. It didn't. So where did the boots come from?"
+      },
+      {
+        "segment": "s02b",
+        "start": 18.871,
+        "similarity": 0.941,
+        "heard": "Today on Brand Chapter 1, we open the very first page of Nokia."
+      },
+      {
+        "segment": "s03",
+        "start": 22.84,
+        "similarity": 0.978,
+        "heard": "The engineer was Frederick Eidstam, born in Finland in 1838. He studied mining in Germany at the Academy in Freiburg."
+      },
+      {
+        "segment": "s03a",
+        "start": 30.221,
+        "similarity": 1.0,
+        "heard": "On his way home, in 1864, he visited a mill that groundwood into pulp. Then he ordered machines from Germany."
+      },
+      {
+        "segment": "s04",
+        "start": 36.839,
+        "similarity": 0.963,
+        "heard": "Grinding wood into pulp was a way to make paper from trees. In 1865, Eid Stam got permission to build his mill on the Tamarkosky rapids."
+      },
+      {
+        "segment": "s05",
+        "start": 44.936,
+        "similarity": 0.938,
+        "heard": "The mill in Tampa Ray started running early in 1866 and a few years later, I'd stand and build a second one."
+      },
+      {
+        "segment": "s06",
+        "start": 51.593,
+        "similarity": 0.968,
+        "heard": "He built it on a river called the Nokian Verda, near a small place called Nokia."
+      },
+      {
+        "segment": "s06b",
+        "start": 55.898,
+        "similarity": 1.0,
+        "heard": "That river, and the town beside it, gave the company its name."
+      },
+      {
+        "segment": "s07",
+        "start": 59.387,
+        "similarity": 0.92,
+        "heard": "In 1871, Heidstam and Leo McKellen turned the business into a company. They called it Nokia."
+      },
+      {
+        "segment": "s07b",
+        "start": 66.012,
+        "similarity": 1.0,
+        "heard": "So for its first decades, Nokia was a wood pulp and paper company. No boots. No phones."
+      },
+      {
+        "segment": "s08",
+        "start": 72.118,
+        "similarity": 1.0,
+        "heard": "So where do the rubber boots come in? They came from a different company."
+      },
+      {
+        "segment": "s08a",
+        "start": 75.448,
+        "similarity": 0.991,
+        "heard": "In 1898, in Helsinki, Eduard Polin and other Finnish businessmen started the Finnish Rubberworks. It made rubber shoes called galoshes."
+      },
+      {
+        "segment": "s09",
+        "start": 83.863,
+        "similarity": 1.0,
+        "heard": "Around 1904, the rubberworks moved to the town of Nokia, and it began selling its products under the Nokia name."
+      },
+      {
+        "segment": "s09b",
+        "start": 90.537,
+        "similarity": 0.977,
+        "heard": "So Nokia boots were not made by Eid Stem's paper company, they were made by the rubber works in the same town."
+      },
+      {
+        "segment": "s10",
+        "start": 96.399,
+        "similarity": 0.978,
+        "heard": "Then, in 1912, Arvid Wikstrom started a third company, The Finnish Cable Works. It made telephone and power cables."
+      },
+      {
+        "segment": "s11",
+        "start": 104.036,
+        "similarity": 1.0,
+        "heard": "Over the next decades, these three companies came under the same owners, but they were not formally merged until 1967."
+      },
+      {
+        "segment": "s12",
+        "start": 111.026,
+        "similarity": 0.988,
+        "heard": "That year, Nokia Corporation was born. It sold rubber boots, tires, cables and paper all from one company."
+      },
+      {
+        "segment": "s13",
+        "start": 118.062,
+        "similarity": 1.0,
+        "heard": "So the bootmaker formally became part of Nokia in 1967, that was 102 years after the first mill."
+      },
+      {
+        "segment": "s14",
+        "start": 124.973,
+        "similarity": 1.0,
+        "heard": "The new company also had an electronics business. In the 1960s, Nokia started working in communications."
+      },
+      {
+        "segment": "s15",
+        "start": 131.747,
+        "similarity": 0.95,
+        "heard": "In 1982, Nokia showed a car phone for the NMT mobile network. It was called the Mobius Senator, and it weighed almost 10 kilos."
+      },
+      {
+        "segment": "s16",
+        "start": 139.918,
+        "similarity": 0.967,
+        "heard": "Five years later, in 1987, came the Mobile City Man. It weighed 800 grams, battery included."
+      },
+      {
+        "segment": "s16b",
+        "start": 146.592,
+        "similarity": 1.0,
+        "heard": "It was the world's first handheld phone for NMT networks."
+      },
+      {
+        "segment": "s17",
+        "start": 150.317,
+        "similarity": 0.982,
+        "heard": "Then Soviet leader Mikhail Gorbachev was photographed using one in Helsinki, calling Moscow. People started calling the phone to Gorba."
+      },
+      {
+        "segment": "s18",
+        "start": 157.913,
+        "similarity": 0.967,
+        "heard": "On July 1, 1991, former Prime Minister Harry Hokury took part in the first call on a GSM network made on a Nokia phone. It lasted just over three minutes."
+      },
+      {
+        "segment": "s18b",
+        "start": 168.216,
+        "similarity": 0.976,
+        "heard": "He spoke with Carina Suonio, the deputy mayor of Tampere, the same city where the first mill had stood."
+      },
+      {
+        "segment": "s19",
+        "start": 174.064,
+        "similarity": 0.989,
+        "heard": "Around 1990, the tires and the boots became separate companies again. Nokia focused on telecommunications."
+      },
+      {
+        "segment": "s19b",
+        "start": 180.74,
+        "similarity": 0.969,
+        "heard": "By 1998, by Nokia's own account, it was the world's leading maker of mobile phones. It stayed there for more than 10 years."
+      },
+      {
+        "segment": "s20",
+        "start": 188.224,
+        "similarity": 1.0,
+        "heard": "So the first chapter of Nokia was not boots and not phones. It was paper made from logs beside a river in Tampere in 1865."
+      },
+      {
+        "segment": "s21",
+        "start": 197.131,
+        "similarity": 0.967,
+        "heard": "Thanks for watching Brand Chapter 1. Subscribe for the next first chapter, of another brand you think you know."
+      }
+    ],
+    "transcript": "1865. Tampere, Finland. A mining engineer gets permission to build a mill that will grind logs into a pulp beside a rushing river. That pulp is for making paper, and this mill is where the story of Nokia begins. You may have heard that Nokia started out making rubber boots. It didn't. So where did the boots come from? Today on Brand Chapter 1, we open the very first page of Nokia. The engineer was Frederick Eidstam, born in Finland in 1838. He studied mining in Germany at the Academy in Freiburg. On his way home, in 1864, he visited a mill that groundwood into pulp. Then he ordered machines from Germany. Grinding wood into pulp was a way to make paper from trees. In 1865, Eid Stam got permission to build his mill on the Tamarkosky rapids. The mill in Tampa Ray started running early in 1866 and a few years later, I'd stand and build a second one. He built it on a river called the Nokian Verda, near a small place called Nokia. That river, and the town beside it, gave the company its name. In 1871, Heidstam and Leo McKellen turned the business into a company. They called it Nokia. So for its first decades, Nokia was a wood pulp and paper company. No boots. No phones. So where do the rubber boots come in? They came from a different company. In 1898, in Helsinki, Eduard Polin and other Finnish businessmen started the Finnish Rubberworks. It made rubber shoes called galoshes. Around 1904, the rubberworks moved to the town of Nokia, and it began selling its products under the Nokia name. So Nokia boots were not made by Eid Stem's paper company, they were made by the rubber works in the same town. Then, in 1912, Arvid Wikstrom started a third company, The Finnish Cable Works. It made telephone and power cables. Over the next decades, these three companies came under the same owners, but they were not formally merged until 1967. That year, Nokia Corporation was born. It sold rubber boots, tires, cables and paper all from one company. So the bootmaker formally became part of Nokia in 1967, that was 102 years after the first mill. The new company also had an electronics business. In the 1960s, Nokia started working in communications. In 1982, Nokia showed a car phone for the NMT mobile network. It was called the Mobius Senator, and it weighed almost 10 kilos. Five years later, in 1987, came the Mobile City Man. It weighed 800 grams, battery included. It was the world's first handheld phone for NMT networks. Then Soviet leader Mikhail Gorbachev was photographed using one in Helsinki, calling Moscow. People started calling the phone to Gorba. On July 1, 1991, former Prime Minister Harry Hokury took part in the first call on a GSM network made on a Nokia phone. It lasted just over three minutes. He spoke with Carina Suonio, the deputy mayor of Tampere, the same city where the first mill had stood. Around 1990, the tires and the boots became separate companies again. Nokia focused on telecommunications. By 1998, by Nokia's own account, it was the world's leading maker of mobile phones. It stayed there for more than 10 years. So the first chapter of Nokia was not boots and not phones. It was paper made from logs beside a river in Tampere in 1865. Thanks for watching Brand Chapter 1. Subscribe for the next first chapter, of another brand you think you know.",
+    "method": "per-segment"
+  },
+  "contact_sheet": "content/BCO-009/renders/BCO-009-long-v1-contact.jpg",
+  "youtube_upload_copy": {
+    "file": "content/BCO-009/renders/BCO-009-long-v1-yt.mp4",
+    "bytes": 4578351,
+    "limit": 4600000,
+    "ssim_vs_master": 0.990716,
+    "height": 720
+  },
+  "layout": {
+    "scenes": 31,
+    "overflow": [],
+    "captions_too_wide": []
+  },
+  "variants": {
+    "vertical_9x16": {
+      "file": "content/BCO-009/renders/BCO-009-vertical-v1.mp4",
+      "platforms": [
+        "facebook"
+      ],
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "seconds": 203.43
+      },
+      "picture": {
+        "black_segments": [],
+        "freeze_starts": []
+      },
+      "audio_identical_to_main": true,
+      "layout": {
+        "scenes": 31,
+        "overflow": [],
+        "captions_too_wide": []
+      },
+      "contact_sheet": "content/BCO-009/renders/BCO-009-long-v1-vertical_9x16-contact.jpg"
+    }
+  },
+  "visual_review": {
+    "status": "pending",
+    "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
+  },
+  "automated_verdict": "PASS",
+  "issues": []
+}

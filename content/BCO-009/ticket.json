@@ -23,7 +23,7 @@
   },
   "versions": {
     "script": 1,
-    "render": 0
+    "render": 1
   },
   "stages": {
     "brief": {
@@ -83,18 +83,29 @@
       }
     },
     "voice": {
-      "status": "pending",
+      "status": "done",
       "owner": "voice_producer",
-      "updated_at": null,
+      "updated_at": "2026-12-13T03:52:01+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "engine": "en-US-AndrewNeural",
+        "segments": 31,
+        "seconds": 192.56
+      }
     },
     "edit": {
-      "status": "pending",
+      "status": "done",
       "owner": "video_editor",
-      "updated_at": null,
+      "updated_at": "2026-12-13T04:19:57+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "render_version": 1,
+        "video": "content/BCO-009/renders/BCO-009-long-v1.mp4",
+        "srt": "content/BCO-009/renders/BCO-009-long-v1.srt",
+        "seconds": 203.43,
+        "video_vertical": "content/BCO-009/renders/BCO-009-vertical-v1.mp4",
+        "video_youtube_upload": "content/BCO-009/renders/BCO-009-long-v1-yt.mp4"
+      }
     },
     "final_factcheck": {
       "status": "pending",
@@ -104,11 +115,14 @@
       "outputs": {}
     },
     "final_qc": {
-      "status": "pending",
+      "status": "in_progress",
       "owner": "final_qc",
-      "updated_at": null,
+      "updated_at": "2026-12-13T04:19:57+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "automated_report": "content/BCO-009/renders/BCO-009-long-v1-qc.json",
+        "automated_verdict": "PASS"
+      }
     },
     "approval": {
       "status": "pending",
@@ -254,7 +268,48 @@
       "detail": "graphics",
       "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ · รูป Commons 11/31 (35%) เปิด review.jpg 3 รอบ เปลี่ยนเป็นกราฟิก 5 ฉาก (s03a s09b s15 s17 s19) ใช้ไฟล์ซ้ำที่ตรวจแล้ว 3 ฉาก · ไม่มีรูปที่โลโก้เด่น (ชื่อบนตัวเครื่องเล็ก) · playbook 11: s18b เห็นหน้าเต็ม ไม่มีไฟล์ใดเกิน 2 ฉาก",
       "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-13T03:42:59+07:00",
+      "actor": "voice_producer",
+      "event": "stage_started",
+      "detail": "voice"
+    },
+    {
+      "at": "2026-12-13T03:52:01+07:00",
+      "actor": "voice_producer",
+      "event": "stage_done",
+      "detail": "voice",
+      "note": null,
+      "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-13T03:52:01+07:00",
+      "actor": "video_editor",
+      "event": "stage_started",
+      "detail": "edit"
+    },
+    {
+      "at": "2026-12-13T03:52:01+07:00",
+      "actor": "system",
+      "event": "version_bumped",
+      "detail": "render",
+      "version": 1
+    },
+    {
+      "at": "2026-12-13T04:19:57+07:00",
+      "actor": "video_editor",
+      "event": "stage_done",
+      "detail": "edit",
+      "note": null,
+      "handoff_to": "fact_rights_reviewer, final_qc"
+    },
+    {
+      "at": "2026-12-13T04:19:57+07:00",
+      "actor": "final_qc",
+      "event": "stage_started",
+      "detail": "final_qc"
     }
   ],
-  "updated_at": "2026-12-13T03:41:31+07:00"
+  "updated_at": "2026-12-13T04:29:24+07:00"
 }

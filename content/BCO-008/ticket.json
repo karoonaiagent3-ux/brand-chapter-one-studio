@@ -1,0 +1,233 @@
+{
+  "content_id": "BCO-008",
+  "title": "Lamborghini: a tractor maker and a clutch",
+  "created_at": "2026-12-12T07:49:15+07:00",
+  "status": "active",
+  "hold_reason": null,
+  "brief": {
+    "brand": "Lamborghini",
+    "format": "long_16x9",
+    "target_seconds": "180-240",
+    "audience": "Global, English-speaking, ages 15-55 (config/studio.json)",
+    "goal": "เล่าจุดเริ่มต้น Lamborghini: Ferruccio Lamborghini ผู้ผลิตรถแทรกเตอร์หลังสงคราม แล้วหันมาทำรถสปอร์ตในทศวรรษ 1960 ให้คนดูอยากดูจนจบ (โหมด Draft รอเจ้าของอนุมัติ)",
+    "deadline": "2026-12-12 19:00 Asia/Bangkok (เผยแพร่เมื่อเจ้าของอนุมัติเท่านั้น)",
+    "budget_cap_thb": 0,
+    "owners": {
+      "research": "researcher",
+      "script": "scriptwriter",
+      "graphics": "art_director",
+      "voice": "voice_producer",
+      "edit": "video_editor"
+    },
+    "why_this_topic": "เรื่องเดียวที่เหลือใน backlog ยังไม่เคยทำ มีแหล่งต้นทาง (lamborghini.com history, Lamborghini Trattori / SDF) และน่าจะมีรูป Commons ของรถแทรกเตอร์ Lamborghini, 350 GT, Miura, โรงงาน Sant'Agata"
+  },
+  "versions": {
+    "script": 1,
+    "render": 0
+  },
+  "stages": {
+    "brief": {
+      "status": "done",
+      "owner": "executive_producer",
+      "updated_at": "2026-12-12T07:49:15+07:00",
+      "note": "เริ่มรอบนี้ 07:48 (รอบ 03:30 เข้า repo ไม่ได้ เจ้าของแก้สิทธิ์ GitHub แล้วสั่งเริ่มใหม่) · ค้าง Final QC/รออนุมัติ 1 ใบ (BCO-007) ไม่เกิน 2 · BCO-006 เผยแพร่แล้ว 11 ธ.ค. อายุ 13 ชม. ยังไม่มีข้อมูลยอดดู",
+      "outputs": {}
+    },
+    "research": {
+      "status": "done",
+      "owner": "researcher",
+      "updated_at": "2026-12-12T07:51:34+07:00",
+      "note": "แหล่งต้นทาง lamborghini.com milestones, Audi MediaCenter, Museo Ferruccio Lamborghini, Lamborghini Tractors, คำสัมภาษณ์ Ferruccio TCC 1991 · 21 ข้ออ้าง · EXP-003 lateral check R10 (Borg & Beck) หาแหล่งที่สองไม่ได้ → ไม่ใช้ · เรื่องทะเลาะกับ Enzo = คำของ Ferruccio เท่านั้น ไม่มีบันทึกอิสระ",
+      "outputs": {
+        "research": "content/BCO-008/research.md"
+      }
+    },
+    "story": {
+      "status": "done",
+      "owner": "story_analyst",
+      "updated_at": "2026-12-12T07:51:51+07:00",
+      "note": "แนะนำมุม A (แทรกเตอร์จากเศษสงคราม) + B เป็นจุดหักมุม (เรื่องคลัตช์ = คำของ Ferruccio) · playbook 6: ฉากแรกรูปแทรกเตอร์จริง + 3 ก.พ. 1948 คำถามขัดความเชื่อ s02",
+      "outputs": {
+        "story": "content/BCO-008/story.md"
+      }
+    },
+    "script": {
+      "status": "done",
+      "owner": "scriptwriter",
+      "updated_at": "2026-12-12T07:53:57+07:00",
+      "note": "v1 อังกฤษ 614 คำ 35 ช่วง ฉากรูป 16/35 (46%) · EXP-006 ตาราง claim→R# + ค้นคำขยาย: ตรวจรอบแรกแก้ 3 จุด (BCO-007 = 4) · EXP-007 ไม่มีฉากสั้นที่คำแน่น (ช่วงสั้นสุด 8 คำ)",
+      "outputs": {
+        "script": "content/BCO-008/script.json"
+      }
+    },
+    "script_review": {
+      "status": "done",
+      "owner": "fact_rights_reviewer",
+      "updated_at": "2026-12-12T07:53:50+07:00",
+      "note": null,
+      "outputs": {
+        "evidence": "content/BCO-008/script_review.md"
+      }
+    },
+    "graphics": {
+      "status": "pending",
+      "owner": "art_director",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "voice": {
+      "status": "pending",
+      "owner": "voice_producer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "edit": {
+      "status": "pending",
+      "owner": "video_editor",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "final_factcheck": {
+      "status": "pending",
+      "owner": "fact_rights_reviewer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "final_qc": {
+      "status": "pending",
+      "owner": "final_qc",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "approval": {
+      "status": "pending",
+      "owner": "executive_producer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "publish": {
+      "status": "pending",
+      "owner": "publisher",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "analytics_24h": {
+      "status": "pending",
+      "owner": "growth_analyst",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "analytics_7d": {
+      "status": "pending",
+      "owner": "growth_analyst",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    }
+  },
+  "approvals": [
+    {
+      "at": "2026-12-12T07:53:50+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "script_review",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 0,
+      "evidence": "content/BCO-008/script_review.md",
+      "notes": []
+    }
+  ],
+  "budget": {
+    "cap_thb": 0,
+    "spent_thb": 0.0,
+    "lines": []
+  },
+  "usage": {},
+  "rights": [],
+  "publish": {
+    "platforms": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-12T07:49:15+07:00",
+      "actor": "executive_producer",
+      "event": "ticket_created",
+      "detail": "เปิดใบงาน BCO-008: Lamborghini: a tractor maker and a clutch"
+    },
+    {
+      "at": "2026-12-12T07:49:15+07:00",
+      "actor": "executive_producer",
+      "event": "stage_done",
+      "detail": "brief",
+      "note": "เริ่มรอบนี้ 07:48 (รอบ 03:30 เข้า repo ไม่ได้ เจ้าของแก้สิทธิ์ GitHub แล้วสั่งเริ่มใหม่) · ค้าง Final QC/รออนุมัติ 1 ใบ (BCO-007) ไม่เกิน 2 · BCO-006 เผยแพร่แล้ว 11 ธ.ค. อายุ 13 ชม. ยังไม่มีข้อมูลยอดดู",
+      "handoff_to": "researcher"
+    },
+    {
+      "at": "2026-12-12T07:49:15+07:00",
+      "actor": "researcher",
+      "event": "stage_started",
+      "detail": "research"
+    },
+    {
+      "at": "2026-12-12T07:51:34+07:00",
+      "actor": "researcher",
+      "event": "stage_done",
+      "detail": "research",
+      "note": "แหล่งต้นทาง lamborghini.com milestones, Audi MediaCenter, Museo Ferruccio Lamborghini, Lamborghini Tractors, คำสัมภาษณ์ Ferruccio TCC 1991 · 21 ข้ออ้าง · EXP-003 lateral check R10 (Borg & Beck) หาแหล่งที่สองไม่ได้ → ไม่ใช้ · เรื่องทะเลาะกับ Enzo = คำของ Ferruccio เท่านั้น ไม่มีบันทึกอิสระ",
+      "handoff_to": "story_analyst"
+    },
+    {
+      "at": "2026-12-12T07:51:34+07:00",
+      "actor": "story_analyst",
+      "event": "stage_started",
+      "detail": "story"
+    },
+    {
+      "at": "2026-12-12T07:51:51+07:00",
+      "actor": "story_analyst",
+      "event": "stage_done",
+      "detail": "story",
+      "note": "แนะนำมุม A (แทรกเตอร์จากเศษสงคราม) + B เป็นจุดหักมุม (เรื่องคลัตช์ = คำของ Ferruccio) · playbook 6: ฉากแรกรูปแทรกเตอร์จริง + 3 ก.พ. 1948 คำถามขัดความเชื่อ s02",
+      "handoff_to": "scriptwriter"
+    },
+    {
+      "at": "2026-12-12T07:51:51+07:00",
+      "actor": "scriptwriter",
+      "event": "stage_started",
+      "detail": "script"
+    },
+    {
+      "at": "2026-12-12T07:53:50+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "script_review: PASS",
+      "script_version": 1,
+      "render_version": 0
+    },
+    {
+      "at": "2026-12-12T07:53:50+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "stage_done",
+      "detail": "script_review",
+      "note": null,
+      "handoff_to": "art_director, voice_producer"
+    },
+    {
+      "at": "2026-12-12T07:53:57+07:00",
+      "actor": "scriptwriter",
+      "event": "stage_done",
+      "detail": "script",
+      "note": "v1 อังกฤษ 614 คำ 35 ช่วง ฉากรูป 16/35 (46%) · EXP-006 ตาราง claim→R# + ค้นคำขยาย: ตรวจรอบแรกแก้ 3 จุด (BCO-007 = 4) · EXP-007 ไม่มีฉากสั้นที่คำแน่น (ช่วงสั้นสุด 8 คำ)",
+      "handoff_to": "fact_rights_reviewer"
+    }
+  ],
+  "updated_at": "2026-12-12T07:53:57+07:00"
+}

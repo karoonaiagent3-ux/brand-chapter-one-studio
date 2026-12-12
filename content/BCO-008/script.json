@@ -1,0 +1,543 @@
+{
+ "content_id": "BCO-008",
+ "script_version": 1,
+ "episode_label": "EP.08 · LAMBORGHINI",
+ "brand": "Lamborghini",
+ "language": "en",
+ "hooks": [
+  {
+   "id": "A",
+   "text": "February 3, 1948. Cento, Italy. A farmer's son shows the public a tractor he built from old army parts.",
+   "why": "เปิดด้วยเหตุการณ์+วันที่บนรูปแทรกเตอร์จริง (playbook ข้อ 6) คำถามขัดความเชื่อใน s02 ตอบใน s13 และ s20 (R4 R9 R12)",
+   "chosen": true
+  },
+  {
+   "id": "B",
+   "text": "Lamborghini's first vehicle had no top speed worth bragging about. It was a tractor.",
+   "why": "จำง่าย แต่ไม่มีวันที่ (EXP-004) และ 'no top speed' ไม่มี R",
+   "chosen": false
+  },
+  {
+   "id": "C",
+   "text": "Did an insult from Enzo Ferrari really create Lamborghini?",
+   "why": "ตรงประเด็น แต่ซ้ำสูตรคำถามที่ช่องใช้บ่อย และไม่มีรูปจริง+วันที่",
+   "chosen": false
+  }
+ ],
+ "title_options": [
+  "Lamborghini Started With Tractors Built From Army Scrap",
+  "Did Ferrari Really Insult Lamborghini Into Making Cars?",
+  "The Tractor Maker Who Built a Sports Car"
+ ],
+ "thumbnails": [
+  {
+   "id": "A",
+   "style": "year",
+   "year": 1948,
+   "big": "TRACTORS FIRST",
+   "small": "Built from old army parts"
+  },
+  {
+   "id": "B",
+   "style": "year",
+   "year": 1963,
+   "big": "An insult?",
+   "small": "The Ferrari story, as he told it"
+  }
+ ],
+ "description": "February 1948, Cento, Italy: Ferruccio Lamborghini showed a tractor he had built from war-surplus military parts. Fifteen years later he founded Automobili Lamborghini in Sant'Agata Bolognese. The well-known story of an argument with Enzo Ferrari over a clutch comes from Ferruccio's own 1991 interview; there is no independent record of it. Sources: Lamborghini history pages, Museo Ferruccio Lamborghini, Lamborghini Tractors, Thoroughbred & Classic Cars (1991), Wikipedia.",
+ "tags": [
+  "Lamborghini",
+  "Lamborghini history",
+  "Ferruccio Lamborghini",
+  "Lamborghini tractor",
+  "Lamborghini vs Ferrari",
+  "Lamborghini 350 GT",
+  "brand history",
+  "Brand Chapter One"
+ ],
+ "segments": [
+  {
+   "id": "s01",
+   "sources": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "narration": "February 3, 1948. Cento, Italy. A farmer's son shows the public a tractor he built from old army parts.",
+   "scene": {
+    "type": "photo",
+    "search": "Lamborghini tractor vintage",
+    "tag": "CENTO, 1948",
+    "caption": "An early Lamborghini tractor"
+   }
+  },
+  {
+   "id": "s02",
+   "sources": [
+    "R9",
+    "R12"
+   ],
+   "narration": "His name is Ferruccio Lamborghini. And there is a story that his car company began with an insult from Enzo Ferrari. Is that really how it started?",
+   "scene": {
+    "type": "cold_open",
+    "kicker": "EP.08  ·  LAMBORGHINI",
+    "text": "Did it start with an insult?"
+   }
+  },
+  {
+   "id": "s02b",
+   "sources": [],
+   "narration": "Today on Brand Chapter One, we open the very first page of Lamborghini.",
+   "scene": {
+    "type": "photo",
+    "file": "File:Lamborghini 350 GT 1964.jpg",
+    "search": "Lamborghini 350 GT",
+    "tag": "LAMBORGHINI",
+    "caption": "A Lamborghini 350 GT"
+   }
+  },
+  {
+   "id": "s03",
+   "sources": [
+    "R1"
+   ],
+   "narration": "Ferruccio was born in 1916, in a village near the town of Cento, in northern Italy. His parents worked the land and grew grapes.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 1",
+    "title": "Tractors from scrap",
+    "subtitle": "1916 to 1948"
+   }
+  },
+  {
+   "id": "s03a",
+   "sources": [
+    "R1"
+   ],
+   "narration": "But he was more interested in engines than in farm work.",
+   "scene": {
+    "type": "photo",
+    "search": "Cento Ferrara piazza",
+    "tag": "CENTO",
+    "caption": "Cento, Italy"
+   }
+  },
+  {
+   "id": "s04",
+   "sources": [
+    "R2"
+   ],
+   "narration": "During the Second World War, he worked as a mechanic for the Italian air force, keeping vehicles running on the island of Rhodes.",
+   "scene": {
+    "type": "fact",
+    "label": "THE WAR",
+    "headline": "A mechanic",
+    "body": "Italian air force, Rhodes",
+    "note": "He learned to fix machines"
+   }
+  },
+  {
+   "id": "s05",
+   "sources": [
+    "R3",
+    "R4"
+   ],
+   "narration": "When the war ended, Italian farms needed tractors. And a government agency was selling off old military vehicles and parts.",
+   "scene": {
+    "type": "fact",
+    "label": "AFTER THE WAR",
+    "headline": "Farms need tractors",
+    "body": "Army surplus for sale",
+    "note": "Engines, gearboxes, axles"
+   }
+  },
+  {
+   "id": "s05b",
+   "sources": [
+    "R3"
+   ],
+   "narration": "Ferruccio bought engines and parts from that surplus, and built a tractor around them. He called it the Carioca.",
+   "scene": {
+    "type": "photo",
+    "search": "Lamborghini Carioca tractor",
+    "tag": "THE CARIOCA",
+    "caption": "A Lamborghini tractor"
+   }
+  },
+  {
+   "id": "s06",
+   "sources": [
+    "R4",
+    "R6"
+   ],
+   "narration": "In 1948, Lamborghini Trattori was born. By 1950, it was making about two hundred tractors a year, with thirty workers.",
+   "scene": {
+    "type": "year",
+    "year": 1948,
+    "from_year": 1940,
+    "tag": "CENTO",
+    "caption": "Lamborghini Trattori"
+   }
+  },
+  {
+   "id": "s06b",
+   "sources": [
+    "R4",
+    "R14"
+   ],
+   "narration": "So the name Lamborghini first meant something you drove across a field.",
+   "scene": {
+    "type": "photo",
+    "search": "Lamborghini trattore d'epoca",
+    "tag": "ON THE FARM",
+    "caption": "A Lamborghini tractor"
+   }
+  },
+  {
+   "id": "s07",
+   "sources": [
+    "R7"
+   ],
+   "narration": "In 1959, he started a second company. It made oil burners for heating, and later air conditioners.",
+   "scene": {
+    "type": "fact",
+    "label": "1959",
+    "headline": "A second business",
+    "body": "Burners and heaters",
+    "note": "Later air conditioning"
+   }
+  },
+  {
+   "id": "s08",
+   "sources": [
+    "R7",
+    "R8"
+   ],
+   "narration": "By the early 1960s, Ferruccio ran two companies. And he owned Ferraris.",
+   "scene": {
+    "type": "photo",
+    "search": "Ferrari 250 GT 1960",
+    "tag": "HIS CARS",
+    "caption": "A Ferrari sports car"
+   }
+  },
+  {
+   "id": "s09",
+   "sources": [
+    "R8"
+   ],
+   "narration": "Here is the story you may have heard. But listen closely to who is telling it.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 2",
+    "title": "The clutch",
+    "subtitle": "The story he told"
+   }
+  },
+  {
+   "id": "s09a",
+   "sources": [
+    "R8"
+   ],
+   "narration": "In 1991, Ferruccio gave an interview to the British magazine Thoroughbred and Classic Cars.",
+   "scene": {
+    "type": "year",
+    "year": 1991,
+    "from_year": 1963,
+    "tag": "THE INTERVIEW",
+    "caption": "Thoroughbred & Classic Cars"
+   }
+  },
+  {
+   "id": "s10",
+   "sources": [
+    "R8"
+   ],
+   "narration": "He said his Ferraris kept having clutch problems.",
+   "scene": {
+    "type": "quote",
+    "quote": "All my Ferraris had clutch problems.",
+    "by": "Ferruccio Lamborghini, 1991 interview"
+   }
+  },
+  {
+   "id": "s10b",
+   "sources": [
+    "R8"
+   ],
+   "narration": "He said he went to Maranello again and again to have a clutch rebuilt.",
+   "scene": {
+    "type": "photo",
+    "search": "Maranello Ferrari factory",
+    "tag": "MARANELLO",
+    "caption": "Maranello, Italy"
+   }
+  },
+  {
+   "id": "s11",
+   "sources": [
+    "R9"
+   ],
+   "narration": "So, as he told it, he went to Enzo Ferrari and said: Ferrari, your cars are rubbish.",
+   "scene": {
+    "type": "quote",
+    "quote": "Ferrari, your cars are rubbish!",
+    "by": "Ferruccio, recalling his words"
+   }
+  },
+  {
+   "id": "s11b",
+   "sources": [
+    "R9"
+   ],
+   "narration": "And Enzo, in Ferruccio's telling, answered with this.",
+   "scene": {
+    "type": "photo",
+    "search": "Enzo Ferrari",
+    "tag": "ENZO FERRARI",
+    "caption": "Enzo Ferrari"
+   }
+  },
+  {
+   "id": "s12",
+   "sources": [
+    "R9"
+   ],
+   "narration": "Lamborghini, you may be able to drive a tractor, but you will never be able to handle a Ferrari properly.",
+   "scene": {
+    "type": "quote",
+    "quote": "You may be able to drive a tractor, but you will never be able to handle a Ferrari properly.",
+    "by": "Enzo Ferrari, as Ferruccio told it"
+   }
+  },
+  {
+   "id": "s12b",
+   "sources": [
+    "R11"
+   ],
+   "narration": "Ferruccio said that was the point when he decided to make a perfect car.",
+   "scene": {
+    "type": "fact",
+    "label": "HE SAID",
+    "headline": "A perfect car",
+    "body": "The moment he decided",
+    "note": "His own account, 1991"
+   }
+  },
+  {
+   "id": "s13",
+   "sources": [
+    "R12"
+   ],
+   "narration": "It is a great story. But there is no independent record that this argument happened. The details and the words change from one telling to the next.",
+   "scene": {
+    "type": "stat",
+    "value": "0",
+    "label": "Independent records of the argument"
+   }
+  },
+  {
+   "id": "s13b",
+   "sources": [
+    "R12"
+   ],
+   "narration": "A retired Lamborghini test driver says he heard Ferruccio tell it many times. So we know he told it. We just can't check it.",
+   "scene": {
+    "type": "fact",
+    "label": "WHAT WE KNOW",
+    "headline": "He told it often",
+    "body": "No one else recorded it",
+    "note": "Treat it as his story"
+   }
+  },
+  {
+   "id": "s14",
+   "sources": [
+    "R13"
+   ],
+   "narration": "Here is what the record does show. Late in 1962, Ferruccio told his team he wanted to build cars.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 3",
+    "title": "A car company",
+    "subtitle": "1962 to 1966"
+   }
+  },
+  {
+   "id": "s14a",
+   "sources": [
+    "R13"
+   ],
+   "narration": "To design the engine, he hired Giotto Bizzarrini, an engineer who had worked at Ferrari.",
+   "scene": {
+    "type": "photo",
+    "search": "Giotto Bizzarrini",
+    "tag": "GIOTTO BIZZARRINI",
+    "caption": "Giotto Bizzarrini"
+   }
+  },
+  {
+   "id": "s15",
+   "sources": [
+    "R14"
+   ],
+   "narration": "On May 7, 1963, Automobili Lamborghini was founded in Sant'Agata Bolognese, a few kilometers from his hometown.",
+   "scene": {
+    "type": "year",
+    "year": 1963,
+    "from_year": 1948,
+    "tag": "SANT'AGATA BOLOGNESE",
+    "caption": "Automobili Lamborghini"
+   }
+  },
+  {
+   "id": "s15b",
+   "sources": [
+    "R14"
+   ],
+   "narration": "Building the first part of the factory took eight months.",
+   "scene": {
+    "type": "photo",
+    "search": "Sant'Agata Bolognese Lamborghini",
+    "tag": "SANT'AGATA",
+    "caption": "Sant'Agata Bolognese"
+   }
+  },
+  {
+   "id": "s16",
+   "sources": [
+    "R15"
+   ],
+   "narration": "That October, a prototype called the 350 GTV was shown at the Turin Motor Show.",
+   "scene": {
+    "type": "photo",
+    "search": "Lamborghini 350 GTV",
+    "tag": "350 GTV",
+    "caption": "Lamborghini 350 GTV"
+   }
+  },
+  {
+   "id": "s16b",
+   "sources": [
+    "R15"
+   ],
+   "narration": "A year later, in 1964, the 350 GT went on sale. It was the company's first production car.",
+   "scene": {
+    "type": "photo",
+    "search": "Lamborghini 350 GT 1965",
+    "tag": "350 GT",
+    "caption": "A Lamborghini 350 GT"
+   }
+  },
+  {
+   "id": "s17",
+   "sources": [
+    "R1",
+    "R17"
+   ],
+   "narration": "Ferruccio was born in late April, under the sign of Taurus, the bull. So he chose a bull as the symbol of his car company.",
+   "scene": {
+    "type": "fact",
+    "label": "THE SYMBOL",
+    "headline": "Taurus",
+    "body": "A bull for the cars",
+    "note": "His star sign"
+   }
+  },
+  {
+   "id": "s17b",
+   "sources": [
+    "R16"
+   ],
+   "narration": "In 1966 came the Miura, named after a breed of Spanish fighting bulls.",
+   "scene": {
+    "type": "photo",
+    "search": "Lamborghini Miura P400",
+    "tag": "MIURA, 1966",
+    "caption": "A Lamborghini Miura"
+   }
+  },
+  {
+   "id": "s18",
+   "sources": [
+    "R18"
+   ],
+   "narration": "In 1972, he sold fifty one percent of the car company. Two years later, he left business and retired to private life.",
+   "scene": {
+    "type": "timeline",
+    "title": "THE FIRST CHAPTER",
+    "items": [
+     {
+      "year": 1948,
+      "label": "Tractors"
+     },
+     {
+      "year": 1959,
+      "label": "Heaters"
+     },
+     {
+      "year": 1963,
+      "label": "Cars"
+     },
+     {
+      "year": 1966,
+      "label": "Miura"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s18b",
+   "sources": [
+    "R19"
+   ],
+   "narration": "His tractor business was sold as well. Tractors carrying the Lamborghini name are still made today.",
+   "scene": {
+    "type": "photo",
+    "search": "Lamborghini tractor field modern",
+    "tag": "STILL MADE",
+    "caption": "A Lamborghini tractor"
+   }
+  },
+  {
+   "id": "s19",
+   "sources": [
+    "R20",
+    "R21"
+   ],
+   "narration": "Ferruccio died in 1993. Five years later, Automobili Lamborghini joined the Audi Group.",
+   "scene": {
+    "type": "photo",
+    "search": "Ferruccio Lamborghini",
+    "tag": "FERRUCCIO LAMBORGHINI",
+    "caption": "Ferruccio Lamborghini"
+   }
+  },
+  {
+   "id": "s20",
+   "sources": [
+    "R4",
+    "R12",
+    "R14"
+   ],
+   "narration": "So, did Lamborghini begin with an insult from Ferrari? That is the story Ferruccio told. But his first chapter was written fifteen years earlier, on a farm tractor built from old army parts.",
+   "scene": {
+    "type": "photo",
+    "search": "Lamborghini tractor vintage",
+    "tag": "WHERE IT BEGAN",
+    "caption": "An early Lamborghini tractor"
+   }
+  },
+  {
+   "id": "s21",
+   "sources": [],
+   "narration": "Thanks for watching Brand Chapter One. Subscribe for the next first chapter, of another brand you think you know.",
+   "scene": {
+    "type": "outro",
+    "cta": "Subscribe to Brand Chapter One",
+    "next": "Next: another famous brand, and a first page you may never have heard"
+   }
+  }
+ ]
+}

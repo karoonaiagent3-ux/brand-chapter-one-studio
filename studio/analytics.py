@@ -1,7 +1,9 @@
 """Read real YouTube performance for published clips (YouTube Analytics API v2, read-only).
 
 Needs three GitHub secrets set by the owner (see knowledge/analytics_setup.md):
-  YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN  (scope yt-analytics.readonly only)
+  YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN  (scopes yt-analytics.readonly + youtube / youtube.readonly)
+The same token also reads live counters from the YouTube Data API (videos.list, IMP-017): the
+Analytics API runs 48-72 hours behind, videos.list does not, so the 24-hour review has numbers.
 Without them it writes nothing and says so. Numbers are copied from the API as-is; YouTube
 processes analytics with a delay of about 1-2 days, so every snapshot carries its as-of date.
 
@@ -83,6 +85,17 @@ def public_stats(key: str, ids: list[str]) -> dict:
                 for i in json.loads(r.read()).get("items", [])}
 
 
+def data_api_stats(token: str, ids: list[str]) -> dict:
+    """IMP-017: live public counters through OAuth (scope youtube.readonly, or youtube which covers it).
+    Unlike the Analytics API these are not delayed, so a clip has numbers at 24 hours."""
+    url = "https://www.googleapis.com/youtube/v3/videos?" + urllib.parse.urlencode(
+        {"part": "statistics", "id": ",".join(ids)})
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return {i["id"]: {k: int(v) for k, v in i.get("statistics", {}).items() if v.isdigit()}
+                for i in json.loads(r.read()).get("items", [])}
+
+
 def main() -> int:
     now = datetime.now(BKK)
     today = now.date().isoformat()
@@ -110,6 +123,23 @@ def main() -> int:
         print("YouTube Analytics not connected (YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN missing): nothing written")
         return 0
     data.pop("auth_error", None)
+    if vids:  # IMP-017: live counters, not delayed like the Analytics API
+        try:
+            stats = data_api_stats(token, [v["video_id"] for v in vids])
+            for v in vids:
+                if v["video_id"] in stats:
+                    rec = data["videos"].setdefault(v["content_id"], {"video_id": v["video_id"], "snapshots": {}})
+                    rec["public_stats"] = {**stats[v["video_id"]], "as_of": now.isoformat(timespec="minutes"),
+                                           "source": "YouTube Data API videos.list (OAuth)"}
+            data["data_api"] = {"ok": True, "videos": len(stats), "checked_at": now.isoformat(timespec="minutes")}
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "replace")[:300]
+            need = "insufficient" in body.lower() or "scope" in body.lower()
+            data["data_api"] = {"ok": False, "http": e.code, "error": body,
+                                "fix": "re-authorize with scope youtube.readonly added (knowledge/analytics_setup.md)" if need else None}
+            print(f"::warning::YouTube Data API videos.list failed ({e.code})" + (": token lacks youtube.readonly" if need else ""))
+        except Exception as e:
+            data["data_api"] = {"ok": False, "error": str(e)[:200]}
     # Which channel did the owner authorize? List that channel's own videos (last 90 days).
     try:
         top = query(token, startDate=(now - timedelta(days=90)).date().isoformat(), endDate=today,

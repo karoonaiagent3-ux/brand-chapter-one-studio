@@ -180,8 +180,13 @@ def _performance(cid: str) -> dict | None:
     if not v.get("latest"):
         return None
     keys = ("views", "averageViewDuration", "averageViewPercentage", "likes", "comments", "shares", "subscribersGained")
-    return {"as_of": v.get("as_of"), "age_hours": v.get("age_hours"), "watch_ratio_at_30s": v.get("watch_ratio_at_30s"),
-            **{k: v["latest"].get(k) for k in keys}}
+    out = {"as_of": v.get("as_of"), "age_hours": v.get("age_hours"), "watch_ratio_at_30s": v.get("watch_ratio_at_30s"),
+           **{k: v["latest"].get(k) for k in keys}}
+    if v.get("public_stats"):  # IMP-017: live counters (Analytics runs 48-72 h behind)
+        ps = v["public_stats"]
+        out["live"] = {"as_of": ps.get("as_of"), "views": ps.get("viewCount"), "likes": ps.get("likeCount"),
+                       "comments": ps.get("commentCount")}
+    return out
 
 
 FIRST_PASS_RUBRIC = [

@@ -203,6 +203,14 @@ def check_speech(video, manifest, model_name, issues, workdir: Path):
         hit = sum(n for _, _, n in sm.get_matching_blocks())
         hit_total += hit; len_total += len(want)
         sim = hit / max(1, len(want))
+        if lang == "en":  # IMP-011: names respelled for the voice (brand/pronunciation_en.json) are also
+            # compared with the text the voice was given, so a respelling is not counted as a miss
+            from .tts import spoken
+            raw_want = next((x["narration"] for x in script_segs if x["id"] == sg["id"]), "")
+            said = norm(spoken(raw_want, "en"))
+            if said != want:
+                sm3 = difflib.SequenceMatcher(None, said, norm(txt), autojunk=False)
+                sim = max(sim, sum(n for _, _, n in sm3.get_matching_blocks()) / max(1, len(said)))
         if lang == "en" and sim < 0.85:
             raw_want = next((x["narration"] for x in script_segs if x["id"] == sg["id"]), "")
             w2, h2 = norm_en_nonum(raw_want), norm_en_nonum(txt)

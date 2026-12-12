@@ -312,7 +312,13 @@
       "actor": "final_qc",
       "event": "stage_started",
       "detail": "final_qc"
+    },
+    {
+      "at": "2026-12-12T08:09:09+07:00",
+      "actor": "owner",
+      "event": "owner_approved_in_chat",
+      "detail": "เจ้าของอนุมัติเผยแพร่ BCO-007 ในโปรเจกต์ 2026-12-12 08:05 (\"อนุมัติ rolex เลย\") · Final QC พบ s14 รูป 155x185 แตก → เปลี่ยนรูป แล้วเรนเดอร์ v3 · บันทึก owner_approval เมื่อ v3 ผ่าน Final QC"
     }
   ],
-  "updated_at": "2026-12-11T11:18:56+07:00"
+  "updated_at": "2026-12-12T08:09:09+07:00"
 }

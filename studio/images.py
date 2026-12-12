@@ -96,6 +96,9 @@ def fetch(cdir: Path) -> dict:
             pick = i if i and i["usable"] else None
             if i and not i["usable"]:
                 report[seg["id"]] = f"licence not usable: {i['license']}"
+            elif pick and max(pick["width"], pick["height"]) < 800:   # BCO-007 s14 was 155x185: pixelated on screen
+                report[seg["id"]] = f"too small: {pick['width']}x{pick['height']}"
+                pick = None
         if not pick and sc.get("search"):
             hits = [h for h in search(sc["search"]) if h["file"] not in used]
             pick = hits[0] if hits else None

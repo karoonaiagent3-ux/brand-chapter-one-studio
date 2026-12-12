@@ -359,7 +359,13 @@
       "actor": "final_qc",
       "event": "stage_started",
       "detail": "final_qc"
+    },
+    {
+      "at": "2026-12-12T09:36:23+07:00",
+      "actor": "final_qc",
+      "event": "final_qc_note",
+      "detail": "v3: s14 รูปคมแล้ว แต่ครอปกลางภาพตัดหน้า Gleitze ออก (playbook 11) → เพิ่ม focus_y 0.32 แล้วเรนเดอร์ v4 · speech v3 0.993 PASS"
     }
   ],
-  "updated_at": "2026-12-12T09:13:55+07:00"
+  "updated_at": "2026-12-12T09:36:23+07:00"
 }

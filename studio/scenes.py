@@ -390,7 +390,8 @@ class Photo(Scene):
         # crop to the source so any image size, tiny ones included, gives a valid box.
         cw, ch = min(bw / scale, iw), min(bh / scale, ih)
         fx = 0.5 + 0.04 * (t / max(dur, 0.1) - 0.5) * (1 if zlib.crc32(str(self.s.get("_img")).encode()) % 2 else -1)
-        cx, cy = iw * fx, ih * 0.5
+        # focus_y (0-1, default the middle) keeps a face in frame on a tall photo (BCO-007 s14 cut her head off)
+        cx, cy = iw * fx, ih * float(self.s.get("focus_y", 0.5))
         left = max(0.0, min(cx - cw / 2, iw - cw)); top = max(0.0, min(cy - ch / 2, ih - ch))
         return self.img.resize((bw, bh), Image.LANCZOS, box=(left, top, left + cw, top + ch))
 

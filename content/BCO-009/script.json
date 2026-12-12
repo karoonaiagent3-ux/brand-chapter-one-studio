@@ -69,7 +69,8 @@
     "type": "photo",
     "search": "Tammerkoski Tampere rapids",
     "tag": "TAMPERE, 1865",
-    "caption": "The Tammerkoski rapids in Tampere"
+    "caption": "The Tammerkoski rapids in Tampere",
+    "file": "File:Tammerkoski in Tampere Nov2011 001.jpg"
    }
   },
   {
@@ -109,7 +110,8 @@
     "type": "photo",
     "search": "Nokia 1011 mobile phone",
     "tag": "NOKIA",
-    "caption": "A Nokia mobile phone"
+    "caption": "A Nokia mobile phone",
+    "file": "File:Nokia 1011 museum.jpg"
    }
   },
   {
@@ -132,10 +134,11 @@
    ],
    "narration": "On his way home, in 1864, he visited a mill that ground wood into pulp. Then he ordered machines from Germany.",
    "scene": {
-    "type": "photo",
-    "search": "Fredrik Idestam",
-    "tag": "FOUNDER",
-    "caption": "Fredrik Idestam"
+    "type": "fact",
+    "label": "1864",
+    "headline": "A visit to a pulp mill",
+    "body": "On the way home from Freiberg",
+    "note": "Machines ordered from Germany"
    }
   },
   {
@@ -150,7 +153,7 @@
     "label": "THE IDEA",
     "headline": "Paper from wood",
     "body": "Groundwood pulp",
-    "note": "Machines ordered from Germany"
+    "note": "Permission granted in 1865"
    }
   },
   {
@@ -162,9 +165,10 @@
    "narration": "The mill in Tampere started running early in 1866. And a few years later, Idestam built a second one.",
    "scene": {
     "type": "photo",
-    "search": "Tampere Finland 19th century",
+    "file": "File:Tammerkoski 01.jpg",
+    "search": "Tammerkoski",
     "tag": "TAMPERE",
-    "caption": "Tampere, Finland"
+    "caption": "Brick factory buildings beside the Tammerkoski"
    }
   },
   {
@@ -177,7 +181,8 @@
     "type": "photo",
     "search": "Nokianvirta",
     "tag": "NOKIANVIRTA",
-    "caption": "The Nokianvirta river"
+    "caption": "The Nokianvirta river",
+    "file": "File:Nokianvirta 4.jpg"
    }
   },
   {
@@ -217,9 +222,10 @@
    "narration": "So for its first decades, Nokia was a wood pulp and paper company. No boots. No phones.",
    "scene": {
     "type": "photo",
-    "search": "Leo Mechelin",
-    "tag": "CO-FOUNDER",
-    "caption": "Leo Mechelin"
+    "file": "File:Nokianvirta 4.jpg",
+    "search": "Nokianvirta",
+    "tag": "NOKIA AB",
+    "caption": "The Nokianvirta river"
    }
   },
   {
@@ -246,7 +252,8 @@
     "type": "photo",
     "search": "galoshes rubber overshoes",
     "tag": "HELSINKI, 1898",
-    "caption": "Rubber galoshes"
+    "caption": "An early rubber overshoe in a shoe museum, not a Nokia product",
+    "file": "File:Pre-vulcanized rubber overshoes, 1830s, Brazil - Bata Shoe Museum - DSC00753.JPG"
    }
   },
   {
@@ -271,10 +278,11 @@
    ],
    "narration": "So Nokia boots were not made by Idestam's paper company. They were made by the rubber works, in the same town.",
    "scene": {
-    "type": "photo",
-    "search": "Nokia rubber boots",
-    "tag": "NOKIA",
-    "caption": "Rubber boots"
+    "type": "fact",
+    "label": "THE ANSWER",
+    "headline": "Two companies",
+    "body": "Paper: Nokia Ab. Boots: the rubber works",
+    "note": "Same town, same name"
    }
   },
   {
@@ -287,7 +295,8 @@
     "type": "photo",
     "search": "telephone cable cross section",
     "tag": "1912",
-    "caption": "Telephone cable"
+    "caption": "Telephone cable",
+    "file": "File:900 pair telephone cable.jpg"
    }
   },
   {
@@ -368,9 +377,9 @@
    "narration": "In 1982, Nokia showed a car phone for the NMT mobile network. It was called the Mobira Senator, and it weighed almost ten kilos.",
    "scene": {
     "type": "photo",
-    "search": "Mobira Senator car phone",
+    "search": "NMT car phone",
     "tag": "1982",
-    "caption": "A Mobira Senator car phone"
+    "caption": "An early car phone"
    }
   },
   {
@@ -395,7 +404,8 @@
     "type": "photo",
     "search": "Mobira Cityman",
     "tag": "1987",
-    "caption": "A Mobira Cityman phone"
+    "caption": "A Mobira Cityman phone",
+    "file": "File:Mobira Cityman 450.JPG"
    }
   },
   {
@@ -405,10 +415,11 @@
    ],
    "narration": "Then Soviet leader Mikhail Gorbachev was photographed using one in Helsinki, calling Moscow. People started calling the phone the Gorba.",
    "scene": {
-    "type": "photo",
-    "search": "Mikhail Gorbachev portrait",
-    "tag": "HELSINKI",
-    "caption": "Mikhail Gorbachev"
+    "type": "fact",
+    "label": "HELSINKI",
+    "headline": "\"The Gorba\"",
+    "body": "Gorbachev calls Moscow on a Cityman",
+    "note": "A nickname for the phone"
    }
   },
   {
@@ -436,7 +447,8 @@
     "type": "photo",
     "search": "Harri Holkeri",
     "tag": "1991",
-    "caption": "Harri Holkeri"
+    "caption": "Harri Holkeri",
+    "file": "File:Harri-Holkeri-1981 (cropped).jpg"
    }
   },
   {
@@ -447,7 +459,7 @@
    "narration": "Around 1990, the tyres and the boots became separate companies again. Nokia focused on telecommunications.",
    "scene": {
     "type": "photo",
-    "search": "Nokia Finland town centre",
+    "search": "Nokia, Finland",
     "tag": "NOKIA, FINLAND",
     "caption": "Nokia, Finland"
    }
@@ -476,7 +488,8 @@
    "narration": "So the first chapter of Nokia was not boots, and not phones. It was paper, made from logs, beside a river in Tampere, in 1865.",
    "scene": {
     "type": "photo",
-    "search": "Tammerkoski Tampere rapids",
+    "file": "File:Tammerkoski in Tampere Nov2011 001.jpg",
+    "search": "Tammerkoski",
     "tag": "TAMPERE",
     "caption": "The Tammerkoski rapids in Tampere"
    }

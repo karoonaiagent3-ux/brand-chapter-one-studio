@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T01:09:29+00:00",
+ "generated_at": "2026-12-12T16:53:58+00:00",
  "rubric": [
   {
    "key": "script_fixes_le_2",
@@ -489,30 +489,30 @@
   {
    "content_id": "BCO-007",
    "title": "Rolex: a name made to be said in any language",
-   "status": "active",
+   "status": "published",
    "created_at": "2026-12-11T03:41:38+07:00",
    "language": "en",
    "segments": 33,
    "words": 535,
    "photo_share": 0.455,
    "script_versions": 1,
-   "render_versions": 2,
+   "render_versions": 4,
    "script_review_round1_fixes": 4,
-   "qc_runs": 1,
+   "qc_runs": 3,
    "qc_runs_not_pass": 0,
    "gate_revise_or_hold": 0,
    "qc_v1": null,
    "qc_latest": {
-    "render": 2,
+    "render": 4,
     "verdict": "PASS",
-    "speech": 0.989,
+    "speech": 0.993,
     "lufs": -14.0
    },
    "captions_v1": null,
    "captions_latest": {
     "events": 107,
-    "over_20cps": 13,
-    "over_20cps_share": 0.121,
+    "over_20cps": 16,
+    "over_20cps_share": 0.15,
     "max_cps": 26.5,
     "lines_over_42": 0,
     "events_over_2_lines": 0
@@ -530,42 +530,71 @@
     "known": 2,
     "of": 5
    },
-   "youtube": null,
+   "youtube": {
+    "status": "public",
+    "url": "https://youtu.be/MFJrS9D38F4"
+   },
    "performance": null
   },
   {
    "content_id": "BCO-008",
    "title": "Lamborghini: a tractor maker and a clutch",
-   "status": "active",
+   "status": "approved",
    "created_at": "2026-12-12T07:49:15+07:00",
    "language": "en",
    "segments": 35,
    "words": 614,
    "photo_share": 0.343,
    "script_versions": 1,
-   "render_versions": 0,
+   "render_versions": 1,
    "script_review_round1_fixes": 3,
-   "qc_runs": 0,
+   "qc_runs": 1,
    "qc_runs_not_pass": 0,
    "gate_revise_or_hold": 0,
-   "qc_v1": null,
-   "qc_latest": null,
-   "captions_v1": null,
-   "captions_latest": null,
+   "qc_v1": {
+    "verdict": "PASS",
+    "issues": 0,
+    "speech": 0.977
+   },
+   "qc_latest": {
+    "render": 1,
+    "verdict": "PASS",
+    "speech": 0.977,
+    "lufs": -14.0
+   },
+   "captions_v1": {
+    "events": 123,
+    "over_20cps": 29,
+    "over_20cps_share": 0.236,
+    "max_cps": 23.5,
+    "lines_over_42": 0,
+    "events_over_2_lines": 0
+   },
+   "captions_latest": {
+    "events": 123,
+    "over_20cps": 29,
+    "over_20cps_share": 0.236,
+    "max_cps": 23.5,
+    "lines_over_42": 0,
+    "events_over_2_lines": 0
+   },
    "structure_similarity_to_previous": 0.676,
    "first_pass": {
     "checks": {
      "script_fixes_le_2": false,
-     "qc_v1_pass": null,
-     "speech_v1_ge_092": null,
+     "qc_v1_pass": true,
+     "speech_v1_ge_092": true,
      "photo_share_ge_033": true,
-     "captions_v1_le_5pct_fast": null
+     "captions_v1_le_5pct_fast": false
     },
-    "passed": 1,
-    "known": 2,
+    "passed": 3,
+    "known": 5,
     "of": 5
    },
-   "youtube": null,
+   "youtube": {
+    "status": "scheduled",
+    "url": "https://youtu.be/GCYMm5v54no"
+   },
    "performance": null
   }
  ]

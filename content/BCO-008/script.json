@@ -121,7 +121,8 @@
     "type": "photo",
     "search": "Cento Emilia-Romagna Rocca",
     "tag": "CENTO",
-    "caption": "Cento, Italy"
+    "caption": "Cento, Italy",
+    "file": "File:Rocca di Cento e nuvole.JPG"
    }
   },
   {
@@ -190,10 +191,11 @@
    ],
    "narration": "So the name Lamborghini first meant something you drove across a field.",
    "scene": {
-    "type": "photo",
-    "search": "Lamborghini Trattori DL",
-    "tag": "ON THE FARM",
-    "caption": "A Lamborghini tractor"
+    "type": "fact",
+    "label": "1948",
+    "headline": "Lamborghini",
+    "body": "A name on tractors",
+    "note": "Cars came later"
    }
   },
   {
@@ -418,10 +420,11 @@
    ],
    "narration": "That October, a prototype called the 350 GTV was shown at the Turin Motor Show.",
    "scene": {
-    "type": "photo",
-    "search": "Lamborghini 350 GTV prototype",
-    "tag": "350 GTV",
-    "caption": "Lamborghini 350 GTV"
+    "type": "year",
+    "year": 1963,
+    "from_year": 1948,
+    "tag": "TURIN MOTOR SHOW",
+    "caption": "The 350 GTV prototype"
    }
   },
   {
@@ -506,7 +509,8 @@
     "type": "photo",
     "search": "Lamborghini Trattori tractor",
     "tag": "STILL MADE",
-    "caption": "A Lamborghini tractor"
+    "caption": "A Lamborghini tractor",
+    "file": "File:Lamborghini Trattori.jpg"
    }
   },
   {

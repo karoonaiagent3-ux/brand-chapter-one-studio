@@ -70,11 +70,17 @@
       }
     },
     "graphics": {
-      "status": "pending",
+      "status": "done",
       "owner": "art_director",
-      "updated_at": null,
-      "note": null,
-      "outputs": {}
+      "updated_at": "2026-12-12T07:58:03+07:00",
+      "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ · รูป Commons 12/35 เปิด review.jpg 2 รอบ เปลี่ยนเป็นกราฟิก 4 ฉาก (s05b s06b s11b s16) แก้ caption 3 ฉาก · ไม่มีรูปที่โลโก้เด่น",
+      "outputs": {
+        "thumbnails": [
+          "content/BCO-008/thumbnails/BCO-008-thumb-A.jpg",
+          "content/BCO-008/thumbnails/BCO-008-thumb-B.jpg"
+        ],
+        "rights": "content/BCO-008/rights.json"
+      }
     },
     "voice": {
       "status": "pending",
@@ -227,7 +233,15 @@
       "detail": "script",
       "note": "v1 อังกฤษ 614 คำ 35 ช่วง ฉากรูป 16/35 (46%) · EXP-006 ตาราง claim→R# + ค้นคำขยาย: ตรวจรอบแรกแก้ 3 จุด (BCO-007 = 4) · EXP-007 ไม่มีฉากสั้นที่คำแน่น (ช่วงสั้นสุด 8 คำ)",
       "handoff_to": "fact_rights_reviewer"
+    },
+    {
+      "at": "2026-12-12T07:58:03+07:00",
+      "actor": "art_director",
+      "event": "stage_done",
+      "detail": "graphics",
+      "note": "ปก 2 แบบ เปิดดูไฟล์ -phone แล้วอ่านได้ · รูป Commons 12/35 เปิด review.jpg 2 รอบ เปลี่ยนเป็นกราฟิก 4 ฉาก (s05b s06b s11b s16) แก้ caption 3 ฉาก · ไม่มีรูปที่โลโก้เด่น",
+      "handoff_to": "video_editor"
     }
   ],
-  "updated_at": "2026-12-12T07:53:57+07:00"
+  "updated_at": "2026-12-12T07:58:03+07:00"
 }

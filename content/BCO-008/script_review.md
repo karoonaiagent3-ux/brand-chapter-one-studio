@@ -45,3 +45,11 @@ EXP-006 (playbook 9): ตาราง claim→R# บนบทฉบับสุ�
 - ห้ามรูปที่โลโก้วัวกระทิง Lamborghini หรือม้าลำพอง Ferrari เด่นเป็นจุดหลักของภาพ → Art Director เปิด review.jpg ตรวจทุกรูป
 - caption บอกแค่สิ่งที่เห็นในรูป (s08 "A Ferrari sports car" ไม่อ้างว่าเป็นรถของ Ferruccio)
 - คำพูดในฉาก quote ระบุผู้พูด/ผู้เล่าใน `by` ครบ (s10 s11 s12)
+
+## หลังดึงรูป (Art Director เปิด review.jpg 2 รอบ) — บทบรรยายไม่เปลี่ยน เปลี่ยนเฉพาะฉาก/caption
+- s03a รอบแรกได้จัตุรัสใน Ferrara (ไม่ใช่ Cento) → ค้นใหม่ได้ Rocca di Cento ✔
+- s11b ได้ Ferrari สมัยใหม่ที่โลโก้ม้าลำพองเด่น และไม่ใช่ Enzo → เปลี่ยนเป็นฉากกราฟิก
+- s16 รอบแรกได้รถคลุมผ้า รอบสองได้รูปทีมกับเครื่อง V12 (ไม่ใช่ 350 GTV ที่ Turin) → เปลี่ยนเป็นฉากปี 1963
+- s05b s06b ไม่มีรูปแทรกเตอร์รุ่นเก่าเพิ่ม → ฉากกราฟิก (รูป Carioca ใช้ใน s01 และ s20 = 2 ฉาก ตาม playbook 11)
+- s10b caption "The Ferrari factory in Maranello" · s16b caption "Inside a Lamborghini 350 GT" ตามที่เห็นในรูป
+- ฉากรูปสุดท้าย 12/35 (34%) ผ่านเป้า 1/3

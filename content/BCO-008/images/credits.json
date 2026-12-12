@@ -1,122 +1,98 @@
 {
-  "s02b": {
-    "file": "File:Lamborghini 350 GT 1964.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_350_GT_1964.jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "artist": "Simon Davison",
-    "wanted": "File:Lamborghini 350 GT 1964.jpg"
-  },
-  "s03a": {
-    "file": "File:Rocca di Cento e nuvole.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Rocca_di_Cento_e_nuvole.JPG",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "artist": "Fedetails",
-    "wanted": "search:Cento Emilia-Romagna Rocca"
-  },
-  "s05b": {
-    "file": "File:Lamborghini Carioca Traktor (51964743748).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Carioca_Traktor_(51964743748).jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "artist": "Thomas Vogt from Paderborn, Deutschland",
-    "wanted": "search:Lamborghini Carioca tractor"
-  },
-  "s08": {
-    "file": "File:Ferrari 250 GT Berlinetta Tour Auto 2014 Circuit de Dijon Prenois 06.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Ferrari_250_GT_Berlinetta_Tour_Auto_2014_Circuit_de_Dijon_Prenois_06.jpg",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "artist": "François de Dijon",
-    "wanted": "File:Ferrari 250 GT Berlinetta Tour Auto 2014 Circuit de Dijon Prenois 06.jpg"
-  },
-  "s10b": {
-    "file": "File:1965-ish-Maranello-Ferrari-factory.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:1965-ish-Maranello-Ferrari-factory.jpg",
-    "license": "Public domain",
-    "license_url": "",
-    "artist": "Unknown author Unknown author",
-    "wanted": "File:1965-ish-Maranello-Ferrari-factory.jpg"
-  },
-  "s11b": {
-    "file": "File:Ferrari-Monaco-4071021.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Ferrari-Monaco-4071021.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "artist": "ermell",
-    "wanted": "search:Enzo Ferrari"
-  },
-  "s14a": {
-    "file": "File:1960s Giotto Bizzarini.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:1960s_Giotto_Bizzarini.jpg",
-    "license": "Public domain",
-    "license_url": "",
-    "artist": "Unknown photographer",
-    "wanted": "File:1960s Giotto Bizzarini.jpg"
-  },
-  "s15b": {
-    "file": "File:Lamborghini, Sant'Agata Bolognese, Bologna.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Lamborghini,_Sant%27Agata_Bolognese,_Bologna.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "artist": "Fabrizio Pivari ( Pivari.com )",
-    "wanted": "File:Lamborghini, Sant'Agata Bolognese, Bologna.jpg"
-  },
-  "s16": {
-    "file": "File:Bizzarrini Lamborghini Dallara.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Bizzarrini_Lamborghini_Dallara.jpg",
-    "license": "Public domain",
-    "license_url": "",
-    "artist": "unknown; original it.wiki uploader: Maxperot ; Commons uploader: Khruner",
-    "wanted": "search:Lamborghini 350 GTV prototype"
-  },
-  "s16b": {
-    "file": "File:1965 Lamborghini 350 GT Interior.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:1965_Lamborghini_350_GT_Interior.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "artist": "Prova MO",
-    "wanted": "File:1965 Lamborghini 350 GT Interior.jpg"
-  },
-  "s17b": {
-    "file": "File:1971 Lamborghini Miura P400 SV.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:1971_Lamborghini_Miura_P400_SV.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "artist": "Chelsea Jay",
-    "wanted": "File:1971 Lamborghini Miura P400 SV.jpg"
-  },
-  "s19": {
-    "file": "File:Ferruccio lamborghini.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Ferruccio_lamborghini.jpg",
-    "license": "Public domain",
-    "license_url": "",
-    "artist": "Unknown author Unknown author",
-    "wanted": "File:Ferruccio lamborghini.jpg"
-  },
-  "s01": {
-    "file": "File:Lamborghini Carioca Traktor (51964743748).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Carioca_Traktor_(51964743748).jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "artist": "Thomas Vogt from Paderborn, Deutschland",
-    "wanted": "File:Lamborghini Carioca Traktor (51964743748).jpg"
-  },
-  "s18b": {
-    "file": "File:Lamborghini Trattori.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Trattori.jpg",
-    "license": "Public domain",
-    "license_url": "",
-    "artist": "Gabriele Bellotti (contact Lellovski77 )",
-    "wanted": "search:Lamborghini Trattori tractor"
-  },
-  "s20": {
-    "file": "File:Lamborghini Carioca Traktor (51964743748).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Carioca_Traktor_(51964743748).jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "artist": "Thomas Vogt from Paderborn, Deutschland",
-    "wanted": "File:Lamborghini Carioca Traktor (51964743748).jpg"
-  }
+ "s02b": {
+  "file": "File:Lamborghini 350 GT 1964.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_350_GT_1964.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Simon Davison",
+  "wanted": "File:Lamborghini 350 GT 1964.jpg"
+ },
+ "s03a": {
+  "file": "File:Rocca di Cento e nuvole.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Rocca_di_Cento_e_nuvole.JPG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Fedetails",
+  "wanted": "search:Cento Emilia-Romagna Rocca"
+ },
+ "s08": {
+  "file": "File:Ferrari 250 GT Berlinetta Tour Auto 2014 Circuit de Dijon Prenois 06.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ferrari_250_GT_Berlinetta_Tour_Auto_2014_Circuit_de_Dijon_Prenois_06.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "François de Dijon",
+  "wanted": "File:Ferrari 250 GT Berlinetta Tour Auto 2014 Circuit de Dijon Prenois 06.jpg"
+ },
+ "s10b": {
+  "file": "File:1965-ish-Maranello-Ferrari-factory.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1965-ish-Maranello-Ferrari-factory.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "artist": "Unknown author Unknown author",
+  "wanted": "File:1965-ish-Maranello-Ferrari-factory.jpg"
+ },
+ "s14a": {
+  "file": "File:1960s Giotto Bizzarini.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1960s_Giotto_Bizzarini.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "artist": "Unknown photographer",
+  "wanted": "File:1960s Giotto Bizzarini.jpg"
+ },
+ "s15b": {
+  "file": "File:Lamborghini, Sant'Agata Bolognese, Bologna.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lamborghini,_Sant%27Agata_Bolognese,_Bologna.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Fabrizio Pivari ( Pivari.com )",
+  "wanted": "File:Lamborghini, Sant'Agata Bolognese, Bologna.jpg"
+ },
+ "s16b": {
+  "file": "File:1965 Lamborghini 350 GT Interior.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1965_Lamborghini_350_GT_Interior.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Prova MO",
+  "wanted": "File:1965 Lamborghini 350 GT Interior.jpg"
+ },
+ "s17b": {
+  "file": "File:1971 Lamborghini Miura P400 SV.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1971_Lamborghini_Miura_P400_SV.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Chelsea Jay",
+  "wanted": "File:1971 Lamborghini Miura P400 SV.jpg"
+ },
+ "s19": {
+  "file": "File:Ferruccio lamborghini.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ferruccio_lamborghini.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "artist": "Unknown author Unknown author",
+  "wanted": "File:Ferruccio lamborghini.jpg"
+ },
+ "s01": {
+  "file": "File:Lamborghini Carioca Traktor (51964743748).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Carioca_Traktor_(51964743748).jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Thomas Vogt from Paderborn, Deutschland",
+  "wanted": "File:Lamborghini Carioca Traktor (51964743748).jpg"
+ },
+ "s18b": {
+  "file": "File:Lamborghini Trattori.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Trattori.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "artist": "Gabriele Bellotti (contact Lellovski77 )",
+  "wanted": "search:Lamborghini Trattori tractor"
+ },
+ "s20": {
+  "file": "File:Lamborghini Carioca Traktor (51964743748).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Carioca_Traktor_(51964743748).jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Thomas Vogt from Paderborn, Deutschland",
+  "wanted": "File:Lamborghini Carioca Traktor (51964743748).jpg"
+ }
 }

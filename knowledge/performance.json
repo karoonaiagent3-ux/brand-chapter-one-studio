@@ -42,6 +42,16 @@
      "comments": 0,
      "shares": 0,
      "subscribersGained": 0
+    },
+    "2026-12-13": {
+     "views": 2,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 13,
+     "averageViewPercentage": 7.93,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "subscribersGained": 0
     }
    },
    "published_at": "2026-12-06T12:00:00.000Z",
@@ -57,8 +67,8 @@
    },
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-12",
-   "age_hours": 133.2,
+   "as_of": "2026-12-13",
+   "age_hours": 149.5,
    "status": "ok",
    "public_stats": {
     "viewCount": 2,
@@ -66,7 +76,7 @@
     "dislikeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0,
-    "as_of": "2026-12-12T08:09+07:00",
+    "as_of": "2026-12-13T00:28+07:00",
     "source": "YouTube Data API videos.list (OAuth)"
    }
   },
@@ -112,6 +122,16 @@
      "comments": 0,
      "shares": 0,
      "subscribersGained": 0
+    },
+    "2026-12-13": {
+     "views": 5,
+     "estimatedMinutesWatched": 3,
+     "averageViewDuration": 39,
+     "averageViewPercentage": 21.06,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "subscribersGained": 0
     }
    },
    "published_at": "2026-12-06T12:00:00.000Z",
@@ -127,8 +147,8 @@
    },
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-12",
-   "age_hours": 133.2,
+   "as_of": "2026-12-13",
+   "age_hours": 149.5,
    "status": "ok",
    "public_stats": {
     "viewCount": 5,
@@ -136,7 +156,7 @@
     "dislikeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0,
-    "as_of": "2026-12-12T08:09+07:00",
+    "as_of": "2026-12-13T00:28+07:00",
     "source": "YouTube Data API videos.list (OAuth)"
    }
   },
@@ -172,6 +192,16 @@
      "comments": 0,
      "shares": 0,
      "subscribersGained": 0
+    },
+    "2026-12-13": {
+     "views": 3,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 7,
+     "averageViewPercentage": 4.23,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "subscribersGained": 0
     }
    },
    "published_at": "2026-12-07T12:00:00.000Z",
@@ -187,8 +217,8 @@
    },
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-12",
-   "age_hours": 109.2,
+   "as_of": "2026-12-13",
+   "age_hours": 125.5,
    "status": "ok",
    "public_stats": {
     "viewCount": 3,
@@ -196,7 +226,7 @@
     "dislikeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0,
-    "as_of": "2026-12-12T08:09+07:00",
+    "as_of": "2026-12-13T00:28+07:00",
     "source": "YouTube Data API videos.list (OAuth)"
    }
   },
@@ -204,6 +234,16 @@
    "video_id": "xh-liVddV8A",
    "snapshots": {
     "2026-12-12": {
+     "views": 0,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "subscribersGained": 0
+    },
+    "2026-12-13": {
      "views": 0,
      "estimatedMinutesWatched": 0,
      "averageViewDuration": 0,
@@ -228,15 +268,15 @@
    "status": "ok",
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-12",
-   "age_hours": 82.1,
+   "as_of": "2026-12-13",
+   "age_hours": 98.4,
    "public_stats": {
     "viewCount": 0,
     "likeCount": 0,
     "dislikeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0,
-    "as_of": "2026-12-12T08:09+07:00",
+    "as_of": "2026-12-13T00:28+07:00",
     "source": "YouTube Data API videos.list (OAuth)"
    }
   },
@@ -244,6 +284,16 @@
    "video_id": "lv6KV59DWRw",
    "snapshots": {
     "2026-12-12": {
+     "views": 1,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 25,
+     "averageViewPercentage": 13.13,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "subscribersGained": 0
+    },
+    "2026-12-13": {
      "views": 1,
      "estimatedMinutesWatched": 0,
      "averageViewDuration": 25,
@@ -268,15 +318,15 @@
    "status": "ok",
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-12",
-   "age_hours": 61.2,
+   "as_of": "2026-12-13",
+   "age_hours": 77.5,
    "public_stats": {
     "viewCount": 1,
     "likeCount": 0,
     "dislikeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0,
-    "as_of": "2026-12-12T08:09+07:00",
+    "as_of": "2026-12-13T00:28+07:00",
     "source": "YouTube Data API videos.list (OAuth)"
    }
   },
@@ -288,21 +338,41 @@
    "status": "no rows yet",
    "retention": [],
    "watch_ratio_at_30s": null,
-   "as_of": "2026-12-12",
-   "age_hours": 20.7,
+   "as_of": "2026-12-13",
+   "age_hours": 37.0,
    "public_stats": {
     "viewCount": 0,
     "likeCount": 0,
     "dislikeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0,
-    "as_of": "2026-12-12T08:09+07:00",
+    "as_of": "2026-12-13T00:28+07:00",
     "source": "YouTube Data API videos.list (OAuth)"
    }
+  },
+  "BCO-007": {
+   "video_id": "MFJrS9D38F4",
+   "snapshots": {},
+   "public_stats": {
+    "viewCount": 0,
+    "likeCount": 0,
+    "dislikeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0,
+    "as_of": "2026-12-13T00:28+07:00",
+    "source": "YouTube Data API videos.list (OAuth)"
+   },
+   "published_at": "2026-12-12T12:00:00Z",
+   "latest": null,
+   "status": "no rows yet",
+   "retention": [],
+   "watch_ratio_at_30s": null,
+   "as_of": "2026-12-13",
+   "age_hours": 5.5
   }
  },
  "source": "YouTube Analytics API v2 (yt-analytics.readonly)",
- "fetched_at": "2026-12-12T08:09:26+07:00",
+ "fetched_at": "2026-12-13T00:28:19+07:00",
  "note": "YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ",
  "errors": [],
  "channel_check": {
@@ -312,7 +382,7 @@
  },
  "data_api": {
   "ok": true,
-  "videos": 6,
-  "checked_at": "2026-12-12T08:09+07:00"
+  "videos": 7,
+  "checked_at": "2026-12-13T00:28+07:00"
  }
 }

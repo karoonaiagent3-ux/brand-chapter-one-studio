@@ -58,8 +58,17 @@
    "retention": [],
    "watch_ratio_at_30s": null,
    "as_of": "2026-12-12",
-   "age_hours": 125.9,
-   "status": "ok"
+   "age_hours": 133.2,
+   "status": "ok",
+   "public_stats": {
+    "viewCount": 2,
+    "likeCount": 0,
+    "dislikeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0,
+    "as_of": "2026-12-12T08:09+07:00",
+    "source": "YouTube Data API videos.list (OAuth)"
+   }
   },
   "BCO-002": {
    "video_id": "QdFZwaMTHaQ",
@@ -119,8 +128,17 @@
    "retention": [],
    "watch_ratio_at_30s": null,
    "as_of": "2026-12-12",
-   "age_hours": 125.9,
-   "status": "ok"
+   "age_hours": 133.2,
+   "status": "ok",
+   "public_stats": {
+    "viewCount": 5,
+    "likeCount": 0,
+    "dislikeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0,
+    "as_of": "2026-12-12T08:09+07:00",
+    "source": "YouTube Data API videos.list (OAuth)"
+   }
   },
   "BCO-003": {
    "video_id": "vdep0yCKs7M",
@@ -170,8 +188,17 @@
    "retention": [],
    "watch_ratio_at_30s": null,
    "as_of": "2026-12-12",
-   "age_hours": 101.9,
-   "status": "ok"
+   "age_hours": 109.2,
+   "status": "ok",
+   "public_stats": {
+    "viewCount": 3,
+    "likeCount": 0,
+    "dislikeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0,
+    "as_of": "2026-12-12T08:09+07:00",
+    "source": "YouTube Data API videos.list (OAuth)"
+   }
   },
   "BCO-004": {
    "video_id": "xh-liVddV8A",
@@ -202,18 +229,56 @@
    "retention": [],
    "watch_ratio_at_30s": null,
    "as_of": "2026-12-12",
-   "age_hours": 74.9
+   "age_hours": 82.1,
+   "public_stats": {
+    "viewCount": 0,
+    "likeCount": 0,
+    "dislikeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0,
+    "as_of": "2026-12-12T08:09+07:00",
+    "source": "YouTube Data API videos.list (OAuth)"
+   }
   },
   "BCO-005": {
    "video_id": "lv6KV59DWRw",
-   "snapshots": {},
+   "snapshots": {
+    "2026-12-12": {
+     "views": 1,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 25,
+     "averageViewPercentage": 13.13,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "subscribersGained": 0
+    }
+   },
    "published_at": "2026-12-09T12:00:00.000Z",
-   "latest": null,
-   "status": "no rows yet",
+   "latest": {
+    "views": 1,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 25,
+    "averageViewPercentage": 13.13,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "status": "ok",
    "retention": [],
    "watch_ratio_at_30s": null,
    "as_of": "2026-12-12",
-   "age_hours": 53.9
+   "age_hours": 61.2,
+   "public_stats": {
+    "viewCount": 1,
+    "likeCount": 0,
+    "dislikeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0,
+    "as_of": "2026-12-12T08:09+07:00",
+    "source": "YouTube Data API videos.list (OAuth)"
+   }
   },
   "BCO-006": {
    "video_id": "qOZXDkmkR8o",
@@ -224,16 +289,30 @@
    "retention": [],
    "watch_ratio_at_30s": null,
    "as_of": "2026-12-12",
-   "age_hours": 13.4
+   "age_hours": 20.7,
+   "public_stats": {
+    "viewCount": 0,
+    "likeCount": 0,
+    "dislikeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0,
+    "as_of": "2026-12-12T08:09+07:00",
+    "source": "YouTube Data API videos.list (OAuth)"
+   }
   }
  },
  "source": "YouTube Analytics API v2 (yt-analytics.readonly)",
- "fetched_at": "2026-12-12T00:53:21+07:00",
+ "fetched_at": "2026-12-12T08:09:26+07:00",
  "note": "YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ",
  "errors": [],
  "channel_check": {
-  "videos_seen": 4,
-  "bco_videos_seen": 3,
+  "videos_seen": 5,
+  "bco_videos_seen": 4,
   "note": "0 จาก BCO = ยังไม่มีข้อมูล (YouTube ประมวลผลช้า) หรือ token อนุญาตช่องอื่น ไม่ใช่ Brand Chapter One"
+ },
+ "data_api": {
+  "ok": true,
+  "videos": 6,
+  "checked_at": "2026-12-12T08:09+07:00"
  }
 }

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T00:56:25+00:00",
+ "generated_at": "2026-12-12T01:09:29+00:00",
  "rubric": [
   {
    "key": "script_fixes_le_2",
@@ -27,7 +27,7 @@
    "source": "renders/<ID>-long-v1.srt"
   }
  ],
- "performance_note": "จาก YouTube Analytics API v2 (yt-analytics.readonly) ดึงเมื่อ 2026-12-12T00:53:21+07:00 · YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ · ห้ามใช้ยอดวิวอย่างเดียวตัดสินคุณภาพ ข้อมูลยังน้อยเกินจะสรุปว่าอะไรได้ผล",
+ "performance_note": "จาก YouTube Analytics API v2 (yt-analytics.readonly) ดึงเมื่อ 2026-12-12T08:09:26+07:00 · YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ · ห้ามใช้ยอดวิวอย่างเดียวตัดสินคุณภาพ ข้อมูลยังน้อยเกินจะสรุปว่าอะไรได้ผล",
  "clips": [
   {
    "content_id": "BCO-001",
@@ -90,7 +90,7 @@
    },
    "performance": {
     "as_of": "2026-12-12",
-    "age_hours": 125.9,
+    "age_hours": 133.2,
     "watch_ratio_at_30s": null,
     "views": 2,
     "averageViewDuration": 13,
@@ -98,7 +98,13 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "subscribersGained": 0
+    "subscribersGained": 0,
+    "live": {
+     "as_of": "2026-12-12T08:09+07:00",
+     "views": 2,
+     "likes": 0,
+     "comments": 0
+    }
    }
   },
   {
@@ -162,7 +168,7 @@
    },
    "performance": {
     "as_of": "2026-12-12",
-    "age_hours": 125.9,
+    "age_hours": 133.2,
     "watch_ratio_at_30s": null,
     "views": 5,
     "averageViewDuration": 39,
@@ -170,7 +176,13 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "subscribersGained": 0
+    "subscribersGained": 0,
+    "live": {
+     "as_of": "2026-12-12T08:09+07:00",
+     "views": 5,
+     "likes": 0,
+     "comments": 0
+    }
    }
   },
   {
@@ -234,7 +246,7 @@
    },
    "performance": {
     "as_of": "2026-12-12",
-    "age_hours": 101.9,
+    "age_hours": 109.2,
     "watch_ratio_at_30s": null,
     "views": 3,
     "averageViewDuration": 7,
@@ -242,7 +254,13 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "subscribersGained": 0
+    "subscribersGained": 0,
+    "live": {
+     "as_of": "2026-12-12T08:09+07:00",
+     "views": 3,
+     "likes": 0,
+     "comments": 0
+    }
    }
   },
   {
@@ -306,7 +324,7 @@
    },
    "performance": {
     "as_of": "2026-12-12",
-    "age_hours": 74.9,
+    "age_hours": 82.1,
     "watch_ratio_at_30s": null,
     "views": 0,
     "averageViewDuration": 0,
@@ -314,7 +332,13 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "subscribersGained": 0
+    "subscribersGained": 0,
+    "live": {
+     "as_of": "2026-12-12T08:09+07:00",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    }
    }
   },
   {
@@ -376,7 +400,24 @@
     "status": "public",
     "url": "https://youtu.be/lv6KV59DWRw"
    },
-   "performance": null
+   "performance": {
+    "as_of": "2026-12-12",
+    "age_hours": 61.2,
+    "watch_ratio_at_30s": null,
+    "views": 1,
+    "averageViewDuration": 25,
+    "averageViewPercentage": 13.13,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0,
+    "live": {
+     "as_of": "2026-12-12T08:09+07:00",
+     "views": 1,
+     "likes": 0,
+     "comments": 0
+    }
+   }
   },
   {
    "content_id": "BCO-006",
@@ -437,7 +478,13 @@
     "status": "public",
     "url": "https://youtu.be/qOZXDkmkR8o"
    },
-   "performance": null
+   "performance": {
+    "as_of": "2026-12-12T08:09+07:00",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "source": "public counters (Data API)"
+   }
   },
   {
    "content_id": "BCO-007",
@@ -471,6 +518,41 @@
     "events_over_2_lines": 0
    },
    "structure_similarity_to_previous": 0.603,
+   "first_pass": {
+    "checks": {
+     "script_fixes_le_2": false,
+     "qc_v1_pass": null,
+     "speech_v1_ge_092": null,
+     "photo_share_ge_033": true,
+     "captions_v1_le_5pct_fast": null
+    },
+    "passed": 1,
+    "known": 2,
+    "of": 5
+   },
+   "youtube": null,
+   "performance": null
+  },
+  {
+   "content_id": "BCO-008",
+   "title": "Lamborghini: a tractor maker and a clutch",
+   "status": "active",
+   "created_at": "2026-12-12T07:49:15+07:00",
+   "language": "en",
+   "segments": 35,
+   "words": 614,
+   "photo_share": 0.343,
+   "script_versions": 1,
+   "render_versions": 0,
+   "script_review_round1_fixes": 3,
+   "qc_runs": 0,
+   "qc_runs_not_pass": 0,
+   "gate_revise_or_hold": 0,
+   "qc_v1": null,
+   "qc_latest": null,
+   "captions_v1": null,
+   "captions_latest": null,
+   "structure_similarity_to_previous": 0.676,
    "first_pass": {
     "checks": {
      "script_fixes_le_2": false,

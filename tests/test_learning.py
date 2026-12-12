@@ -24,12 +24,33 @@ class LearningTest(unittest.TestCase):
                 learning.KB = old
 
     def test_metrics_never_invent_performance(self):
+        # Performance is only ever copied from knowledge/performance.json (YouTube Analytics); a clip
+        # with no real numbers there must stay None. (Before analytics was connected every clip was
+        # None, and the old test asserted exactly that, so it broke once real views arrived.)
+        p = learning.KB / "performance.json"
+        real = json.loads(p.read_text(encoding="utf-8")).get("videos", {}) if p.exists() else {}
         m = learning.metrics(write=False)
         self.assertTrue(m["clips"])
         for c in m["clips"]:
-            self.assertIsNone(c["performance"])
+            v = real.get(c["content_id"]) or {}
+            perf = c["performance"]
+            if not v.get("latest") and not v.get("public_stats"):
+                self.assertIsNone(perf, c["content_id"])
+            elif v.get("latest"):
+                for k, val in perf.items():
+                    if k in v["latest"]:
+                        self.assertEqual(val, v["latest"][k], (c["content_id"], k))
             fp = c["first_pass"]
             self.assertLessEqual(fp["passed"], fp["known"])
+
+    def test_metrics_without_analytics_file_is_none(self):
+        with tempfile.TemporaryDirectory() as d:
+            old = learning.KB
+            learning.KB = Path(d)
+            try:
+                self.assertIsNone(learning._performance("BCO-001"))
+            finally:
+                learning.KB = old
 
     def test_photo_share_exact_third_passes(self):
         # BCO-005 has 10 photo scenes of 30: exactly 1/3 must pass, the rounded 0.333 must not fail it

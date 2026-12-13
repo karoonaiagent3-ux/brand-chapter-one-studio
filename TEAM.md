@@ -13,9 +13,9 @@
 | 2 | Researcher | Brief เสร็จ | `research.md`: ข้ออ้างรายข้อ (R1..Rn) + URL + วันที่ + ผู้ให้ข้อมูล + ความมั่นใจ + ข้อมูลที่ขัดกัน/ยืนยันไม่ได้ | Story Analyst |
 | 3 | Story Analyst | Research เสร็จ | `story.md`: 3 มุมเรื่อง ให้คะแนน 4 ด้าน แนะนำ 1 มุม + ข้ออ้างที่ห้ามบิดความหมาย | Scriptwriter |
 | 4 | Creative & Scriptwriter | Story เสร็จ | `script.json`: Hook 3 แบบ (เลือก 1) ชื่อคลิป 3 แบบ ช่วงบท + ฉาก + ข้อความบนจอ + แหล่งอ้างอิงต่อช่วง | Fact-check |
-| 5 | Art Director & Designer | บทผ่านตรวจ | ปก ≥ 2 แบบ (`studio.thumbnail`) + ตรวจขนาดบนมือถือ + `rights.json` | Editor |
+| 5 | Art Director & Designer | บทผ่านตรวจ | ปก ≥ 2 แบบ (`studio.thumbnail`) + ตรวจขนาดบนมือถือ + `rights.json` + ฉากคลิปการ์ตูนแนวตั้ง `toon.json` (`studio/toon/README.md`) | Editor |
 | 6 | Voice & Sound Producer | บทผ่านตรวจ | เสียงบรรยาย (Edge TTS Niwat) + แก้คำอ่านใน `brand/pronunciation.json` + ดนตรีทำเอง | Editor |
-| 7 | Video Editor & Motion | กราฟิก+เสียงเสร็จ | `renders/<ID>-long-vN.mp4/.srt/.json` (`studio.render`) | Fact-check + QC |
+| 7 | Video Editor & Motion | กราฟิก+เสียงเสร็จ | `renders/<ID>-long-vN.mp4/.srt/.json` + คลิปการ์ตูน 9:16 `<ID>-vertical-vN.mp4` (`studio.render`) | Fact-check + QC |
 | 8 | Fact-check & Rights | บทเสร็จ และไฟล์สุดท้ายเสร็จ | `script_review.md` และ `final_factcheck.md`: PASS / REVISE / HOLD + หลักฐาน + จุดแก้ | EP |
 | 9 | Final QC | ไฟล์สุดท้ายเสร็จ | `renders/<ID>-long-vN-qc.json` (อัตโนมัติ) + ดู contact sheet/ปก + `final_qc.md`: PASS / REVISE / HOLD + เลขเวอร์ชัน + timecode | EP |
 | 10 | Publisher & Channel Manager | EP อนุมัติ | สถานะจริงจากแพลตฟอร์ม เวลาเผยแพร่ รหัสโพสต์ URL (`studio.publisher`) | Growth Analyst |

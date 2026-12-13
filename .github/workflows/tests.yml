@@ -8,4 +8,4 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q pillow numpy fonttools
-      - run: python -m unittest tests.test_pipeline tests.test_learning tests.test_photo_crop -v
+      - run: python -m unittest tests.test_pipeline tests.test_learning tests.test_photo_crop tests.test_toon -v

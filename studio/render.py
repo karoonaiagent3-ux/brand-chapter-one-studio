@@ -308,9 +308,19 @@ def main():
     for vname, vf in cfg["formats"].items():
         if vf.get("enabled") and vf.get("render_with") == a.format:
             vstem = f"{t.id}-{vf['stem']}-v{rv}" if not preview else f"{t.id}-preview-{vf['stem']}"
+            vmp4 = rdir / f"{vstem}.mp4"
+            if vf.get("style") == "toon":
+                # cartoon Short: its own shot list (toon.json), its own cut of the narration and music
+                from .toon.render import render_short
+                toon = render_short(cdir, script, voiced, vf, vmp4, work, label)
+                if toon["warnings"]:
+                    t.log("editor", "toon_shotlist", "ใช้ฉากอัตโนมัติแทน toon.json: " + "; ".join(toon["warnings"])[:400])
+                variants[vname] = {"format": vname, "style": "toon", "width": vf["width"], "height": vf["height"],
+                                   "fps": vf["fps"], "platforms": vf.get("platforms", []),
+                                   "video": str(vmp4.relative_to(ROOT)), "seconds": round(duration(vmp4), 2), "toon": toon}
+                continue
             vsilent = work / f"video_silent_{vname}.mp4"
             render_video(scenes, captions, total, vf["width"], vf["height"], vf["fps"], label, vsilent)
-            vmp4 = rdir / f"{vstem}.mp4"
             run(["ffmpeg", "-y", "-i", str(vsilent), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
                  "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", "-movflags", "+faststart",
                  "-metadata", f"comment={t.id} render v{rv} {vname} script v{script['script_version']}", str(vmp4)])

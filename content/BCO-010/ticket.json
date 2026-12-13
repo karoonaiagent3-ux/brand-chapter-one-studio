@@ -1,0 +1,215 @@
+{
+  "content_id": "BCO-010",
+  "title": "Peugeot: a steel mill before the cars",
+  "created_at": "2026-12-14T03:33:44+07:00",
+  "status": "active",
+  "hold_reason": null,
+  "brief": {
+    "brand": "Peugeot",
+    "format": "long_16x9",
+    "target_seconds": "180-240",
+    "audience": "Global, English-speaking, ages 15-55 (config/studio.json)",
+    "goal": "เล่าจุดเริ่มต้น Peugeot: โรงสีน้ำของครอบครัวที่ Sous-Cratet (Hérimoncourt) ปี 1810 ถูกเปลี่ยนเป็นโรงเหล็ก ทำใบเลื่อย สปริง โครงร่ม/ชุดกระโปรง เครื่องบดกาแฟ 1840 สิงโตบนใบเลื่อย (จดทะเบียน 1858) จักรยาน แล้ว Armand Peugeot ทำรถไอน้ำ 1889 และรถเครื่อง Daimler ให้คนดูอยากดูจนจบ (โหมด Draft รอเจ้าของอนุมัติ)",
+    "deadline": "2026-12-14 19:00 Asia/Bangkok (เผยแพร่เมื่อเจ้าของอนุมัติเท่านั้น)",
+    "budget_cap_thb": 0,
+    "owners": {
+      "research": "researcher",
+      "script": "scriptwriter",
+      "graphics": "art_director",
+      "voice": "voice_producer",
+      "edit": "video_editor"
+    },
+    "why_this_topic": "คลังเรื่องว่าง EP เลือก Peugeot จากตัวเลือกใน backlog: ยังไม่เคยทำ · มีแหล่งต้นทางจากแบรนด์ (peugeot.com หน้าประวัติครอบครัว, Peugeot Saveurs history, L'Aventure Peugeot) · มีคำถามขัดความเชื่อ (เครื่องบดพริกไทยเป็นของแถมของบริษัทรถ? จริงๆ เครื่องบดมาก่อนรถ 49 ปี) · มีรูป Commons ของ Type 3, เครื่องบดกาแฟ/พริกไทย Peugeot, Grand-bi, รถไอน้ำ Serpollet, โรงงาน Beaulieu 1898"
+  },
+  "versions": {
+    "script": 1,
+    "render": 0
+  },
+  "stages": {
+    "brief": {
+      "status": "done",
+      "owner": "executive_producer",
+      "updated_at": "2026-12-14T03:33:44+07:00",
+      "note": "EP เปิดใบงาน BCO-010 Peugeot (คลังเรื่องว่าง เลือกจากตัวเลือกใน backlog) ส่งต่อ Researcher",
+      "outputs": {}
+    },
+    "research": {
+      "status": "done",
+      "owner": "researcher",
+      "updated_at": "2026-12-14T03:37:22+07:00",
+      "note": "R1–R17 จากต้นทาง Peugeot 4 แหล่ง + รอง 2 · ขัดกัน: ปีจักรยาน 1882/1888, ผู้ก่อตั้ง, ความหมายสิงโต · lateral check: R16 Paris–Rouen ไม่ผ่าน (ไม่ใช้) R12 R13 ผ่าน · ติด: ไม่มีรูป Commons ของโรงสี Sous-Cratet",
+      "outputs": {
+        "file": "content/BCO-010/research.md"
+      }
+    },
+    "story": {
+      "status": "done",
+      "owner": "story_analyst",
+      "updated_at": "2026-12-14T03:37:22+07:00",
+      "note": "มุม A รถหรือเครื่องบดมาก่อน (49/79 ปี) + B สิงโตบนใบเลื่อย · EXP-009/playbook 12: โครงฉากทั้งคลิปเหมือน BCO-009 = 0.323 (<0.5)",
+      "outputs": {
+        "file": "content/BCO-010/story.md"
+      }
+    },
+    "script": {
+      "status": "done",
+      "owner": "scriptwriter",
+      "updated_at": "2026-12-14T03:37:22+07:00",
+      "note": "อังกฤษ 528 คำ 31 ช่วง ฉากรูป 13/31 (42%) · EXP-008: ตาราง claim→R# + ค้นคำขยาย แก้ก่อนส่ง 3 คำ (every/never/all) ตรวจรอบแรกแก้ 2 จุด (thin, PSP since 1989)",
+      "outputs": {
+        "file": "content/BCO-010/script.json"
+      }
+    },
+    "script_review": {
+      "status": "done",
+      "owner": "fact_rights_reviewer",
+      "updated_at": "2026-12-14T03:37:12+07:00",
+      "note": null,
+      "outputs": {
+        "evidence": "content/BCO-010/script_review.md"
+      }
+    },
+    "graphics": {
+      "status": "pending",
+      "owner": "art_director",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "voice": {
+      "status": "pending",
+      "owner": "voice_producer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "edit": {
+      "status": "pending",
+      "owner": "video_editor",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "final_factcheck": {
+      "status": "pending",
+      "owner": "fact_rights_reviewer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "final_qc": {
+      "status": "pending",
+      "owner": "final_qc",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "approval": {
+      "status": "pending",
+      "owner": "executive_producer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "publish": {
+      "status": "pending",
+      "owner": "publisher",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "analytics_24h": {
+      "status": "pending",
+      "owner": "growth_analyst",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "analytics_7d": {
+      "status": "pending",
+      "owner": "growth_analyst",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    }
+  },
+  "approvals": [
+    {
+      "at": "2026-12-14T03:37:12+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "script_review",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 0,
+      "evidence": "content/BCO-010/script_review.md",
+      "notes": []
+    }
+  ],
+  "budget": {
+    "cap_thb": 0,
+    "spent_thb": 0.0,
+    "lines": []
+  },
+  "usage": {},
+  "rights": [],
+  "publish": {
+    "platforms": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-14T03:33:44+07:00",
+      "actor": "executive_producer",
+      "event": "ticket_created",
+      "detail": "เปิดใบงาน BCO-010: Peugeot: a steel mill before the cars"
+    },
+    {
+      "at": "2026-12-14T03:33:44+07:00",
+      "actor": "executive_producer",
+      "event": "stage_done",
+      "detail": "brief",
+      "note": "EP เปิดใบงาน BCO-010 Peugeot (คลังเรื่องว่าง เลือกจากตัวเลือกใน backlog) ส่งต่อ Researcher",
+      "handoff_to": "researcher"
+    },
+    {
+      "at": "2026-12-14T03:37:12+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "script_review: PASS",
+      "script_version": 1,
+      "render_version": 0
+    },
+    {
+      "at": "2026-12-14T03:37:12+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "stage_done",
+      "detail": "script_review",
+      "note": null,
+      "handoff_to": "art_director, voice_producer"
+    },
+    {
+      "at": "2026-12-14T03:37:22+07:00",
+      "actor": "researcher",
+      "event": "stage_done",
+      "detail": "research",
+      "note": "R1–R17 จากต้นทาง Peugeot 4 แหล่ง + รอง 2 · ขัดกัน: ปีจักรยาน 1882/1888, ผู้ก่อตั้ง, ความหมายสิงโต · lateral check: R16 Paris–Rouen ไม่ผ่าน (ไม่ใช้) R12 R13 ผ่าน · ติด: ไม่มีรูป Commons ของโรงสี Sous-Cratet",
+      "handoff_to": "story_analyst"
+    },
+    {
+      "at": "2026-12-14T03:37:22+07:00",
+      "actor": "story_analyst",
+      "event": "stage_done",
+      "detail": "story",
+      "note": "มุม A รถหรือเครื่องบดมาก่อน (49/79 ปี) + B สิงโตบนใบเลื่อย · EXP-009/playbook 12: โครงฉากทั้งคลิปเหมือน BCO-009 = 0.323 (<0.5)",
+      "handoff_to": "scriptwriter"
+    },
+    {
+      "at": "2026-12-14T03:37:22+07:00",
+      "actor": "scriptwriter",
+      "event": "stage_done",
+      "detail": "script",
+      "note": "อังกฤษ 528 คำ 31 ช่วง ฉากรูป 13/31 (42%) · EXP-008: ตาราง claim→R# + ค้นคำขยาย แก้ก่อนส่ง 3 คำ (every/never/all) ตรวจรอบแรกแก้ 2 จุด (thin, PSP since 1989)",
+      "handoff_to": "fact_rights_reviewer"
+    }
+  ],
+  "updated_at": "2026-12-14T03:37:22+07:00"
+}

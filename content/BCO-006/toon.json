@@ -50,7 +50,7 @@
     {
      "who": "chap",
      "x": 540,
-     "y": 1720,
+     "y": 1620,
      "scale": 1.0,
      "track": [
       {
@@ -86,15 +86,15 @@
     {
      "type": "board",
      "text": "adidas",
-     "x": 250,
-     "y": 900,
+     "x": 230,
+     "y": 700,
      "at": "s02+0.9"
     },
     {
      "type": "board",
      "text": "PUMA",
-     "x": 830,
-     "y": 900,
+     "x": 850,
+     "y": 700,
      "at": "s02+1.4"
     }
    ]
@@ -114,7 +114,7 @@
     {
      "who": "adi",
      "x": 680,
-     "y": 1680,
+     "y": 1580,
      "from": "s03",
      "enter": "right",
      "label": true,
@@ -152,8 +152,8 @@
     {
      "who": "mom",
      "x": 230,
-     "y": 1690,
-     "scale": 0.84,
+     "y": 1590,
+     "scale": 0.98,
      "from": "s03a",
      "until": "s04",
      "face": 1,
@@ -167,7 +167,7 @@
     {
      "who": "rudi",
      "x": 330,
-     "y": 1690,
+     "y": 1590,
      "from": "s05",
      "enter": "left",
      "face": 1,
@@ -241,8 +241,25 @@
      "y": 760,
      "scale": 1.25,
      "at": "s06+0.8"
+    },
+    {
+     "type": "focus",
+     "x": 930,
+     "y": 1105,
+     "r": 105,
+     "at": "s04b"
+    },
+    {
+     "type": "dim",
+     "x0": 850,
+     "x1": 1030,
+     "y": 1290,
+     "text": "prototype",
+     "at": "s04b",
+     "until": "s05"
     }
-   ]
+   ],
+   "title": "It started in a laundry room."
   },
   {
    "bg": "track",
@@ -255,7 +272,7 @@
     {
      "who": "adi",
      "x": 270,
-     "y": 1700,
+     "y": 1600,
      "face": 1,
      "until": "s07b",
      "track": [
@@ -269,8 +286,8 @@
     {
      "who": "lina",
      "x": 720,
-     "y": 1700,
-     "scale": 0.84,
+     "y": 1600,
+     "scale": 0.98,
      "face": -1,
      "until": "s07b",
      "label": true,
@@ -284,8 +301,8 @@
     {
      "who": "lina",
      "x": -200,
-     "y": 1740,
-     "scale": 0.9,
+     "y": 1640,
+     "scale": 1.05,
      "face": 1,
      "from": "s07b",
      "until": "s08",
@@ -301,7 +318,7 @@
     {
      "who": "chap",
      "x": 880,
-     "y": 1640,
+     "y": 1540,
      "scale": 0.8,
      "from": "s07b",
      "talk": false,
@@ -327,8 +344,8 @@
     {
      "who": "runner",
      "x": -200,
-     "y": 1740,
-     "scale": 0.9,
+     "y": 1640,
+     "scale": 1.05,
      "face": 1,
      "from": "s08",
      "moves": [
@@ -366,8 +383,18 @@
      "type": "chip",
      "text": "THE EVIDENCE? INCONCLUSIVE",
      "at": "s08+55%"
+    },
+    {
+     "type": "dim",
+     "x0": 120,
+     "x1": 960,
+     "y": 960,
+     "text": "800 m",
+     "at": "s07b",
+     "until": "s08"
     }
-   ]
+   ],
+   "title": "Shoes that won gold."
   },
   {
    "bg": "street_night",
@@ -382,8 +409,8 @@
     {
      "who": "rudi",
      "x": 410,
-     "y": 1700,
-     "scale": 0.9,
+     "y": 1600,
+     "scale": 1.05,
      "face": -1,
      "moves": [
       {
@@ -406,8 +433,8 @@
     {
      "who": "adi",
      "x": 670,
-     "y": 1700,
-     "scale": 0.9,
+     "y": 1600,
+     "scale": 1.05,
      "face": 1,
      "moves": [
       {
@@ -488,7 +515,8 @@
      "text": "OCTOBER 1948 · TRADEMARK: PUMA",
      "at": "s11"
     }
-   ]
+   ],
+   "title": "Then the brothers split."
   },
   {
    "bg": "split_night",
@@ -502,13 +530,13 @@
     {
      "who": "rudi",
      "x": 260,
-     "y": 1700,
+     "y": 1600,
      "face": 1
     },
     {
      "who": "adi",
      "x": 820,
-     "y": 1700,
+     "y": 1600,
      "face": -1,
      "track": [
       {
@@ -555,8 +583,8 @@
      "n": 6,
      "x": 640,
      "dx": 75,
-     "y": 1440,
-     "scale": 0.42,
+     "y": 1380,
+     "scale": 0.49,
      "face": -1,
      "at": "s13"
     },
@@ -584,8 +612,16 @@
      "type": "chip",
      "text": "1949 · A THREE-STRIPE SHOE|IS REGISTERED",
      "at": "s13b"
+    },
+    {
+     "type": "focus",
+     "x": 820,
+     "y": 640,
+     "r": 200,
+     "at": "s12b+82%"
     }
-   ]
+   ],
+   "title": "Two brothers, two new names."
   },
   {
    "bg": "field",
@@ -596,15 +632,15 @@
     {
      "who": "pb",
      "x": 300,
-     "y": 1580,
-     "scale": 0.72,
+     "y": 1480,
+     "scale": 0.84,
      "face": 1
     },
     {
      "who": "pw",
      "x": 700,
-     "y": 1640,
-     "scale": 0.8,
+     "y": 1540,
+     "scale": 0.93,
      "face": -1,
      "track": [
       {
@@ -616,7 +652,7 @@
     {
      "who": "chap",
      "x": 930,
-     "y": 1760,
+     "y": 1660,
      "scale": 0.8,
      "talk": false,
      "track": [
@@ -633,11 +669,11 @@
      "path": [
       [
        620,
-       1620
+       1520
       ],
       [
        -280,
-       1620
+       1520
       ]
      ],
      "period": 2.4,
@@ -659,7 +695,8 @@
      "text": "BOOTS WITH SCREW-IN STUDS",
      "at": "s14+66%"
     }
-   ]
+   ],
+   "title": "Boots that won a World Cup."
   },
   {
    "bg": "town",
@@ -670,8 +707,8 @@
     {
      "who": "rudi",
      "x": 300,
-     "y": 1700,
-     "scale": 0.84,
+     "y": 1600,
+     "scale": 0.98,
      "face": 1,
      "track": [
       {
@@ -683,8 +720,8 @@
     {
      "who": "adi",
      "x": 780,
-     "y": 1700,
-     "scale": 0.84,
+     "y": 1600,
+     "scale": 0.98,
      "face": -1,
      "track": [
       {
@@ -698,7 +735,7 @@
     {
      "type": "crack",
      "x": 540,
-     "y": 1230,
+     "y": 1500,
      "at": "shot"
     },
     {
@@ -707,8 +744,8 @@
      "n": 3,
      "x": 90,
      "dx": 110,
-     "y": 1470,
-     "scale": 0.45,
+     "y": 1410,
+     "scale": 0.52,
      "face": -1,
      "at": "shot"
     },
@@ -718,8 +755,8 @@
      "n": 3,
      "x": 770,
      "dx": 110,
-     "y": 1470,
-     "scale": 0.45,
+     "y": 1410,
+     "scale": 0.52,
      "face": 1,
      "at": "shot"
     },
@@ -744,7 +781,8 @@
      "text": "ONE TOWN · TWO SIDES",
      "at": "s15"
     }
-   ]
+   ],
+   "title": "Pick a side."
   },
   {
    "bg": "memorial",
@@ -755,7 +793,7 @@
     {
      "who": "chap",
      "x": 540,
-     "y": 1740,
+     "y": 1640,
      "scale": 0.9,
      "talk": false,
      "track": [
@@ -786,7 +824,8 @@
      "text": "THEY NEVER MADE PEACE",
      "at": "s16+0.8"
     }
-   ]
+   ],
+   "title": "The feud outlived them."
   },
   {
    "bg": "field",
@@ -798,8 +837,8 @@
     {
      "who": "pw",
      "x": 180,
-     "y": 1660,
-     "scale": 0.66,
+     "y": 1560,
+     "scale": 0.77,
      "face": 1,
      "until": "s17b",
      "track": [
@@ -812,16 +851,16 @@
     {
      "who": "pb",
      "x": 430,
-     "y": 1600,
-     "scale": 0.66,
+     "y": 1500,
+     "scale": 0.77,
      "face": 1,
      "until": "s17b"
     },
     {
      "who": "pw",
      "x": 680,
-     "y": 1660,
-     "scale": 0.66,
+     "y": 1560,
+     "scale": 0.77,
      "face": -1,
      "until": "s17b",
      "track": [
@@ -834,16 +873,16 @@
     {
      "who": "pb",
      "x": 920,
-     "y": 1600,
-     "scale": 0.66,
+     "y": 1500,
+     "scale": 0.77,
      "face": -1,
      "until": "s17b"
     },
     {
      "who": "boss1",
      "x": 400,
-     "y": 1700,
-     "scale": 0.84,
+     "y": 1600,
+     "scale": 0.98,
      "face": 1,
      "from": "s17b",
      "track": [
@@ -856,8 +895,8 @@
     {
      "who": "boss2",
      "x": 680,
-     "y": 1700,
-     "scale": 0.84,
+     "y": 1600,
+     "scale": 0.98,
      "face": -1,
      "from": "s17b",
      "track": [
@@ -874,19 +913,19 @@
      "path": [
       [
        180,
-       1630
+       1530
       ],
       [
        430,
-       1630
+       1530
       ],
       [
        680,
-       1630
+       1530
       ],
       [
        920,
-       1630
+       1530
       ]
      ],
      "period": 1.6,
@@ -904,7 +943,8 @@
      "text": "BOTH BOSSES · SAME SIDE",
      "at": "s17b"
     }
-   ]
+   ],
+   "title": "A match for peace."
   },
   {
    "bg": "study",
@@ -916,7 +956,7 @@
     {
      "who": "chap",
      "x": 540,
-     "y": 1740,
+     "y": 1640,
      "scale": 1.0,
      "track": [
       {
@@ -942,7 +982,7 @@
      "text": "RUDA",
      "new": "PUMA",
      "x": 270,
-     "y": 560,
+     "y": 600,
      "scale": 0.85,
      "at": "s19+0.3",
      "strike": "s19+0.6",
@@ -954,13 +994,14 @@
      "new": "adidas",
      "color": "cool",
      "x": 810,
-     "y": 560,
+     "y": 600,
      "scale": 0.85,
      "at": "s19+1.2",
      "strike": "s19+1.5",
      "reveal": "s19+1.9"
     }
-   ]
+   ],
+   "title": "Two brothers. Two giants."
   }
  ]
 }

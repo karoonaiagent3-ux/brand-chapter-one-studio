@@ -1,373 +1,272 @@
-"""Moody painted backgrounds for the toon Shorts, all drawn in code (rights-clean).
+"""Paper-and-grid backgrounds for the toon Shorts in Style B · Ink Blueprint.
 
-Each background is built once per render at 1.12x the frame so the camera can push in slowly.
+Paper #F6F3EC with a #E4DFD3 grid on 54 px cells, one ink floor line at FLOOR_Y and a few
+line-art objects (7 px ink outlines, white or grid fills, ink accents). No shading, gradients,
+textures or tints. Each place is drawn once at 2x, downsampled and cached; the camera is still.
 """
 from __future__ import annotations
 
-import math
-import random
 from functools import lru_cache
 
-import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
 W, H = 1080, 1920
-BW, BH = int(W * 1.12), int(H * 1.12)
+PAPER = (246, 243, 236, 255)
+GRIDC = (228, 223, 211, 255)
+INK = (18, 18, 18, 255)
+WHITE = (255, 255, 255, 255)
+ORANGE = (255, 81, 0, 255)
+CELL = 54
+FLOOR_Y = 1500
+SW = 7
+S = 2  # supersampling
 
-# colour grade applied to the characters in each place, so they sit in the light of the scene
-TINT = {"study": (1.0, 0.9, 0.78), "workshop": (1.0, 0.97, 0.9), "street_night": (0.84, 0.87, 0.98),
-        "split_night": (0.93, 0.91, 0.95), "town": (1.0, 0.98, 0.94), "track": (1.0, 0.98, 0.95),
-        "field": (0.95, 0.97, 1.0), "memorial": (0.8, 0.78, 0.8), "office": (0.97, 0.97, 1.0),
-        "factory": (0.95, 0.93, 0.9), "city": (1.0, 0.98, 0.95), "shop": (1.0, 0.96, 0.9)}
-NAMES = tuple(TINT)
-
-
-def painterly(img, strokes=9000, seed=1, blur=1.2):
-    r = random.Random(seed)
-    base = img.convert("RGB")
-    arr = np.asarray(base)
-    lay = Image.new("RGBA", base.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    w, h = base.size
-    for _ in range(strokes):
-        x, y = r.randrange(w), r.randrange(h)
-        col = tuple(int(max(0, min(255, v + r.randint(-14, 14)))) for v in arr[y, x].astype(int))
-        L = r.randint(14, 46)
-        a = r.uniform(-0.5, 0.5) + (math.pi / 2 if r.random() < 0.5 else 0)
-        d.line([(x, y), (x + L * math.cos(a), y + L * math.sin(a))], fill=col + (r.randint(60, 140),), width=r.randint(4, 11))
-    out = Image.alpha_composite(base.convert("RGBA"), lay).convert("RGB").filter(ImageFilter.GaussianBlur(blur))
-    a = np.asarray(out).astype(np.float32)
-    a += np.random.default_rng(seed).normal(0, 5, a.shape[:2])[..., None]
-    yy, xx = np.mgrid[0:h, 0:w]
-    v = ((xx - w / 2) / (w / 1.5)) ** 2 + ((yy - h / 2) / (h / 1.6)) ** 2
-    a *= np.clip(1.05 - 0.75 * v, 0.25, 1.0)[..., None]
-    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+NAMES = ("study", "workshop", "street_night", "split_night", "town", "track", "field", "memorial", "office",
+         "factory", "city", "shop")
+# kept for older shot lists that pass "tint": Style B never tints characters
+TINT = {n: (1.0, 1.0, 1.0) for n in NAMES}
 
 
-def glow(img, center, radius, color, strength=0.9):
-    w, h = img.size
-    yy, xx = np.mgrid[0:h, 0:w]
-    g = np.clip(1 - np.sqrt((xx - center[0]) ** 2 + (yy - center[1]) ** 2) / radius, 0, 1) ** 2 * strength
-    a = np.asarray(img.convert("RGB")).astype(np.float32)
-    a = a + g[..., None] * (np.array(color, np.float32)[None, None] - a * 0.35)
-    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+class Pen:
+    """Small drawing helper working in frame pixels on a 2x canvas."""
+
+    def __init__(self, d: ImageDraw.ImageDraw):
+        self.d = d
+
+    def _P(self, pts):
+        return [(x * S, y * S) for x, y in pts]
+
+    def line(self, pts, w=SW, col=INK, caps=True):
+        P = self._P(pts)
+        self.d.line(P, fill=col, width=int(w * S), joint="curve")
+        if caps:
+            for x, y in (P[0], P[-1]):
+                r = w * S / 2
+                self.d.ellipse([x - r, y - r, x + r, y + r], fill=col)
+
+    def rect(self, box, fill=WHITE, w=SW, r=0):
+        x0, y0, x1, y1 = box
+        self.d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], radius=r * S, fill=fill,
+                                 outline=INK if w else None, width=int(w * S) if w else 0)
+
+    def poly(self, pts, fill=WHITE, w=SW):
+        P = self._P(pts)
+        self.d.polygon(P, fill=fill)
+        if w:
+            self.line(pts + [pts[0]], w)
+
+    def circle(self, x, y, r, fill=WHITE, w=SW):
+        self.d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=fill,
+                       outline=INK if w else None, width=int(w * S) if w else 0)
+
+    def dashed(self, a, b, w=3, dash=14, gap=12, col=INK):
+        (x0, y0), (x1, y1) = a, b
+        L = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
+        n, t = max(L, 1), 0.0
+        while t < L:
+            t2 = min(L, t + dash)
+            self.line([(x0 + (x1 - x0) * t / n, y0 + (y1 - y0) * t / n), (x0 + (x1 - x0) * t2 / n, y0 + (y1 - y0) * t2 / n)],
+                      w, col)
+            t = t2 + gap
 
 
-def grad(top, bot, size=(BW, BH)):
-    w, h = size
-    t = np.linspace(0, 1, h)[:, None, None]
-    a = np.array(top)[None, None] * (1 - t) + np.array(bot)[None, None] * t
-    return Image.fromarray(np.repeat(a, w, axis=1).astype(np.uint8))
-
-
-def _grade(im, mul):
-    return Image.fromarray(np.clip(np.asarray(im).astype(np.float32) * np.array(mul), 0, 255).astype(np.uint8))
-
-
-def bg_study():
-    rng = random.Random(7)
-    im = grad((58, 40, 30), (30, 22, 18))
+def paper() -> Image.Image:
+    im = Image.new("RGBA", (W * S, H * S), PAPER)
     d = ImageDraw.Draw(im)
-    fy = int(BH * 0.70)
-    for i in range(6):
-        x0 = 40 + i * 200
-        d.rectangle([x0, 160, x0 + 170, fy - 260], outline=(84, 60, 44), width=8)
-        d.rectangle([x0 + 16, 176, x0 + 154, fy - 276], outline=(40, 28, 22), width=4)
-    d.rectangle([0, fy - 230, BW, fy - 200], fill=(70, 50, 38))
-    for i in range(7):
-        x0 = 20 + i * 180
-        d.rectangle([x0, fy - 190, x0 + 150, fy - 20], outline=(66, 48, 36), width=6)
-    d.rectangle([BW - 380, 360, BW - 40, fy], fill=(42, 28, 22))
-    for k in range(5):
-        y = 400 + k * 170
-        d.rectangle([BW - 370, y + 140, BW - 50, y + 156], fill=(66, 46, 34))
-        x = BW - 360
-        while x < BW - 70:
-            bw_, hh = rng.randint(18, 38), rng.randint(90, 136)
-            d.rectangle([x, y + 140 - hh, x + bw_, y + 140],
-                        fill=rng.choice([(110, 40, 34), (60, 70, 52), (130, 100, 60), (52, 50, 70), (150, 130, 100)]))
-            x += bw_ + 3
-    d.rectangle([0, fy, BW, BH], fill=(48, 32, 24))
-    for i in range(14):
-        y = fy + 20 + i * (i + 4) * 4
-        d.line([(0, y), (BW, y)], fill=(36, 24, 18), width=3)
-    d.ellipse([120, fy + 160, BW - 120, fy + 520], fill=(96, 40, 34))
-    d.ellipse([170, fy + 190, BW - 170, fy + 490], outline=(150, 110, 70), width=6)
-    d.rectangle([90, fy - 300, 330, fy - 280], fill=(70, 44, 30))
-    d.rectangle([110, fy - 280, 128, fy + 40], fill=(60, 38, 26))
-    d.rectangle([292, fy - 280, 310, fy + 40], fill=(60, 38, 26))
-    d.rectangle([200, fy - 470, 214, fy - 300], fill=(180, 150, 90))
-    d.polygon([(130, fy - 470), (284, fy - 470), (250, fy - 600), (164, fy - 600)], fill=(236, 218, 170))
-    return painterly(glow(im, (207, fy - 470), 760, (255, 214, 150), 0.85), seed=11)
+    for x in range(0, W + 1, CELL):
+        d.line([(x * S, 0), (x * S, H * S)], fill=GRIDC, width=2 * S)
+    for y in range(0, H + 1, CELL):
+        d.line([(0, y * S), (W * S, y * S)], fill=GRIDC, width=2 * S)
+    return im
 
 
-def bg_workshop():
-    rng = random.Random(8)
-    im = grad((120, 112, 96), (70, 64, 54))
-    d = ImageDraw.Draw(im)
-    fy = int(BH * 0.69)
-    for y in range(fy - 360, fy, 46):
-        off = 0 if (y // 46) % 2 else 60
-        for x in range(-60 + off, BW, 120):
-            d.rectangle([x, y, x + 112, y + 40], fill=(112 + rng.randint(-10, 10), 92, 76))
-    wx, wy = BW // 2 - 190, 330
-    d.rectangle([wx, wy, wx + 380, wy + 460], fill=(205, 214, 206))
-    d.rectangle([wx, wy, wx + 380, wy + 460], outline=(70, 56, 42), width=18)
-    d.line([(wx + 190, wy), (wx + 190, wy + 460)], fill=(70, 56, 42), width=12)
-    d.line([(wx, wy + 230), (wx + 380, wy + 230)], fill=(70, 56, 42), width=12)
-    d.line([(40, 260), (BW - 40, 300)], fill=(60, 50, 40), width=4)
-    for i, x in enumerate([90, 230, BW - 330, BW - 190]):
-        y0 = 260 + (x - 40) * 40 // (BW - 80)
-        d.polygon([(x, y0), (x + 110, y0 + 4), (x + 104, y0 + 190), (x + 6, y0 + 180)],
-                  fill=[(200, 196, 180), (150, 160, 170), (180, 170, 150), (210, 205, 190)][i])
-    d.rectangle([0, fy, BW, BH], fill=(84, 74, 62))
-    for i in range(10):
-        y = fy + 30 + i * (i + 5) * 5
-        d.line([(0, y), (BW, y)], fill=(70, 60, 50), width=3)
-    d.ellipse([40, fy - 160, 330, fy - 90], fill=(120, 110, 100))
-    d.rectangle([60, fy - 125, 310, fy + 40], fill=(110, 98, 86))
-    d.ellipse([60, fy + 10, 310, fy + 70], fill=(96, 86, 76))
-    bx = BW - 640
-    d.rectangle([bx, fy - 140, BW - 60, fy - 110], fill=(96, 66, 42))
-    d.rectangle([bx + 20, fy - 110, bx + 50, fy + 120], fill=(80, 54, 34))
-    d.rectangle([BW - 120, fy - 110, BW - 90, fy + 120], fill=(80, 54, 34))
+def _window(p: Pen, x, y, w, h, night=False):
+    p.rect((x, y, x + w, y + h), INK if night else WHITE, r=8)
+    if not night:
+        p.line([(x + w / 2, y), (x + w / 2, y + h)], caps=False)
+        p.line([(x, y + h / 2), (x + w, y + h / 2)], caps=False)
+
+
+def _house(p: Pen, x, w, h, roof=110, night=False, door=True, fill=WHITE):
+    y = FLOOR_Y - h
+    p.poly([(x, FLOOR_Y), (x, y), (x + w / 2, y - roof), (x + w, y), (x + w, FLOOR_Y)], fill)
+    p.line([(x - 14, y + 6), (x + w / 2, y - roof - 8), (x + w + 14, y + 6)])
+    ww = min(70, w * 0.26)
+    for i in range(2):
+        _window(p, x + w * (0.22 + 0.56 * i) - ww / 2, y + 50, ww, ww * 1.1, night)
+    if door:
+        p.rect((x + w / 2 - 34, FLOOR_Y - 120, x + w / 2 + 34, FLOOR_Y), GRIDC, r=6)
+
+
+def _table(p: Pen, x0, x1, top):
+    p.rect((x0, top, x1, top + 40), WHITE, r=6)
+    p.rect((x0 + 30, top + 40, x1 - 30, top + 70), GRIDC)
+    for xx in (x0 + 50, x1 - 80):
+        p.rect((xx, top + 70, xx + 30, FLOOR_Y), WHITE)
+
+
+def bg_workshop(p: Pen):
+    p.line([(-20, 470), (400, 500), (1100, 480)], 4)
+    for i, (cx, fill) in enumerate(((300, WHITE), (450, GRIDC), (600, WHITE))):
+        p.poly([(cx - 55, 498), (cx + 55, 500), (cx + 50, 640), (cx, 628), (cx - 52, 640)], fill)
+        p.rect((cx - 7, 482, cx + 7, 518), ORANGE if i == 1 else INK, w=0, r=3)
+    _window(p, 740, 560, 250, 260)
+    _table(p, 620, 1050, 1140)
+    p.poly([(860, 1140), (870, 1090), (905, 1080), (960, 1112), (1000, 1124), (1000, 1140)], WHITE, 5)  # shoe last
+    p.poly([(60, 1500), (40, 1330), (210, 1330), (190, 1500)], WHITE)  # bucket
+    p.line([(40, 1330), (210, 1330)])
+
+
+def bg_study(p: Pen):
+    p.rect((60, 560, 400, 1500), WHITE)  # bookshelf
     for i in range(4):
-        sx = bx + 60 + i * 130
-        d.rounded_rectangle([sx, fy - 196, sx + 100, fy - 142], radius=22, fill=(60 + i * 8, 44, 32))
-    im = glow(im, (BW // 2, wy + 240), 900, (255, 244, 214), 0.7)
-    sh = Image.new("L", im.size, 0)
-    ImageDraw.Draw(sh).polygon([(wx, wy), (wx + 380, wy), (wx + 700, BH), (wx - 200, BH)], fill=60)
-    im = Image.composite(Image.new("RGB", im.size, (255, 240, 210)), im, sh.filter(ImageFilter.GaussianBlur(60)))
-    return painterly(im, seed=22)
+        y = 560 + (i + 1) * 188
+        p.line([(60, y), (400, y)], caps=False)
+        x = 84
+        for j in range(6):
+            bw = 34 + (j * 7) % 18
+            bh = 120 + (j * 23 + i * 11) % 50
+            p.rect((x, y - bh, x + bw, y), (WHITE, GRIDC, INK)[(i + j) % 3], w=5)
+            x += bw + 8
+    _window(p, 640, 520, 300, 320)
+    _table(p, 600, 1040, 1180)
+    p.line([(880, 1180), (880, 1060), (960, 1010)], 6)  # desk lamp
+    p.poly([(930, 990), (1010, 1000), (990, 1060), (940, 1040)], WHITE, 6)
 
 
-def _night_street(warm_split=False):
-    im = glow(grad((24, 30, 48), (14, 16, 26)), (BW * 0.5, 300), 520, (150, 170, 210), 0.5)
-    d = ImageDraw.Draw(im)
-    gy = int(BH * 0.70)
-    d.ellipse([BW * 0.5 - 50, 250, BW * 0.5 + 50, 350], fill=(214, 220, 232))
-    for side in (-1, 1):
-        for k in range(2):
-            x0 = (0 if side < 0 else BW - 420) + side * k * -40
-            top = 520 + k * 120
-            d.rectangle([x0, top + 160, x0 + 420, gy], fill=(46, 44, 56) if not k else (36, 34, 46))
-            d.polygon([(x0 - 20, top + 170), (x0 + 210, top), (x0 + 440, top + 170)], fill=(30, 26, 34))
-            for i in range(4):
-                d.line([(x0 + 40 + i * 110, top + 170), (x0 + 40 + i * 110, gy)], fill=(26, 22, 28), width=10)
-            d.line([(x0, top + 360), (x0 + 420, top + 360)], fill=(26, 22, 28), width=10)
-            for i in range(2):
-                wx = x0 + 90 + i * 170
-                lit = (230, 180, 110) if (i + k + (side > 0)) % 2 == 0 else (60, 64, 80)
-                d.rectangle([wx, top + 230, wx + 70, top + 320], fill=lit)
-    d.polygon([(0, gy), (BW, gy), (BW, BH), (0, BH)], fill=(30, 30, 40))
-    for i in range(12):
-        y = gy + 20 + i * (i + 4) * 5
-        d.line([(0, y), (BW, y)], fill=(40, 40, 52), width=3)
-    pts, y, r_ = [(BW / 2, gy)], gy, random.Random(5)
-    while y < BH:
-        y += 70
-        pts.append((BW / 2 + r_.randint(-30, 30), y))
-    d.line(pts, fill=(10, 8, 12), width=14)
-    lx = BW / 2
-    d.rectangle([lx - 8, gy - 620, lx + 8, gy], fill=(18, 18, 22))
-    d.rectangle([lx - 34, gy - 680, lx + 34, gy - 620], fill=(230, 200, 130))
-    im = glow(im, (lx, gy - 640), 620, (255, 200, 120), 0.55)
-    if warm_split:
-        a = np.asarray(im).astype(np.float32)
-        a[:, : BW // 2] *= np.array([1.18, 0.95, 0.8])
-        a[:, BW // 2:] *= np.array([0.85, 1.0, 1.2])
-        im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-    return painterly(im, seed=33 + warm_split)
+def _night(p: Pen, split=False):
+    if not split:  # moon: circle minus a paper circle
+        p.circle(880, 560, 62, WHITE)
+        p.circle(910, 540, 58, PAPER, w=0)
+        p.d.arc([(910 - 58) * S, (540 - 58) * S, (910 + 58) * S, (540 + 58) * S], 95, 265, fill=INK, width=SW * S)
+    _house(p, 40, 300, 420, night=True)
+    _house(p, 740, 300, 380, night=True)
+    if split:
+        p.dashed((540, 470), (540, FLOOR_Y), w=4)
+    else:
+        p.line([(540, FLOOR_Y), (540, 900)], 10)  # street lamp
+        p.poly([(500, 900), (580, 900), (560, 840), (520, 840)], WHITE, 6)
+        p.line([(510, 840), (570, 840)], 6)
 
 
-def _houses(d, side, top0, gy, palette):
-    for k in range(3):
-        w_ = 300 - k * 40
-        x0 = (0 + k * 230) if side < 0 else (BW - w_ - k * 230)
-        top = top0 + k * 90
-        d.rectangle([x0, top + 150, x0 + w_, gy], fill=palette[k % len(palette)])
-        d.polygon([(x0 - 18, top + 160), (x0 + w_ / 2, top), (x0 + w_ + 18, top + 160)], fill=(150, 64, 48))
-        for i in range(2):
-            xx = x0 + 20 + i * (w_ - 40)
-            d.line([(xx, top + 160), (xx, gy)], fill=(70, 46, 34), width=9)
-        for yy in (top + 300, top + 470):
-            d.line([(x0, yy), (x0 + w_, yy)], fill=(70, 46, 34), width=9)
-        d.line([(x0 + 20, top + 300), (x0 + w_ / 2, top + 170)], fill=(70, 46, 34), width=7)
-        for i in range(2):
-            wx = x0 + 40 + i * (w_ / 2)
-            d.rectangle([wx, top + 200, wx + 56, top + 270], fill=(120, 150, 170))
-            d.rectangle([wx, top + 360, wx + 56, top + 430], fill=(120, 150, 170))
+def bg_town(p: Pen):
+    _house(p, 20, 250, 360)
+    _house(p, 820, 240, 400)
+    p.rect((440, 760, 640, FLOOR_Y), WHITE)  # church tower
+    p.poly([(430, 760), (540, 560), (650, 760)], GRIDC)
+    p.line([(540, 560), (540, 500)], 6)
+    p.line([(515, 525), (565, 525)], 6)
+    p.circle(540, 880, 50, WHITE)
+    p.line([(540, 880), (540, 848)], 5)
+    p.line([(540, 880), (562, 880)], 5)
+    p.rect((505, 1380, 575, FLOOR_Y), GRIDC, r=30)
 
 
-def bg_town():
-    im = grad((150, 186, 214), (236, 214, 180))
-    d = ImageDraw.Draw(im)
-    gy = int(BH * 0.69)
-    d.rectangle([BW / 2 - 50, 340, BW / 2 + 50, gy], fill=(196, 180, 160))
-    d.polygon([(BW / 2 - 60, 340), (BW / 2, 160), (BW / 2 + 60, 340)], fill=(120, 70, 56))
-    d.rectangle([BW / 2 - 300, 620, BW / 2 + 300, gy], fill=(206, 190, 166))
-    _houses(d, -1, 330, gy, [(230, 214, 186), (214, 190, 160), (236, 222, 200)])
-    _houses(d, 1, 330, gy, [(226, 206, 176), (238, 224, 198), (210, 188, 158)])
-    d.rectangle([0, gy, BW, BH], fill=(150, 136, 118))
-    for row in range(26):
-        y = gy + 8 + row * (row + 6) * 2
-        for x in range(-60 + (row % 2) * 30, BW, 60):
-            d.ellipse([x, y, x + 52, y + 10 + row], outline=(124, 110, 96), width=2)
-    return painterly(glow(im, (BW * 0.8, 160), 900, (255, 236, 196), 0.6), seed=44)
+def bg_track(p: Pen):
+    for i in range(4):  # stands
+        y = 900 + i * 90
+        p.rect((-20, y, 1100, y + 90), (WHITE, GRIDC)[i % 2], w=4)
+    for x in range(120, 1080, 220):
+        p.line([(x, 900), (x, 1260)], 4, caps=False)
+    p.line([(-20, 1360), (1100, 1360)], 5)  # rail
+    for x in range(40, 1080, 120):
+        p.line([(x, 1360), (x, FLOOR_Y)], 5, caps=False)
+    for i, y in enumerate((1560, 1640)):
+        p.line([(0, y), (W, y)], 3, GRIDC[:3] + (255,) if i else (200, 194, 182, 255), caps=False)
 
 
-def _stands(d, y0, y1):
-    r = random.Random(9)
-    d.rectangle([0, y0, BW, y1], fill=(64, 60, 70))
-    for row in range(int((y1 - y0) / 26)):
-        y = y0 + 12 + row * 26
-        for x in range(r.randint(0, 20), BW, 24):
-            d.ellipse([x, y, x + 14, y + 14],
-                      fill=r.choice([(200, 70, 60), (230, 220, 200), (70, 90, 150), (220, 180, 80), (120, 110, 120)]))
-        d.line([(0, y + 20), (BW, y + 20)], fill=(48, 44, 52), width=4)
+def bg_field(p: Pen):
+    p.rect((-20, 1000, 1100, 1180), GRIDC)  # stadium wall
+    p.line([(-20, 1090), (1100, 1090)], 4, caps=False)
+    gx0, gx1, gy = 230, 850, 1080
+    p.rect((gx0, gy, gx1, FLOOR_Y), None)
+    for x in range(gx0 + 52, gx1, 52):
+        p.line([(x, gy), (x, FLOOR_Y)], 2, caps=False)
+    for y in range(gy + 52, FLOOR_Y, 52):
+        p.line([(gx0, y), (gx1, y)], 2, caps=False)
+    p.rect((gx0 - 12, gy - 12, gx1 + 12, gy + 12), WHITE, 5)
+    p.rect((gx0 - 12, gy, gx0 + 12, FLOOR_Y), WHITE, 5)
+    p.rect((gx1 - 12, gy, gx1 + 12, FLOOR_Y), WHITE, 5)
+    p.line([(1000, FLOOR_Y), (1000, 1300)], 6)  # corner flag
+    p.poly([(1000, 1300), (1060, 1322), (1000, 1344)], ORANGE, 5)
 
 
-def bg_track():
-    im = grad((160, 190, 220), (214, 220, 220))
-    d = ImageDraw.Draw(im)
-    _stands(d, 300, 900)
-    d.rectangle([0, 860, BW, 900], fill=(90, 84, 90))
-    d.rectangle([0, 900, BW, 1300], fill=(98, 150, 80))
-    for i in range(6):
-        d.rectangle([0, 900 + i * 70, BW, 935 + i * 70], fill=(88, 140, 72))
-    d.rectangle([0, 1300, BW, BH], fill=(178, 92, 66))
-    for i in range(7):
-        y = 1310 + i * (60 + i * 18)
-        d.line([(0, y), (BW, y)], fill=(236, 226, 214), width=5)
-    return painterly(glow(im, (BW * 0.2, 120), 800, (255, 240, 210), 0.5), seed=55)
+def bg_memorial(p: Pen):
+    p.line([(-20, 520), (1100, 520)], 5, caps=False)  # picture rail
+    p.rect((-20, 1240, 1100, 1270), WHITE, 5)  # dado rail
+    p.rect((380, 1300, 700, 1500), WHITE)  # low cabinet
+    p.line([(540, 1300), (540, 1500)], caps=False)
+    p.poly([(500, 1300), (490, 1220), (590, 1220), (580, 1300)], GRIDC, 6)  # vase
+    for dx in (-30, 0, 30):
+        p.line([(540 + dx * 0.4, 1220), (540 + dx, 1150)], 5)
 
 
-def bg_field():
-    im = grad((60, 70, 96), (110, 120, 130))
-    d = ImageDraw.Draw(im)
-    _stands(d, 260, 860)
-    d.rectangle([0, 820, BW, 870], fill=(70, 66, 74))
-    d.rectangle([0, 870, BW, BH], fill=(70, 128, 62))
-    for i in range(12):
-        y0 = 870 + i * (40 + i * 14)
-        if i % 2:
-            d.rectangle([0, y0, BW, y0 + 40 + i * 14], fill=(62, 118, 56))
-    d.line([(0, 1000), (BW, 1000)], fill=(230, 236, 226), width=6)
-    d.ellipse([BW / 2 - 360, 1150, BW / 2 + 360, 1500], outline=(230, 236, 226), width=6)
-    d.line([(BW / 2, 1000), (BW / 2, BH)], fill=(230, 236, 226), width=6)
-    for x in (120, BW - 120):
-        d.rectangle([x - 6, 80, x + 6, 300], fill=(40, 40, 44))
-        d.rectangle([x - 50, 60, x + 50, 100], fill=(250, 246, 220))
-        im = glow(im, (x, 80), 520, (255, 250, 220), 0.5)
-        d = ImageDraw.Draw(im)
-    return painterly(im, seed=66)
+def bg_office(p: Pen):
+    for i in range(3):
+        _window(p, 90 + i * 320, 520, 260, 360)
+    _table(p, 140, 940, 1200)
+    p.rect((660, 1080, 860, 1200), WHITE, r=10)  # monitor
+    p.rect((90, 1300, 170, FLOOR_Y), GRIDC, r=8)  # plant
+    for dx in (-40, 0, 40):
+        p.line([(130, 1300), (130 + dx, 1200)], 6)
 
 
-def bg_office():
-    im = grad((70, 80, 96), (40, 44, 54))
-    d = ImageDraw.Draw(im)
-    fy = int(BH * 0.70)
-    # big window with a city at dusk
-    d.rectangle([120, 260, BW - 120, fy - 220], fill=(110, 130, 170))
-    r = random.Random(12)
-    x = 130
-    while x < BW - 130:
-        w_, h_ = r.randint(60, 140), r.randint(200, 700)
-        d.rectangle([x, fy - 220 - h_, x + w_, fy - 220], fill=(50, 58, 80))
-        for yy in range(fy - 200 - h_, fy - 240, 40):
-            for xx in range(x + 10, x + w_ - 14, 26):
-                if r.random() < 0.4:
-                    d.rectangle([xx, yy, xx + 12, yy + 18], fill=(240, 210, 140))
-        x += w_ + r.randint(6, 20)
-    for xx in range(120, BW - 100, (BW - 240) // 3):
-        d.line([(xx, 260), (xx, fy - 220)], fill=(36, 40, 50), width=14)
-    d.rectangle([120, 260, BW - 120, fy - 220], outline=(36, 40, 50), width=18)
-    d.rectangle([0, fy - 220, BW, fy], fill=(84, 80, 86))
-    d.rectangle([0, fy, BW, BH], fill=(66, 60, 64))
-    d.rectangle([BW - 520, fy - 60, BW - 40, fy - 30], fill=(110, 80, 56))
-    d.rectangle([BW - 500, fy - 30, BW - 470, fy + 160], fill=(90, 64, 44))
-    d.rectangle([BW - 90, fy - 30, BW - 60, fy + 160], fill=(90, 64, 44))
-    d.rectangle([BW - 380, fy - 200, BW - 200, fy - 70], fill=(30, 32, 40))
-    return painterly(glow(im, (BW / 2, 500), 900, (255, 210, 160), 0.4), seed=77)
+def bg_factory(p: Pen):
+    y = 900
+    pts = [(0, FLOOR_Y), (0, y)]
+    for i in range(5):
+        x = i * 216
+        pts += [(x + 216, y - 160), (x + 216, y)]
+    pts += [(1080, FLOOR_Y)]
+    p.poly(pts, WHITE)
+    p.rect((820, 520, 900, 760), GRIDC)  # chimney
+    for i in range(4):
+        _window(p, 80 + i * 250, 1060, 160, 160)
+    p.rect((440, 1290, 640, FLOOR_Y), GRIDC)
 
 
-def bg_factory():
-    im = grad((80, 76, 72), (40, 38, 36))
-    d = ImageDraw.Draw(im)
-    fy = int(BH * 0.70)
-    for i in range(5):  # tall windows
-        x0 = 60 + i * 230
-        d.rectangle([x0, 220, x0 + 170, 820], fill=(170, 176, 170))
-        for yy in range(220, 820, 75):
-            d.line([(x0, yy), (x0 + 170, yy)], fill=(60, 56, 52), width=6)
-        d.line([(x0 + 85, 220), (x0 + 85, 820)], fill=(60, 56, 52), width=6)
-    d.rectangle([0, 160, BW, 190], fill=(50, 46, 44))
-    for x in range(0, BW, 140):
-        d.line([(x, 160), (x + 140, 230)], fill=(50, 46, 44), width=8)
-    d.rectangle([0, fy, BW, BH], fill=(70, 66, 62))
-    # machines
-    for i, x0 in enumerate((60, 620)):
-        d.rounded_rectangle([x0, fy - 360, x0 + 420, fy + 20], radius=20, fill=(86, 100, 96), outline=(30, 30, 30), width=6)
-        d.ellipse([x0 + 40, fy - 300, x0 + 200, fy - 140], fill=(60, 70, 66), outline=(30, 30, 30), width=6)
-        d.rectangle([x0 + 240, fy - 300, x0 + 380, fy - 220], fill=(200, 160, 80))
-        d.rectangle([x0 + 150, fy - 520, x0 + 190, fy - 360], fill=(70, 70, 70))
-    d.rectangle([0, fy + 80, BW, fy + 140], fill=(40, 40, 40))
-    return painterly(glow(im, (BW / 2, 400), 900, (255, 240, 210), 0.5), seed=88)
+def bg_city(p: Pen):
+    for x, w, h, f in ((20, 200, 760, WHITE), (230, 160, 560, GRIDC), (400, 260, 880, WHITE), (670, 170, 620, GRIDC),
+                       (850, 220, 820, WHITE)):
+        p.rect((x, FLOOR_Y - h, x + w, FLOOR_Y), f)
+        for yy in range(FLOOR_Y - h + 50, FLOOR_Y - 120, 110):
+            for xx in range(int(x + 30), int(x + w - 50), 70):
+                p.rect((xx, yy, xx + 34, yy + 50), INK if (xx + yy) % 3 == 0 else WHITE, w=4)
 
 
-def bg_city():
-    im = grad((140, 180, 220), (240, 220, 190))
-    d = ImageDraw.Draw(im)
-    gy = int(BH * 0.70)
-    r = random.Random(14)
-    for layer, col in ((0, (150, 170, 196)), (1, (110, 124, 150))):
-        x = -20
-        while x < BW:
-            w_, h_ = r.randint(90, 200), r.randint(300, 900) - layer * 150
-            d.rectangle([x, gy - h_, x + w_, gy], fill=col)
-            for yy in range(gy - h_ + 20, gy - 40, 46):
-                for xx in range(x + 14, x + w_ - 20, 32):
-                    d.rectangle([xx, yy, xx + 16, yy + 24], fill=(200, 214, 230) if layer == 0 else (170, 186, 206))
-            x += w_ + r.randint(10, 40)
-    d.rectangle([0, gy, BW, BH], fill=(120, 120, 126))
-    d.rectangle([0, gy + 160, BW, gy + 190], fill=(230, 220, 160))
-    return painterly(glow(im, (BW * 0.75, 200), 800, (255, 236, 200), 0.6), seed=99)
+def bg_shop(p: Pen):
+    p.rect((60, 640, 1020, FLOOR_Y), WHITE)
+    for i in range(8):  # awning
+        x = 40 + i * 125
+        p.poly([(x, 600), (x + 125, 600), (x + 125, 700), (x + 62, 730), (x, 700)], (WHITE, GRIDC)[i % 2], 5)
+    for k in range(3):  # shelves with boxes
+        y = 900 + k * 180
+        p.line([(140, y), (940, y)], 6, caps=False)
+        for j in range(5):
+            x = 170 + j * 150
+            p.rect((x, y - 90, x + 120, y), (GRIDC, WHITE)[(j + k) % 2], 5)
+            p.line([(x, y - 70), (x + 120, y - 70)], 4, caps=False)
 
 
-def bg_shop():
-    im = grad((110, 84, 60), (60, 44, 34))
-    d = ImageDraw.Draw(im)
-    fy = int(BH * 0.70)
-    r = random.Random(15)
-    for k in range(5):
-        y = 300 + k * 170
-        d.rectangle([60, y + 140, BW - 60, y + 156], fill=(140, 104, 70))
-        x = 80
-        while x < BW - 100:
-            w_, h_ = r.randint(40, 90), r.randint(60, 130)
-            d.rounded_rectangle([x, y + 140 - h_, x + w_, y + 140], radius=8,
-                                fill=r.choice([(200, 80, 60), (80, 140, 180), (230, 200, 120), (120, 160, 90), (220, 220, 210)]))
-            x += w_ + 10
-    d.rectangle([0, fy - 120, BW, fy], fill=(120, 86, 58))
-    d.rectangle([0, fy, BW, BH], fill=(84, 62, 46))
-    return painterly(glow(im, (BW / 2, 300), 900, (255, 220, 170), 0.5), seed=111)
-
-
-BUILDERS = {"study": bg_study, "workshop": bg_workshop, "street_night": lambda: _night_street(False),
-            "split_night": lambda: _night_street(True), "town": bg_town, "track": bg_track, "field": bg_field,
-            "memorial": lambda: _grade(bg_study(), (0.55, 0.55, 0.62)), "office": bg_office, "factory": bg_factory,
-            "city": bg_city, "shop": bg_shop}
+BUILDERS = {"study": bg_study, "workshop": bg_workshop, "street_night": lambda p: _night(p, False),
+            "split_night": lambda p: _night(p, True), "town": bg_town, "track": bg_track, "field": bg_field,
+            "memorial": bg_memorial, "office": bg_office, "factory": bg_factory, "city": bg_city, "shop": bg_shop}
 
 
 @lru_cache(maxsize=None)
 def background(name: str) -> Image.Image:
-    return BUILDERS[name]()
+    im = paper()
+    p = Pen(ImageDraw.Draw(im))
+    BUILDERS[name](p)
+    p.line([(-10, FLOOR_Y), (W + 10, FLOOR_Y)], 5, caps=False)
+    return im.resize((W, H), Image.LANCZOS)
 
 
-def bg_frame(name: str, lt: float, dur: float) -> Image.Image:
-    """Slow push-in: 1.00x -> 1.07x over the shot."""
-    im = background(name)
-    z = 1.0 + 0.07 * (lt / max(dur, 0.1))
-    cw, ch = W / z, H / z
-    x0, y0 = (BW - cw) / 2, (BH - ch) / 2
-    return im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BILINEAR).convert("RGBA")
+@lru_cache(maxsize=1)
+def blank() -> Image.Image:
+    return paper().resize((W, H), Image.LANCZOS)
+
+
+def bg_frame(name: str, lt: float = 0.0, dur: float = 1.0) -> Image.Image:
+    """Style B keeps the camera still: the grid has to stay crisp."""
+    return background(name).copy()

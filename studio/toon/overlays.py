@@ -1,16 +1,27 @@
-"""On-screen layers for the toon Shorts: header, subtitle bar, chips, signboards, name tags, props."""
+"""On-screen layers for the toon Shorts in Style B · Ink Blueprint.
+
+Header: orange label line (IBM Plex Sans Thai Medium 34, letter-spaced, uppercase) + ink headline
+(Kanit Bold 84, max 2 lines) in the top 20%, logo top-right. Subtitles sit in a #121212 bar at 82%
+near the bottom. Signboards are white with a 7 px ink outline; tags and dimension marks are thin
+blueprint annotations; one dashed orange focus circle may point at the detail that matters.
+"""
 from __future__ import annotations
 
 import math
+import random
 from functools import lru_cache
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
-from ..design import FONTS
-from .chars import INK, FEET_Y, SPRITE_W, draw_char
-from .backgrounds import W, H
+from ..design import FONTS, ROOT
+from .chars import INK, WHITE, GRID, FEET_Y, SPRITE_W, draw_char
+from .backgrounds import W, H, PAPER, FLOOR_Y
 
-ORANGE = (240, 106, 40)
+ORANGE = (255, 81, 0, 255)
+MUTED = (138, 132, 122, 255)
+SUB_FILL = (18, 18, 18, 209)  # brand.json subtitles: #121212 at 0.82
+LABEL_X, LABEL_Y = 80, 150
+HEAD_SIZE, HEAD_LH, HEAD_W = 84, 98, 800
 
 
 @lru_cache(maxsize=32)
@@ -30,152 +41,250 @@ def text_w(txt: str, f) -> float:
     return _M.textlength(txt, font=f)
 
 
-def tinted(sprite: Image.Image, tint) -> Image.Image:
-    if tuple(tint) == (1, 1, 1):
-        return sprite
-    r, g, b, a = sprite.split()
-    r = r.point(lambda v: int(v * tint[0])); g = g.point(lambda v: int(v * tint[1])); b = b.point(lambda v: int(v * tint[2]))
-    return Image.merge("RGBA", (r, g, b, a))
+def _a(col, k):
+    return col[:3] + (int(col[3] * max(0.0, min(1.0, k))),)
 
 
-def place(fr, spec, pose, x, y_feet, scale, tint, shadow=True):
+def spaced(d, xy, text, f, fill, spacing=3, anchor="ls"):
+    """Letter-spaced text (PIL has no tracking). anchor: ls (left) or ms (centre) on the baseline."""
+    widths = [text_w(ch, f) for ch in text]
+    total = sum(widths) + spacing * max(0, len(text) - 1)
+    x, y = xy
+    if anchor[0] == "m":
+        x -= total / 2
+    for ch, cw in zip(text, widths):
+        d.text((x, y), ch, font=f, fill=fill, anchor="ls")
+        x += cw + spacing
+    return total
+
+
+def spaced_w(text, f, spacing=3):
+    return sum(text_w(ch, f) for ch in text) + spacing * max(0, len(text) - 1)
+
+
+def wrap(text: str, f, width: float, max_lines=2) -> list[str]:
+    words, lines, cur = text.split(), [], ""
+    for w_ in words:
+        nxt = (cur + " " + w_).strip()
+        if cur and text_w(nxt, f) > width:
+            lines.append(cur)
+            cur = w_
+        else:
+            cur = nxt
+    if cur:
+        lines.append(cur)
+    return lines[:max_lines]
+
+
+# ------------------------------------------------------------------ characters
+def place(fr, spec, pose, x, y_feet, scale, tint=None, shadow=False):
     sp = draw_char(spec, pose)
-    sp = tinted(sp.resize((int(sp.width * scale), int(sp.height * scale)), Image.BILINEAR), tint)
-    if shadow:
-        sw = 170 * scale
-        sh = Image.new("RGBA", (int(sw * 2 + 60), int(44 * scale + 60)), (0, 0, 0, 0))
-        ImageDraw.Draw(sh).ellipse([30, 30, 30 + sw * 2, 30 + 44 * scale], fill=(0, 0, 0, 110))
-        sh = sh.filter(ImageFilter.GaussianBlur(10))
-        fr.alpha_composite(sh, (int(x - sw - 30), int(y_feet - 22 * scale - 30)))
+    sp = sp.resize((max(1, int(sp.width * scale)), max(1, int(sp.height * scale))), Image.BILINEAR)
     fr.alpha_composite(sp, (int(x - sp.width / 2), int(y_feet - FEET_Y * scale)))
 
 
-def peek(fr, spec, pose, x, k, tint, size=(330, 420)):
-    """Upper body rising from the bottom edge (k: 0 hidden .. 1 fully up)."""
+def peek(fr, spec, pose, x, k, tint=None, size=(330, 420)):
+    """Upper body rising from behind the subtitle area (k: 0 hidden .. 1 fully up)."""
     if k <= 0:
         return
-    sp = tinted(draw_char(spec, pose).crop((0, 0, SPRITE_W, 560)).resize(size), tint)
-    fr.alpha_composite(sp, (int(x - size[0] / 2), int(H - size[1] * k - 330)))
+    sp = draw_char(spec, pose).crop((0, 0, SPRITE_W, 560)).resize(size)
+    fr.alpha_composite(sp, (int(x - size[0] / 2), int(FLOOR_Y + 40 - size[1] * k)))
 
 
-def header(fr, label):
-    g = Image.new("RGBA", (W, 220), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(g)
-    for y in range(220):
-        gd.line([(0, y), (W, y)], fill=(0, 0, 0, int(150 * (1 - y / 220))))
-    fr.alpha_composite(g)
+# ------------------------------------------------------------------ header
+@lru_cache(maxsize=1)
+def _logo() -> Image.Image:
+    lg = Image.open(ROOT / "brand" / "logo.png").convert("RGBA")
+    return lg.resize((130, int(130 * lg.height / lg.width)), Image.LANCZOS)
+
+
+def logo(fr):
+    fr.alpha_composite(_logo(), (W - 60 - 130, 56))
+
+
+def label_lines(fr, text, k):
+    """Orange label line(s); returns the y where the headline starts."""
+    if not text or k <= 0:
+        return LABEL_Y + 30
     d = ImageDraw.Draw(fr)
-    d.rectangle([60, 104, 72, 140], fill=ORANGE)
-    d.text((88, 122), label, font=F("Kanit-SemiBold", 30), fill=(245, 240, 230), anchor="lm")
+    lines = [l.strip().upper() for l in text.split("|")]
+    size = 34
+    while size > 24 and max(spaced_w(l, F("IBMPlexSansThai-Medium", size)) for l in lines) > W - LABEL_X - 220:
+        size -= 2
+    f = F("IBMPlexSansThai-Medium", size)
+    y = LABEL_Y
+    for i, l in enumerate(lines):
+        spaced(d, (LABEL_X + (1 - k) * -20, y + i * (size + 12)), l, f, _a(ORANGE, k))
+    return y + (len(lines) - 1) * (size + 12) + 30
 
 
-def sub_bar(fr, lines, y_mid=1600):
-    f = F("IBMPlexSansThai-Medium", 52)
-    lh = 76
+def headline(fr, text_or_lines, k, y_top):
+    if not text_or_lines or k <= 0:
+        return
+    f = F("Kanit-Bold", HEAD_SIZE)
+    lines = text_or_lines if isinstance(text_or_lines, list) else wrap(text_or_lines, f, HEAD_W)
+    d = ImageDraw.Draw(fr)
+    for i, l in enumerate(lines[:2]):
+        d.text((LABEL_X, y_top + HEAD_SIZE * 0.92 + i * HEAD_LH + (1 - k) * 18), l, font=f, fill=_a(INK, k), anchor="ls")
+
+
+def header(fr, label, k_label=1.0, title=None, k_title=1.0):
+    logo(fr)
+    y = label_lines(fr, label, k_label)
+    headline(fr, title, k_title, y)
+
+
+# ------------------------------------------------------------------ subtitles
+def sub_bar(fr, lines, y_mid=1740):
+    f = F("IBMPlexSansThai-Medium", 50)
+    lh = 72
     y0 = y_mid - (len(lines) - 1) * lh / 2
     widest = max(text_w(l, f) for l in lines)
     lay = Image.new("RGBA", fr.size, (0, 0, 0, 0))
     ld = ImageDraw.Draw(lay)
-    ld.rounded_rectangle([W / 2 - widest / 2 - 40, y0 - 46, W / 2 + widest / 2 + 40, y0 + (len(lines) - 1) * lh + 50],
-                         radius=14, fill=(12, 12, 14, 190))
+    ld.rounded_rectangle([W / 2 - widest / 2 - 38, y0 - 46, W / 2 + widest / 2 + 38, y0 + (len(lines) - 1) * lh + 48],
+                         radius=12, fill=SUB_FILL)
     for i, l in enumerate(lines):
-        ld.text((W / 2, y0 + i * lh), l, font=f, fill=(255, 255, 255, 255), anchor="mm")
+        ld.text((W / 2, y0 + i * lh), l, font=f, fill=WHITE, anchor="mm")
     fr.alpha_composite(lay)
 
 
-def chip(fr, text, k, y=228):
+# ------------------------------------------------------------------ blueprint marks
+def crosshair(d, x, y, k=1.0, size=28):
+    h = size / 2
+    d.line([(x - h, y), (x + h, y)], fill=_a(INK, k), width=3)
+    d.line([(x, y - h), (x, y + h)], fill=_a(INK, k), width=3)
+
+
+CROSS_SPOTS = [(96, 560), (984, 620), (120, 1240), (980, 1330), (420, 900), (700, 1080), (260, 1420), (900, 920),
+               (560, 600), (140, 880)]
+
+
+def auto_crosshairs(fr, seed: int, n: int = 3):
+    r = random.Random(seed)
+    d = ImageDraw.Draw(fr)
+    for x, y in r.sample(CROSS_SPOTS, n):
+        crosshair(d, x, y)
+
+
+def dim(fr, x0, x1, y, text, k):
+    """Dimension line with end ticks and an uppercase label under it."""
     if k <= 0:
         return
-    f = F("Kanit-SemiBold", 40)
-    lines = text.split("|")
-    w_ = max(text_w(l, f) for l in lines) + 56
-    h_ = 62 * len(lines) + 12
-    lay = Image.new("RGBA", fr.size, (0, 0, 0, 0))
-    ld = ImageDraw.Draw(lay)
-    x0, yy = W / 2 - w_ / 2, y + (1 - k) * 20
-    ld.rounded_rectangle([x0, yy, x0 + w_, yy + h_], radius=16, fill=ORANGE + (int(235 * k),))
-    for i, l in enumerate(lines):
-        ld.text((W / 2, yy + 38 + i * 62), l, font=f, fill=(255, 255, 255, int(255 * k)), anchor="mm")
-    fr.alpha_composite(lay)
+    d = ImageDraw.Draw(fr)
+    xm = (x0 + x1) / 2
+    hx = (x1 - x0) / 2 * k
+    d.line([(xm - hx, y), (xm + hx, y)], fill=INK, width=3)
+    for xx in (xm - hx, xm + hx):
+        d.line([(xx, y - 16), (xx, y + 16)], fill=INK, width=3)
+    if text:
+        spaced(d, (xm, y + 46), text.upper(), F("IBMPlexSansThai-Medium", 26), _a(INK, k), spacing=1, anchor="ms")
+
+
+def focus(fr, x, y, r, k):
+    """Dashed orange focus circle (3 px, dash 14 / gap 12), drawn on clockwise."""
+    if k <= 0:
+        return
+    d = ImageDraw.Draw(fr)
+    circ = 2 * math.pi * r
+    step = 360 * 26 / circ
+    dash = 360 * 14 / circ
+    a = -90.0
+    while a < -90 + 360 * k:
+        d.arc([x - r, y - r, x + r, y + r], a, min(a + dash, -90 + 360 * k), fill=ORANGE, width=3)
+        a += step
 
 
 def tag(fr, text, x, y, k):
+    """Blueprint name label: uppercase text over a short rule, with a leader line down to (x, y)."""
     if k <= 0:
         return
-    f = F("Kanit-SemiBold", 34)
-    lay = Image.new("RGBA", fr.size, (0, 0, 0, 0))
-    ld = ImageDraw.Draw(lay)
-    w_ = text_w(text, f) + 36
-    ld.rounded_rectangle([x - w_ / 2, y - 30, x + w_ / 2, y + 30], radius=30, fill=(16, 16, 18, int(210 * k)))
-    ld.polygon([(x - 12, y + 28), (x + 12, y + 28), (x, y + 44)], fill=(16, 16, 18, int(210 * k)))
-    ld.text((x, y), text, font=f, fill=(255, 255, 255, int(255 * k)), anchor="mm")
-    fr.alpha_composite(lay)
+    d = ImageDraw.Draw(fr)
+    f = F("IBMPlexSansThai-Medium", 30)
+    t = text.upper()
+    tw = spaced_w(t, f, 2)
+    ty = y - 64
+    lab = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lab)
+    ld.rounded_rectangle([x - tw / 2 - 14, ty - 34, x + tw / 2 + 14, ty + 12], radius=6, fill=PAPER)
+    spaced(ld, (x, ty), t, f, INK, spacing=2, anchor="ms")
+    ld.line([(x - tw / 2 - 8, ty + 12), (x + tw / 2 + 8, ty + 12)], fill=INK, width=3)
+    ld.line([(x, ty + 12), (x, y - 6)], fill=INK, width=3)
+    ld.ellipse([x - 6, y - 12, x + 6, y], fill=INK)
+    lab.putalpha(lab.getchannel("A").point(lambda v: int(v * k)))
+    fr.alpha_composite(lab)
 
 
-COLORS = {"warm": (255, 180, 90), "cool": (150, 200, 255), "white": (240, 232, 214), "orange": ORANGE}
-
-
-def board(fr, cx, cy, text, k, new=None, k_strike=0.0, k_new=0.0, sub=None, scale=1.0, color="warm"):
+# ------------------------------------------------------------------ signboards
+def board(fr, cx, cy, text, k, new=None, k_strike=0.0, k_new=0.0, sub=None, scale=1.0, color=None):
     if k <= 0:
         return
     fs = F("Kanit-Bold", 64)
-    w_ = int(max(460, text_w(text, fs) + 90, text_w(new or "", fs) + 90))
+    w_ = int(max(420, text_w(text, fs) + 90, text_w(new or "", fs) + 90, text_w(sub or "", F("IBMPlexSansThai-Medium", 34)) + 70))
     h_ = 250 if (new or sub) else 140
-    sg = Image.new("RGBA", (w_, h_), (0, 0, 0, 0))
+    S2 = 2
+    sg = Image.new("RGBA", (w_ * S2, h_ * S2), (0, 0, 0, 0))
     d = ImageDraw.Draw(sg)
-    d.rounded_rectangle([6, 6, w_ - 6, h_ - 6], radius=18, fill=(84, 58, 38, 255), outline=INK, width=7)
-    for i in range(h_ // 50):
-        d.line([(16, 50 + i * 50), (w_ - 16, 54 + i * 50)], fill=(70, 48, 32), width=3)
-    d.text((w_ / 2, 70), text, font=fs, fill=(230, 220, 196), anchor="mm")
+    d.rounded_rectangle([5 * S2, 5 * S2, (w_ - 5) * S2, (h_ - 5) * S2], radius=14 * S2, fill=WHITE, outline=INK, width=7 * S2)
+    fs2 = F("Kanit-Bold", 64 * S2)
+    d.text((w_ / 2 * S2, 72 * S2), text, font=fs2, fill=INK, anchor="mm")
+    if new or sub:
+        d.line([(30 * S2, 136 * S2), ((w_ - 30) * S2, 136 * S2)], fill=GRID, width=3 * S2)
     if k_strike > 0:
         tw = text_w(text, fs)
-        d.line([(w_ / 2 - tw / 2 - 10, 72), (w_ / 2 - tw / 2 - 10 + (tw + 20) * k_strike, 68)], fill=(230, 60, 50), width=9)
+        x0 = w_ / 2 - tw / 2 - 12
+        d.line([(x0 * S2, 76 * S2), ((x0 + (tw + 24) * k_strike) * S2, 70 * S2)], fill=ORANGE, width=8 * S2)
     if new and k_new > 0:
-        d.text((w_ / 2, 180), new, font=fs, fill=COLORS.get(color, COLORS["warm"]) + (int(255 * k_new),), anchor="mm")
+        d.text((w_ / 2 * S2, 192 * S2), new, font=fs2, fill=_a(INK, k_new), anchor="mm")
     if sub:
-        d.text((w_ / 2, 180), sub, font=F("Kanit-SemiBold", 40), fill=(240, 200, 150, 255), anchor="mm")
-    sc = (0.6 + 0.4 * k) * scale
-    sg = sg.resize((int(w_ * sc), int(h_ * sc)), Image.BILINEAR)
+        d.text((w_ / 2 * S2, 192 * S2), sub, font=F("IBMPlexSansThai-Medium", 34 * S2), fill=MUTED, anchor="mm")
+    sc = (0.7 + 0.3 * k) * scale
+    sg = sg.resize((int(w_ * sc), int(h_ * sc)), Image.LANCZOS)
+    if k < 1:
+        sg.putalpha(sg.getchannel("A").point(lambda v: int(v * k)))
     fr.alpha_composite(sg, (int(cx - sg.width / 2), int(cy - sg.height / 2)))
 
 
-def hook(fr, lines, k, y=330):
-    if k <= 0:
-        return
-    f = F("Kanit-Bold", 84)
-    d = ImageDraw.Draw(fr)
-    for i, txt in enumerate(lines):
-        yy = y + i * 108 + (1 - k) * 30
-        col = (255, 255, 255) if i % 2 == 0 else (255, 150, 70)
-        d.text((W / 2 + 4, yy + 5), txt, font=f, fill=(0, 0, 0, int(150 * k)), anchor="mm")
-        d.text((W / 2, yy), txt, font=f, fill=col + (int(255 * k),), anchor="mm")
+# ------------------------------------------------------------------ props (line art)
+def _prop_canvas(w, h):
+    im = Image.new("RGBA", (w * 2, h * 2), (0, 0, 0, 0))
+    return im, ImageDraw.Draw(im)
 
 
-def shoe(fr, x, y, s=1.0, spikes=True, col=(70, 50, 36)):
-    lay = Image.new("RGBA", (int(200 * s) + 4, int(110 * s) + 4), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    S = lambda v: v * s
-    pts = [(S(10), S(70)), (S(30), S(20)), (S(90), S(10)), (S(110), S(40)), (S(185), S(60)), (S(190), S(82)), (S(10), S(84))]
-    d.polygon(pts, fill=col + (255,))
-    d.line(pts + [pts[0]], fill=INK, width=max(2, int(S(6))))
-    d.rectangle([S(10), S(80), S(190), S(92)], fill=(30, 26, 22, 255))
+def _paste(fr, im, x, y):
+    im = im.resize((im.width // 2, im.height // 2), Image.LANCZOS)
+    fr.alpha_composite(im, (int(x - im.width / 2), int(y - im.height / 2)))
+
+
+def shoe(fr, x, y, s=1.0, spikes=True, fill=WHITE):
+    w, h = int(210 * s) + 8, int(124 * s) + 8
+    im, d = _prop_canvas(w, h)
+    k = 2 * s
+    o = 8
+    pts = [(o + 10 * k, o + 72 * k), (o + 28 * k, o + 18 * k), (o + 92 * k, o + 8 * k), (o + 112 * k, o + 40 * k),
+           (o + 186 * k, o + 60 * k), (o + 192 * k, o + 84 * k), (o + 10 * k, o + 86 * k)]
+    d.polygon(pts, fill=fill)
+    d.line(pts + [pts[0]], fill=INK, width=max(4, int(6 * k)), joint="curve")
+    d.rectangle([o + 10 * k, o + 84 * k, o + 192 * k, o + 96 * k], fill=INK)
+    for i in range(3):
+        d.ellipse([o + (52 + i * 16) * k, o + (30 + i * 6) * k, o + (60 + i * 16) * k, o + (38 + i * 6) * k], fill=INK)
     if spikes:
         for i in range(5):
-            xx = S(30 + i * 34)
-            d.polygon([(xx, S(92)), (xx + S(10), S(92)), (xx + S(5), S(106))], fill=(180, 180, 186, 255))
-    fr.alpha_composite(lay, (int(x - lay.width / 2), int(y - lay.height / 2)))
+            xx = o + (30 + i * 34) * k
+            d.polygon([(xx, o + 96 * k), (xx + 10 * k, o + 96 * k), (xx + 5 * k, o + 110 * k)], fill=INK)
+    _paste(fr, im, x, y)
 
 
 def ball(fr, x, y, r=34):
     d = ImageDraw.Draw(fr)
-    d.ellipse([x - r, y - r, x + r, y + r], fill=(250, 250, 246), outline=INK, width=5)
+    d.ellipse([x - r, y - r, x + r, y + r], fill=WHITE, outline=INK, width=5)
     d.regular_polygon((x, y, r * 0.38), 5, fill=INK)
 
 
-def box(fr, x, y, s=1.0, col=(200, 160, 100), label=None):
+def box(fr, x, y, s=1.0, label=None):
     d = ImageDraw.Draw(fr)
     w_, h_ = 150 * s, 110 * s
-    d.rectangle([x - w_ / 2, y - h_ / 2, x + w_ / 2, y + h_ / 2], fill=col, outline=INK, width=5)
+    d.rectangle([x - w_ / 2, y - h_ / 2, x + w_ / 2, y + h_ / 2], fill=GRID, outline=INK, width=6)
     d.line([(x - w_ / 2, y - h_ / 2 + 22 * s), (x + w_ / 2, y - h_ / 2 + 22 * s)], fill=INK, width=4)
     if label:
         d.text((x, y + 10 * s), label, font=F("Kanit-Bold", int(34 * s)), fill=INK, anchor="mm")
@@ -184,18 +293,20 @@ def box(fr, x, y, s=1.0, col=(200, 160, 100), label=None):
 def coin(fr, x, y, s=1.0):
     d = ImageDraw.Draw(fr)
     r = 40 * s
-    d.ellipse([x - r, y - r, x + r, y + r], fill=(236, 190, 70), outline=INK, width=5)
-    d.ellipse([x - r * 0.6, y - r * 0.6, x + r * 0.6, y + r * 0.6], outline=(180, 130, 40), width=4)
+    d.ellipse([x - r, y - r, x + r, y + r], fill=WHITE, outline=INK, width=6)
+    d.ellipse([x - r * 0.6, y - r * 0.6, x + r * 0.6, y + r * 0.6], outline=INK, width=3)
 
 
 def paper(fr, x, y, s=1.0, label=None):
     d = ImageDraw.Draw(fr)
     w_, h_ = 120 * s, 160 * s
-    d.polygon([(x - w_ / 2, y - h_ / 2), (x + w_ / 2 - 26 * s, y - h_ / 2), (x + w_ / 2, y - h_ / 2 + 26 * s),
-               (x + w_ / 2, y + h_ / 2), (x - w_ / 2, y + h_ / 2)], fill=(246, 240, 226), outline=INK)
+    pts = [(x - w_ / 2, y - h_ / 2), (x + w_ / 2 - 26 * s, y - h_ / 2), (x + w_ / 2, y - h_ / 2 + 26 * s),
+           (x + w_ / 2, y + h_ / 2), (x - w_ / 2, y + h_ / 2)]
+    d.polygon(pts, fill=WHITE)
+    d.line(pts + [pts[0]], fill=INK, width=6, joint="curve")
     for i in range(4):
-        d.line([(x - w_ / 2 + 16 * s, y - h_ / 2 + (50 + i * 26) * s), (x + w_ / 2 - 16 * s, y - h_ / 2 + (50 + i * 26) * s)],
-               fill=(150, 140, 130), width=3)
+        yy = y - h_ / 2 + (50 + i * 26) * s
+        d.line([(x - w_ / 2 + 16 * s, yy), (x + w_ / 2 - 16 * s, yy)], fill=GRID, width=4)
     if label:
         d.text((x, y - h_ / 2 + 28 * s), label, font=F("Kanit-Bold", int(26 * s)), fill=INK, anchor="mm")
 
@@ -203,13 +314,17 @@ def paper(fr, x, y, s=1.0, label=None):
 def lightbulb(fr, x, y, s=1.0):
     d = ImageDraw.Draw(fr)
     r = 46 * s
-    d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 230, 120), outline=INK, width=5)
-    d.rectangle([x - 20 * s, y + r - 6, x + 20 * s, y + r + 26 * s], fill=(160, 160, 166), outline=INK, width=4)
+    d.ellipse([x - r, y - r, x + r, y + r], fill=WHITE, outline=INK, width=6)
+    d.rectangle([x - 20 * s, y + r - 6, x + 20 * s, y + r + 26 * s], fill=GRID, outline=INK, width=5)
+    for a in range(-60, 61, 40):  # rays
+        ra = math.radians(a - 90)
+        d.line([(x + math.cos(ra) * (r + 14), y + math.sin(ra) * (r + 14)),
+                (x + math.cos(ra) * (r + 34), y + math.sin(ra) * (r + 34))], fill=INK, width=4)
 
 
 PROPS = {"shoe": lambda fr, x, y, s: shoe(fr, x, y, s, spikes=False),
          "spike_shoe": lambda fr, x, y, s: shoe(fr, x, y, s, spikes=True),
-         "white_shoe": lambda fr, x, y, s: shoe(fr, x, y, s, spikes=False, col=(236, 232, 224)),
+         "white_shoe": lambda fr, x, y, s: shoe(fr, x, y, s, spikes=False),
          "ball": lambda fr, x, y, s: ball(fr, x, y, 34 * s),
          "box": lambda fr, x, y, s: box(fr, x, y, s),
          "coin": lambda fr, x, y, s: coin(fr, x, y, s),
@@ -222,25 +337,25 @@ def marks(fr, text, points, t, t0):
     for i, (qx, qy) in enumerate(points):
         kq = ease((t - t0 - 0.5 * i) / 0.3)
         if kq > 0:
-            d.text((qx, qy - 20 * math.sin(t * 3 + i)), text, font=F("Kanit-Bold", int(110 * kq) + 1),
-                   fill=(255, 210, 120), anchor="mm")
+            d.text((qx, qy - 16 * math.sin(t * 3 + i)), text, font=F("Kanit-Bold", int(110 * kq) + 1),
+                   fill=INK, anchor="mm")
 
 
 def portrait(fr, spec, x, y, caption=None):
-    sp = draw_char(spec, dict(mood="calm")).crop((60, 40, 380, 400)).convert("LA").convert("RGBA").resize((240, 270))
+    sp = draw_char(spec, dict(mood="calm")).crop((150, 200, 490, 560)).resize((228, 242), Image.LANCZOS)
     d = ImageDraw.Draw(fr)
-    d.rectangle([x - 150, y - 165, x + 150, y + 165], fill=(70, 48, 30), outline=INK, width=8)
-    d.rectangle([x - 128, y - 143, x + 128, y + 143], fill=(200, 190, 170))
-    fr.alpha_composite(sp, (int(x - 120), int(y - 135)))
+    d.rounded_rectangle([x - 150, y - 165, x + 150, y + 165], radius=8, fill=WHITE, outline=INK, width=7)
+    d.rectangle([x - 124, y - 139, x + 124, y + 139], fill=GRID, outline=INK, width=3)
+    fr.alpha_composite(sp, (int(x - 114), int(y - 103)))
     if caption:
-        d.text((x, y + 210), caption, font=F("Kanit-SemiBold", 34), fill=(230, 220, 200), anchor="mm")
+        spaced(d, (x, y + 222), caption.upper(), F("IBMPlexSansThai-Medium", 30), INK, spacing=2, anchor="ms")
 
 
 def crack(fr, x, y0, seed=4):
-    import random
+    """A split in the floor: from y0 down to just above the subtitle area."""
     d = ImageDraw.Draw(fr)
     pts, y, r_ = [(x, y0)], y0, random.Random(seed)
-    while y < H:
+    while y < max(y0 + 60, FLOOR_Y + 140):
         y += 60
         pts.append((x + r_.randint(-26, 26), y))
-    d.line(pts, fill=(30, 24, 20), width=16)
+    d.line(pts, fill=INK, width=9, joint="curve")

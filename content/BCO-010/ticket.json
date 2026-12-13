@@ -70,11 +70,18 @@
       }
     },
     "graphics": {
-      "status": "pending",
+      "status": "done",
       "owner": "art_director",
-      "updated_at": null,
-      "note": null,
-      "outputs": {}
+      "updated_at": "2026-12-14T03:39:05+07:00",
+      "note": "ปก A (1840 GRINDER FIRST) B (1858 A LION ON A SAW) เปิดไฟล์ -phone แล้วอ่านได้ · ดึงรูปแล้วเปิด review.jpg: s18 ได้ Type 153 (ผิดยุค) s19b ไฟล์เล็ก → กราฟิก แก้ caption s01 s14 s22 · ฉากรูป 11/31 (35%) · toon.json มีตัวละคร 4 คน ตรวจ --check ผ่าน เปิด stills แล้ว แก้ chip ที่ล้นบรรทัด 4 จุด",
+      "outputs": {
+        "thumbnails": [
+          "content/BCO-010/thumbnails/BCO-010-thumb-A.jpg",
+          "content/BCO-010/thumbnails/BCO-010-thumb-B.jpg"
+        ],
+        "rights": "content/BCO-010/rights.json",
+        "toon": "content/BCO-010/toon.json"
+      }
     },
     "voice": {
       "status": "pending",
@@ -209,7 +216,15 @@
       "detail": "script",
       "note": "อังกฤษ 528 คำ 31 ช่วง ฉากรูป 13/31 (42%) · EXP-008: ตาราง claim→R# + ค้นคำขยาย แก้ก่อนส่ง 3 คำ (every/never/all) ตรวจรอบแรกแก้ 2 จุด (thin, PSP since 1989)",
       "handoff_to": "fact_rights_reviewer"
+    },
+    {
+      "at": "2026-12-14T03:39:05+07:00",
+      "actor": "art_director",
+      "event": "stage_done",
+      "detail": "graphics",
+      "note": "ปก A (1840 GRINDER FIRST) B (1858 A LION ON A SAW) เปิดไฟล์ -phone แล้วอ่านได้ · ดึงรูปแล้วเปิด review.jpg: s18 ได้ Type 153 (ผิดยุค) s19b ไฟล์เล็ก → กราฟิก แก้ caption s01 s14 s22 · ฉากรูป 11/31 (35%) · toon.json มีตัวละคร 4 คน ตรวจ --check ผ่าน เปิด stills แล้ว แก้ chip ที่ล้นบรรทัด 4 จุด",
+      "handoff_to": "voice_producer, video_editor"
     }
   ],
-  "updated_at": "2026-12-14T03:37:22+07:00"
+  "updated_at": "2026-12-14T03:39:05+07:00"
 }

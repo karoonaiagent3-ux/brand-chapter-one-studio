@@ -59,3 +59,10 @@ Fact-check & Rights · 2026-12-14 · ผล: **PASS** (รอบ 1 หลัง�
 - s07 กระโปรงสุ่ม MET ไม่ใช่สินค้า Peugeot: caption บอกแค่ "A cage crinoline in a museum collection"
 - s16 รถสามล้อ Serpollet: caption ไม่อ้างว่าเป็นคันของ Peugeot ปี 1889
 - ไม่มีคำพูดอ้างอิง (quote) จึงไม่มีความเสี่ยงคำพูดปลอม
+
+## หลังดึงรูป (ไม่แก้คำบรรยาย ผลตรวจบทคงเดิม)
+- s18 ได้รูป Type 153 (รถยุคหลัง ไม่ตรงกับช่วงเครื่อง Daimler) → ฉาก fact "A Daimler-design engine" (R13)
+- s19b ไฟล์เล็กเกิน (483x337) → ฉาก stat "2,045 km · The whole trip, by Peugeot's count" (R14)
+- caption s01 "Peugeot coffee grinders on display" · s14 "Bicycles at the Peugeot works in Beaulieu" (ไม่ใส่ปีจากชื่อไฟล์) · s22 "The L'Aventure Peugeot museum" (ป้ายในรูป)
+- s16 ไฟล์จริงคือรถสามล้อไอน้ำ Serpollet ที่ CnAM caption เดิมตรงอยู่แล้ว
+- ฉากรูป 11/31 = 35% · โครงฉากเหมือน BCO-009 = 0.323

@@ -1,0 +1,98 @@
+{
+ "content_id": "BCO-010",
+ "items": [
+  {
+   "asset": "กราฟิกโมชั่นทุกฉาก (ตัวอักษร ปี ตัวเลข ไทม์ไลน์)",
+   "source": "สร้างด้วยโค้ด studio/design.py, studio/scenes.py",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "video",
+    "thumbnail A",
+    "thumbnail B"
+   ]
+  },
+  {
+   "asset": "รูปถ่ายในฉาก photo (s01 s02b s06 s07 s11 s13 s14 s16 s19 s22 s24)",
+   "source": "Wikimedia Commons ผ่าน studio/images.py (ผู้สร้าง/ใบอนุญาตรายรูปใน images/credits.json)",
+   "license": "Public domain / CC BY / CC BY-SA เท่านั้น ต้องใส่เครดิตบนจอและในคำอธิบาย",
+   "used_in": [
+    "video"
+   ]
+  },
+  {
+   "asset": "โลโก้ Brand Chapter One",
+   "source": "เจ้าของช่องส่งมา (brand/logo.png)",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "video outro",
+    "thumbnails"
+   ]
+  },
+  {
+   "asset": "ฟอนต์ Kanit",
+   "source": "Google Fonts / Cadson Demak",
+   "license": "SIL OFL 1.1",
+   "used_in": [
+    "video",
+    "thumbnails"
+   ]
+  },
+  {
+   "asset": "ฟอนต์ IBM Plex Sans Thai, IBM Plex Mono",
+   "source": "Google Fonts / IBM",
+   "license": "SIL OFL 1.1",
+   "used_in": [
+    "video captions/labels"
+   ]
+  },
+  {
+   "asset": "ดนตรีประกอบ",
+   "source": "สร้างด้วยโค้ด studio/music.py",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "video"
+   ]
+  },
+  {
+   "asset": "เสียงบรรยาย",
+   "source": "Microsoft Edge TTS en-US-AndrewNeural",
+   "license": "บริการฟรี ไม่มีสัญญาเชิงพาณิชย์อย่างเป็นทางการ (บันทึกความเสี่ยงไว้)",
+   "used_in": [
+    "video"
+   ]
+  },
+  {
+   "asset": "ชื่อ Nokia, Mobira, Nokian (เป็นข้อความ)",
+   "source": "อ้างถึงในบริบทเล่าประวัติ",
+   "license": "nominative editorial use; ไม่ใช้ไฟล์โลโก้ Nokia เป็นภาพ ชื่อบนตัวเครื่องโทรศัพท์ปรากฏเล็กๆ ในรูปสินค้า (s02b s19b Nokia 1011, s16b Mobira Cityman) เท่านั้น",
+   "used_in": [
+    "video",
+    "thumbnails",
+    "title"
+   ]
+  },
+  {
+   "asset": "รูปบุคคล s18b (Harri Holkeri, 1981)",
+   "source": "Wikimedia Commons (Kuvasiskot)",
+   "license": "CC BY 4.0 ตาม credits.json",
+   "used_in": [
+    "video"
+   ]
+  },
+  {
+   "asset": "ตัวการ์ตูน Chap และตัวละคร (Jean-Pierre, Jean-Frédéric, Armand Peugeot, Léon Serpollet เป็นตัวการ์ตูนทั่วไป ไม่เลียนหน้า)",
+   "source": "วาดด้วยโค้ด studio/toon (content/BCO-010/toon.json)",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "vertical 9:16"
+   ]
+  }
+ ],
+ "notes": [
+  "ไม่มีภาพโลโก้ Peugeot/สิงโตเป็นภาพหลัก: s02b เป็นรูปสินค้า (มีตราเล็กที่ฐานตามจริงของสินค้า)",
+  "s01 Public domain ผู้ถ่ายไม่ระบุชัด (Arnaud 25 assumed) ตาม credits.json",
+  "s07 กระโปรงสุ่ม MET (CC0) ไม่ใช่สินค้า Peugeot caption ไม่อ้าง",
+  "s16 รถสามล้อไอน้ำ Serpollet ที่ CnAM caption ไม่อ้างว่าเป็นคันของ Peugeot",
+  "s18 ดึงได้ Type 153 (ยุคหลัง) และ s19b ไฟล์เล็กเกิน → เปลี่ยนเป็นฉากกราฟิก"
+ ]
+}

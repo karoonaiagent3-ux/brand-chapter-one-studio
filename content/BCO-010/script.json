@@ -70,7 +70,7 @@
     "search": "Peugeot coffee grinder",
     "file": "File:Moulin café Peugeot 01.jpg",
     "tag": "FRANCE, 1840",
-    "caption": "A Peugeot coffee grinder"
+    "caption": "Peugeot coffee grinders on display"
    }
   },
   {
@@ -299,7 +299,7 @@
     "search": "Usine Peugeot Beaulieu",
     "file": "File:Usine Peugeot de Beaulieu en 1898.jpg",
     "tag": "BEAULIEU",
-    "caption": "The Peugeot factory at Beaulieu"
+    "caption": "Bicycles at the Peugeot works in Beaulieu"
    }
   },
   {
@@ -325,7 +325,7 @@
    "scene": {
     "type": "photo",
     "search": "Serpollet steam tricycle",
-    "file": "File:TricycleSerpollet.jpg",
+    "file": "File:1888 Serpollet steam tricycle - CnAM 16795 - 10.jpg",
     "tag": "STEAM",
     "caption": "A Serpollet steam tricycle"
    }
@@ -363,11 +363,11 @@
    ],
    "narration": "Next, Peugeot switched from steam to petrol, with an engine of Daimler's design, built under licence.",
    "scene": {
-    "type": "photo",
-    "search": "Peugeot Type 2",
-    "file": "File:Type-2-peugeot.jpg",
-    "tag": "PETROL",
-    "caption": "An early Peugeot car"
+    "type": "fact",
+    "label": "PETROL",
+    "headline": "A Daimler-design engine",
+    "body": "Built under licence",
+    "note": "After the steam three-wheeler"
    }
   },
   {
@@ -391,11 +391,9 @@
    ],
    "narration": "One drove from Valentigney to Paris, then followed the first Paris–Brest–Paris bicycle race. Peugeot puts the whole trip at two thousand and forty-five kilometres.",
    "scene": {
-    "type": "photo",
-    "search": "Peugeot Paris-Brest-Paris quadricycle",
-    "file": "File:Le quadricycle Peugeot de Paris-Brest-Paris en 1891, piloté par Rigoulot ingénieur et Doriot contremaître.jpg",
-    "tag": "2,045 KM",
-    "caption": "The Peugeot quadricycle at Paris–Brest–Paris"
+    "type": "stat",
+    "value": "2,045 km",
+    "label": "The whole trip, by Peugeot's count"
    }
   },
   {
@@ -456,7 +454,7 @@
     "search": "Musée de l'Aventure Peugeot",
     "file": "File:Musee Peugeot.jpg",
     "tag": "SOCHAUX",
-    "caption": "The Peugeot museum"
+    "caption": "The L'Aventure Peugeot museum"
    }
   },
   {

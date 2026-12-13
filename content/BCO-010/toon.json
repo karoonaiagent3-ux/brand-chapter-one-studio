@@ -1,0 +1,670 @@
+{
+ "version": 1,
+ "drop": [
+  "s02b",
+  "s25"
+ ],
+ "cast": {
+  "jp": {
+   "preset": "man_vest",
+   "label": "Jean-Pierre",
+   "hairstyle": "side"
+  },
+  "jf": {
+   "preset": "worker",
+   "label": "Jean-Frédéric",
+   "mustache": true
+  },
+  "armand": {
+   "preset": "man_suit",
+   "label": "Armand Peugeot",
+   "mustache": true
+  },
+  "serp": {
+   "preset": "man_vest",
+   "label": "Léon Serpollet",
+   "beard": true
+  }
+ },
+ "shots": [
+  {
+   "bg": "shop",
+   "segments": [
+    "s01",
+    "s02"
+   ],
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "scale": 1.0,
+     "track": [
+      {
+       "at": "s01",
+       "pose": "talk",
+       "mood": "calm"
+      },
+      {
+       "at": "s02",
+       "pose": "shrug",
+       "mood": "shock"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "FRANCE, 1840",
+     "at": "s01"
+    },
+    {
+     "type": "hook",
+     "lines": [
+      "Car or grinder?"
+     ],
+     "at": "s02"
+    },
+    {
+     "type": "board",
+     "text": "PEUGEOT",
+     "sub": "coffee grinder",
+     "x": 540,
+     "y": 820,
+     "at": "s01+0.8"
+    }
+   ]
+  },
+  {
+   "bg": "workshop",
+   "segments": [
+    "s03"
+   ],
+   "actors": [
+    {
+     "who": "jp",
+     "x": 300,
+     "enter": "left",
+     "label": true,
+     "face": 1,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ]
+    },
+    {
+     "who": "jf",
+     "x": 780,
+     "enter": "right",
+     "label": true,
+     "face": -1,
+     "track": [
+      {
+       "at": "s03+40%",
+       "pose": "wave"
+      }
+     ]
+    },
+    {
+     "who": "chap",
+     "x": 540,
+     "peek": true,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1810 · HÉRIMONCOURT",
+     "at": "s03"
+    }
+   ],
+   "title": "Two brothers, one mill"
+  },
+  {
+   "bg": "factory",
+   "segments": [
+    "s03b",
+    "s04"
+   ],
+   "actors": [
+    {
+     "who": "jp",
+     "x": 300,
+     "face": 1,
+     "label": true,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "hammer"
+      }
+     ]
+    },
+    {
+     "who": "jf",
+     "x": 780,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s04",
+       "pose": "hold_up",
+       "hold": "box"
+      }
+     ]
+    },
+    {
+     "who": "chap",
+     "x": 540,
+     "peek": true,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "FROM GRAIN TO STEEL",
+     "at": "s03b"
+    },
+    {
+     "type": "chip",
+     "text": "STEEL · SAW BLADES AND SPRINGS",
+     "at": "s04"
+    },
+    {
+     "type": "board",
+     "text": "GRAIN",
+     "new": "STEEL",
+     "strike": "s03b+40%",
+     "reveal": "s03b+60%",
+     "x": 540,
+     "y": 760,
+     "at": "s03b+0.5"
+    }
+   ],
+   "title": "From grain to steel"
+  },
+  {
+   "bg": "study",
+   "segments": [
+    "s05",
+    "s06",
+    "s07",
+    "s07b"
+   ],
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "scale": 1.0,
+     "track": [
+      {
+       "at": "s05",
+       "pose": "talk",
+       "mood": "calm"
+      },
+      {
+       "at": "s06",
+       "pose": "point_right",
+       "mood": "calm"
+      },
+      {
+       "at": "s07",
+       "pose": "shrug",
+       "mood": "calm"
+      },
+      {
+       "at": "s07b",
+       "pose": "talk_left",
+       "mood": "calm"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1819 · ROLLED STEEL",
+     "at": "s05"
+    },
+    {
+     "type": "chip",
+     "text": "COFFEE",
+     "at": "s06"
+    },
+    {
+     "type": "chip",
+     "text": "CRINOLINE",
+     "at": "s07"
+    },
+    {
+     "type": "chip",
+     "text": "1850S · CORSETS, THEN UMBRELLAS",
+     "at": "s07b"
+    }
+   ]
+  },
+  {
+   "bg": "study",
+   "segments": [
+    "s08",
+    "s09",
+    "s09b"
+   ],
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "scale": 1.0,
+     "track": [
+      {
+       "at": "s08",
+       "pose": "talk",
+       "mood": "calm"
+      },
+      {
+       "at": "s09",
+       "pose": "point_right",
+       "mood": "calm"
+      },
+      {
+       "at": "s09b",
+       "pose": "shrug",
+       "mood": "shock"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "A LION ON A SAW",
+     "at": "s08"
+    },
+    {
+     "type": "chip",
+     "text": "1850 · SAW BLADES",
+     "at": "s09"
+    },
+    {
+     "type": "chip",
+     "text": "WHY A LION · STRONG TEETH, FAST CUT",
+     "at": "s09b"
+    },
+    {
+     "type": "board",
+     "text": "SAW BLADE",
+     "sub": "strong teeth, fast cut",
+     "x": 540,
+     "y": 800,
+     "at": "s09b"
+    }
+   ],
+   "title": "A lion on a saw blade"
+  },
+  {
+   "bg": "office",
+   "segments": [
+    "s10",
+    "s11"
+   ],
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "scale": 1.0,
+     "track": [
+      {
+       "at": "s10",
+       "pose": "talk",
+       "mood": "calm"
+      },
+      {
+       "at": "s11",
+       "pose": "point_right",
+       "mood": "calm"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "20 NOV 1858 · LION TRADEMARK",
+     "at": "s10"
+    },
+    {
+     "type": "chip",
+     "text": "PEPPER",
+     "at": "s11"
+    }
+   ]
+  },
+  {
+   "bg": "study",
+   "segments": [
+    "s12",
+    "s13",
+    "s14",
+    "s15"
+   ],
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "scale": 1.0,
+     "track": [
+      {
+       "at": "s12",
+       "pose": "talk",
+       "mood": "calm"
+      },
+      {
+       "at": "s13",
+       "pose": "point_right",
+       "mood": "calm"
+      },
+      {
+       "at": "s14",
+       "pose": "shrug",
+       "mood": "calm"
+      },
+      {
+       "at": "s15",
+       "pose": "talk_left",
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "who": "armand",
+     "x": 800,
+     "from": "s15",
+     "enter": "right",
+     "label": true,
+     "face": -1,
+     "track": [
+      {
+       "at": "s15",
+       "pose": "think"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "WHEELS",
+     "at": "s12"
+    },
+    {
+     "type": "chip",
+     "text": "BICYCLES",
+     "at": "s13"
+    },
+    {
+     "type": "chip",
+     "text": "BEAULIEU",
+     "at": "s14"
+    },
+    {
+     "type": "chip",
+     "text": "ARMAND · AN ENGINEER IN THE FAMILY",
+     "at": "s15"
+    }
+   ],
+   "title": "Steel on wheels"
+  },
+  {
+   "bg": "workshop",
+   "segments": [
+    "s16",
+    "s16b"
+   ],
+   "actors": [
+    {
+     "who": "armand",
+     "x": 300,
+     "face": 1,
+     "label": true,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "point_right"
+      }
+     ]
+    },
+    {
+     "who": "serp",
+     "x": 780,
+     "from": "s16b",
+     "enter": "right",
+     "label": true,
+     "face": -1,
+     "track": [
+      {
+       "at": "s16b",
+       "pose": "work"
+      }
+     ]
+    },
+    {
+     "who": "chap",
+     "x": 540,
+     "peek": true,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "STEAM",
+     "at": "s16"
+    },
+    {
+     "type": "chip",
+     "text": "1889 · NOT SOLD",
+     "at": "s16b"
+    }
+   ],
+   "title": "A steam three-wheeler"
+  },
+  {
+   "bg": "factory",
+   "segments": [
+    "s17",
+    "s18"
+   ],
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "scale": 1.0,
+     "track": [
+      {
+       "at": "s17",
+       "pose": "shrug",
+       "mood": "shock"
+      },
+      {
+       "at": "s18",
+       "pose": "point_right",
+       "mood": "calm"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "49 YEARS · GRINDER FIRST",
+     "at": "s17"
+    },
+    {
+     "type": "chip",
+     "text": "PETROL",
+     "at": "s18"
+    },
+    {
+     "type": "board",
+     "text": "1840",
+     "sub": "grinder",
+     "x": 300,
+     "y": 800,
+     "at": "s17+0.5"
+    },
+    {
+     "type": "board",
+     "text": "1889",
+     "sub": "first vehicle",
+     "x": 780,
+     "y": 800,
+     "at": "s17+1.5"
+    }
+   ],
+   "title": "The grinder came first"
+  },
+  {
+   "bg": "office",
+   "segments": [
+    "s19",
+    "s19b",
+    "s20"
+   ],
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "scale": 1.0,
+     "track": [
+      {
+       "at": "s19",
+       "pose": "talk",
+       "mood": "calm"
+      },
+      {
+       "at": "s19b",
+       "pose": "point_right",
+       "mood": "calm"
+      },
+      {
+       "at": "s20",
+       "pose": "shrug",
+       "mood": "calm"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "TYPE 3",
+     "at": "s19"
+    },
+    {
+     "type": "chip",
+     "text": "2,045 KM",
+     "at": "s19b"
+    },
+    {
+     "type": "chip",
+     "text": "PEUGEOT'S FIRST PAGES",
+     "at": "s20"
+    }
+   ]
+  },
+  {
+   "bg": "factory",
+   "segments": [
+    "s21",
+    "s22"
+   ],
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "scale": 1.0,
+     "track": [
+      {
+       "at": "s21",
+       "pose": "talk",
+       "mood": "calm"
+      },
+      {
+       "at": "s22",
+       "pose": "point_right",
+       "mood": "calm"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "TODAY · ONE NAME, TWO PEUGEOTS",
+     "at": "s21"
+    },
+    {
+     "type": "chip",
+     "text": "SOCHAUX",
+     "at": "s22"
+    }
+   ]
+  },
+  {
+   "bg": "study",
+   "segments": [
+    "s23",
+    "s24"
+   ],
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "scale": 1.0,
+     "track": [
+      {
+       "at": "s23",
+       "pose": "talk",
+       "mood": "calm"
+      },
+      {
+       "at": "s24",
+       "pose": "point_right",
+       "mood": "calm"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "2010 · 200 YEARS",
+     "at": "s23"
+    },
+    {
+     "type": "chip",
+     "text": "PEUGEOT",
+     "at": "s24"
+    }
+   ]
+  }
+ ]
+}

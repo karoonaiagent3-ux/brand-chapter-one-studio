@@ -1,0 +1,350 @@
+{
+  "content_id": "BCO-010",
+  "render_version": 1,
+  "script_version": 1,
+  "file": "content/BCO-010/renders/BCO-010-long-v1.mp4",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "seconds": 183.53
+  },
+  "picture": {
+    "black_segments": [],
+    "freeze_starts": []
+  },
+  "sound": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbfs": -1.3,
+    "silences": [],
+    "jump_points": []
+  },
+  "music_vs_voice": {
+    "checked": true,
+    "voice_lufs": -20.3,
+    "bed_lufs_after_gain": -32.4
+  },
+  "captions": {
+    "caption_count": 109,
+    "matches_script": true
+  },
+  "onscreen_text": {
+    "strings": 88,
+    "missing_glyphs": 0
+  },
+  "photos": {
+    "s01": {
+      "ok": true,
+      "file": "File:Moulin café Peugeot 01.jpg",
+      "license": "Public domain",
+      "artist": "No machine-readable author provided. Arnaud 25 assumed (based on copyright claims)."
+    },
+    "s02b": {
+      "ok": true,
+      "file": "File:Peugeot pepper mill.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Sebastian Koppehel"
+    },
+    "s06": {
+      "ok": true,
+      "file": "File:Peugeot coffee grinder.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Poulpy"
+    },
+    "s07": {
+      "ok": true,
+      "file": "File:Cage crinoline MET 69.96.2 CP1.jpg",
+      "license": "CC0",
+      "artist": "Unknown author"
+    },
+    "s11": {
+      "ok": true,
+      "file": "File:Red peugeot pepper mill.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Lewis Ronald"
+    },
+    "s13": {
+      "ok": true,
+      "file": "File:Peugeot Grand-bi photo 1.JPG",
+      "license": "CC0",
+      "artist": "Alf van Beem"
+    },
+    "s14": {
+      "ok": true,
+      "file": "File:Usine Peugeot de Beaulieu en 1898.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Arnaud 25"
+    },
+    "s16": {
+      "ok": true,
+      "file": "File:1888 Serpollet steam tricycle - CnAM 16795 - 10.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sukkoria"
+    },
+    "s19": {
+      "ok": true,
+      "file": "File:1891 Peugeot Type 3 Vis à Vis photo 1.JPG",
+      "license": "CC0",
+      "artist": "Alf van Beem"
+    },
+    "s22": {
+      "ok": true,
+      "file": "File:Musee Peugeot.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "seblinux78"
+    },
+    "s24": {
+      "ok": true,
+      "file": "File:Moulin à café Peugeot - face.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Clément Bucco-Lechat"
+    }
+  },
+  "speech": {
+    "checked": true,
+    "model": "medium",
+    "avg_similarity": 0.941,
+    "segments": [
+      {
+        "segment": "s01",
+        "start": 0.35,
+        "similarity": 0.99,
+        "heard": "1840. Eastern France. A family steelwork starts selling something new, a coffee grinder made of wood and sheet metal."
+      },
+      {
+        "segment": "s02",
+        "start": 7.988,
+        "similarity": 0.855,
+        "heard": "The name on it was Pujo. Yes, the car brand. So which came first, the Pujo car or the Pujo grinder?"
+      },
+      {
+        "segment": "s02b",
+        "start": 14.678,
+        "similarity": 0.868,
+        "heard": "Today on Brand Chapter 1, we open the very first page of Pujo."
+      },
+      {
+        "segment": "s03",
+        "start": 18.561,
+        "similarity": 0.91,
+        "heard": "It starts in 1810, in Harriman Court. Two brothers, Jean-Pierre and Jean-Frederic Pujo, have inherited a mill."
+      },
+      {
+        "segment": "s03b",
+        "start": 25.444,
+        "similarity": 1.0,
+        "heard": "It runs on water power, and it grinds grain. The brothers turn it into something new, a steel mill."
+      },
+      {
+        "segment": "s04",
+        "start": 31.005,
+        "similarity": 0.988,
+        "heard": "Out of that milk come steel things, saw blades, springs for watches, and steel strips for dressmakers."
+      },
+      {
+        "segment": "s05",
+        "start": 36.977,
+        "similarity": 1.0,
+        "heard": "By 1819, Peugeot is rolling its own steel. Its history says the saw blades were of high quality from then on."
+      },
+      {
+        "segment": "s06",
+        "start": 43.721,
+        "similarity": 0.964,
+        "heard": "Then, in 1840, the first Peugeot coffee grinder. Its history calls it the Ermodel, and it came in 10 sizes."
+      },
+      {
+        "segment": "s07",
+        "start": 50.751,
+        "similarity": 1.0,
+        "heard": "In the 1850s, fashion helped. Wide skirts called crinolines were held out by light steel hoops, and Peugeot made them."
+      },
+      {
+        "segment": "s07b",
+        "start": 57.775,
+        "similarity": 1.0,
+        "heard": "Steel frames for corsets followed, and later the ribs inside umbrellas."
+      },
+      {
+        "segment": "s08",
+        "start": 61.846,
+        "similarity": 0.976,
+        "heard": "Now, about the Peugeot line. It did not start on a car."
+      },
+      {
+        "segment": "s09",
+        "start": 65.328,
+        "similarity": 1.0,
+        "heard": "From 1850, a lion appeared on Peugeot saw blades. Not on cars. On saws."
+      },
+      {
+        "segment": "s09b",
+        "start": 71.189,
+        "similarity": 0.945,
+        "heard": "Why a lion? Pusho says it stood for what a good saw blade needs, strong teeth and a fast cut."
+      },
+      {
+        "segment": "s10",
+        "start": 76.716,
+        "similarity": 0.911,
+        "heard": "On the 20th of November 1858, the lion on an arrow was officially registered as a trademark."
+      },
+      {
+        "segment": "s11",
+        "start": 82.548,
+        "similarity": 1.0,
+        "heard": "In 1874 came the first Peugeot table pepper mill, the Z model. It is still made today."
+      },
+      {
+        "segment": "s12",
+        "start": 88.497,
+        "similarity": 0.957,
+        "heard": "But the steel family was about to put its steel on wheels."
+      },
+      {
+        "segment": "s13",
+        "start": 91.429,
+        "similarity": 0.988,
+        "heard": "In the 1880s, Peugeot started making bicycles, including a tall penny farthing called the Grand By."
+      },
+      {
+        "segment": "s14",
+        "start": 97.293,
+        "similarity": 0.853,
+        "heard": "The bicycles were built at the Puja Works in Boyu, another of the family's factories."
+      },
+      {
+        "segment": "s15",
+        "start": 102.077,
+        "similarity": 0.958,
+        "heard": "One family member, the engineer Armand Puchot, then decided to focus on motor vehicles."
+      },
+      {
+        "segment": "s16",
+        "start": 106.961,
+        "similarity": 1.0,
+        "heard": "In 1889, at the World's Fair in Paris, he showed the first vehicle to carry the Peugeot name, a steam-powered three-wheeler."
+      },
+      {
+        "segment": "s16b",
+        "start": 114.409,
+        "similarity": 0.969,
+        "heard": "He designed it with the engineer Lyon Serpallet. It was not sold commercially."
+      },
+      {
+        "segment": "s17",
+        "start": 118.592,
+        "similarity": 1.0,
+        "heard": "So, the car or the grinder? The grinder came first by 49 years and the steel mill by 79."
+      },
+      {
+        "segment": "s18",
+        "start": 125.75,
+        "similarity": 0.988,
+        "heard": "Next, Peugeot switched from steam to petrol, with an engine of Daimler's design, built under license."
+      },
+      {
+        "segment": "s19",
+        "start": 131.365,
+        "similarity": 0.855,
+        "heard": "In 1891, Peugeot built 64 cars of its Type 3, according to the company."
+      },
+      {
+        "segment": "s19b",
+        "start": 136.698,
+        "similarity": 0.961,
+        "heard": "One drove from Valentini to Paris, then followed the first Paris, Brest, Paris bicycle race. Peugeot puts the whole trip at 2,045 kilometers."
+      },
+      {
+        "segment": "s20",
+        "start": 146.538,
+        "similarity": 1.0,
+        "heard": "In 1896, Armand set up his own company for cars, while the family business kept making bicycles and tools."
+      },
+      {
+        "segment": "s21",
+        "start": 153.36,
+        "similarity": 1.0,
+        "heard": "Today, the cars and the pepper mills still share the Peugeot name. In 1989, a company called PSP took over making the mills."
+      },
+      {
+        "segment": "s22",
+        "start": 160.991,
+        "similarity": 0.881,
+        "heard": "Hujo's long story, from saw blades to cars, is kept today at its museum in Socox."
+      },
+      {
+        "segment": "s23",
+        "start": 166.128,
+        "similarity": 0.87,
+        "heard": "In 2010, Peugeot marked 200 years. Descendants of the family were still shareholders."
+      },
+      {
+        "segment": "s24",
+        "start": 171.839,
+        "similarity": 1.0,
+        "heard": "So next time you grind pepper, look at the name. It began with a water powered mill in 1810."
+      },
+      {
+        "segment": "s25",
+        "start": 177.434,
+        "similarity": 0.963,
+        "heard": "Thanks for watching Brand Chapter 1. Subscribe, and we'll open another brand's first page next time."
+      }
+    ],
+    "transcript": "1840. Eastern France. A family steelwork starts selling something new, a coffee grinder made of wood and sheet metal. The name on it was Pujo. Yes, the car brand. So which came first, the Pujo car or the Pujo grinder? Today on Brand Chapter 1, we open the very first page of Pujo. It starts in 1810, in Harriman Court. Two brothers, Jean-Pierre and Jean-Frederic Pujo, have inherited a mill. It runs on water power, and it grinds grain. The brothers turn it into something new, a steel mill. Out of that milk come steel things, saw blades, springs for watches, and steel strips for dressmakers. By 1819, Peugeot is rolling its own steel. Its history says the saw blades were of high quality from then on. Then, in 1840, the first Peugeot coffee grinder. Its history calls it the Ermodel, and it came in 10 sizes. In the 1850s, fashion helped. Wide skirts called crinolines were held out by light steel hoops, and Peugeot made them. Steel frames for corsets followed, and later the ribs inside umbrellas. Now, about the Peugeot line. It did not start on a car. From 1850, a lion appeared on Peugeot saw blades. Not on cars. On saws. Why a lion? Pusho says it stood for what a good saw blade needs, strong teeth and a fast cut. On the 20th of November 1858, the lion on an arrow was officially registered as a trademark. In 1874 came the first Peugeot table pepper mill, the Z model. It is still made today. But the steel family was about to put its steel on wheels. In the 1880s, Peugeot started making bicycles, including a tall penny farthing called the Grand By. The bicycles were built at the Puja Works in Boyu, another of the family's factories. One family member, the engineer Armand Puchot, then decided to focus on motor vehicles. In 1889, at the World's Fair in Paris, he showed the first vehicle to carry the Peugeot name, a steam-powered three-wheeler. He designed it with the engineer Lyon Serpallet. It was not sold commercially. So, the car or the grinder? The grinder came first by 49 years and the steel mill by 79. Next, Peugeot switched from steam to petrol, with an engine of Daimler's design, built under license. In 1891, Peugeot built 64 cars of its Type 3, according to the company. One drove from Valentini to Paris, then followed the first Paris, Brest, Paris bicycle race. Peugeot puts the whole trip at 2,045 kilometers. In 1896, Armand set up his own company for cars, while the family business kept making bicycles and tools. Today, the cars and the pepper mills still share the Peugeot name. In 1989, a company called PSP took over making the mills. Hujo's long story, from saw blades to cars, is kept today at its museum in Socox. In 2010, Peugeot marked 200 years. Descendants of the family were still shareholders. So next time you grind pepper, look at the name. It began with a water powered mill in 1810. Thanks for watching Brand Chapter 1. Subscribe, and we'll open another brand's first page next time.",
+    "method": "per-segment"
+  },
+  "contact_sheet": "content/BCO-010/renders/BCO-010-long-v1-contact.jpg",
+  "youtube_upload_copy": {
+    "file": "content/BCO-010/renders/BCO-010-long-v1-yt.mp4",
+    "bytes": 4573546,
+    "limit": 4600000,
+    "ssim_vs_master": 0.992463,
+    "height": 720
+  },
+  "layout": {
+    "scenes": 31,
+    "overflow": [],
+    "captions_too_wide": []
+  },
+  "variants": {
+    "vertical_9x16": {
+      "file": "content/BCO-010/renders/BCO-010-vertical-v1.mp4",
+      "platforms": [
+        "facebook"
+      ],
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "seconds": 175.8
+      },
+      "style": "toon",
+      "shotlist": "toon.json",
+      "picture": {
+        "black_segments": [],
+        "freeze_starts": []
+      },
+      "sound": {
+        "integrated_lufs": -14.0,
+        "true_peak_dbfs": -1.3,
+        "silences": [],
+        "jump_points": []
+      },
+      "voice_speedup": 1.0,
+      "shorts_ready": true,
+      "contact_sheet": "content/BCO-010/renders/BCO-010-long-v1-vertical_9x16-contact.jpg"
+    }
+  },
+  "visual_review": {
+    "status": "pending",
+    "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
+  },
+  "automated_verdict": "PASS",
+  "issues": []
+}

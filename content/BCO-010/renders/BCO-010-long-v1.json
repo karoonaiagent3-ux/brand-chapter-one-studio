@@ -1,0 +1,1817 @@
+{
+  "content_id": "BCO-010",
+  "render_version": 1,
+  "script_version": 1,
+  "format": "long_16x9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "seconds": 183.53,
+  "placeholder_voice": false,
+  "segments": [
+    {
+      "id": "s01",
+      "start": 0.35,
+      "end": 7.668
+    },
+    {
+      "id": "s02",
+      "start": 7.988,
+      "end": 14.358
+    },
+    {
+      "id": "s02b",
+      "start": 14.678,
+      "end": 18.241
+    },
+    {
+      "id": "s03",
+      "start": 18.561,
+      "end": 25.124
+    },
+    {
+      "id": "s03b",
+      "start": 25.444,
+      "end": 30.685
+    },
+    {
+      "id": "s04",
+      "start": 31.005,
+      "end": 36.657
+    },
+    {
+      "id": "s05",
+      "start": 36.977,
+      "end": 43.401
+    },
+    {
+      "id": "s06",
+      "start": 43.721,
+      "end": 50.431
+    },
+    {
+      "id": "s07",
+      "start": 50.751,
+      "end": 57.455
+    },
+    {
+      "id": "s07b",
+      "start": 57.775,
+      "end": 61.526
+    },
+    {
+      "id": "s08",
+      "start": 61.846,
+      "end": 65.008
+    },
+    {
+      "id": "s09",
+      "start": 65.328,
+      "end": 70.869
+    },
+    {
+      "id": "s09b",
+      "start": 71.189,
+      "end": 76.396
+    },
+    {
+      "id": "s10",
+      "start": 76.716,
+      "end": 82.228
+    },
+    {
+      "id": "s11",
+      "start": 82.548,
+      "end": 88.177
+    },
+    {
+      "id": "s12",
+      "start": 88.497,
+      "end": 91.109
+    },
+    {
+      "id": "s13",
+      "start": 91.429,
+      "end": 96.973
+    },
+    {
+      "id": "s14",
+      "start": 97.293,
+      "end": 101.757
+    },
+    {
+      "id": "s15",
+      "start": 102.077,
+      "end": 106.641
+    },
+    {
+      "id": "s16",
+      "start": 106.961,
+      "end": 114.089
+    },
+    {
+      "id": "s16b",
+      "start": 114.409,
+      "end": 118.272
+    },
+    {
+      "id": "s17",
+      "start": 118.592,
+      "end": 125.43
+    },
+    {
+      "id": "s18",
+      "start": 125.75,
+      "end": 131.045
+    },
+    {
+      "id": "s19",
+      "start": 131.365,
+      "end": 136.378
+    },
+    {
+      "id": "s19b",
+      "start": 136.698,
+      "end": 146.218
+    },
+    {
+      "id": "s20",
+      "start": 146.538,
+      "end": 153.04
+    },
+    {
+      "id": "s21",
+      "start": 153.36,
+      "end": 160.671
+    },
+    {
+      "id": "s22",
+      "start": 160.991,
+      "end": 165.808
+    },
+    {
+      "id": "s23",
+      "start": 166.128,
+      "end": 171.519
+    },
+    {
+      "id": "s24",
+      "start": 171.839,
+      "end": 177.114
+    },
+    {
+      "id": "s25",
+      "start": 177.434,
+      "end": 182.62
+    }
+  ],
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 7.99,
+      "segment": "s01",
+      "type": "photo",
+      "onscreen": [
+        "FRANCE, 1840",
+        "Peugeot coffee grinders on display"
+      ]
+    },
+    {
+      "start": 7.99,
+      "end": 14.68,
+      "segment": "s02",
+      "type": "cold_open",
+      "onscreen": [
+        "EP.10  ·  PEUGEOT",
+        "Car or grinder?"
+      ]
+    },
+    {
+      "start": 14.68,
+      "end": 18.56,
+      "segment": "s02b",
+      "type": "photo",
+      "onscreen": [
+        "PEUGEOT",
+        "A Peugeot pepper mill"
+      ]
+    },
+    {
+      "start": 18.56,
+      "end": 25.44,
+      "segment": "s03",
+      "type": "year",
+      "onscreen": [
+        1810,
+        "HÉRIMONCOURT",
+        "An inherited mill"
+      ]
+    },
+    {
+      "start": 25.44,
+      "end": 31.0,
+      "segment": "s03b",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 1",
+        "From grain to steel",
+        "1810 to the 1850s"
+      ]
+    },
+    {
+      "start": 31.0,
+      "end": 36.98,
+      "segment": "s04",
+      "type": "fact",
+      "onscreen": [
+        "STEEL",
+        "Saw blades and springs",
+        "Steel strips for dressmaking",
+        "Watch springs too"
+      ]
+    },
+    {
+      "start": 36.98,
+      "end": 43.72,
+      "segment": "s05",
+      "type": "year",
+      "onscreen": [
+        1819,
+        "ROLLED STEEL",
+        "Better saw blades"
+      ]
+    },
+    {
+      "start": 43.72,
+      "end": 50.75,
+      "segment": "s06",
+      "type": "photo",
+      "onscreen": [
+        "COFFEE",
+        "A Peugeot coffee grinder"
+      ]
+    },
+    {
+      "start": 50.75,
+      "end": 57.77,
+      "segment": "s07",
+      "type": "photo",
+      "onscreen": [
+        "CRINOLINE",
+        "A cage crinoline in a museum collection"
+      ]
+    },
+    {
+      "start": 57.77,
+      "end": 61.85,
+      "segment": "s07b",
+      "type": "stat",
+      "onscreen": [
+        "1850s",
+        "Steel frames for corsets, then umbrellas"
+      ]
+    },
+    {
+      "start": 61.85,
+      "end": 65.33,
+      "segment": "s08",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 2",
+        "A lion on a saw",
+        "1850 to 1874"
+      ]
+    },
+    {
+      "start": 65.33,
+      "end": 71.19,
+      "segment": "s09",
+      "type": "year",
+      "onscreen": [
+        1850,
+        "SAW BLADES",
+        "The lion appears"
+      ]
+    },
+    {
+      "start": 71.19,
+      "end": 76.72,
+      "segment": "s09b",
+      "type": "fact",
+      "onscreen": [
+        "WHY A LION",
+        "Strong teeth, fast cut",
+        "What a good saw blade needs",
+        "As Peugeot explains it"
+      ]
+    },
+    {
+      "start": 76.72,
+      "end": 82.55,
+      "segment": "s10",
+      "type": "stat",
+      "onscreen": [
+        "1858",
+        "The lion trademark is registered"
+      ]
+    },
+    {
+      "start": 82.55,
+      "end": 88.5,
+      "segment": "s11",
+      "type": "photo",
+      "onscreen": [
+        "PEPPER",
+        "A Peugeot pepper mill"
+      ]
+    },
+    {
+      "start": 88.5,
+      "end": 91.43,
+      "segment": "s12",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 3",
+        "Wheels",
+        "The 1880s to 1896"
+      ]
+    },
+    {
+      "start": 91.43,
+      "end": 97.29,
+      "segment": "s13",
+      "type": "photo",
+      "onscreen": [
+        "BICYCLES",
+        "A Peugeot Grand Bi penny-farthing"
+      ]
+    },
+    {
+      "start": 97.29,
+      "end": 102.08,
+      "segment": "s14",
+      "type": "photo",
+      "onscreen": [
+        "BEAULIEU",
+        "Bicycles at the Peugeot works in Beaulieu"
+      ]
+    },
+    {
+      "start": 102.08,
+      "end": 106.96,
+      "segment": "s15",
+      "type": "fact",
+      "onscreen": [
+        "ARMAND",
+        "An engineer in the family",
+        "Armand Peugeot",
+        "Motor vehicles next"
+      ]
+    },
+    {
+      "start": 106.96,
+      "end": 114.41,
+      "segment": "s16",
+      "type": "photo",
+      "onscreen": [
+        "STEAM",
+        "A Serpollet steam tricycle"
+      ]
+    },
+    {
+      "start": 114.41,
+      "end": 118.59,
+      "segment": "s16b",
+      "type": "stat",
+      "onscreen": [
+        "1889",
+        "Built with Léon Serpollet, not sold"
+      ]
+    },
+    {
+      "start": 118.59,
+      "end": 125.75,
+      "segment": "s17",
+      "type": "stat",
+      "onscreen": [
+        "49",
+        "Years from the first grinder to the first Peugeot vehicle"
+      ]
+    },
+    {
+      "start": 125.75,
+      "end": 131.37,
+      "segment": "s18",
+      "type": "fact",
+      "onscreen": [
+        "PETROL",
+        "A Daimler-design engine",
+        "Built under licence",
+        "After the steam three-wheeler"
+      ]
+    },
+    {
+      "start": 131.37,
+      "end": 136.7,
+      "segment": "s19",
+      "type": "photo",
+      "onscreen": [
+        "TYPE 3",
+        "A Peugeot Type 3"
+      ]
+    },
+    {
+      "start": 136.7,
+      "end": 146.54,
+      "segment": "s19b",
+      "type": "stat",
+      "onscreen": [
+        "2,045 km",
+        "The whole trip, by Peugeot's count"
+      ]
+    },
+    {
+      "start": 146.54,
+      "end": 153.36,
+      "segment": "s20",
+      "type": "timeline",
+      "onscreen": [
+        "PEUGEOT'S FIRST PAGES",
+        "1810",
+        "Steel",
+        "1840",
+        "Coffee",
+        "1858",
+        "Lion",
+        "1889",
+        "Steam",
+        "1896",
+        "Cars"
+      ]
+    },
+    {
+      "start": 153.36,
+      "end": 160.99,
+      "segment": "s21",
+      "type": "fact",
+      "onscreen": [
+        "TODAY",
+        "One name, two Peugeots",
+        "Cars, and pepper mills",
+        "PSP took over the mills in 1989"
+      ]
+    },
+    {
+      "start": 160.99,
+      "end": 166.13,
+      "segment": "s22",
+      "type": "photo",
+      "onscreen": [
+        "SOCHAUX",
+        "The L'Aventure Peugeot museum"
+      ]
+    },
+    {
+      "start": 166.13,
+      "end": 171.84,
+      "segment": "s23",
+      "type": "year",
+      "onscreen": [
+        2010,
+        "200 YEARS",
+        "The family still holds shares"
+      ]
+    },
+    {
+      "start": 171.84,
+      "end": 177.43,
+      "segment": "s24",
+      "type": "photo",
+      "onscreen": [
+        "PEUGEOT",
+        "A Peugeot coffee grinder"
+      ]
+    },
+    {
+      "start": 177.43,
+      "end": 183.54,
+      "segment": "s25",
+      "type": "outro",
+      "onscreen": [
+        "Subscribe to Brand Chapter One",
+        "Next: another famous brand, and a first page you may never have heard"
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.35,
+      "end": 2.226,
+      "text": "1840. Eastern France. A family",
+      "segment": "s01"
+    },
+    {
+      "start": 2.226,
+      "end": 3.853,
+      "text": "steel works starts selling",
+      "segment": "s01"
+    },
+    {
+      "start": 3.853,
+      "end": 5.854,
+      "text": "something new: a coffee grinder,",
+      "segment": "s01"
+    },
+    {
+      "start": 5.854,
+      "end": 7.668,
+      "text": "made of wood and sheet metal.",
+      "segment": "s01"
+    },
+    {
+      "start": 7.988,
+      "end": 9.911,
+      "text": "The name on it was Peugeot. Yes,",
+      "segment": "s02"
+    },
+    {
+      "start": 9.911,
+      "end": 11.594,
+      "text": "the car brand. So which came",
+      "segment": "s02"
+    },
+    {
+      "start": 11.594,
+      "end": 13.396,
+      "text": "first: the Peugeot car, or the",
+      "segment": "s02"
+    },
+    {
+      "start": 13.396,
+      "end": 14.358,
+      "text": "Peugeot grinder?",
+      "segment": "s02"
+    },
+    {
+      "start": 14.678,
+      "end": 16.322,
+      "text": "Today on Brand Chapter One, we",
+      "segment": "s02b"
+    },
+    {
+      "start": 16.322,
+      "end": 17.802,
+      "text": "open the very first page of",
+      "segment": "s02b"
+    },
+    {
+      "start": 17.802,
+      "end": 18.241,
+      "text": "Peugeot.",
+      "segment": "s02b"
+    },
+    {
+      "start": 18.561,
+      "end": 19.837,
+      "text": "It starts in 1810, in",
+      "segment": "s03"
+    },
+    {
+      "start": 19.837,
+      "end": 21.478,
+      "text": "Hérimoncourt. Two brothers,",
+      "segment": "s03"
+    },
+    {
+      "start": 21.478,
+      "end": 23.24,
+      "text": "Jean-Pierre and Jean-Frédéric",
+      "segment": "s03"
+    },
+    {
+      "start": 23.24,
+      "end": 25.124,
+      "text": "Peugeot, have inherited a mill.",
+      "segment": "s03"
+    },
+    {
+      "start": 25.444,
+      "end": 27.065,
+      "text": "It runs on water power, and it",
+      "segment": "s03b"
+    },
+    {
+      "start": 27.065,
+      "end": 28.902,
+      "text": "grinds grain. The brothers turn it",
+      "segment": "s03b"
+    },
+    {
+      "start": 28.902,
+      "end": 30.685,
+      "text": "into something new: a steel mill.",
+      "segment": "s03b"
+    },
+    {
+      "start": 31.005,
+      "end": 32.546,
+      "text": "Out of that mill come steel",
+      "segment": "s04"
+    },
+    {
+      "start": 32.546,
+      "end": 34.316,
+      "text": "things: saw blades, springs for",
+      "segment": "s04"
+    },
+    {
+      "start": 34.316,
+      "end": 35.972,
+      "text": "watches, and steel strips for",
+      "segment": "s04"
+    },
+    {
+      "start": 35.972,
+      "end": 36.657,
+      "text": "dressmakers.",
+      "segment": "s04"
+    },
+    {
+      "start": 36.977,
+      "end": 38.856,
+      "text": "By 1819, Peugeot is rolling its",
+      "segment": "s05"
+    },
+    {
+      "start": 38.856,
+      "end": 40.734,
+      "text": "own steel. Its history says the",
+      "segment": "s05"
+    },
+    {
+      "start": 40.734,
+      "end": 42.613,
+      "text": "saw blades were of high quality",
+      "segment": "s05"
+    },
+    {
+      "start": 42.613,
+      "end": 43.401,
+      "text": "from then on.",
+      "segment": "s05"
+    },
+    {
+      "start": 43.721,
+      "end": 45.766,
+      "text": "Then, in 1840, the first Peugeot",
+      "segment": "s06"
+    },
+    {
+      "start": 45.766,
+      "end": 47.875,
+      "text": "coffee grinder. Its history calls",
+      "segment": "s06"
+    },
+    {
+      "start": 47.875,
+      "end": 50.048,
+      "text": "it the R model, and it came in ten",
+      "segment": "s06"
+    },
+    {
+      "start": 50.048,
+      "end": 50.431,
+      "text": "sizes.",
+      "segment": "s06"
+    },
+    {
+      "start": 50.751,
+      "end": 52.733,
+      "text": "In the 1850s, fashion helped. Wide",
+      "segment": "s07"
+    },
+    {
+      "start": 52.733,
+      "end": 54.715,
+      "text": "skirts called crinolines were held",
+      "segment": "s07"
+    },
+    {
+      "start": 54.715,
+      "end": 56.406,
+      "text": "out by light steel hoops, and",
+      "segment": "s07"
+    },
+    {
+      "start": 56.406,
+      "end": 57.455,
+      "text": "Peugeot made them.",
+      "segment": "s07"
+    },
+    {
+      "start": 57.775,
+      "end": 59.623,
+      "text": "Steel frames for corsets followed,",
+      "segment": "s07b"
+    },
+    {
+      "start": 59.623,
+      "end": 60.982,
+      "text": "and later the ribs inside",
+      "segment": "s07b"
+    },
+    {
+      "start": 60.982,
+      "end": 61.526,
+      "text": "umbrellas.",
+      "segment": "s07b"
+    },
+    {
+      "start": 61.846,
+      "end": 63.661,
+      "text": "Now, about the Peugeot lion. It",
+      "segment": "s08"
+    },
+    {
+      "start": 63.661,
+      "end": 65.008,
+      "text": "did not start on a car.",
+      "segment": "s08"
+    },
+    {
+      "start": 65.328,
+      "end": 67.657,
+      "text": "From 1850, a lion appeared on",
+      "segment": "s09"
+    },
+    {
+      "start": 67.657,
+      "end": 70.226,
+      "text": "Peugeot saw blades. Not on cars.",
+      "segment": "s09"
+    },
+    {
+      "start": 70.226,
+      "end": 70.869,
+      "text": "On saws.",
+      "segment": "s09"
+    },
+    {
+      "start": 71.189,
+      "end": 73.037,
+      "text": "Why a lion? Peugeot says it stood",
+      "segment": "s09b"
+    },
+    {
+      "start": 73.037,
+      "end": 74.828,
+      "text": "for what a good saw blade needs:",
+      "segment": "s09b"
+    },
+    {
+      "start": 74.828,
+      "end": 76.396,
+      "text": "strong teeth and a fast cut.",
+      "segment": "s09b"
+    },
+    {
+      "start": 76.716,
+      "end": 78.71,
+      "text": "On the twentieth of November 1858,",
+      "segment": "s10"
+    },
+    {
+      "start": 78.71,
+      "end": 80.117,
+      "text": "the lion on an arrow was",
+      "segment": "s10"
+    },
+    {
+      "start": 80.117,
+      "end": 81.642,
+      "text": "officially registered as a",
+      "segment": "s10"
+    },
+    {
+      "start": 81.642,
+      "end": 82.228,
+      "text": "trademark.",
+      "segment": "s10"
+    },
+    {
+      "start": 82.548,
+      "end": 84.558,
+      "text": "In 1874 came the first Peugeot",
+      "segment": "s11"
+    },
+    {
+      "start": 84.558,
+      "end": 86.836,
+      "text": "table pepper mill, the Z model. It",
+      "segment": "s11"
+    },
+    {
+      "start": 86.836,
+      "end": 88.177,
+      "text": "is still made today.",
+      "segment": "s11"
+    },
+    {
+      "start": 88.497,
+      "end": 90.028,
+      "text": "But this steel family was about to",
+      "segment": "s12"
+    },
+    {
+      "start": 90.028,
+      "end": 91.109,
+      "text": "put its steel on wheels.",
+      "segment": "s12"
+    },
+    {
+      "start": 91.429,
+      "end": 93.104,
+      "text": "In the 1880s, Peugeot started",
+      "segment": "s13"
+    },
+    {
+      "start": 93.104,
+      "end": 95.01,
+      "text": "making bicycles, including a tall",
+      "segment": "s13"
+    },
+    {
+      "start": 95.01,
+      "end": 96.8,
+      "text": "penny-farthing called the Grand",
+      "segment": "s13"
+    },
+    {
+      "start": 96.8,
+      "end": 96.973,
+      "text": "Bi.",
+      "segment": "s13"
+    },
+    {
+      "start": 97.293,
+      "end": 98.781,
+      "text": "The bicycles were built at the",
+      "segment": "s14"
+    },
+    {
+      "start": 98.781,
+      "end": 100.467,
+      "text": "Peugeot works in Beaulieu, another",
+      "segment": "s14"
+    },
+    {
+      "start": 100.467,
+      "end": 101.757,
+      "text": "of the family's factories.",
+      "segment": "s14"
+    },
+    {
+      "start": 102.077,
+      "end": 103.722,
+      "text": "One family member, the engineer",
+      "segment": "s15"
+    },
+    {
+      "start": 103.722,
+      "end": 105.367,
+      "text": "Armand Peugeot, then decided to",
+      "segment": "s15"
+    },
+    {
+      "start": 105.367,
+      "end": 106.641,
+      "text": "focus on motor vehicles.",
+      "segment": "s15"
+    },
+    {
+      "start": 106.961,
+      "end": 108.787,
+      "text": "In 1889, at the World's Fair in",
+      "segment": "s16"
+    },
+    {
+      "start": 108.787,
+      "end": 110.79,
+      "text": "Paris, he showed the first vehicle",
+      "segment": "s16"
+    },
+    {
+      "start": 110.79,
+      "end": 112.44,
+      "text": "to carry the Peugeot name: a",
+      "segment": "s16"
+    },
+    {
+      "start": 112.44,
+      "end": 114.089,
+      "text": "steam-powered three-wheeler.",
+      "segment": "s16"
+    },
+    {
+      "start": 114.409,
+      "end": 116.036,
+      "text": "He designed it with the engineer",
+      "segment": "s16b"
+    },
+    {
+      "start": 116.036,
+      "end": 117.611,
+      "text": "Léon Serpollet. It was not sold",
+      "segment": "s16b"
+    },
+    {
+      "start": 117.611,
+      "end": 118.272,
+      "text": "commercially.",
+      "segment": "s16b"
+    },
+    {
+      "start": 118.592,
+      "end": 120.592,
+      "text": "So, the car or the grinder? The",
+      "segment": "s17"
+    },
+    {
+      "start": 120.592,
+      "end": 122.721,
+      "text": "grinder came first, by forty-nine",
+      "segment": "s17"
+    },
+    {
+      "start": 122.721,
+      "end": 124.591,
+      "text": "years. And the steel mill, by",
+      "segment": "s17"
+    },
+    {
+      "start": 124.591,
+      "end": 125.43,
+      "text": "seventy-nine.",
+      "segment": "s17"
+    },
+    {
+      "start": 125.75,
+      "end": 127.533,
+      "text": "Next, Peugeot switched from steam",
+      "segment": "s18"
+    },
+    {
+      "start": 127.533,
+      "end": 129.046,
+      "text": "to petrol, with an engine of",
+      "segment": "s18"
+    },
+    {
+      "start": 129.046,
+      "end": 130.613,
+      "text": "Daimler's design, built under",
+      "segment": "s18"
+    },
+    {
+      "start": 130.613,
+      "end": 131.045,
+      "text": "licence.",
+      "segment": "s18"
+    },
+    {
+      "start": 131.365,
+      "end": 133.514,
+      "text": "In 1891, Peugeot built sixty-four",
+      "segment": "s19"
+    },
+    {
+      "start": 133.514,
+      "end": 135.597,
+      "text": "cars of its Type 3, according to",
+      "segment": "s19"
+    },
+    {
+      "start": 135.597,
+      "end": 136.378,
+      "text": "the company.",
+      "segment": "s19"
+    },
+    {
+      "start": 136.698,
+      "end": 138.446,
+      "text": "One drove from Valentigney to",
+      "segment": "s19b"
+    },
+    {
+      "start": 138.446,
+      "end": 140.253,
+      "text": "Paris, then followed the first",
+      "segment": "s19b"
+    },
+    {
+      "start": 140.253,
+      "end": 142.121,
+      "text": "Paris–Brest–Paris bicycle race.",
+      "segment": "s19b"
+    },
+    {
+      "start": 142.121,
+      "end": 144.17,
+      "text": "Peugeot puts the whole trip at two",
+      "segment": "s19b"
+    },
+    {
+      "start": 144.17,
+      "end": 145.555,
+      "text": "thousand and forty-five",
+      "segment": "s19b"
+    },
+    {
+      "start": 145.555,
+      "end": 146.218,
+      "text": "kilometres.",
+      "segment": "s19b"
+    },
+    {
+      "start": 146.538,
+      "end": 148.432,
+      "text": "In 1896, Armand set up his own",
+      "segment": "s20"
+    },
+    {
+      "start": 148.432,
+      "end": 150.578,
+      "text": "company for cars, while the family",
+      "segment": "s20"
+    },
+    {
+      "start": 150.578,
+      "end": 152.661,
+      "text": "business kept making bicycles and",
+      "segment": "s20"
+    },
+    {
+      "start": 152.661,
+      "end": 153.04,
+      "text": "tools.",
+      "segment": "s20"
+    },
+    {
+      "start": 153.36,
+      "end": 155.173,
+      "text": "Today, the cars and the pepper",
+      "segment": "s21"
+    },
+    {
+      "start": 155.173,
+      "end": 156.925,
+      "text": "mills still share the Peugeot",
+      "segment": "s21"
+    },
+    {
+      "start": 156.925,
+      "end": 158.798,
+      "text": "name. In 1989, a company called",
+      "segment": "s21"
+    },
+    {
+      "start": 158.798,
+      "end": 160.671,
+      "text": "PSP took over making the mills.",
+      "segment": "s21"
+    },
+    {
+      "start": 160.991,
+      "end": 162.711,
+      "text": "Peugeot's long story, from saw",
+      "segment": "s22"
+    },
+    {
+      "start": 162.711,
+      "end": 164.546,
+      "text": "blades to cars, is kept today at",
+      "segment": "s22"
+    },
+    {
+      "start": 164.546,
+      "end": 165.808,
+      "text": "its museum in Sochaux.",
+      "segment": "s22"
+    },
+    {
+      "start": 166.128,
+      "end": 167.727,
+      "text": "In 2010, Peugeot marked two",
+      "segment": "s23"
+    },
+    {
+      "start": 167.727,
+      "end": 169.682,
+      "text": "hundred years. Descendants of the",
+      "segment": "s23"
+    },
+    {
+      "start": 169.682,
+      "end": 171.519,
+      "text": "family were still shareholders.",
+      "segment": "s23"
+    },
+    {
+      "start": 171.839,
+      "end": 173.578,
+      "text": "So next time you grind pepper,",
+      "segment": "s24"
+    },
+    {
+      "start": 173.578,
+      "end": 175.49,
+      "text": "look at the name. It began with a",
+      "segment": "s24"
+    },
+    {
+      "start": 175.49,
+      "end": 177.114,
+      "text": "water-powered mill, in 1810.",
+      "segment": "s24"
+    },
+    {
+      "start": 177.434,
+      "end": 179.162,
+      "text": "Thanks for watching Brand Chapter",
+      "segment": "s25"
+    },
+    {
+      "start": 179.162,
+      "end": 180.734,
+      "text": "One. Subscribe, and we'll open",
+      "segment": "s25"
+    },
+    {
+      "start": 180.734,
+      "end": 182.358,
+      "text": "another brand's first page next",
+      "segment": "s25"
+    },
+    {
+      "start": 182.358,
+      "end": 182.62,
+      "text": "time.",
+      "segment": "s25"
+    }
+  ],
+  "files": {
+    "video": "content/BCO-010/renders/BCO-010-long-v1.mp4",
+    "srt": "content/BCO-010/renders/BCO-010-long-v1.srt",
+    "video_vertical": "content/BCO-010/renders/BCO-010-vertical-v1.mp4",
+    "video_youtube_upload": "content/BCO-010/renders/BCO-010-long-v1-yt.mp4"
+  },
+  "upload_copy": {
+    "key": "video_youtube_upload",
+    "video": "content/BCO-010/renders/BCO-010-long-v1-yt.mp4",
+    "video_kbps": 126,
+    "bytes": 4573546,
+    "height": 720,
+    "ssim": 0.9925
+  },
+  "variants": {
+    "vertical_9x16": {
+      "format": "vertical_9x16",
+      "style": "toon",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "platforms": [
+        "facebook"
+      ],
+      "video": "content/BCO-010/renders/BCO-010-vertical-v1.mp4",
+      "seconds": 175.8,
+      "toon": {
+        "style": "toon",
+        "shotlist": "toon.json",
+        "warnings": [],
+        "dropped_segments": [
+          "s02b",
+          "s25"
+        ],
+        "voice_speedup": 1.0,
+        "seconds_planned": 175.8,
+        "shots": [
+          {
+            "bg": "shop",
+            "start": 0.0,
+            "end": 14.53,
+            "segments": [
+              "s01",
+              "s02"
+            ]
+          },
+          {
+            "bg": "workshop",
+            "start": 14.53,
+            "end": 21.77,
+            "segments": [
+              "s03"
+            ]
+          },
+          {
+            "bg": "factory",
+            "start": 21.77,
+            "end": 33.5,
+            "segments": [
+              "s03b",
+              "s04"
+            ]
+          },
+          {
+            "bg": "study",
+            "start": 33.5,
+            "end": 58.25,
+            "segments": [
+              "s05",
+              "s06",
+              "s07",
+              "s07b"
+            ]
+          },
+          {
+            "bg": "study",
+            "start": 58.25,
+            "end": 73.16,
+            "segments": [
+              "s08",
+              "s09",
+              "s09b"
+            ]
+          },
+          {
+            "bg": "office",
+            "start": 73.16,
+            "end": 85.14,
+            "segments": [
+              "s10",
+              "s11"
+            ]
+          },
+          {
+            "bg": "study",
+            "start": 85.14,
+            "end": 103.49,
+            "segments": [
+              "s12",
+              "s13",
+              "s14",
+              "s15"
+            ]
+          },
+          {
+            "bg": "workshop",
+            "start": 103.49,
+            "end": 115.32,
+            "segments": [
+              "s16",
+              "s16b"
+            ]
+          },
+          {
+            "bg": "factory",
+            "start": 115.32,
+            "end": 128.29,
+            "segments": [
+              "s17",
+              "s18"
+            ]
+          },
+          {
+            "bg": "office",
+            "start": 128.29,
+            "end": 150.33,
+            "segments": [
+              "s19",
+              "s19b",
+              "s20"
+            ]
+          },
+          {
+            "bg": "factory",
+            "start": 150.33,
+            "end": 163.29,
+            "segments": [
+              "s21",
+              "s22"
+            ]
+          },
+          {
+            "bg": "study",
+            "start": 163.29,
+            "end": 175.8,
+            "segments": [
+              "s23",
+              "s24"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "id": "s01",
+            "start": 0.3,
+            "end": 7.618
+          },
+          {
+            "id": "s02",
+            "start": 7.778,
+            "end": 14.148
+          },
+          {
+            "id": "s03",
+            "start": 14.828,
+            "end": 21.391
+          },
+          {
+            "id": "s03b",
+            "start": 22.071,
+            "end": 27.311
+          },
+          {
+            "id": "s04",
+            "start": 27.471,
+            "end": 33.124
+          },
+          {
+            "id": "s05",
+            "start": 33.804,
+            "end": 40.228
+          },
+          {
+            "id": "s06",
+            "start": 40.388,
+            "end": 47.098
+          },
+          {
+            "id": "s07",
+            "start": 47.258,
+            "end": 53.962
+          },
+          {
+            "id": "s07b",
+            "start": 54.122,
+            "end": 57.873
+          },
+          {
+            "id": "s08",
+            "start": 58.553,
+            "end": 61.714
+          },
+          {
+            "id": "s09",
+            "start": 61.874,
+            "end": 67.416
+          },
+          {
+            "id": "s09b",
+            "start": 67.576,
+            "end": 72.783
+          },
+          {
+            "id": "s10",
+            "start": 73.463,
+            "end": 78.975
+          },
+          {
+            "id": "s11",
+            "start": 79.135,
+            "end": 84.763
+          },
+          {
+            "id": "s12",
+            "start": 85.443,
+            "end": 88.056
+          },
+          {
+            "id": "s13",
+            "start": 88.216,
+            "end": 93.76
+          },
+          {
+            "id": "s14",
+            "start": 93.92,
+            "end": 98.383
+          },
+          {
+            "id": "s15",
+            "start": 98.543,
+            "end": 103.107
+          },
+          {
+            "id": "s16",
+            "start": 103.787,
+            "end": 110.916
+          },
+          {
+            "id": "s16b",
+            "start": 111.076,
+            "end": 114.939
+          },
+          {
+            "id": "s17",
+            "start": 115.619,
+            "end": 122.457
+          },
+          {
+            "id": "s18",
+            "start": 122.617,
+            "end": 127.912
+          },
+          {
+            "id": "s19",
+            "start": 128.592,
+            "end": 133.605
+          },
+          {
+            "id": "s19b",
+            "start": 133.765,
+            "end": 143.285
+          },
+          {
+            "id": "s20",
+            "start": 143.445,
+            "end": 149.947
+          },
+          {
+            "id": "s21",
+            "start": 150.627,
+            "end": 157.938
+          },
+          {
+            "id": "s22",
+            "start": 158.098,
+            "end": 162.914
+          },
+          {
+            "id": "s23",
+            "start": 163.594,
+            "end": 168.985
+          },
+          {
+            "id": "s24",
+            "start": 169.145,
+            "end": 174.42
+          }
+        ],
+        "captions": [
+          {
+            "start": 0.3,
+            "end": 3.805,
+            "text": "1840. Eastern France. A family steel works starts selling",
+            "segment": "s01"
+          },
+          {
+            "start": 3.805,
+            "end": 7.778,
+            "text": "something new: a coffee grinder, made of wood and sheet metal.",
+            "segment": "s01"
+          },
+          {
+            "start": 7.778,
+            "end": 11.376,
+            "text": "The name on it was Peugeot. Yes, the car brand. So which came",
+            "segment": "s02"
+          },
+          {
+            "start": 11.376,
+            "end": 14.148,
+            "text": "first: the Peugeot car, or the Peugeot grinder?",
+            "segment": "s02"
+          },
+          {
+            "start": 14.828,
+            "end": 17.751,
+            "text": "It starts in 1810, in Hérimoncourt. Two brothers,",
+            "segment": "s03"
+          },
+          {
+            "start": 17.751,
+            "end": 21.391,
+            "text": "Jean-Pierre and Jean-Frédéric Peugeot, have inherited a mill.",
+            "segment": "s03"
+          },
+          {
+            "start": 22.071,
+            "end": 25.547,
+            "text": "It runs on water power, and it grinds grain. The brothers turn it",
+            "segment": "s03b"
+          },
+          {
+            "start": 25.547,
+            "end": 27.471,
+            "text": "into something new: a steel mill.",
+            "segment": "s03b"
+          },
+          {
+            "start": 27.471,
+            "end": 30.773,
+            "text": "Out of that mill come steel things: saw blades, springs for",
+            "segment": "s04"
+          },
+          {
+            "start": 30.773,
+            "end": 33.124,
+            "text": "watches, and steel strips for dressmakers.",
+            "segment": "s04"
+          },
+          {
+            "start": 33.804,
+            "end": 37.551,
+            "text": "By 1819, Peugeot is rolling its own steel. Its history says the",
+            "segment": "s05"
+          },
+          {
+            "start": 37.551,
+            "end": 40.388,
+            "text": "saw blades were of high quality from then on.",
+            "segment": "s05"
+          },
+          {
+            "start": 40.388,
+            "end": 44.527,
+            "text": "Then, in 1840, the first Peugeot coffee grinder. Its history calls",
+            "segment": "s06"
+          },
+          {
+            "start": 44.527,
+            "end": 47.258,
+            "text": "it the R model, and it came in ten sizes.",
+            "segment": "s06"
+          },
+          {
+            "start": 47.258,
+            "end": 51.211,
+            "text": "In the 1850s, fashion helped. Wide skirts called crinolines were held",
+            "segment": "s07"
+          },
+          {
+            "start": 51.211,
+            "end": 54.122,
+            "text": "out by light steel hoops, and Peugeot made them.",
+            "segment": "s07"
+          },
+          {
+            "start": 54.122,
+            "end": 57.337,
+            "text": "Steel frames for corsets followed, and later the ribs inside",
+            "segment": "s07b"
+          },
+          {
+            "start": 57.337,
+            "end": 57.873,
+            "text": "umbrellas.",
+            "segment": "s07b"
+          },
+          {
+            "start": 58.553,
+            "end": 61.874,
+            "text": "Now, about the Peugeot lion. It did not start on a car.",
+            "segment": "s08"
+          },
+          {
+            "start": 61.874,
+            "end": 66.782,
+            "text": "From 1850, a lion appeared on Peugeot saw blades. Not on cars.",
+            "segment": "s09"
+          },
+          {
+            "start": 66.782,
+            "end": 67.576,
+            "text": "On saws.",
+            "segment": "s09"
+          },
+          {
+            "start": 67.576,
+            "end": 71.232,
+            "text": "Why a lion? Peugeot says it stood for what a good saw blade needs:",
+            "segment": "s09b"
+          },
+          {
+            "start": 71.232,
+            "end": 72.783,
+            "text": "strong teeth and a fast cut.",
+            "segment": "s09b"
+          },
+          {
+            "start": 73.463,
+            "end": 76.851,
+            "text": "On the twentieth of November 1858, the lion on an arrow was",
+            "segment": "s10"
+          },
+          {
+            "start": 76.851,
+            "end": 79.135,
+            "text": "officially registered as a trademark.",
+            "segment": "s10"
+          },
+          {
+            "start": 79.135,
+            "end": 83.439,
+            "text": "In 1874 came the first Peugeot table pepper mill, the Z model. It",
+            "segment": "s11"
+          },
+          {
+            "start": 83.439,
+            "end": 84.763,
+            "text": "is still made today.",
+            "segment": "s11"
+          },
+          {
+            "start": 85.443,
+            "end": 88.216,
+            "text": "But this steel family was about to put its steel on wheels.",
+            "segment": "s12"
+          },
+          {
+            "start": 88.216,
+            "end": 91.78,
+            "text": "In the 1880s, Peugeot started making bicycles, including a tall",
+            "segment": "s13"
+          },
+          {
+            "start": 91.78,
+            "end": 93.92,
+            "text": "penny-farthing called the Grand Bi.",
+            "segment": "s13"
+          },
+          {
+            "start": 93.92,
+            "end": 97.108,
+            "text": "The bicycles were built at the Peugeot works in Beaulieu, another",
+            "segment": "s14"
+          },
+          {
+            "start": 97.108,
+            "end": 98.543,
+            "text": "of the family's factories.",
+            "segment": "s14"
+          },
+          {
+            "start": 98.543,
+            "end": 101.848,
+            "text": "One family member, the engineer Armand Peugeot, then decided to",
+            "segment": "s15"
+          },
+          {
+            "start": 101.848,
+            "end": 103.107,
+            "text": "focus on motor vehicles.",
+            "segment": "s15"
+          },
+          {
+            "start": 103.787,
+            "end": 107.613,
+            "text": "In 1889, at the World's Fair in Paris, he showed the first vehicle",
+            "segment": "s16"
+          },
+          {
+            "start": 107.613,
+            "end": 111.076,
+            "text": "to carry the Peugeot name: a steam-powered three-wheeler.",
+            "segment": "s16"
+          },
+          {
+            "start": 111.076,
+            "end": 114.287,
+            "text": "He designed it with the engineer Léon Serpollet. It was not sold",
+            "segment": "s16b"
+          },
+          {
+            "start": 114.287,
+            "end": 114.939,
+            "text": "commercially.",
+            "segment": "s16b"
+          },
+          {
+            "start": 115.619,
+            "end": 119.734,
+            "text": "So, the car or the grinder? The grinder came first, by forty-nine",
+            "segment": "s17"
+          },
+          {
+            "start": 119.734,
+            "end": 122.617,
+            "text": "years. And the steel mill, by seventy-nine.",
+            "segment": "s17"
+          },
+          {
+            "start": 122.617,
+            "end": 125.9,
+            "text": "Next, Peugeot switched from steam to petrol, with an engine of",
+            "segment": "s18"
+          },
+          {
+            "start": 125.9,
+            "end": 127.912,
+            "text": "Daimler's design, built under licence.",
+            "segment": "s18"
+          },
+          {
+            "start": 128.592,
+            "end": 132.834,
+            "text": "In 1891, Peugeot built sixty-four cars of its Type 3, according to",
+            "segment": "s19"
+          },
+          {
+            "start": 132.834,
+            "end": 133.765,
+            "text": "the company.",
+            "segment": "s19"
+          },
+          {
+            "start": 133.765,
+            "end": 137.313,
+            "text": "One drove from Valentigney to Paris, then followed the first",
+            "segment": "s19b"
+          },
+          {
+            "start": 137.313,
+            "end": 141.215,
+            "text": "Paris–Brest–Paris bicycle race. Peugeot puts the whole trip at two",
+            "segment": "s19b"
+          },
+          {
+            "start": 141.215,
+            "end": 143.445,
+            "text": "thousand and forty-five kilometres.",
+            "segment": "s19b"
+          },
+          {
+            "start": 143.445,
+            "end": 147.47,
+            "text": "In 1896, Armand set up his own company for cars, while the family",
+            "segment": "s20"
+          },
+          {
+            "start": 147.47,
+            "end": 149.947,
+            "text": "business kept making bicycles and tools.",
+            "segment": "s20"
+          },
+          {
+            "start": 150.627,
+            "end": 154.193,
+            "text": "Today, the cars and the pepper mills still share the Peugeot",
+            "segment": "s21"
+          },
+          {
+            "start": 154.193,
+            "end": 158.098,
+            "text": "name. In 1989, a company called PSP took over making the mills.",
+            "segment": "s21"
+          },
+          {
+            "start": 158.098,
+            "end": 161.668,
+            "text": "Peugeot's long story, from saw blades to cars, is kept today at",
+            "segment": "s22"
+          },
+          {
+            "start": 161.668,
+            "end": 162.914,
+            "text": "its museum in Sochaux.",
+            "segment": "s22"
+          },
+          {
+            "start": 163.594,
+            "end": 167.169,
+            "text": "In 2010, Peugeot marked two hundred years. Descendants of the",
+            "segment": "s23"
+          },
+          {
+            "start": 167.169,
+            "end": 169.145,
+            "text": "family were still shareholders.",
+            "segment": "s23"
+          },
+          {
+            "start": 169.145,
+            "end": 172.815,
+            "text": "So next time you grind pepper, look at the name. It began with a",
+            "segment": "s24"
+          },
+          {
+            "start": 172.815,
+            "end": 174.61999999999998,
+            "text": "water-powered mill, in 1810.",
+            "segment": "s24"
+          }
+        ],
+        "seconds": 175.8
+      }
+    }
+  },
+  "music": {
+    "source": "studio.music (generated in-house)",
+    "license": "owned by channel"
+  },
+  "fonts": [
+    "Kanit (OFL-1.1)",
+    "IBM Plex Sans Thai (OFL-1.1)",
+    "IBM Plex Mono (OFL-1.1)"
+  ]
+}

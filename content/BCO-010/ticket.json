@@ -23,7 +23,7 @@
   },
   "versions": {
     "script": 1,
-    "render": 0
+    "render": 1
   },
   "stages": {
     "brief": {
@@ -84,18 +84,29 @@
       }
     },
     "voice": {
-      "status": "pending",
+      "status": "done",
       "owner": "voice_producer",
-      "updated_at": null,
+      "updated_at": "2026-12-14T03:53:39+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "engine": "en-US-AndrewNeural",
+        "segments": 31,
+        "seconds": 172.67
+      }
     },
     "edit": {
-      "status": "pending",
+      "status": "done",
       "owner": "video_editor",
-      "updated_at": null,
+      "updated_at": "2026-12-14T04:13:27+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "render_version": 1,
+        "video": "content/BCO-010/renders/BCO-010-long-v1.mp4",
+        "srt": "content/BCO-010/renders/BCO-010-long-v1.srt",
+        "seconds": 183.53,
+        "video_vertical": "content/BCO-010/renders/BCO-010-vertical-v1.mp4",
+        "video_youtube_upload": "content/BCO-010/renders/BCO-010-long-v1-yt.mp4"
+      }
     },
     "final_factcheck": {
       "status": "pending",
@@ -105,11 +116,14 @@
       "outputs": {}
     },
     "final_qc": {
-      "status": "pending",
+      "status": "in_progress",
       "owner": "final_qc",
-      "updated_at": null,
+      "updated_at": "2026-12-14T04:13:27+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "automated_report": "content/BCO-010/renders/BCO-010-long-v1-qc.json",
+        "automated_verdict": "PASS"
+      }
     },
     "approval": {
       "status": "pending",
@@ -224,7 +238,48 @@
       "detail": "graphics",
       "note": "ปก A (1840 GRINDER FIRST) B (1858 A LION ON A SAW) เปิดไฟล์ -phone แล้วอ่านได้ · ดึงรูปแล้วเปิด review.jpg: s18 ได้ Type 153 (ผิดยุค) s19b ไฟล์เล็ก → กราฟิก แก้ caption s01 s14 s22 · ฉากรูป 11/31 (35%) · toon.json มีตัวละคร 4 คน ตรวจ --check ผ่าน เปิด stills แล้ว แก้ chip ที่ล้นบรรทัด 4 จุด",
       "handoff_to": "voice_producer, video_editor"
+    },
+    {
+      "at": "2026-12-14T03:40:52+07:00",
+      "actor": "voice_producer",
+      "event": "stage_started",
+      "detail": "voice"
+    },
+    {
+      "at": "2026-12-14T03:53:39+07:00",
+      "actor": "voice_producer",
+      "event": "stage_done",
+      "detail": "voice",
+      "note": null,
+      "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-14T03:53:39+07:00",
+      "actor": "video_editor",
+      "event": "stage_started",
+      "detail": "edit"
+    },
+    {
+      "at": "2026-12-14T03:53:39+07:00",
+      "actor": "system",
+      "event": "version_bumped",
+      "detail": "render",
+      "version": 1
+    },
+    {
+      "at": "2026-12-14T04:13:27+07:00",
+      "actor": "video_editor",
+      "event": "stage_done",
+      "detail": "edit",
+      "note": null,
+      "handoff_to": "fact_rights_reviewer, final_qc"
+    },
+    {
+      "at": "2026-12-14T04:13:27+07:00",
+      "actor": "final_qc",
+      "event": "stage_started",
+      "detail": "final_qc"
     }
   ],
-  "updated_at": "2026-12-14T03:39:05+07:00"
+  "updated_at": "2026-12-14T04:17:31+07:00"
 }

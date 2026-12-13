@@ -52,9 +52,16 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "min_seconds": 120,
+      "min_seconds": 30,
       "max_seconds": 240,
-      "note": "same story and audio as long_16x9, layouts reframed for 9:16; Facebook shows every video as a Reel"
+      "note": "cartoon Short: the whole story told by Chap and a toon cast (studio.toon, content/<ID>/toon.json); posted where vertical goes (Facebook Reels); fits YouTube Shorts' 3-minute limit",
+      "style": "toon",
+      "toon": {
+        "fit_seconds": 178,
+        "max_speedup": 1.15,
+        "workers": 4,
+        "shorts_seconds": 180
+      }
     }
   },
   "platforms": {

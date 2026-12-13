@@ -344,6 +344,22 @@ def check_variant(name, var, main_video, manifest, cfg, issues, rdir, stem):
         return {"file": var["video"], "missing": True}
     out = {"file": var["video"], "platforms": var.get("platforms", [])}
     out["format"] = check_format(probe(vid), manifest, cfg["formats"][name], sub)
+    if var.get("style") == "toon":
+        # cartoon Short: a different cut (no outro/promo lines, maybe sped up), so it is checked on its own
+        toon = var.get("toon", {})
+        out["style"] = "toon"
+        out["shotlist"] = toon.get("shotlist")
+        out["picture"] = check_picture(vid, sub)
+        out["sound"] = check_sound(vid, {"segments": toon.get("segments", []), "seconds": out["format"]["seconds"]}, sub)
+        for w in toon.get("warnings", []):
+            sub.append(("REVISE", 0, f"ฉากการ์ตูนใช้แบบอัตโนมัติเพราะ {w}"))
+        # not blocking (Facebook takes any length), but recorded so the team can trim toon.json "drop"
+        out["voice_speedup"] = toon.get("voice_speedup", 1.0)
+        out["shorts_ready"] = out["format"]["seconds"] <= 180
+        out["contact_sheet"] = str(Path(contact_sheet(vid, out["format"]["seconds"], rdir / f"{stem}-{name}-contact.jpg",
+                                                      cols=8)).relative_to(ROOT))
+        issues += [(s, at, f"[{name}] {d}") for s, at, d in sub]
+        return out
     if abs(out["format"]["seconds"] - manifest["seconds"]) > 0.5:
         sub.append(("REVISE", 0, f"ความยาวไม่เท่าเวอร์ชันหลัก ({out['format']['seconds']} กับ {manifest['seconds']})"))
     out["picture"] = check_picture(vid, sub)

@@ -1,0 +1,966 @@
+{
+ "version": 1,
+ "drop": [
+  "s02b",
+  "s20"
+ ],
+ "cast": {
+  "adi": {
+   "preset": "man_vest",
+   "label": "Adi"
+  },
+  "rudi": {
+   "preset": "man_suit",
+   "label": "Rudolf"
+  },
+  "mom": {
+   "preset": "woman_apron"
+  },
+  "lina": {
+   "preset": "runner_bun",
+   "label": "Lina Radke"
+  },
+  "runner": {
+   "preset": "runner"
+  },
+  "pw": {
+   "preset": "player_light"
+  },
+  "pb": {
+   "preset": "player_dark"
+  },
+  "boss1": {
+   "preset": "boss_navy"
+  },
+  "boss2": {
+   "preset": "boss_gray"
+  },
+  "towny": {
+   "preset": "towny"
+  }
+ },
+ "shots": [
+  {
+   "bg": "town",
+   "segments": [
+    "s01",
+    "s02"
+   ],
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "y": 1720,
+     "scale": 1.0,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "wave"
+      },
+      {
+       "at": "s02",
+       "pose": "shrug"
+      },
+      {
+       "at": "s02+55%",
+       "mood": "shock"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "hook",
+     "lines": [
+      "adidas & Puma",
+      "were ONE company?"
+     ],
+     "at": "shot"
+    },
+    {
+     "type": "chip",
+     "text": "JULY 1, 1924 · HERZOGENAURACH",
+     "at": "s01+0.4",
+     "until": "s02"
+    },
+    {
+     "type": "board",
+     "text": "adidas",
+     "x": 250,
+     "y": 900,
+     "at": "s02+0.9"
+    },
+    {
+     "type": "board",
+     "text": "PUMA",
+     "x": 830,
+     "y": 900,
+     "at": "s02+1.4"
+    }
+   ]
+  },
+  {
+   "bg": "workshop",
+   "segments": [
+    "s03",
+    "s03a",
+    "s04",
+    "s04b",
+    "s05",
+    "s06",
+    "s06b"
+   ],
+   "actors": [
+    {
+     "who": "adi",
+     "x": 680,
+     "y": 1680,
+     "from": "s03",
+     "enter": "right",
+     "label": true,
+     "moves": [
+      {
+       "at": "s04",
+       "x": 760,
+       "dur": 0.8
+      }
+     ],
+     "track": [
+      {
+       "at": "shot",
+       "face": -1
+      },
+      {
+       "at": "s04",
+       "pose": "hammer",
+       "face": 0
+      },
+      {
+       "at": "s04b",
+       "pose": "hold_up",
+       "hold": "spike_shoe",
+       "face": -1
+      },
+      {
+       "at": "s05",
+       "pose": "hammer",
+       "hold": null,
+       "face": -1
+      }
+     ]
+    },
+    {
+     "who": "mom",
+     "x": 230,
+     "y": 1690,
+     "scale": 0.84,
+     "from": "s03a",
+     "until": "s04",
+     "face": 1,
+     "track": [
+      {
+       "at": "s03a",
+       "pose": "work"
+      }
+     ]
+    },
+    {
+     "who": "rudi",
+     "x": 330,
+     "y": 1690,
+     "from": "s05",
+     "enter": "left",
+     "face": 1,
+     "label": true,
+     "track": [
+      {
+       "at": "s05+1.3",
+       "pose": "talk"
+      },
+      {
+       "at": "s06",
+       "pose": "idle"
+      }
+     ]
+    },
+    {
+     "who": "chap",
+     "x": 540,
+     "peek": true,
+     "from": "s06b",
+     "track": [
+      {
+       "at": "s06b",
+       "pose": "point_right",
+       "face": 1
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1900 · ADOLF “ADI” DASSLER",
+     "at": "s03"
+    },
+    {
+     "type": "chip",
+     "text": "FATHER: TAILOR|MOTHER: FAMILY LAUNDRY",
+     "at": "s03a"
+    },
+    {
+     "type": "chip",
+     "text": "1919 · THE LAUNDRY|BECOMES A WORKSHOP",
+     "at": "s04"
+    },
+    {
+     "type": "chip",
+     "text": "FIRST: SPIKED RUNNING SHOES",
+     "at": "s04b"
+    },
+    {
+     "type": "chip",
+     "text": "ADI MAKES · RUDOLF SELLS",
+     "at": "s05+0.3"
+    },
+    {
+     "type": "chip",
+     "text": "1924 · COMPANY REGISTERED",
+     "at": "s06"
+    },
+    {
+     "type": "chip",
+     "text": "A PAGE BOTH BRANDS SHARE",
+     "at": "s06b"
+    },
+    {
+     "type": "board",
+     "text": "GEBRÜDER DASSLER",
+     "sub": "= Dassler Brothers",
+     "x": 540,
+     "y": 760,
+     "scale": 1.25,
+     "at": "s06+0.8"
+    }
+   ]
+  },
+  {
+   "bg": "track",
+   "segments": [
+    "s07",
+    "s07b",
+    "s08"
+   ],
+   "actors": [
+    {
+     "who": "adi",
+     "x": 270,
+     "y": 1700,
+     "face": 1,
+     "until": "s07b",
+     "track": [
+      {
+       "at": "s07+1.0",
+       "pose": "offer",
+       "hold": "spike_shoe"
+      }
+     ]
+    },
+    {
+     "who": "lina",
+     "x": 720,
+     "y": 1700,
+     "scale": 0.84,
+     "face": -1,
+     "until": "s07b",
+     "label": true,
+     "track": [
+      {
+       "at": "s07+1.6",
+       "pose": "offer_left"
+      }
+     ]
+    },
+    {
+     "who": "lina",
+     "x": -200,
+     "y": 1740,
+     "scale": 0.9,
+     "face": 1,
+     "from": "s07b",
+     "until": "s08",
+     "moves": [
+      {
+       "at": "s07b",
+       "x": 1300,
+       "dur": 8.5,
+       "run": true
+      }
+     ]
+    },
+    {
+     "who": "chap",
+     "x": 880,
+     "y": 1640,
+     "scale": 0.8,
+     "from": "s07b",
+     "talk": false,
+     "track": [
+      {
+       "at": "s07b",
+       "pose": "hands_up"
+      },
+      {
+       "at": "s07b+1.2",
+       "pose": "cheer"
+      },
+      {
+       "at": "s08",
+       "pose": "idle"
+      },
+      {
+       "at": "s08+55%",
+       "pose": "shrug"
+      }
+     ]
+    },
+    {
+     "who": "runner",
+     "x": -200,
+     "y": 1740,
+     "scale": 0.9,
+     "face": 1,
+     "from": "s08",
+     "moves": [
+      {
+       "at": "s08",
+       "x": 1300,
+       "dur": 7.5,
+       "run": true
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1928 · AMSTERDAM OLYMPICS",
+     "at": "s07"
+    },
+    {
+     "type": "chip",
+     "text": "800 m · WORLD RECORD",
+     "at": "s07b"
+    },
+    {
+     "type": "chip",
+     "text": "GOLD AGAIN: 1932 · 1936",
+     "at": "s07b+45%"
+    },
+    {
+     "type": "chip",
+     "text": "1936 · BERLIN · JESSE OWENS",
+     "at": "s08"
+    },
+    {
+     "type": "chip",
+     "text": "THE EVIDENCE? INCONCLUSIVE",
+     "at": "s08+55%"
+    }
+   ]
+  },
+  {
+   "bg": "street_night",
+   "segments": [
+    "s09",
+    "s09b",
+    "s10",
+    "s10b",
+    "s11"
+   ],
+   "actors": [
+    {
+     "who": "rudi",
+     "x": 410,
+     "y": 1700,
+     "scale": 0.9,
+     "face": -1,
+     "moves": [
+      {
+       "at": "s10",
+       "x": 240,
+       "dur": 1.8
+      }
+     ],
+     "track": [
+      {
+       "at": "shot",
+       "mood": "angry"
+      },
+      {
+       "at": "s10b",
+       "face": 1
+      }
+     ]
+    },
+    {
+     "who": "adi",
+     "x": 670,
+     "y": 1700,
+     "scale": 0.9,
+     "face": 1,
+     "moves": [
+      {
+       "at": "s10",
+       "x": 840,
+       "dur": 1.8
+      }
+     ],
+     "track": [
+      {
+       "at": "shot",
+       "mood": "angry"
+      },
+      {
+       "at": "s09b",
+       "mood": "sad"
+      },
+      {
+       "at": "s10b",
+       "face": -1
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "marks",
+     "text": "?",
+     "points": [
+      [
+       300,
+       760
+      ],
+      [
+       540,
+       690
+      ],
+      [
+       780,
+       760
+      ]
+     ],
+     "at": "s09",
+     "until": "s10"
+    },
+    {
+     "type": "board",
+     "text": "RUDA",
+     "new": "PUMA",
+     "x": 240,
+     "y": 700,
+     "at": "s10.end-1.2",
+     "strike": "s11+0.6",
+     "reveal": "s11+1.4"
+    },
+    {
+     "type": "chip",
+     "text": "FAMILY? THE WAR? THE BUSINESS?",
+     "at": "s09+1.0"
+    },
+    {
+     "type": "chip",
+     "text": "EVEN A FORMER PUMA BOSS|DIDN'T KNOW WHY",
+     "at": "s09b"
+    },
+    {
+     "type": "chip",
+     "text": "JANUARY 1948",
+     "at": "s10+1.0"
+    },
+    {
+     "type": "chip",
+     "text": "RU(dolf) + DA(ssler)",
+     "at": "s10b"
+    },
+    {
+     "type": "chip",
+     "text": "OCTOBER 1948 · TRADEMARK: PUMA",
+     "at": "s11"
+    }
+   ]
+  },
+  {
+   "bg": "split_night",
+   "segments": [
+    "s12",
+    "s12b",
+    "s13",
+    "s13b"
+   ],
+   "actors": [
+    {
+     "who": "rudi",
+     "x": 260,
+     "y": 1700,
+     "face": 1
+    },
+    {
+     "who": "adi",
+     "x": 820,
+     "y": 1700,
+     "face": -1,
+     "track": [
+      {
+       "at": "s12",
+       "pose": "hold_up_left"
+      },
+      {
+       "at": "s12b",
+       "pose": "idle"
+      },
+      {
+       "at": "s13b",
+       "pose": "hold_up",
+       "hold": "white_shoe"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "board",
+     "text": "RUDA",
+     "new": "PUMA",
+     "x": 260,
+     "y": 640,
+     "at": "shot",
+     "strike": "shot",
+     "reveal": "shot"
+    },
+    {
+     "type": "board",
+     "text": "ADDAS",
+     "new": "adidas",
+     "color": "cool",
+     "x": 820,
+     "y": 640,
+     "at": "s12+0.8",
+     "strike": "s12b+0.4",
+     "reveal": "s12b+82%"
+    },
+    {
+     "type": "crowd",
+     "who": "towny",
+     "n": 6,
+     "x": 640,
+     "dx": 75,
+     "y": 1440,
+     "scale": 0.42,
+     "face": -1,
+     "at": "s13"
+    },
+    {
+     "type": "chip",
+     "text": "ADI'S FIRST PICK: ADDAS",
+     "at": "s12"
+    },
+    {
+     "type": "chip",
+     "text": "REJECTED: TOO CLOSE TO|A CHILDREN'S SHOE BRAND",
+     "at": "s12b"
+    },
+    {
+     "type": "chip",
+     "text": "+ ONE LETTER: i",
+     "at": "s12b+55%"
+    },
+    {
+     "type": "chip",
+     "text": "AUG 18, 1949 · 47 EMPLOYEES",
+     "at": "s13"
+    },
+    {
+     "type": "chip",
+     "text": "1949 · A THREE-STRIPE SHOE|IS REGISTERED",
+     "at": "s13b"
+    }
+   ]
+  },
+  {
+   "bg": "field",
+   "segments": [
+    "s14"
+   ],
+   "actors": [
+    {
+     "who": "pb",
+     "x": 300,
+     "y": 1580,
+     "scale": 0.72,
+     "face": 1
+    },
+    {
+     "who": "pw",
+     "x": 700,
+     "y": 1640,
+     "scale": 0.8,
+     "face": -1,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "kick"
+      }
+     ]
+    },
+    {
+     "who": "chap",
+     "x": 930,
+     "y": 1760,
+     "scale": 0.8,
+     "talk": false,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "cheer"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "ball",
+     "path": [
+      [
+       620,
+       1620
+      ],
+      [
+       -280,
+       1620
+      ]
+     ],
+     "period": 2.4,
+     "height": 380,
+     "at": "shot"
+    },
+    {
+     "type": "chip",
+     "text": "1954 WORLD CUP FINAL · BERN",
+     "at": "s14"
+    },
+    {
+     "type": "chip",
+     "text": "WEST GERMANY 3–2 HUNGARY",
+     "at": "s14+33%"
+    },
+    {
+     "type": "chip",
+     "text": "BOOTS WITH SCREW-IN STUDS",
+     "at": "s14+66%"
+    }
+   ]
+  },
+  {
+   "bg": "town",
+   "segments": [
+    "s15"
+   ],
+   "actors": [
+    {
+     "who": "rudi",
+     "x": 300,
+     "y": 1700,
+     "scale": 0.84,
+     "face": 1,
+     "track": [
+      {
+       "at": "shot",
+       "mood": "angry"
+      }
+     ]
+    },
+    {
+     "who": "adi",
+     "x": 780,
+     "y": 1700,
+     "scale": 0.84,
+     "face": -1,
+     "track": [
+      {
+       "at": "shot",
+       "mood": "angry"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "crack",
+     "x": 540,
+     "y": 1230,
+     "at": "shot"
+    },
+    {
+     "type": "crowd",
+     "who": "towny",
+     "n": 3,
+     "x": 90,
+     "dx": 110,
+     "y": 1470,
+     "scale": 0.45,
+     "face": -1,
+     "at": "shot"
+    },
+    {
+     "type": "crowd",
+     "who": "towny",
+     "n": 3,
+     "x": 770,
+     "dx": 110,
+     "y": 1470,
+     "scale": 0.45,
+     "face": 1,
+     "at": "shot"
+    },
+    {
+     "type": "board",
+     "text": "PUMA",
+     "x": 300,
+     "y": 760,
+     "scale": 0.8,
+     "at": "s15+0.3"
+    },
+    {
+     "type": "board",
+     "text": "adidas",
+     "x": 780,
+     "y": 760,
+     "scale": 0.8,
+     "at": "s15+0.5"
+    },
+    {
+     "type": "chip",
+     "text": "ONE TOWN · TWO SIDES",
+     "at": "s15"
+    }
+   ]
+  },
+  {
+   "bg": "memorial",
+   "segments": [
+    "s16"
+   ],
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "y": 1740,
+     "scale": 0.9,
+     "talk": false,
+     "track": [
+      {
+       "at": "shot",
+       "mood": "sad"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "portrait",
+     "who": "rudi",
+     "x": 300,
+     "y": 780,
+     "caption": "Rudolf · 1974"
+    },
+    {
+     "type": "portrait",
+     "who": "adi",
+     "x": 780,
+     "y": 780,
+     "caption": "Adi · 1978"
+    },
+    {
+     "type": "chip",
+     "text": "THEY NEVER MADE PEACE",
+     "at": "s16+0.8"
+    }
+   ]
+  },
+  {
+   "bg": "field",
+   "segments": [
+    "s17",
+    "s17b"
+   ],
+   "actors": [
+    {
+     "who": "pw",
+     "x": 180,
+     "y": 1660,
+     "scale": 0.66,
+     "face": 1,
+     "until": "s17b",
+     "track": [
+      {
+       "at": "shot",
+       "pose": "walk"
+      }
+     ]
+    },
+    {
+     "who": "pb",
+     "x": 430,
+     "y": 1600,
+     "scale": 0.66,
+     "face": 1,
+     "until": "s17b"
+    },
+    {
+     "who": "pw",
+     "x": 680,
+     "y": 1660,
+     "scale": 0.66,
+     "face": -1,
+     "until": "s17b",
+     "track": [
+      {
+       "at": "shot",
+       "pose": "walk"
+      }
+     ]
+    },
+    {
+     "who": "pb",
+     "x": 920,
+     "y": 1600,
+     "scale": 0.66,
+     "face": -1,
+     "until": "s17b"
+    },
+    {
+     "who": "boss1",
+     "x": 400,
+     "y": 1700,
+     "scale": 0.84,
+     "face": 1,
+     "from": "s17b",
+     "track": [
+      {
+       "at": "s17b",
+       "pose": "wave"
+      }
+     ]
+    },
+    {
+     "who": "boss2",
+     "x": 680,
+     "y": 1700,
+     "scale": 0.84,
+     "face": -1,
+     "from": "s17b",
+     "track": [
+      {
+       "at": "s17b",
+       "pose": "hold_up_left"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "ball",
+     "path": [
+      [
+       180,
+       1630
+      ],
+      [
+       430,
+       1630
+      ],
+      [
+       680,
+       1630
+      ],
+      [
+       920,
+       1630
+      ]
+     ],
+     "period": 1.6,
+     "height": 160,
+     "at": "shot",
+     "until": "s17b"
+    },
+    {
+     "type": "chip",
+     "text": "SEPT 21, 2009 · ADIDAS + PUMA|ONE MATCH, MIXED TEAMS",
+     "at": "s17"
+    },
+    {
+     "type": "chip",
+     "text": "BOTH BOSSES · SAME SIDE",
+     "at": "s17b"
+    }
+   ]
+  },
+  {
+   "bg": "study",
+   "segments": [
+    "s18",
+    "s19"
+   ],
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "y": 1740,
+     "scale": 1.0,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      },
+      {
+       "at": "s19.end",
+       "pose": "cheer"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "TWO BROTHERS · ONE LAUNDRY|ONE SPLIT",
+     "at": "s18+0.6",
+     "until": "s19"
+    },
+    {
+     "type": "board",
+     "text": "RUDA",
+     "new": "PUMA",
+     "x": 270,
+     "y": 560,
+     "scale": 0.85,
+     "at": "s19+0.3",
+     "strike": "s19+0.6",
+     "reveal": "s19+1.0"
+    },
+    {
+     "type": "board",
+     "text": "ADDAS",
+     "new": "adidas",
+     "color": "cool",
+     "x": 810,
+     "y": 560,
+     "scale": 0.85,
+     "at": "s19+1.2",
+     "strike": "s19+1.5",
+     "reveal": "s19+1.9"
+    }
+   ]
+  }
+ ]
+}

@@ -25,4 +25,10 @@
    `python -m studio.cli verdict BCO-xxx script_review PASS --role fact_rights_reviewer --evidence content/BCO-xxx/script_review.md --complete`
    ถ้า REVISE ให้ Scriptwriter แก้แล้วตรวจใหม่ (สูงสุด 2 รอบ) ถ้ายังไม่ผ่าน → HOLD พร้อมเหตุผลและทางเลือก
 6. **Art Director:** `python -m studio.thumbnail content/BCO-xxx` เปิดดูภาพปกทั้ง 2 แบบและไฟล์ -phone.jpg จริง แก้จนอ่านได้บนมือถือ เขียน `rights.json`
-7. commit + push → GitHub Actions `produce` จะทำเสียง เรนเดอร์ และ QC อัตโนมัติ
+6b. **Art Director: คลิปการ์ตูนแนวตั้ง (Shorts/Reels)** เขียน `content/BCO-xxx/toon.json` ตาม `studio/toon/README.md`
+   (ตัวอย่างเต็ม: `content/BCO-006/toon.json`) เริ่มจาก `python -m studio.toon content/BCO-xxx --write-auto` แล้วแก้ให้มีตัวละครของเรื่อง
+   ท่าทาง ป้ายชื่อ chip ปี/ตัวเลข และป้ายเปลี่ยนชื่อ ให้ภาพเล่าเรื่องตามบททุกช่วง เล่าครบทั้งเรื่องในคลิปเดียว ไม่มีช่วงชวนไปดูคลิปเต็มหรือชวนกดติดตาม
+   คนจริงวาดเป็นตัวการ์ตูนทั่วไป ไม่เลียนหน้า ใช้ `label` บอกชื่อ · ข้อความบน chip/ป้ายต้องมีในบทหรือ research เท่านั้น
+   ตรวจ `python -m studio.toon content/BCO-xxx --check` แล้วเปิด `preview/BCO-xxx-toon-stills.jpg` (`--stills --placeholder-voice`) ดูทุกช่วง
+   ถ้าเสียงทั้งเรื่องยาวเกิน ~170 วินาที ให้ใส่ช่วงรองลงใน `"drop"` เพื่อให้ไม่เกิน 3 นาที (ลิมิต YouTube Shorts)
+7. commit + push → GitHub Actions `produce` จะทำเสียง เรนเดอร์ (คลิปยาว 16:9 + คลิปการ์ตูน 9:16) และ QC อัตโนมัติ

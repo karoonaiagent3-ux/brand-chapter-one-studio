@@ -11,7 +11,7 @@ from .backgrounds import NAMES as BG_NAMES
 from .chars import PRESETS, HAIRSTYLES, POSES, MOODS
 from .overlays import PROPS
 
-OVERLAYS = ("chip", "board", "tag", "prop", "ball", "marks", "portrait", "crack", "crowd", "hook")
+OVERLAYS = ("chip", "board", "tag", "prop", "ball", "marks", "portrait", "crack", "crowd", "hook", "focus", "dim")
 REF = re.compile(r"^(shot|end|[A-Za-z0-9_]+?)(\.end)?(?:([+-])([\d.]+)(%?))?$")
 PROMO = ("brand chapter one", "subscribe")
 
@@ -96,6 +96,15 @@ def validate(spec: dict, script: dict) -> list[str]:
                 errs.append(f"{ow}: unknown prop {o.get('kind')}")
             if o["type"] in ("chip", "board", "tag") and not o.get("text"):
                 errs.append(f"{ow}: needs text")
+            if o["type"] == "focus" and not all(k in o for k in ("x", "y")):
+                errs.append(f"{ow}: focus needs x and y")
+            if o["type"] == "dim" and not all(k in o for k in ("x0", "x1", "y")):
+                errs.append(f"{ow}: dim needs x0, x1 and y")
+        if "title" in sh and not isinstance(sh["title"], (str, list)):
+            errs.append(f"{w}: title must be text or a list of up to 2 lines")
+        n_focus = sum(1 for o in sh.get("overlays", []) if o.get("type") == "focus")
+        if n_focus > 1:
+            errs.append(f"{w}: Style B allows one focus circle per shot (found {n_focus})")
     if seen != ids:
         missing = [s for s in ids if s not in seen]
         extra = [s for s in seen if s not in ids]

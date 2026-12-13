@@ -7,13 +7,13 @@ import re
 from PIL import Image
 
 from . import overlays as O
-from .backgrounds import TINT, bg_frame
-from .chars import build_cast, hand_pos, pose_arms, FEET_Y, SPRITE_W
+from .backgrounds import PAPER, bg_frame
+from .chars import build_cast, geo, hand_pos, pose_arms, FEET_Y, SPRITE_W
 from .shotlist import REF
 
 PAD_IN, GAP, PAD_OUT, TAIL = 0.3, 0.16, 0.22, 1.0
 FADE = 0.15
-FEET = 1700
+FEET = 1600  # actors stand just in front of the floor line (y 1500)
 
 
 class Timeline:
@@ -77,7 +77,7 @@ class Renderer:
         seed = sum(map(ord, a["who"])) % 17
         x = float(a.get("x", 540))
         y = float(a.get("y", FEET))
-        sc = float(a.get("scale", 0.86 if a["who"] != "chap" else 1.0))
+        sc = float(a.get("scale", 1.0))
         moving, run, move_lt = False, False, 0.0
         enter = a.get("enter")
         if enter in ("left", "right"):
@@ -127,19 +127,20 @@ class Renderer:
             side = 1 if state["hand"] == "right" else -1
             hx, hy = hand_pos(spec, pose, side)
             fx, fy = x - SPRITE_W / 2 * sc + hx * sc, y - FEET_Y * sc + hy * sc
-            O.PROPS[state["hold"]](fr, fx + side * 20 * sc, fy - 40 * sc, 0.95 * sc / 0.86)
+            O.PROPS[state["hold"]](fr, fx + side * 20 * sc, fy - 40 * sc, 0.95 * sc)
         if a.get("label"):
             text = spec.get("label", a["who"].title()) if a["label"] is True else str(a["label"])
             ts = t_from + (float(a.get("enter_dur", 1.3)) if enter in ("left", "right") else 0.2)
             k = min(O.ease((t - ts) / 0.25), 1 - O.ease((t - ts - 2.6) / 0.3))
-            O.tag(fr, text, x, y - FEET_Y * sc + 20, k)
+            g = geo(spec)
+            top = g["head"][1] - g["r"] - (100 if spec.get("kind") == "chap" else 20)
+            O.tag(fr, text, x, y - (FEET_Y - top) * sc, k)
 
     # -------------------------------------------------------------- overlays
     def _overlays(self, fr, sh, t, span, tint):
         tl = self.tl
         ovs = sh.get("overlays", [])
         chips = [o for o in ovs if o["type"] == "chip"]
-        hook_on = False
         for o in ovs:
             t0 = tl.ref(o.get("at", "shot"), span)
             if o["type"] == "chip":
@@ -152,8 +153,12 @@ class Renderer:
             k = O.ease((t - t0) / 0.3)
             typ = o["type"]
             if typ == "hook":
-                O.hook(fr, o["lines"], O.ease((t - t0) / 0.35))
-                hook_on = True
+                self._head["title"] = o["lines"]
+                self._head["k_title"] = O.ease((t - t0) / 0.35)
+            elif typ == "focus":
+                O.focus(fr, o["x"], o["y"], o.get("r", 120), O.ease((t - t0) / 0.6))
+            elif typ == "dim":
+                O.dim(fr, o["x0"], o["x1"], o["y"], o.get("text"), O.ease((t - t0) / 0.5))
             elif typ == "board":
                 ks = O.ease((t - tl.ref(o["strike"], span)) / 0.35) if "strike" in o else 0
                 kn = O.ease((t - tl.ref(o["reveal"], span)) / 0.4) if "reveal" in o else (1.0 if o.get("new") and "strike" not in o else 0)
@@ -194,7 +199,8 @@ class Renderer:
             nxt = [tl.ref(c.get("at", "shot"), span) for c in chips if tl.ref(c.get("at", "shot"), span) > t0]
             t1 = tl.ref(o["until"], span) if "until" in o else (min(nxt) if nxt else span[1])
             if t0 <= t < t1:
-                O.chip(fr, o["text"], O.ease((t - t0) / 0.3), y=560 if hook_on else 228)
+                self._head["label"] = o["text"]
+                self._head["k_label"] = O.ease((t - t0) / 0.3)
 
     # -------------------------------------------------------------- frame
     def frame(self, t: float) -> Image.Image:
@@ -205,9 +211,14 @@ class Renderer:
         span = (s0, s1)
         bg = sh["bg"]
         fr = bg_frame(bg, t - s0, s1 - s0)
-        tint = tuple(sh.get("tint", TINT[bg]))
+        tint = None
+        si = next(i for i, x in enumerate(tl.shots) if x[0] == s0)
+        title = sh.get("title")
+        self._head = {"label": sh.get("label"), "k_label": 1.0, "title": title,
+                      "k_title": O.ease((t - s0 - 0.15) / 0.35) if title else 0.0}
+        O.auto_crosshairs(fr, seed=si * 7 + 3, n=int(sh.get("crosshairs", 3)))
         # actors drawn back to front: smaller scale (further away) first, then by list order
-        actors = sorted(enumerate(sh.get("actors", [])), key=lambda ia: (ia[1].get("scale", 0.86), ia[0]))
+        actors = sorted(enumerate(sh.get("actors", [])), key=lambda ia: (ia[1].get("y", FEET), ia[0]))
         # cracks, crowds and portraits sit behind the actors
         back = [o for o in sh.get("overlays", []) if o["type"] in ("crack", "crowd", "portrait")]
         front = [o for o in sh.get("overlays", []) if o["type"] not in ("crack", "crowd", "portrait")]
@@ -215,7 +226,8 @@ class Renderer:
         for _, a in actors:
             self._actor(fr, a, t, span, tint)
         self._overlays(fr, dict(sh, overlays=front), t, span, tint)
-        O.header(fr, self.label)
+        h = self._head
+        O.header(fr, h["label"], h["k_label"], h["title"], h["k_title"])
         for c in self.captions:
             if c["start"] <= t < c["end"]:
                 O.sub_bar(fr, c["lines"])
@@ -223,5 +235,5 @@ class Renderer:
             for edge in (s0_, s1_):
                 dd = abs(t - edge)
                 if dd < FADE and 0 < edge < tl.total:
-                    fr.alpha_composite(Image.new("RGBA", fr.size, (0, 0, 0, int(255 * (1 - dd / FADE)))))
+                    fr.alpha_composite(Image.new("RGBA", fr.size, PAPER[:3] + (int(255 * (1 - dd / FADE)),)))
         return fr.convert("RGB")

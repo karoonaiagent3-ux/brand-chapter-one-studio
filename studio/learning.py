@@ -210,7 +210,7 @@ def clip_metrics(cdir: Path, prev_types: list[str] | None) -> dict:
     fixes = None
     if review.exists():
         txt = review.read_text(encoding="utf-8")
-        m = re.search(r"รอบที่ 1[^\n]*?แก้ (\d+) จุด", txt)
+        m = re.search(r"รอบ(?:ที่)? ?1[^\n]*?แก้ (\d+) จุด", txt)
         fixes = int(m.group(1)) if m else None  # not recorded = unknown, never assumed 0
 
     def qc(v):

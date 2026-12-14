@@ -16,8 +16,8 @@ Story Analyst · อ่านจาก Research Pack R1–R20
 คำถามขัดความเชื่อใน 10 วินาที (s02): "So why would a tyre company tell you where to eat?" ตอบใน s21 และ s28
 
 ## โครงฉากทั้งคลิป (playbook 12)
-เทียบลำดับชนิดฉาก**ทั้ง 33 ฉาก**กับ BCO-010 ด้วย difflib (สูตรเดียวกับ studio/learning.py) = **0.438** (เป้า < 0.5; ร่างแรก 0.594)
-เปลี่ยนช่วงกลาง: year → stat (s12), stat → fact (s26), fact → stat (s27) · มี quote 2 ฉาก (s18 s24) ซึ่ง BCO-010 ไม่มี
+เทียบลำดับชนิดฉาก**ทั้ง 33 ฉาก**กับ BCO-010 ด้วย difflib (สูตรเดียวกับ studio/learning.py) = **0.469** (เป้า < 0.5; ร่างแรก 0.594 → 0.438 → หลังเปลี่ยน s07 เป็นกราฟิกเพราะรูปไม่ตรง 0.500 → เปลี่ยน s14 stat → fact)
+เปลี่ยนช่วงกลาง: year → stat (s12), stat → fact (s14 s26), fact → stat (s27) · มี quote 2 ฉาก (s18 s24) ซึ่ง BCO-010 ไม่มี
 
 ## ข้ออ้างที่บทต้องรักษาความหมาย
 - "fewer than 3,000 cars" เป็นตัวเลขของ Michelin **ตอนก่อตั้ง 1889** (R4) ห้ามผูกกับปี 1900

@@ -12,7 +12,7 @@
    ]
   },
   {
-   "asset": "รูปถ่ายในฉาก photo (s01 s02b s05 s06 s07 s13 s13b s16 s17 s20 s23 s29)",
+   "asset": "รูปถ่ายในฉาก photo (s01 s02b s05 s06 s13 s13b s16 s17 s20 s23 s29)",
    "source": "Wikimedia Commons ผ่าน studio/images.py (ผู้สร้าง/ใบอนุญาตรายรูปใน images/credits.json)",
    "license": "Public domain / CC BY / CC BY-SA เท่านั้น ต้องใส่เครดิตบนจอและในคำอธิบาย",
    "used_in": [

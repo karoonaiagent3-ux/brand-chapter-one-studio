@@ -46,6 +46,13 @@ Fact-check & Rights · 2026-12-15 · ผล: **PASS** (รอบ 1 หลัง�
 หลังแก้: ไม่พบข้ออ้างที่ไม่มี R# · ไม่มีคำเกินจริง · ข้ออ้างความมั่นใจกลางทุกข้อมีคำบอกระดับ · ไม่ใช้ R9 R20 (lateral check ไม่ผ่าน)
 
 ## สิทธิ์
-- ฉาก photo 12/33 (36%) ทุกไฟล์มาจาก Wikimedia Commons ผ่าน studio/images.py (ใบอนุญาตรายรูปใน images/credits.json หลังดึง) ต้องเปิด review.jpg ยืนยันก่อนเรนเดอร์
+- ฉาก photo 11/33 (33%) ทุกไฟล์มาจาก Wikimedia Commons ผ่าน studio/images.py (ใบอนุญาตรายรูปใน images/credits.json หลังดึง) ต้องเปิด review.jpg ยืนยันก่อนเรนเดอร์
 - ไม่ใช้ Bibendum โลโก้ Michelin หรือโลโก้ MICHELIN Guide (ฉาก s18 s18b เป็นกราฟิกตัวอักษรเท่านั้น)
 - s05 ไฟล์ .tif (ETH-Bibliothek) ถ้า images.py ดึงไม่ได้ ให้เปลี่ยนเป็นฉากกราฟิก (playbook 3)
+
+## หลังดึงรูป (Art Director · เปิด images/review.jpg ครบ 12 รูป)
+- s07 ได้รูปถนน Rue André Édouard Michelin (Rueil-Malmaison, 2023) ไม่ใช่ตัว Édouard → เปลี่ยนเป็นฉาก fact (ข้อความเดิมจากบท R3 R6) ลบ s07.jpg และ credits ของ s07
+- s05 เป็นภาพเมือง Clermont-Ferrand มีโรงงาน Michelin (ป้ายในรูปเขียนปี 1931) → caption "Clermont-Ferrand, with the Michelin factories" ไม่อ้างปี 1889
+- s14 stat → fact (ข้อความจาก R8 เดิม) เพื่อให้โครงฉากต่างจาก BCO-010 (0.469)
+- รูปที่เหลือตรง caption: ปกคู่มือ (s01 s20 ไฟล์เดียว 2 ฉาก) ยางยุคแรก (s02b s29 ไฟล์เดียว 2 ฉาก) André 2 ไฟล์เห็นหน้า (s06 s23) จักรยาน Terront (s13) Le Petit Journal ภาพ Terront (s13b) L'Éclair (s16) ยางหุ้มหนัง (s17)
+- ไม่มีข้อความบทเปลี่ยน → ผล PASS ยังใช้ได้

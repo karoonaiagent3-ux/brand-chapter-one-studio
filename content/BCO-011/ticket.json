@@ -70,11 +70,18 @@
       }
     },
     "graphics": {
-      "status": "pending",
+      "status": "done",
       "owner": "art_director",
-      "updated_at": null,
-      "note": null,
-      "outputs": {}
+      "updated_at": "2026-12-15T03:40:43+07:00",
+      "note": "ปก A (1900 FREE GUIDE) B (1891 A FLAT TYRE) เปิดไฟล์ -phone แล้วอ่านได้ · EXP-012 (ปก B รูปจริง) ยังทำไม่ได้: studio/thumbnail.py มีแค่ style statement/year · ดึงรูปแล้วเปิด review.jpg: s07 ได้รูปถนน → กราฟิก, แก้ caption s05 · ฉากรูป 11/33 (33%) · toon.json ตัวละคร 7 คน --check ผ่าน เปิด stills แล้ว ย้ายป้าย 4 จุดที่บังหัว Chap",
+      "outputs": {
+        "thumbnails": [
+          "content/BCO-011/thumbnails/BCO-011-thumb-A.jpg",
+          "content/BCO-011/thumbnails/BCO-011-thumb-B.jpg"
+        ],
+        "rights": "content/BCO-011/rights.json",
+        "toon": "content/BCO-011/toon.json"
+      }
     },
     "voice": {
       "status": "pending",
@@ -209,7 +216,15 @@
       "detail": "script_review",
       "note": null,
       "handoff_to": "art_director, voice_producer"
+    },
+    {
+      "at": "2026-12-15T03:40:43+07:00",
+      "actor": "art_director",
+      "event": "stage_done",
+      "detail": "graphics",
+      "note": "ปก A (1900 FREE GUIDE) B (1891 A FLAT TYRE) เปิดไฟล์ -phone แล้วอ่านได้ · EXP-012 (ปก B รูปจริง) ยังทำไม่ได้: studio/thumbnail.py มีแค่ style statement/year · ดึงรูปแล้วเปิด review.jpg: s07 ได้รูปถนน → กราฟิก, แก้ caption s05 · ฉากรูป 11/33 (33%) · toon.json ตัวละคร 7 คน --check ผ่าน เปิด stills แล้ว ย้ายป้าย 4 จุดที่บังหัว Chap",
+      "handoff_to": "video_editor"
     }
   ],
-  "updated_at": "2026-12-15T03:37:13+07:00"
+  "updated_at": "2026-12-15T03:40:43+07:00"
 }

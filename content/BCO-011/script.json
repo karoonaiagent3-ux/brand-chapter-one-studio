@@ -135,7 +135,7 @@
     "search": "Clermont-Ferrand Usines Michelin",
     "file": "File:ETH-BIB-Clermont-Ferrand, Usines Michelin-Dia 247-05533.tif",
     "tag": "CLERMONT-FERRAND",
-    "caption": "Michelin factories in Clermont-Ferrand"
+    "caption": "Clermont-Ferrand, with the Michelin factories"
    }
   },
   {
@@ -160,11 +160,11 @@
    ],
    "narration": "The younger one was Édouard, born in 1859. And it was Édouard who met the cyclist.",
    "scene": {
-    "type": "photo",
-    "search": "Edouard Michelin",
-    "file": "File:Edouard Michelin.jpg",
-    "tag": "ÉDOUARD",
-    "caption": "Édouard Michelin"
+    "type": "fact",
+    "label": "ÉDOUARD",
+    "headline": "The younger brother",
+    "body": "Édouard Michelin, born 1859",
+    "note": "He met the cyclist"
    }
   },
   {
@@ -268,9 +268,11 @@
    ],
    "narration": "The race was about twelve hundred kilometres. Michelin calls it the company's first win in competition.",
    "scene": {
-    "type": "stat",
-    "value": "1,200 km",
-    "label": "Paris to Brest and back, roughly"
+    "type": "fact",
+    "label": "ABOUT 1,200 KM",
+    "headline": "Paris to Brest and back",
+    "body": "Won on removable tyres",
+    "note": "Michelin's first win in competition"
    }
   },
   {

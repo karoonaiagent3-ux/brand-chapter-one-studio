@@ -1,0 +1,1871 @@
+{
+  "content_id": "BCO-011",
+  "render_version": 1,
+  "script_version": 1,
+  "format": "long_16x9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "seconds": 176.97,
+  "placeholder_voice": false,
+  "segments": [
+    {
+      "id": "s01",
+      "start": 0.35,
+      "end": 7.086
+    },
+    {
+      "id": "s02",
+      "start": 7.406,
+      "end": 12.012
+    },
+    {
+      "id": "s02b",
+      "start": 12.332,
+      "end": 15.924
+    },
+    {
+      "id": "s03",
+      "start": 16.244,
+      "end": 22.607
+    },
+    {
+      "id": "s04",
+      "start": 22.927,
+      "end": 29.229
+    },
+    {
+      "id": "s05",
+      "start": 29.549,
+      "end": 34.132
+    },
+    {
+      "id": "s06",
+      "start": 34.452,
+      "end": 37.63
+    },
+    {
+      "id": "s07",
+      "start": 37.95,
+      "end": 43.168
+    },
+    {
+      "id": "s08",
+      "start": 43.488,
+      "end": 48.044
+    },
+    {
+      "id": "s09",
+      "start": 48.364,
+      "end": 51.937
+    },
+    {
+      "id": "s10",
+      "start": 52.257,
+      "end": 57.027
+    },
+    {
+      "id": "s11",
+      "start": 57.347,
+      "end": 61.864
+    },
+    {
+      "id": "s12",
+      "start": 62.184,
+      "end": 67.554
+    },
+    {
+      "id": "s13",
+      "start": 67.874,
+      "end": 73.564
+    },
+    {
+      "id": "s13b",
+      "start": 73.884,
+      "end": 79.502
+    },
+    {
+      "id": "s14",
+      "start": 79.822,
+      "end": 84.92
+    },
+    {
+      "id": "s15",
+      "start": 85.24,
+      "end": 87.103
+    },
+    {
+      "id": "s16",
+      "start": 87.423,
+      "end": 93.795
+    },
+    {
+      "id": "s17",
+      "start": 94.115,
+      "end": 98.73
+    },
+    {
+      "id": "s18",
+      "start": 99.05,
+      "end": 104.284
+    },
+    {
+      "id": "s18b",
+      "start": 104.604,
+      "end": 110.997
+    },
+    {
+      "id": "s19",
+      "start": 111.317,
+      "end": 112.765
+    },
+    {
+      "id": "s20",
+      "start": 113.085,
+      "end": 118.258
+    },
+    {
+      "id": "s21",
+      "start": 118.578,
+      "end": 127.145
+    },
+    {
+      "id": "s22",
+      "start": 127.465,
+      "end": 132.746
+    },
+    {
+      "id": "s23",
+      "start": 133.066,
+      "end": 137.577
+    },
+    {
+      "id": "s24",
+      "start": 137.897,
+      "end": 144.514
+    },
+    {
+      "id": "s25",
+      "start": 144.834,
+      "end": 148.018
+    },
+    {
+      "id": "s26",
+      "start": 148.338,
+      "end": 153.918
+    },
+    {
+      "id": "s27",
+      "start": 154.238,
+      "end": 159.722
+    },
+    {
+      "id": "s28",
+      "start": 160.042,
+      "end": 164.541
+    },
+    {
+      "id": "s29",
+      "start": 164.861,
+      "end": 170.562
+    },
+    {
+      "id": "s30",
+      "start": 170.882,
+      "end": 176.069
+    }
+  ],
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 7.41,
+      "segment": "s01",
+      "type": "photo",
+      "onscreen": [
+        "FRANCE",
+        "An early MICHELIN Guide"
+      ]
+    },
+    {
+      "start": 7.41,
+      "end": 12.33,
+      "segment": "s02",
+      "type": "cold_open",
+      "onscreen": [
+        "EP.11  ·  MICHELIN",
+        "Tyres or food?"
+      ]
+    },
+    {
+      "start": 12.33,
+      "end": 16.24,
+      "segment": "s02b",
+      "type": "photo",
+      "onscreen": [
+        "MICHELIN",
+        "An early Michelin tyre on display"
+      ]
+    },
+    {
+      "start": 16.24,
+      "end": 22.93,
+      "segment": "s03",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 1",
+        "An old factory",
+        "1832 to 1889"
+      ]
+    },
+    {
+      "start": 22.93,
+      "end": 29.55,
+      "segment": "s04",
+      "type": "year",
+      "onscreen": [
+        1832,
+        "CLERMONT-FERRAND",
+        "Rubber goods and farm machinery"
+      ]
+    },
+    {
+      "start": 29.55,
+      "end": 34.45,
+      "segment": "s05",
+      "type": "photo",
+      "onscreen": [
+        "CLERMONT-FERRAND",
+        "Clermont-Ferrand, with the Michelin factories"
+      ]
+    },
+    {
+      "start": 34.45,
+      "end": 37.95,
+      "segment": "s06",
+      "type": "photo",
+      "onscreen": [
+        "ANDRÉ",
+        "André Michelin"
+      ]
+    },
+    {
+      "start": 37.95,
+      "end": 43.49,
+      "segment": "s07",
+      "type": "fact",
+      "onscreen": [
+        "ÉDOUARD",
+        "The younger brother",
+        "Édouard Michelin, born 1859",
+        "He met the cyclist"
+      ]
+    },
+    {
+      "start": 43.49,
+      "end": 48.36,
+      "segment": "s08",
+      "type": "stat",
+      "onscreen": [
+        "< 3,000",
+        "Cars in France at the time, by Michelin's count"
+      ]
+    },
+    {
+      "start": 48.36,
+      "end": 52.26,
+      "segment": "s09",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 2",
+        "A flat tyre",
+        "1891"
+      ]
+    },
+    {
+      "start": 52.26,
+      "end": 57.35,
+      "segment": "s10",
+      "type": "fact",
+      "onscreen": [
+        "THE VISIT",
+        "A cyclist with a flat",
+        "He came to the factory for a repair",
+        "As Michelin tells it"
+      ]
+    },
+    {
+      "start": 57.35,
+      "end": 62.18,
+      "segment": "s11",
+      "type": "fact",
+      "onscreen": [
+        "THE IDEA",
+        "A tyre you can take off",
+        "Remove it, repair it, put it back",
+        "Édouard Michelin's idea"
+      ]
+    },
+    {
+      "start": 62.18,
+      "end": 67.87,
+      "segment": "s12",
+      "type": "stat",
+      "onscreen": [
+        "1891",
+        "Michelin's first removable bicycle tyre, patented"
+      ]
+    },
+    {
+      "start": 67.87,
+      "end": 73.88,
+      "segment": "s13",
+      "type": "photo",
+      "onscreen": [
+        "PARIS–BREST–PARIS",
+        "Charles Terront's bicycle at L'Aventure Michelin"
+      ]
+    },
+    {
+      "start": 73.88,
+      "end": 79.82,
+      "segment": "s13b",
+      "type": "photo",
+      "onscreen": [
+        "TERRONT",
+        "Charles Terront"
+      ]
+    },
+    {
+      "start": 79.82,
+      "end": 85.24,
+      "segment": "s14",
+      "type": "fact",
+      "onscreen": [
+        "ABOUT 1,200 KM",
+        "Paris to Brest and back",
+        "Won on removable tyres",
+        "Michelin's first win in competition"
+      ]
+    },
+    {
+      "start": 85.24,
+      "end": 87.42,
+      "segment": "s15",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 3",
+        "From bikes to cars",
+        "1895 to 1898"
+      ]
+    },
+    {
+      "start": 87.42,
+      "end": 94.11,
+      "segment": "s16",
+      "type": "photo",
+      "onscreen": [
+        "L'ÉCLAIR",
+        "The car called L'Éclair"
+      ]
+    },
+    {
+      "start": 94.11,
+      "end": 99.05,
+      "segment": "s17",
+      "type": "photo",
+      "onscreen": [
+        "TYRES",
+        "An early Michelin leather tyre protector"
+      ]
+    },
+    {
+      "start": 99.05,
+      "end": 104.6,
+      "segment": "s18",
+      "type": "quote",
+      "onscreen": [
+        "With arms, it would make a man.",
+        "Édouard Michelin, as the legend goes"
+      ]
+    },
+    {
+      "start": 104.6,
+      "end": 111.32,
+      "segment": "s18b",
+      "type": "fact",
+      "onscreen": [
+        "1898",
+        "A man made of tyres",
+        "Nunc est bibendum",
+        "Now is the time to drink"
+      ]
+    },
+    {
+      "start": 111.32,
+      "end": 113.08,
+      "segment": "s19",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 4",
+        "A free guide",
+        "1900 to 1931"
+      ]
+    },
+    {
+      "start": 113.08,
+      "end": 118.58,
+      "segment": "s20",
+      "type": "photo",
+      "onscreen": [
+        "GUIDE",
+        "An early MICHELIN Guide"
+      ]
+    },
+    {
+      "start": 118.58,
+      "end": 127.46,
+      "segment": "s21",
+      "type": "fact",
+      "onscreen": [
+        "INSIDE",
+        "Hotels, food, mechanics",
+        "Fuel stations, maps and city plans",
+        "Made to get people driving"
+      ]
+    },
+    {
+      "start": 127.46,
+      "end": 133.07,
+      "segment": "s22",
+      "type": "stat",
+      "onscreen": [
+        "35,000",
+        "Copies of the first guide, given away free"
+      ]
+    },
+    {
+      "start": 133.07,
+      "end": 137.9,
+      "segment": "s23",
+      "type": "photo",
+      "onscreen": [
+        "ANDRÉ",
+        "André Michelin"
+      ]
+    },
+    {
+      "start": 137.9,
+      "end": 144.83,
+      "segment": "s24",
+      "type": "quote",
+      "onscreen": [
+        "Man only truly respects what he pays for.",
+        "André Michelin, as Michelin tells it"
+      ]
+    },
+    {
+      "start": 144.83,
+      "end": 148.34,
+      "segment": "s25",
+      "type": "year",
+      "onscreen": [
+        1926,
+        "STARS",
+        "The first restaurant stars"
+      ]
+    },
+    {
+      "start": 148.34,
+      "end": 154.24,
+      "segment": "s26",
+      "type": "fact",
+      "onscreen": [
+        "1931",
+        "Three stars",
+        "Exceptional cuisine",
+        "Worth a special journey"
+      ]
+    },
+    {
+      "start": 154.24,
+      "end": 160.04,
+      "segment": "s27",
+      "type": "stat",
+      "onscreen": [
+        "1933",
+        "Anonymous inspectors, by Michelin's account"
+      ]
+    },
+    {
+      "start": 160.04,
+      "end": 164.86,
+      "segment": "s28",
+      "type": "timeline",
+      "onscreen": [
+        "MICHELIN'S FIRST PAGES",
+        "1832",
+        "Factory",
+        "1889",
+        "Brothers",
+        "1891",
+        "Tyre",
+        "1898",
+        "Poster",
+        "1900",
+        "Guide",
+        "1926",
+        "Star"
+      ]
+    },
+    {
+      "start": 164.86,
+      "end": 170.88,
+      "segment": "s29",
+      "type": "photo",
+      "onscreen": [
+        "MICHELIN",
+        "An early Michelin tyre on display"
+      ]
+    },
+    {
+      "start": 170.88,
+      "end": 176.99,
+      "segment": "s30",
+      "type": "outro",
+      "onscreen": [
+        "Subscribe to Brand Chapter One",
+        "Next: another famous brand, and a first page you may never have heard"
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.35,
+      "end": 2.113,
+      "text": "1900. France. A tyre company",
+      "segment": "s01"
+    },
+    {
+      "start": 2.113,
+      "end": 3.813,
+      "text": "prints thirty-five thousand",
+      "segment": "s01"
+    },
+    {
+      "start": 3.813,
+      "end": 5.89,
+      "text": "guidebooks for drivers, and gives",
+      "segment": "s01"
+    },
+    {
+      "start": 5.89,
+      "end": 7.086,
+      "text": "them away for free.",
+      "segment": "s01"
+    },
+    {
+      "start": 7.406,
+      "end": 8.973,
+      "text": "Today, that guide hands out stars",
+      "segment": "s02"
+    },
+    {
+      "start": 8.973,
+      "end": 10.398,
+      "text": "to restaurants. So why would a",
+      "segment": "s02"
+    },
+    {
+      "start": 10.398,
+      "end": 11.823,
+      "text": "tyre company tell you where to",
+      "segment": "s02"
+    },
+    {
+      "start": 11.823,
+      "end": 12.013,
+      "text": "eat?",
+      "segment": "s02"
+    },
+    {
+      "start": 12.332,
+      "end": 13.965,
+      "text": "Today on Brand Chapter One, we",
+      "segment": "s02b"
+    },
+    {
+      "start": 13.965,
+      "end": 15.434,
+      "text": "open the very first page of",
+      "segment": "s02b"
+    },
+    {
+      "start": 15.434,
+      "end": 15.924,
+      "text": "Michelin.",
+      "segment": "s02b"
+    },
+    {
+      "start": 16.244,
+      "end": 17.252,
+      "text": "The story starts in",
+      "segment": "s03"
+    },
+    {
+      "start": 17.252,
+      "end": 18.842,
+      "text": "Clermont-Ferrand, France, at a",
+      "segment": "s03"
+    },
+    {
+      "start": 18.842,
+      "end": 20.115,
+      "text": "factory that was already",
+      "segment": "s03"
+    },
+    {
+      "start": 20.115,
+      "end": 21.706,
+      "text": "fifty-seven years old when the",
+      "segment": "s03"
+    },
+    {
+      "start": 21.706,
+      "end": 22.607,
+      "text": "brothers arrived.",
+      "segment": "s03"
+    },
+    {
+      "start": 22.927,
+      "end": 24.851,
+      "text": "In 1832, Aristide Barbier and",
+      "segment": "s04"
+    },
+    {
+      "start": 24.851,
+      "end": 27.106,
+      "text": "Edouard Daubrée set it up, to make",
+      "segment": "s04"
+    },
+    {
+      "start": 27.106,
+      "end": 29.229,
+      "text": "rubber goods and farm machinery.",
+      "segment": "s04"
+    },
+    {
+      "start": 29.549,
+      "end": 31.447,
+      "text": "In 1889, two brothers took it",
+      "segment": "s05"
+    },
+    {
+      "start": 31.447,
+      "end": 33.608,
+      "text": "over, and renamed it Michelin and",
+      "segment": "s05"
+    },
+    {
+      "start": 33.608,
+      "end": 34.132,
+      "text": "Company.",
+      "segment": "s05"
+    },
+    {
+      "start": 34.452,
+      "end": 37.01,
+      "text": "The older brother was André, born",
+      "segment": "s06"
+    },
+    {
+      "start": 37.01,
+      "end": 37.63,
+      "text": "in 1853.",
+      "segment": "s06"
+    },
+    {
+      "start": 37.95,
+      "end": 40.102,
+      "text": "The younger one was Édouard, born",
+      "segment": "s07"
+    },
+    {
+      "start": 40.102,
+      "end": 42.124,
+      "text": "in 1859. And it was Édouard who",
+      "segment": "s07"
+    },
+    {
+      "start": 42.124,
+      "end": 43.168,
+      "text": "met the cyclist.",
+      "segment": "s07"
+    },
+    {
+      "start": 43.488,
+      "end": 44.836,
+      "text": "Because at the time, Michelin",
+      "segment": "s08"
+    },
+    {
+      "start": 44.836,
+      "end": 46.37,
+      "text": "says, there were fewer than three",
+      "segment": "s08"
+    },
+    {
+      "start": 46.37,
+      "end": 47.718,
+      "text": "thousand cars in the whole of",
+      "segment": "s08"
+    },
+    {
+      "start": 47.718,
+      "end": 48.044,
+      "text": "France.",
+      "segment": "s08"
+    },
+    {
+      "start": 48.364,
+      "end": 50.124,
+      "text": "So the turning point did not come",
+      "segment": "s09"
+    },
+    {
+      "start": 50.124,
+      "end": 51.937,
+      "text": "from cars. It came from a bicycle.",
+      "segment": "s09"
+    },
+    {
+      "start": 52.257,
+      "end": 53.981,
+      "text": "One day, a cyclist with a flat",
+      "segment": "s10"
+    },
+    {
+      "start": 53.981,
+      "end": 55.935,
+      "text": "tyre turned up at the factory, and",
+      "segment": "s10"
+    },
+    {
+      "start": 55.935,
+      "end": 57.027,
+      "text": "asked for a repair.",
+      "segment": "s10"
+    },
+    {
+      "start": 57.347,
+      "end": 59.267,
+      "text": "That meeting gave Édouard an idea:",
+      "segment": "s11"
+    },
+    {
+      "start": 59.267,
+      "end": 60.961,
+      "text": "a tyre that a rider could take",
+      "segment": "s11"
+    },
+    {
+      "start": 60.961,
+      "end": 61.864,
+      "text": "off, and repair.",
+      "segment": "s11"
+    },
+    {
+      "start": 62.184,
+      "end": 64.23,
+      "text": "In 1891, Michelin made its first",
+      "segment": "s12"
+    },
+    {
+      "start": 64.23,
+      "end": 66.276,
+      "text": "removable bicycle tyre, and took",
+      "segment": "s12"
+    },
+    {
+      "start": 66.276,
+      "end": 67.554,
+      "text": "out a patent for it.",
+      "segment": "s12"
+    },
+    {
+      "start": 67.874,
+      "end": 69.893,
+      "text": "Then came the test. A rider named",
+      "segment": "s13"
+    },
+    {
+      "start": 69.893,
+      "end": 71.668,
+      "text": "Charles Terront entered a new",
+      "segment": "s13"
+    },
+    {
+      "start": 71.668,
+      "end": 73.564,
+      "text": "race: Paris to Brest, and back.",
+      "segment": "s13"
+    },
+    {
+      "start": 73.884,
+      "end": 76.034,
+      "text": "He rode on Michelin's removable",
+      "segment": "s13b"
+    },
+    {
+      "start": 76.034,
+      "end": 77.838,
+      "text": "tyres. And on the sixth of",
+      "segment": "s13b"
+    },
+    {
+      "start": 77.838,
+      "end": 79.502,
+      "text": "September, 1891, he won.",
+      "segment": "s13b"
+    },
+    {
+      "start": 79.822,
+      "end": 81.505,
+      "text": "The race was about twelve hundred",
+      "segment": "s14"
+    },
+    {
+      "start": 81.505,
+      "end": 83.187,
+      "text": "kilometres. Michelin calls it the",
+      "segment": "s14"
+    },
+    {
+      "start": 83.187,
+      "end": 84.309,
+      "text": "company's first win in",
+      "segment": "s14"
+    },
+    {
+      "start": 84.309,
+      "end": 84.92,
+      "text": "competition.",
+      "segment": "s14"
+    },
+    {
+      "start": 85.24,
+      "end": 87.103,
+      "text": "Next, the brothers turned to cars.",
+      "segment": "s15"
+    },
+    {
+      "start": 87.423,
+      "end": 89.506,
+      "text": "In 1895, they put air-filled tyres",
+      "segment": "s16"
+    },
+    {
+      "start": 89.506,
+      "end": 91.283,
+      "text": "on a car called L'Éclair, and",
+      "segment": "s16"
+    },
+    {
+      "start": 91.283,
+      "end": 93.243,
+      "text": "raced it from Paris to Bordeaux,",
+      "segment": "s16"
+    },
+    {
+      "start": 93.243,
+      "end": 93.795,
+      "text": "and back.",
+      "segment": "s16"
+    },
+    {
+      "start": 94.115,
+      "end": 95.774,
+      "text": "Tyres were the business. To sell",
+      "segment": "s17"
+    },
+    {
+      "start": 95.774,
+      "end": 97.485,
+      "text": "more of them, the brothers needed",
+      "segment": "s17"
+    },
+    {
+      "start": 97.485,
+      "end": 98.73,
+      "text": "more people on the road.",
+      "segment": "s17"
+    },
+    {
+      "start": 99.05,
+      "end": 100.759,
+      "text": "The story goes that Édouard once",
+      "segment": "s18"
+    },
+    {
+      "start": 100.759,
+      "end": 102.361,
+      "text": "looked at a stack of tyres and",
+      "segment": "s18"
+    },
+    {
+      "start": 102.361,
+      "end": 104.07,
+      "text": "said: with arms, it would make a",
+      "segment": "s18"
+    },
+    {
+      "start": 104.07,
+      "end": 104.284,
+      "text": "man.",
+      "segment": "s18"
+    },
+    {
+      "start": 104.604,
+      "end": 106.566,
+      "text": "In 1898, a figure made of tyres",
+      "segment": "s18b"
+    },
+    {
+      "start": 106.566,
+      "end": 108.592,
+      "text": "appeared on a poster titled Nunc",
+      "segment": "s18b"
+    },
+    {
+      "start": 108.592,
+      "end": 110.618,
+      "text": "est bibendum: now is the time to",
+      "segment": "s18b"
+    },
+    {
+      "start": 110.618,
+      "end": 110.997,
+      "text": "drink.",
+      "segment": "s18b"
+    },
+    {
+      "start": 111.317,
+      "end": 112.523,
+      "text": "And that brings us back to the",
+      "segment": "s19"
+    },
+    {
+      "start": 112.523,
+      "end": 112.765,
+      "text": "guide.",
+      "segment": "s19"
+    },
+    {
+      "start": 113.085,
+      "end": 114.907,
+      "text": "In 1900, the brothers published",
+      "segment": "s20"
+    },
+    {
+      "start": 114.907,
+      "end": 116.906,
+      "text": "the first MICHELIN Guide, and gave",
+      "segment": "s20"
+    },
+    {
+      "start": 116.906,
+      "end": 118.258,
+      "text": "it to drivers for free.",
+      "segment": "s20"
+    },
+    {
+      "start": 118.578,
+      "end": 120.655,
+      "text": "Inside were hotels, restaurants,",
+      "segment": "s21"
+    },
+    {
+      "start": 120.655,
+      "end": 122.797,
+      "text": "mechanics and fuel stations, plus",
+      "segment": "s21"
+    },
+    {
+      "start": 122.797,
+      "end": 125.003,
+      "text": "maps and city plans. The aim: more",
+      "segment": "s21"
+    },
+    {
+      "start": 125.003,
+      "end": 127.145,
+      "text": "road travel, and more tyre sales.",
+      "segment": "s21"
+    },
+    {
+      "start": 127.465,
+      "end": 129.109,
+      "text": "Thirty-five thousand free copies,",
+      "segment": "s22"
+    },
+    {
+      "start": 129.109,
+      "end": 130.703,
+      "text": "from a company that started when",
+      "segment": "s22"
+    },
+    {
+      "start": 130.703,
+      "end": 132.048,
+      "text": "France had fewer than three",
+      "segment": "s22"
+    },
+    {
+      "start": 132.048,
+      "end": 132.746,
+      "text": "thousand cars.",
+      "segment": "s22"
+    },
+    {
+      "start": 133.066,
+      "end": 134.926,
+      "text": "Then, as Michelin tells it, André",
+      "segment": "s23"
+    },
+    {
+      "start": 134.926,
+      "end": 136.731,
+      "text": "saw copies of the guide propping",
+      "segment": "s23"
+    },
+    {
+      "start": 136.731,
+      "end": 137.577,
+      "text": "up a workbench.",
+      "segment": "s23"
+    },
+    {
+      "start": 137.897,
+      "end": 139.684,
+      "text": "His verdict: man only truly",
+      "segment": "s24"
+    },
+    {
+      "start": 139.684,
+      "end": 141.735,
+      "text": "respects what he pays for. From",
+      "segment": "s24"
+    },
+    {
+      "start": 141.735,
+      "end": 143.654,
+      "text": "1920, the guide was sold, for",
+      "segment": "s24"
+    },
+    {
+      "start": 143.654,
+      "end": 144.514,
+      "text": "seven francs.",
+      "segment": "s24"
+    },
+    {
+      "start": 144.834,
+      "end": 146.808,
+      "text": "In 1926, the guide began giving",
+      "segment": "s25"
+    },
+    {
+      "start": 146.808,
+      "end": 148.018,
+      "text": "restaurants a star.",
+      "segment": "s25"
+    },
+    {
+      "start": 148.338,
+      "end": 150.446,
+      "text": "In 1931, that grew to three stars.",
+      "segment": "s26"
+    },
+    {
+      "start": 150.446,
+      "end": 152.43,
+      "text": "Three meant exceptional cuisine,",
+      "segment": "s26"
+    },
+    {
+      "start": 152.43,
+      "end": 153.918,
+      "text": "worth a special journey.",
+      "segment": "s26"
+    },
+    {
+      "start": 154.238,
+      "end": 156.087,
+      "text": "And since 1933, Michelin says,",
+      "segment": "s27"
+    },
+    {
+      "start": 156.087,
+      "end": 158.058,
+      "text": "anonymous inspectors have judged",
+      "segment": "s27"
+    },
+    {
+      "start": 158.058,
+      "end": 159.722,
+      "text": "its restaurants and hotels.",
+      "segment": "s27"
+    },
+    {
+      "start": 160.042,
+      "end": 161.526,
+      "text": "So, why does a tyre company tell",
+      "segment": "s28"
+    },
+    {
+      "start": 161.526,
+      "end": 162.871,
+      "text": "you where to eat? Because the",
+      "segment": "s28"
+    },
+    {
+      "start": 162.871,
+      "end": 164.169,
+      "text": "guide was made to get people",
+      "segment": "s28"
+    },
+    {
+      "start": 164.169,
+      "end": 164.541,
+      "text": "driving.",
+      "segment": "s28"
+    },
+    {
+      "start": 164.861,
+      "end": 166.544,
+      "text": "So next time you see a Michelin",
+      "segment": "s29"
+    },
+    {
+      "start": 166.544,
+      "end": 168.227,
+      "text": "star, think of a cyclist with a",
+      "segment": "s29"
+    },
+    {
+      "start": 168.227,
+      "end": 169.639,
+      "text": "flat tyre, at a factory in",
+      "segment": "s29"
+    },
+    {
+      "start": 169.639,
+      "end": 170.562,
+      "text": "Clermont-Ferrand.",
+      "segment": "s29"
+    },
+    {
+      "start": 170.882,
+      "end": 172.611,
+      "text": "Thanks for watching Brand Chapter",
+      "segment": "s30"
+    },
+    {
+      "start": 172.611,
+      "end": 174.183,
+      "text": "One. Subscribe, and we'll open",
+      "segment": "s30"
+    },
+    {
+      "start": 174.183,
+      "end": 175.807,
+      "text": "another brand's first page next",
+      "segment": "s30"
+    },
+    {
+      "start": 175.807,
+      "end": 176.069,
+      "text": "time.",
+      "segment": "s30"
+    }
+  ],
+  "files": {
+    "video": "content/BCO-011/renders/BCO-011-long-v1.mp4",
+    "srt": "content/BCO-011/renders/BCO-011-long-v1.srt",
+    "video_vertical": "content/BCO-011/renders/BCO-011-vertical-v1.mp4",
+    "video_youtube_upload": "content/BCO-011/renders/BCO-011-long-v1-yt.mp4"
+  },
+  "upload_copy": {
+    "key": "video_youtube_upload",
+    "video": "content/BCO-011/renders/BCO-011-long-v1-yt.mp4",
+    "video_kbps": 133,
+    "bytes": 4555332,
+    "height": 720,
+    "ssim": 0.987
+  },
+  "variants": {
+    "vertical_9x16": {
+      "format": "vertical_9x16",
+      "style": "toon",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "platforms": [
+        "facebook"
+      ],
+      "video": "content/BCO-011/renders/BCO-011-vertical-v1.mp4",
+      "seconds": 169.4,
+      "toon": {
+        "style": "toon",
+        "shotlist": "toon.json",
+        "warnings": [],
+        "dropped_segments": [
+          "s02b",
+          "s30"
+        ],
+        "voice_speedup": 1.0,
+        "seconds_planned": 169.42,
+        "shots": [
+          {
+            "bg": "office",
+            "start": 0.0,
+            "end": 12.18,
+            "segments": [
+              "s01",
+              "s02"
+            ]
+          },
+          {
+            "bg": "factory",
+            "start": 12.18,
+            "end": 25.69,
+            "segments": [
+              "s03",
+              "s04"
+            ]
+          },
+          {
+            "bg": "factory",
+            "start": 25.69,
+            "end": 39.67,
+            "segments": [
+              "s05",
+              "s06",
+              "s07"
+            ]
+          },
+          {
+            "bg": "city",
+            "start": 39.67,
+            "end": 44.9,
+            "segments": [
+              "s08"
+            ]
+          },
+          {
+            "bg": "workshop",
+            "start": 44.9,
+            "end": 58.76,
+            "segments": [
+              "s09",
+              "s10",
+              "s11"
+            ]
+          },
+          {
+            "bg": "workshop",
+            "start": 58.76,
+            "end": 64.81,
+            "segments": [
+              "s12"
+            ]
+          },
+          {
+            "bg": "track",
+            "start": 64.81,
+            "end": 82.22,
+            "segments": [
+              "s13",
+              "s13b",
+              "s14"
+            ]
+          },
+          {
+            "bg": "street_night",
+            "start": 82.22,
+            "end": 91.29,
+            "segments": [
+              "s15",
+              "s16"
+            ]
+          },
+          {
+            "bg": "shop",
+            "start": 91.29,
+            "end": 108.54,
+            "segments": [
+              "s17",
+              "s18",
+              "s18b"
+            ]
+          },
+          {
+            "bg": "study",
+            "start": 108.54,
+            "end": 130.16,
+            "segments": [
+              "s19",
+              "s20",
+              "s21",
+              "s22"
+            ]
+          },
+          {
+            "bg": "workshop",
+            "start": 130.16,
+            "end": 142.13,
+            "segments": [
+              "s23",
+              "s24"
+            ]
+          },
+          {
+            "bg": "shop",
+            "start": 142.13,
+            "end": 157.38,
+            "segments": [
+              "s25",
+              "s26",
+              "s27"
+            ]
+          },
+          {
+            "bg": "town",
+            "start": 157.38,
+            "end": 169.42,
+            "segments": [
+              "s28",
+              "s29"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "id": "s01",
+            "start": 0.3,
+            "end": 7.036
+          },
+          {
+            "id": "s02",
+            "start": 7.196,
+            "end": 11.803
+          },
+          {
+            "id": "s03",
+            "start": 12.483,
+            "end": 18.846
+          },
+          {
+            "id": "s04",
+            "start": 19.006,
+            "end": 25.307
+          },
+          {
+            "id": "s05",
+            "start": 25.987,
+            "end": 30.57
+          },
+          {
+            "id": "s06",
+            "start": 30.73,
+            "end": 33.908
+          },
+          {
+            "id": "s07",
+            "start": 34.068,
+            "end": 39.286
+          },
+          {
+            "id": "s08",
+            "start": 39.966,
+            "end": 44.522
+          },
+          {
+            "id": "s09",
+            "start": 45.202,
+            "end": 48.776
+          },
+          {
+            "id": "s10",
+            "start": 48.936,
+            "end": 53.705
+          },
+          {
+            "id": "s11",
+            "start": 53.865,
+            "end": 58.382
+          },
+          {
+            "id": "s12",
+            "start": 59.062,
+            "end": 64.433
+          },
+          {
+            "id": "s13",
+            "start": 65.113,
+            "end": 70.803
+          },
+          {
+            "id": "s13b",
+            "start": 70.963,
+            "end": 76.581
+          },
+          {
+            "id": "s14",
+            "start": 76.741,
+            "end": 81.839
+          },
+          {
+            "id": "s15",
+            "start": 82.519,
+            "end": 84.381
+          },
+          {
+            "id": "s16",
+            "start": 84.541,
+            "end": 90.913
+          },
+          {
+            "id": "s17",
+            "start": 91.593,
+            "end": 96.208
+          },
+          {
+            "id": "s18",
+            "start": 96.368,
+            "end": 101.602
+          },
+          {
+            "id": "s18b",
+            "start": 101.762,
+            "end": 108.156
+          },
+          {
+            "id": "s19",
+            "start": 108.836,
+            "end": 110.283
+          },
+          {
+            "id": "s20",
+            "start": 110.443,
+            "end": 115.617
+          },
+          {
+            "id": "s21",
+            "start": 115.777,
+            "end": 124.343
+          },
+          {
+            "id": "s22",
+            "start": 124.503,
+            "end": 129.784
+          },
+          {
+            "id": "s23",
+            "start": 130.464,
+            "end": 134.975
+          },
+          {
+            "id": "s24",
+            "start": 135.135,
+            "end": 141.753
+          },
+          {
+            "id": "s25",
+            "start": 142.433,
+            "end": 145.617
+          },
+          {
+            "id": "s26",
+            "start": 145.777,
+            "end": 151.357
+          },
+          {
+            "id": "s27",
+            "start": 151.517,
+            "end": 157.0
+          },
+          {
+            "id": "s28",
+            "start": 157.68,
+            "end": 162.179
+          },
+          {
+            "id": "s29",
+            "start": 162.339,
+            "end": 168.04
+          }
+        ],
+        "captions": [
+          {
+            "start": 0.3,
+            "end": 3.761,
+            "text": "1900. France. A tyre company prints thirty-five thousand",
+            "segment": "s01"
+          },
+          {
+            "start": 3.761,
+            "end": 7.196,
+            "text": "guidebooks for drivers, and gives them away for free.",
+            "segment": "s01"
+          },
+          {
+            "start": 7.196,
+            "end": 10.174,
+            "text": "Today, that guide hands out stars to restaurants. So why would a",
+            "segment": "s02"
+          },
+          {
+            "start": 10.174,
+            "end": 11.803,
+            "text": "tyre company tell you where to eat?",
+            "segment": "s02"
+          },
+          {
+            "start": 12.483,
+            "end": 15.09,
+            "text": "The story starts in Clermont-Ferrand, France, at a",
+            "segment": "s03"
+          },
+          {
+            "start": 15.09,
+            "end": 17.959,
+            "text": "factory that was already fifty-seven years old when the",
+            "segment": "s03"
+          },
+          {
+            "start": 17.959,
+            "end": 19.006,
+            "text": "brothers arrived.",
+            "segment": "s03"
+          },
+          {
+            "start": 19.006,
+            "end": 23.207,
+            "text": "In 1832, Aristide Barbier and Edouard Daubrée set it up, to make",
+            "segment": "s04"
+          },
+          {
+            "start": 23.207,
+            "end": 25.307,
+            "text": "rubber goods and farm machinery.",
+            "segment": "s04"
+          },
+          {
+            "start": 25.987,
+            "end": 30.054,
+            "text": "In 1889, two brothers took it over, and renamed it Michelin and",
+            "segment": "s05"
+          },
+          {
+            "start": 30.054,
+            "end": 30.73,
+            "text": "Company.",
+            "segment": "s05"
+          },
+          {
+            "start": 30.73,
+            "end": 34.068,
+            "text": "The older brother was André, born in 1853.",
+            "segment": "s06"
+          },
+          {
+            "start": 34.068,
+            "end": 38.255,
+            "text": "The younger one was Édouard, born in 1859. And it was Édouard who",
+            "segment": "s07"
+          },
+          {
+            "start": 38.255,
+            "end": 39.286,
+            "text": "met the cyclist.",
+            "segment": "s07"
+          },
+          {
+            "start": 39.966,
+            "end": 42.836,
+            "text": "Because at the time, Michelin says, there were fewer than three",
+            "segment": "s08"
+          },
+          {
+            "start": 42.836,
+            "end": 44.522,
+            "text": "thousand cars in the whole of France.",
+            "segment": "s08"
+          },
+          {
+            "start": 45.202,
+            "end": 48.936,
+            "text": "So the turning point did not come from cars. It came from a bicycle.",
+            "segment": "s09"
+          },
+          {
+            "start": 48.936,
+            "end": 52.626,
+            "text": "One day, a cyclist with a flat tyre turned up at the factory, and",
+            "segment": "s10"
+          },
+          {
+            "start": 52.626,
+            "end": 53.865,
+            "text": "asked for a repair.",
+            "segment": "s10"
+          },
+          {
+            "start": 53.865,
+            "end": 57.49,
+            "text": "That meeting gave Édouard an idea: a tyre that a rider could take",
+            "segment": "s11"
+          },
+          {
+            "start": 57.49,
+            "end": 58.382,
+            "text": "off, and repair.",
+            "segment": "s11"
+          },
+          {
+            "start": 59.062,
+            "end": 63.169,
+            "text": "In 1891, Michelin made its first removable bicycle tyre, and took",
+            "segment": "s12"
+          },
+          {
+            "start": 63.169,
+            "end": 64.433,
+            "text": "out a patent for it.",
+            "segment": "s12"
+          },
+          {
+            "start": 65.113,
+            "end": 68.926,
+            "text": "Then came the test. A rider named Charles Terront entered a new",
+            "segment": "s13"
+          },
+          {
+            "start": 68.926,
+            "end": 70.963,
+            "text": "race: Paris to Brest, and back.",
+            "segment": "s13"
+          },
+          {
+            "start": 70.963,
+            "end": 74.936,
+            "text": "He rode on Michelin's removable tyres. And on the sixth of",
+            "segment": "s13b"
+          },
+          {
+            "start": 74.936,
+            "end": 76.741,
+            "text": "September, 1891, he won.",
+            "segment": "s13b"
+          },
+          {
+            "start": 76.741,
+            "end": 80.089,
+            "text": "The race was about twelve hundred kilometres. Michelin calls it the",
+            "segment": "s14"
+          },
+          {
+            "start": 80.089,
+            "end": 81.839,
+            "text": "company's first win in competition.",
+            "segment": "s14"
+          },
+          {
+            "start": 82.519,
+            "end": 84.541,
+            "text": "Next, the brothers turned to cars.",
+            "segment": "s15"
+          },
+          {
+            "start": 84.541,
+            "end": 88.388,
+            "text": "In 1895, they put air-filled tyres on a car called L'Éclair, and",
+            "segment": "s16"
+          },
+          {
+            "start": 88.388,
+            "end": 90.913,
+            "text": "raced it from Paris to Bordeaux, and back.",
+            "segment": "s16"
+          },
+          {
+            "start": 91.593,
+            "end": 94.978,
+            "text": "Tyres were the business. To sell more of them, the brothers needed",
+            "segment": "s17"
+          },
+          {
+            "start": 94.978,
+            "end": 96.368,
+            "text": "more people on the road.",
+            "segment": "s17"
+          },
+          {
+            "start": 96.368,
+            "end": 99.666,
+            "text": "The story goes that Édouard once looked at a stack of tyres and",
+            "segment": "s18"
+          },
+          {
+            "start": 99.666,
+            "end": 101.762,
+            "text": "said: with arms, it would make a man.",
+            "segment": "s18"
+          },
+          {
+            "start": 101.762,
+            "end": 105.735,
+            "text": "In 1898, a figure made of tyres appeared on a poster titled Nunc",
+            "segment": "s18b"
+          },
+          {
+            "start": 105.735,
+            "end": 108.156,
+            "text": "est bibendum: now is the time to drink.",
+            "segment": "s18b"
+          },
+          {
+            "start": 108.836,
+            "end": 110.443,
+            "text": "And that brings us back to the guide.",
+            "segment": "s19"
+          },
+          {
+            "start": 110.443,
+            "end": 114.28,
+            "text": "In 1900, the brothers published the first MICHELIN Guide, and gave",
+            "segment": "s20"
+          },
+          {
+            "start": 114.28,
+            "end": 115.777,
+            "text": "it to drivers for free.",
+            "segment": "s20"
+          },
+          {
+            "start": 115.777,
+            "end": 119.996,
+            "text": "Inside were hotels, restaurants, mechanics and fuel stations, plus",
+            "segment": "s21"
+          },
+          {
+            "start": 119.996,
+            "end": 124.503,
+            "text": "maps and city plans. The aim: more road travel, and more tyre sales.",
+            "segment": "s21"
+          },
+          {
+            "start": 124.503,
+            "end": 127.73,
+            "text": "Thirty-five thousand free copies, from a company that started when",
+            "segment": "s22"
+          },
+          {
+            "start": 127.73,
+            "end": 129.784,
+            "text": "France had fewer than three thousand cars.",
+            "segment": "s22"
+          },
+          {
+            "start": 130.464,
+            "end": 134.14,
+            "text": "Then, as Michelin tells it, André saw copies of the guide propping",
+            "segment": "s23"
+          },
+          {
+            "start": 134.14,
+            "end": 135.135,
+            "text": "up a workbench.",
+            "segment": "s23"
+          },
+          {
+            "start": 135.135,
+            "end": 138.963,
+            "text": "His verdict: man only truly respects what he pays for. From",
+            "segment": "s24"
+          },
+          {
+            "start": 138.963,
+            "end": 141.753,
+            "text": "1920, the guide was sold, for seven francs.",
+            "segment": "s24"
+          },
+          {
+            "start": 142.433,
+            "end": 145.777,
+            "text": "In 1926, the guide began giving restaurants a star.",
+            "segment": "s25"
+          },
+          {
+            "start": 145.777,
+            "end": 149.885,
+            "text": "In 1931, that grew to three stars. Three meant exceptional cuisine,",
+            "segment": "s26"
+          },
+          {
+            "start": 149.885,
+            "end": 151.517,
+            "text": "worth a special journey.",
+            "segment": "s26"
+          },
+          {
+            "start": 151.517,
+            "end": 155.355,
+            "text": "And since 1933, Michelin says, anonymous inspectors have judged",
+            "segment": "s27"
+          },
+          {
+            "start": 155.355,
+            "end": 157.0,
+            "text": "its restaurants and hotels.",
+            "segment": "s27"
+          },
+          {
+            "start": 157.68,
+            "end": 160.498,
+            "text": "So, why does a tyre company tell you where to eat? Because the",
+            "segment": "s28"
+          },
+          {
+            "start": 160.498,
+            "end": 162.339,
+            "text": "guide was made to get people driving.",
+            "segment": "s28"
+          },
+          {
+            "start": 162.339,
+            "end": 165.696,
+            "text": "So next time you see a Michelin star, think of a cyclist with a",
+            "segment": "s29"
+          },
+          {
+            "start": 165.696,
+            "end": 168.23999999999998,
+            "text": "flat tyre, at a factory in Clermont-Ferrand.",
+            "segment": "s29"
+          }
+        ],
+        "seconds": 169.4
+      }
+    }
+  },
+  "music": {
+    "source": "studio.music (generated in-house)",
+    "license": "owned by channel"
+  },
+  "fonts": [
+    "Kanit (OFL-1.1)",
+    "IBM Plex Sans Thai (OFL-1.1)",
+    "IBM Plex Mono (OFL-1.1)"
+  ]
+}

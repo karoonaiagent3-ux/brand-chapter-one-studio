@@ -1,0 +1,362 @@
+{
+  "content_id": "BCO-011",
+  "render_version": 1,
+  "script_version": 1,
+  "file": "content/BCO-011/renders/BCO-011-long-v1.mp4",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "seconds": 176.97
+  },
+  "picture": {
+    "black_segments": [],
+    "freeze_starts": []
+  },
+  "sound": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbfs": -1.3,
+    "silences": [],
+    "jump_points": []
+  },
+  "music_vs_voice": {
+    "checked": true,
+    "voice_lufs": -20.5,
+    "bed_lufs_after_gain": -32.2
+  },
+  "captions": {
+    "caption_count": 108,
+    "matches_script": true
+  },
+  "onscreen_text": {
+    "strings": 97,
+    "missing_glyphs": 0
+  },
+  "photos": {
+    "s01": {
+      "ok": true,
+      "file": "File:Guidem michelin 1900.jpg",
+      "license": "Public domain",
+      "artist": "Unknown author Unknown author"
+    },
+    "s02b": {
+      "ok": true,
+      "file": "File:Michelin early rubber and cotton tyre 5205.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Clem Rutter, Rochester, Kent."
+    },
+    "s05": {
+      "ok": true,
+      "file": "File:ETH-BIB-Clermont-Ferrand, Usines Michelin-Dia 247-05533.tif",
+      "license": "CC BY-SA 4.0",
+      "artist": "Leo Wehrli"
+    },
+    "s06": {
+      "ok": true,
+      "file": "File:André Michelin 1920.jpg",
+      "license": "Public domain",
+      "artist": "Agence de presse Meurisse"
+    },
+    "s13": {
+      "ok": true,
+      "file": "File:Vélo de Charles Terront - L'Aventure Michelin.jpg",
+      "license": "CC0",
+      "artist": "TCY"
+    },
+    "s13b": {
+      "ok": true,
+      "file": "File:Terront.jpg",
+      "license": "Public domain",
+      "artist": "Henri Meyer / Fortuné Méaulle"
+    },
+    "s16": {
+      "ok": true,
+      "file": "File:Michelin 1895 L'Eclair 5203.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Clem Rutter, Rochester, Kent."
+    },
+    "s17": {
+      "ok": true,
+      "file": "File:Michelin 1900-5 leather tyre protector 5207.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Clem Rutter, Rochester, Kent."
+    },
+    "s20": {
+      "ok": true,
+      "file": "File:Guidem michelin 1900.jpg",
+      "license": "Public domain",
+      "artist": "Unknown author Unknown author"
+    },
+    "s23": {
+      "ok": true,
+      "file": "File:1924 André Michelin.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Georges Chevalier"
+    },
+    "s29": {
+      "ok": true,
+      "file": "File:Michelin early rubber and cotton tyre 5205.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Clem Rutter, Rochester, Kent."
+    }
+  },
+  "speech": {
+    "checked": true,
+    "model": "medium",
+    "avg_similarity": 0.934,
+    "segments": [
+      {
+        "segment": "s01",
+        "start": 0.35,
+        "similarity": 0.984,
+        "heard": "1900, France, a tire company prints 35,000 guidebooks for drivers and gives them away for free."
+      },
+      {
+        "segment": "s02",
+        "start": 7.406,
+        "similarity": 0.987,
+        "heard": "Today that guide hands out stars to restaurants. So why would a tire company tell you where to eat?"
+      },
+      {
+        "segment": "s02b",
+        "start": 12.332,
+        "similarity": 0.944,
+        "heard": "Today on Brand Chapter 1, we open the very first page of Michelin."
+      },
+      {
+        "segment": "s03",
+        "start": 16.244,
+        "similarity": 0.901,
+        "heard": "The story starts in Clermont-Ferrand, France, at a factory that was already 57 years old when the brothers arrived."
+      },
+      {
+        "segment": "s04",
+        "start": 22.927,
+        "similarity": 0.897,
+        "heard": "In 1832, RSD Barbier and Edouard Dabry set it up to make rubber goods and farm machinery."
+      },
+      {
+        "segment": "s05",
+        "start": 29.549,
+        "similarity": 1.0,
+        "heard": "In 1889, two brothers took it over and renamed it Michelin and Company."
+      },
+      {
+        "segment": "s06",
+        "start": 34.452,
+        "similarity": 0.97,
+        "heard": "The older brother was Andre, born in 1853."
+      },
+      {
+        "segment": "s07",
+        "start": 37.95,
+        "similarity": 0.906,
+        "heard": "The younger one was Edward, born in 1859, and it was Edward who met the cyclist."
+      },
+      {
+        "segment": "s08",
+        "start": 43.488,
+        "similarity": 1.0,
+        "heard": "because at the time, Michelin says, there were fewer than 3,000 cars in the whole of France."
+      },
+      {
+        "segment": "s09",
+        "start": 48.364,
+        "similarity": 1.0,
+        "heard": "So the turning point did not come from cars. It came from a bicycle."
+      },
+      {
+        "segment": "s10",
+        "start": 52.257,
+        "similarity": 0.985,
+        "heard": "One day, a cyclist with a flat tire turned up at the factory and asked for a repair."
+      },
+      {
+        "segment": "s11",
+        "start": 57.347,
+        "similarity": 0.938,
+        "heard": "That meeting gave Edward an idea, a tire that a rider could take off and repair."
+      },
+      {
+        "segment": "s12",
+        "start": 62.184,
+        "similarity": 0.985,
+        "heard": "In 1891, Michelin made its first removable bicycle tire and took out a patent for it."
+      },
+      {
+        "segment": "s13",
+        "start": 67.874,
+        "similarity": 0.973,
+        "heard": "Then came the test. A rider named Charles Tarrant entered a new race, Paris to Brest and back."
+      },
+      {
+        "segment": "s13b",
+        "start": 73.884,
+        "similarity": 0.938,
+        "heard": "He rode on Michelin's removable tires. And on the 6th of September, 1891, he won."
+      },
+      {
+        "segment": "s14",
+        "start": 79.822,
+        "similarity": 0.985,
+        "heard": "The race was about 1200 kilometers. Michelin calls it the company's first winning competition."
+      },
+      {
+        "segment": "s15",
+        "start": 85.24,
+        "similarity": 0.889,
+        "heard": "Next, the brothers turn to Kars."
+      },
+      {
+        "segment": "s16",
+        "start": 87.423,
+        "similarity": 0.951,
+        "heard": "In 1895, they put air-filled tires on a car called Leclerc and raced it from Paris to Bordeaux and back."
+      },
+      {
+        "segment": "s17",
+        "start": 94.115,
+        "similarity": 0.986,
+        "heard": "Tires were the business to sell more of them. The brothers needed more people on the road"
+      },
+      {
+        "segment": "s18",
+        "start": 99.05,
+        "similarity": 0.949,
+        "heard": "The story goes that Edward once looked at a stack of tires and said, with arms, it would make a man."
+      },
+      {
+        "segment": "s18b",
+        "start": 104.604,
+        "similarity": 0.926,
+        "heard": "In 1898, a figure made of tires appeared on a poster titled non-guest by Bindam. Now is the time to drink."
+      },
+      {
+        "segment": "s19",
+        "start": 111.317,
+        "similarity": 1.0,
+        "heard": "And that brings us back to the guide."
+      },
+      {
+        "segment": "s20",
+        "start": 113.085,
+        "similarity": 1.0,
+        "heard": "In 1900, the brothers published the first Michelin Guide and gave it to drivers for free."
+      },
+      {
+        "segment": "s21",
+        "start": 118.578,
+        "similarity": 0.991,
+        "heard": "Inside were hotels, restaurants, mechanics and fuel stations, plus maps and city plans. The aim, more road travel and more tire sales."
+      },
+      {
+        "segment": "s22",
+        "start": 127.465,
+        "similarity": 1.0,
+        "heard": "35,000 free copies from a company that started when France had fewer than 3,000 cars."
+      },
+      {
+        "segment": "s23",
+        "start": 133.066,
+        "similarity": 1.0,
+        "heard": "Then, as Michelin tells it, André saw copies of the guide propping up a workbench."
+      },
+      {
+        "segment": "s24",
+        "start": 137.897,
+        "similarity": 0.938,
+        "heard": "His verdict, man only truly respects what he pays for. From 1920, the guide was sold for 7 francs."
+      },
+      {
+        "segment": "s25",
+        "start": 144.834,
+        "similarity": 0.927,
+        "heard": "In 1926, the guy began giving restaurants a star."
+      },
+      {
+        "segment": "s26",
+        "start": 148.338,
+        "similarity": 0.959,
+        "heard": "in 1931 that grew to three stars. Three-minute exceptional cuisine worth a special journey."
+      },
+      {
+        "segment": "s27",
+        "start": 154.238,
+        "similarity": 1.0,
+        "heard": "And since 1933, Michelin says, anonymous inspectors have judged its restaurants and hotels."
+      },
+      {
+        "segment": "s28",
+        "start": 160.042,
+        "similarity": 0.987,
+        "heard": "So why does a tire company tell you where to eat? Because the guide was made to get people driving."
+      },
+      {
+        "segment": "s29",
+        "start": 164.861,
+        "similarity": 0.988,
+        "heard": "So next time you see a Michelin star, think of a cyclist with a flat tire at a factory in Clermont-Ferrand."
+      },
+      {
+        "segment": "s30",
+        "start": 170.882,
+        "similarity": 0.963,
+        "heard": "Thanks for watching Brand Chapter 1. Subscribe, and we'll open another brand's first page next time."
+      }
+    ],
+    "transcript": "1900, France, a tire company prints 35,000 guidebooks for drivers and gives them away for free. Today that guide hands out stars to restaurants. So why would a tire company tell you where to eat? Today on Brand Chapter 1, we open the very first page of Michelin. The story starts in Clermont-Ferrand, France, at a factory that was already 57 years old when the brothers arrived. In 1832, RSD Barbier and Edouard Dabry set it up to make rubber goods and farm machinery. In 1889, two brothers took it over and renamed it Michelin and Company. The older brother was Andre, born in 1853. The younger one was Edward, born in 1859, and it was Edward who met the cyclist. because at the time, Michelin says, there were fewer than 3,000 cars in the whole of France. So the turning point did not come from cars. It came from a bicycle. One day, a cyclist with a flat tire turned up at the factory and asked for a repair. That meeting gave Edward an idea, a tire that a rider could take off and repair. In 1891, Michelin made its first removable bicycle tire and took out a patent for it. Then came the test. A rider named Charles Tarrant entered a new race, Paris to Brest and back. He rode on Michelin's removable tires. And on the 6th of September, 1891, he won. The race was about 1200 kilometers. Michelin calls it the company's first winning competition. Next, the brothers turn to Kars. In 1895, they put air-filled tires on a car called Leclerc and raced it from Paris to Bordeaux and back. Tires were the business to sell more of them. The brothers needed more people on the road The story goes that Edward once looked at a stack of tires and said, with arms, it would make a man. In 1898, a figure made of tires appeared on a poster titled non-guest by Bindam. Now is the time to drink. And that brings us back to the guide. In 1900, the brothers published the first Michelin Guide and gave it to drivers for free. Inside were hotels, restaurants, mechanics and fuel stations, plus maps and city plans. The aim, more road travel and more tire sales. 35,000 free copies from a company that started when France had fewer than 3,000 cars. Then, as Michelin tells it, André saw copies of the guide propping up a workbench. His verdict, man only truly respects what he pays for. From 1920, the guide was sold for 7 francs. In 1926, the guy began giving restaurants a star. in 1931 that grew to three stars. Three-minute exceptional cuisine worth a special journey. And since 1933, Michelin says, anonymous inspectors have judged its restaurants and hotels. So why does a tire company tell you where to eat? Because the guide was made to get people driving. So next time you see a Michelin star, think of a cyclist with a flat tire at a factory in Clermont-Ferrand. Thanks for watching Brand Chapter 1. Subscribe, and we'll open another brand's first page next time.",
+    "method": "per-segment"
+  },
+  "contact_sheet": "content/BCO-011/renders/BCO-011-long-v1-contact.jpg",
+  "youtube_upload_copy": {
+    "file": "content/BCO-011/renders/BCO-011-long-v1-yt.mp4",
+    "bytes": 4555332,
+    "limit": 4600000,
+    "ssim_vs_master": 0.987046,
+    "height": 720
+  },
+  "layout": {
+    "scenes": 33,
+    "overflow": [],
+    "captions_too_wide": []
+  },
+  "variants": {
+    "vertical_9x16": {
+      "file": "content/BCO-011/renders/BCO-011-vertical-v1.mp4",
+      "platforms": [
+        "facebook"
+      ],
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "seconds": 169.4
+      },
+      "style": "toon",
+      "shotlist": "toon.json",
+      "picture": {
+        "black_segments": [],
+        "freeze_starts": []
+      },
+      "sound": {
+        "integrated_lufs": -14.0,
+        "true_peak_dbfs": -1.4,
+        "silences": [],
+        "jump_points": []
+      },
+      "voice_speedup": 1.0,
+      "shorts_ready": true,
+      "contact_sheet": "content/BCO-011/renders/BCO-011-long-v1-vertical_9x16-contact.jpg"
+    }
+  },
+  "visual_review": {
+    "status": "pending",
+    "note": "Final QC (Claude) ต้องดู contact sheet และปก แล้วบันทึกผลด้วย studio.cli review"
+  },
+  "automated_verdict": "PASS",
+  "issues": []
+}

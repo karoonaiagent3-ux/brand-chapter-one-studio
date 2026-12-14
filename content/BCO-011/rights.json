@@ -1,0 +1,90 @@
+{
+ "content_id": "BCO-011",
+ "items": [
+  {
+   "asset": "กราฟิกโมชั่นทุกฉาก (ตัวอักษร ปี ตัวเลข ไทม์ไลน์)",
+   "source": "สร้างด้วยโค้ด studio/design.py, studio/scenes.py",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "video",
+    "thumbnail A",
+    "thumbnail B"
+   ]
+  },
+  {
+   "asset": "รูปถ่ายในฉาก photo (s01 s02b s05 s06 s07 s13 s13b s16 s17 s20 s23 s29)",
+   "source": "Wikimedia Commons ผ่าน studio/images.py (ผู้สร้าง/ใบอนุญาตรายรูปใน images/credits.json)",
+   "license": "Public domain / CC BY / CC BY-SA เท่านั้น ต้องใส่เครดิตบนจอและในคำอธิบาย",
+   "used_in": [
+    "video"
+   ]
+  },
+  {
+   "asset": "โลโก้ Brand Chapter One",
+   "source": "เจ้าของช่องส่งมา (brand/logo.png)",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "video outro",
+    "thumbnails"
+   ]
+  },
+  {
+   "asset": "ฟอนต์ Kanit",
+   "source": "Google Fonts / Cadson Demak",
+   "license": "SIL OFL 1.1",
+   "used_in": [
+    "video",
+    "thumbnails"
+   ]
+  },
+  {
+   "asset": "ฟอนต์ IBM Plex Sans Thai, IBM Plex Mono",
+   "source": "Google Fonts / IBM",
+   "license": "SIL OFL 1.1",
+   "used_in": [
+    "video captions/labels"
+   ]
+  },
+  {
+   "asset": "ดนตรีประกอบ",
+   "source": "สร้างด้วยโค้ด studio/music.py",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "video"
+   ]
+  },
+  {
+   "asset": "ชื่อ Michelin และ MICHELIN Guide (เป็นข้อความ)",
+   "source": "อ้างถึงในบริบทเล่าประวัติ",
+   "license": "nominative editorial use; ไม่ใช้ไฟล์โลโก้ Michelin, โลโก้ MICHELIN Guide หรือ Bibendum เป็นภาพ (s18 s18b เป็นกราฟิกตัวอักษร) ชื่อปรากฏบนตัวสินค้า/ปกคู่มือในรูปตามจริงเท่านั้น",
+   "used_in": [
+    "video",
+    "thumbnails",
+    "title"
+   ]
+  },
+  {
+   "asset": "เสียงบรรยาย",
+   "source": "Microsoft Edge TTS en-US-AndrewNeural",
+   "license": "บริการฟรี ไม่มีสัญญาเชิงพาณิชย์อย่างเป็นทางการ (บันทึกความเสี่ยงไว้)",
+   "used_in": [
+    "video"
+   ]
+  },
+  {
+   "asset": "ตัวการ์ตูน Chap และตัวละคร (Aristide Barbier, Edouard Daubrée, André, Édouard, Charles Terront, นักปั่น, ผู้ตรวจ เป็นตัวการ์ตูนทั่วไป ไม่เลียนหน้า)",
+   "source": "วาดด้วยโค้ด studio/toon (content/BCO-010/toon.json)",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "vertical 9:16"
+   ]
+  }
+ ],
+ "notes": [
+  "ไม่มีภาพ Bibendum / โลโก้ Michelin / โลโก้ MICHELIN Guide เป็นภาพ",
+  "s01 s20 ปกคู่มือ MICHELIN ยุคแรก (Commons) caption ไม่ใส่ปีจากชื่อไฟล์",
+  "s05 ไฟล์ ETH-Bibliothek (.tif) ถ้าดึงไม่ได้ให้เปลี่ยนเป็นกราฟิก",
+  "s06 s23 André Michelin คนละไฟล์ (รูปเดียวกันไม่เกิน 2 ฉาก) · s01/s20 และ s02b/s29 ใช้ไฟล์ละ 2 ฉาก",
+  "รายผู้สร้าง/ใบอนุญาตรายรูปดูใน images/credits.json หลังดึง"
+ ]
+}

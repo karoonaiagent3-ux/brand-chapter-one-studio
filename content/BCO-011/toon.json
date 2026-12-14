@@ -1,0 +1,790 @@
+{
+ "version": 1,
+ "drop": [
+  "s02b",
+  "s30"
+ ],
+ "cast": {
+  "barbier": {
+   "preset": "old_man",
+   "label": "Aristide Barbier"
+  },
+  "daubree": {
+   "preset": "man_vest",
+   "label": "Edouard Daubrée",
+   "beard": true
+  },
+  "andre": {
+   "preset": "man_suit",
+   "label": "André",
+   "mustache": true
+  },
+  "edouard": {
+   "preset": "man_vest",
+   "label": "Édouard",
+   "beard": true
+  },
+  "cyclist": {
+   "preset": "runner",
+   "label": "A cyclist"
+  },
+  "terront": {
+   "preset": "runner",
+   "label": "Charles Terront",
+   "mustache": true
+  },
+  "inspector": {
+   "preset": "boss_gray",
+   "label": "Inspector"
+  }
+ },
+ "shots": [
+  {
+   "bg": "office",
+   "segments": [
+    "s01",
+    "s02"
+   ],
+   "actors": [
+    {
+     "who": "chap",
+     "x": 300,
+     "track": [
+      {
+       "at": "s01",
+       "pose": "hold_up",
+       "hold": "paper"
+      },
+      {
+       "at": "s02",
+       "pose": "shrug",
+       "mood": "shock"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "FRANCE, 1900",
+     "at": "s01"
+    },
+    {
+     "type": "board",
+     "text": "35,000",
+     "x": 760,
+     "y": 700,
+     "at": "s01+0.8",
+     "sub": "free guidebooks"
+    },
+    {
+     "type": "hook",
+     "lines": [
+      "Tyres or food?"
+     ],
+     "at": "s02"
+    }
+   ]
+  },
+  {
+   "bg": "factory",
+   "segments": [
+    "s03",
+    "s04"
+   ],
+   "title": "An old factory",
+   "actors": [
+    {
+     "who": "barbier",
+     "x": 300,
+     "face": 1,
+     "label": true,
+     "track": [
+      {
+       "at": "s04",
+       "pose": "work"
+      }
+     ],
+     "enter": "left"
+    },
+    {
+     "who": "daubree",
+     "x": 780,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s04",
+       "pose": "hold_up",
+       "hold": "ball"
+      }
+     ],
+     "enter": "right"
+    },
+    {
+     "who": "chap",
+     "x": 540,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ],
+     "peek": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "CLERMONT-FERRAND",
+     "at": "s03"
+    },
+    {
+     "type": "chip",
+     "text": "1832 · RUBBER AND FARM MACHINERY",
+     "at": "s04"
+    }
+   ]
+  },
+  {
+   "bg": "factory",
+   "segments": [
+    "s05",
+    "s06",
+    "s07"
+   ],
+   "title": "Two brothers take over",
+   "actors": [
+    {
+     "who": "andre",
+     "x": 320,
+     "face": 1,
+     "label": true,
+     "track": [
+      {
+       "at": "s06",
+       "pose": "wave"
+      }
+     ],
+     "enter": "left"
+    },
+    {
+     "who": "edouard",
+     "x": 760,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s07",
+       "pose": "wave"
+      }
+     ],
+     "enter": "right"
+    },
+    {
+     "who": "chap",
+     "x": 540,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ],
+     "peek": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1889",
+     "at": "s05"
+    },
+    {
+     "type": "board",
+     "text": "BARBIER-DAUBRÉE",
+     "x": 540,
+     "y": 800,
+     "at": "s05+0.5",
+     "new": "MICHELIN & CIE",
+     "strike": "s05+40%",
+     "reveal": "s05+60%",
+     "scale": 0.8
+    },
+    {
+     "type": "chip",
+     "text": "ANDRÉ · BORN 1853",
+     "at": "s06"
+    },
+    {
+     "type": "chip",
+     "text": "ÉDOUARD · BORN 1859",
+     "at": "s07"
+    }
+   ]
+  },
+  {
+   "bg": "city",
+   "segments": [
+    "s08"
+   ],
+   "title": "Few cars on the road",
+   "actors": [
+    {
+     "who": "chap",
+     "x": 300,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "shrug"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "BY MICHELIN'S COUNT",
+     "at": "s08"
+    },
+    {
+     "type": "board",
+     "text": "< 3,000",
+     "x": 760,
+     "y": 700,
+     "at": "s08+0.5",
+     "sub": "cars in all of France"
+    }
+   ]
+  },
+  {
+   "bg": "workshop",
+   "segments": [
+    "s09",
+    "s10",
+    "s11"
+   ],
+   "title": "A flat tyre",
+   "actors": [
+    {
+     "who": "cyclist",
+     "x": 300,
+     "face": 1,
+     "label": true,
+     "track": [
+      {
+       "at": "s10",
+       "pose": "shrug",
+       "mood": "sad"
+      }
+     ],
+     "enter": "left"
+    },
+    {
+     "who": "edouard",
+     "x": 760,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s10",
+       "pose": "think"
+      },
+      {
+       "at": "s11",
+       "pose": "hold_up",
+       "hold": "lightbulb"
+      }
+     ]
+    },
+    {
+     "who": "chap",
+     "x": 540,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ],
+     "peek": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "A BICYCLE",
+     "at": "s09"
+    },
+    {
+     "type": "chip",
+     "text": "A CYCLIST WITH A FLAT",
+     "at": "s10"
+    },
+    {
+     "type": "chip",
+     "text": "THE IDEA",
+     "at": "s11"
+    },
+    {
+     "type": "board",
+     "text": "TAKE IT OFF",
+     "x": 540,
+     "y": 760,
+     "at": "s11+0.5",
+     "sub": "and repair it"
+    }
+   ]
+  },
+  {
+   "bg": "workshop",
+   "segments": [
+    "s12"
+   ],
+   "title": "A removable tyre",
+   "actors": [
+    {
+     "who": "edouard",
+     "x": 540,
+     "face": 0,
+     "label": true,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "cheer"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1891 · PATENT",
+     "at": "s12"
+    },
+    {
+     "type": "board",
+     "text": "REMOVABLE TYRE",
+     "x": 540,
+     "y": 760,
+     "at": "s12+0.5"
+    }
+   ]
+  },
+  {
+   "bg": "track",
+   "segments": [
+    "s13",
+    "s13b",
+    "s14"
+   ],
+   "title": "Paris to Brest and back",
+   "actors": [
+    {
+     "who": "terront",
+     "x": 540,
+     "enter": "left",
+     "label": true,
+     "face": 1,
+     "track": [
+      {
+       "at": "s13",
+       "pose": "run"
+      },
+      {
+       "at": "s13b+50%",
+       "pose": "cheer"
+      }
+     ]
+    },
+    {
+     "who": "chap",
+     "x": 880,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ],
+     "peek": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "PARIS–BREST–PARIS",
+     "at": "s13"
+    },
+    {
+     "type": "chip",
+     "text": "6 SEPTEMBER 1891",
+     "at": "s13b"
+    },
+    {
+     "type": "dim",
+     "x0": 160,
+     "x1": 920,
+     "y": 820,
+     "text": "ABOUT 1,200 KM",
+     "at": "s14"
+    }
+   ]
+  },
+  {
+   "bg": "street_night",
+   "segments": [
+    "s15",
+    "s16"
+   ],
+   "title": "From bikes to cars",
+   "actors": [
+    {
+     "who": "andre",
+     "x": 320,
+     "face": 1,
+     "label": true,
+     "track": [
+      {
+       "at": "s16",
+       "pose": "point_right"
+      }
+     ]
+    },
+    {
+     "who": "edouard",
+     "x": 760,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s16",
+       "pose": "cheer"
+      }
+     ]
+    },
+    {
+     "who": "chap",
+     "x": 540,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ],
+     "peek": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "CARS NEXT",
+     "at": "s15"
+    },
+    {
+     "type": "chip",
+     "text": "1895 · L'ÉCLAIR",
+     "at": "s16"
+    },
+    {
+     "type": "board",
+     "text": "PARIS–BORDEAUX–PARIS",
+     "x": 540,
+     "y": 760,
+     "at": "s16+0.5",
+     "scale": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "shop",
+   "segments": [
+    "s17",
+    "s18",
+    "s18b"
+   ],
+   "title": "A man made of tyres?",
+   "actors": [
+    {
+     "who": "edouard",
+     "x": 700,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s17",
+       "pose": "talk"
+      },
+      {
+       "at": "s18",
+       "pose": "point_left"
+      }
+     ]
+    },
+    {
+     "who": "chap",
+     "x": 300,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "MORE PEOPLE ON THE ROAD",
+     "at": "s17"
+    },
+    {
+     "type": "chip",
+     "text": "THE STORY GOES",
+     "at": "s18"
+    },
+    {
+     "type": "chip",
+     "text": "1898 · A POSTER",
+     "at": "s18b"
+    },
+    {
+     "type": "board",
+     "text": "NUNC EST BIBENDUM",
+     "x": 540,
+     "y": 760,
+     "at": "s18b+0.3",
+     "sub": "now is the time to drink",
+     "scale": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "study",
+   "segments": [
+    "s19",
+    "s20",
+    "s21",
+    "s22"
+   ],
+   "title": "A free guide",
+   "actors": [
+    {
+     "who": "andre",
+     "x": 320,
+     "face": 1,
+     "label": true,
+     "track": [
+      {
+       "at": "s20",
+       "pose": "offer",
+       "hold": "paper"
+      }
+     ]
+    },
+    {
+     "who": "edouard",
+     "x": 760,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s21",
+       "pose": "hold_up",
+       "hold": "paper"
+      }
+     ]
+    },
+    {
+     "who": "chap",
+     "x": 540,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ],
+     "peek": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1900 · THE FIRST GUIDE",
+     "at": "s20"
+    },
+    {
+     "type": "chip",
+     "text": "HOTELS · FOOD · MECHANICS",
+     "at": "s21"
+    },
+    {
+     "type": "board",
+     "text": "35,000",
+     "x": 540,
+     "y": 760,
+     "at": "s22",
+     "sub": "free copies"
+    }
+   ]
+  },
+  {
+   "bg": "workshop",
+   "segments": [
+    "s23",
+    "s24"
+   ],
+   "title": "Propping up a workbench",
+   "actors": [
+    {
+     "who": "andre",
+     "x": 540,
+     "face": 0,
+     "label": true,
+     "track": [
+      {
+       "at": "s23",
+       "pose": "think",
+       "mood": "shock"
+      },
+      {
+       "at": "s24",
+       "pose": "talk",
+       "mood": "angry"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "AS MICHELIN TELLS IT",
+     "at": "s23"
+    },
+    {
+     "type": "chip",
+     "text": "1920 · 7 FRANCS",
+     "at": "s24"
+    },
+    {
+     "type": "board",
+     "text": "“Man only truly respects",
+     "x": 540,
+     "y": 760,
+     "at": "s24+0.3",
+     "sub": "what he pays for.”",
+     "scale": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "shop",
+   "segments": [
+    "s25",
+    "s26",
+    "s27"
+   ],
+   "title": "Stars for restaurants",
+   "actors": [
+    {
+     "who": "inspector",
+     "x": 760,
+     "label": true,
+     "face": -1,
+     "from": "s27",
+     "track": [
+      {
+       "at": "s27",
+       "pose": "think"
+      }
+     ]
+    },
+    {
+     "who": "chap",
+     "x": 300,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1926 · ONE STAR",
+     "at": "s25"
+    },
+    {
+     "type": "chip",
+     "text": "1931 · THREE STARS",
+     "at": "s26"
+    },
+    {
+     "type": "board",
+     "text": "3 STARS",
+     "x": 760,
+     "y": 700,
+     "at": "s26+0.3",
+     "sub": "worth a special journey",
+     "until": "s27"
+    },
+    {
+     "type": "chip",
+     "text": "SINCE 1933 · ANONYMOUS INSPECTORS",
+     "at": "s27"
+    }
+   ]
+  },
+  {
+   "bg": "town",
+   "segments": [
+    "s28",
+    "s29"
+   ],
+   "title": "Made to get people driving",
+   "actors": [
+    {
+     "who": "cyclist",
+     "x": 300,
+     "face": 1,
+     "label": true,
+     "track": [
+      {
+       "at": "s29",
+       "pose": "wave"
+      }
+     ]
+    },
+    {
+     "who": "chap",
+     "x": 800,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "THE ANSWER",
+     "at": "s28"
+    },
+    {
+     "type": "board",
+     "text": "MORE DRIVING",
+     "x": 540,
+     "y": 640,
+     "at": "s28+0.5",
+     "sub": "more tyres sold"
+    },
+    {
+     "type": "chip",
+     "text": "CLERMONT-FERRAND",
+     "at": "s29"
+    }
+   ]
+  }
+ ]
+}

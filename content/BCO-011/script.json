@@ -1,0 +1,527 @@
+{
+ "content_id": "BCO-011",
+ "script_version": 1,
+ "episode_label": "EP.11 · MICHELIN",
+ "brand": "Michelin",
+ "language": "en",
+ "hooks": [
+  {
+   "id": "A",
+   "text": "1900. France. A tyre company prints thirty-five thousand guidebooks for drivers, and gives them away for free.",
+   "why": "เปิดด้วยเหตุการณ์+ปีบนรูปคู่มือ MICHELIN จริง (playbook 6) คำถามขัดความเชื่อ s02 (ทำไมบริษัทยางบอกที่กิน) ตอบใน s21/s28 (R13 R14 R15)",
+   "chosen": true
+  },
+  {
+   "id": "B",
+   "text": "Michelin stars were invented to sell tyres.",
+   "why": "สั้น แต่บอกคำตอบเลย และไม่มีรูป+วันที่ (EXP-004)",
+   "chosen": false
+  },
+  {
+   "id": "C",
+   "text": "One flat bicycle tyre led to the world's best-known restaurant guide.",
+   "why": "มีคำเกินแหล่ง (best-known) และไม่มีวันที่ในฉากแรก",
+   "chosen": false
+  }
+ ],
+ "title_options": [
+  "Why a Tyre Company Gives Restaurants Stars",
+  "Michelin Gave Away 35,000 Guides to Sell More Tyres",
+  "A Flat Bicycle Tyre: Michelin's First Page"
+ ],
+ "thumbnails": [
+  {
+   "id": "A",
+   "style": "year",
+   "year": 1900,
+   "big": "FREE GUIDE",
+   "small": "35,000 copies to sell more tyres"
+  },
+  {
+   "id": "B",
+   "style": "year",
+   "year": 1891,
+   "big": "A FLAT TYRE",
+   "small": "Where Michelin's story starts"
+  }
+ ],
+ "description": "Clermont-Ferrand, France: a rubber goods and farm machinery factory set up in 1832 by Aristide Barbier and Edouard Daubrée was taken over in 1889 by brothers André and Édouard Michelin. After a cyclist with a flat tyre came to the factory, Michelin made its first removable bicycle tyre in 1891, and Charles Terront won the first Paris–Brest–Paris on it. In 1895 came air-filled tyres on the car L'Éclair, in 1898 the Nunc est bibendum poster, and in 1900 the first MICHELIN Guide: 35,000 copies given free to drivers (in 1889, by Michelin's count, France had fewer than 3,000 cars). The guide went on sale in 1920, the first star came in 1926 and three stars in 1931. Sources: Michelin UK history, MICHELIN Guide history pages, Michelin two-wheel tyre history, Michelin Group (Paris–Clermont), Michelin Middle East (Michelin Man origins), Wikipedia.",
+ "tags": [
+  "Michelin",
+  "Michelin history",
+  "Michelin Guide",
+  "Michelin star",
+  "Michelin brothers",
+  "Charles Terront",
+  "Paris-Brest-Paris",
+  "brand history",
+  "Brand Chapter One"
+ ],
+ "segments": [
+  {
+   "id": "s01",
+   "sources": [
+    "R13",
+    "R14"
+   ],
+   "narration": "1900. France. A tyre company prints thirty-five thousand guidebooks for drivers, and gives them away for free.",
+   "scene": {
+    "type": "photo",
+    "search": "Guide Michelin 1900",
+    "file": "File:Guidem michelin 1900.jpg",
+    "tag": "FRANCE",
+    "caption": "An early MICHELIN Guide"
+   }
+  },
+  {
+   "id": "s02",
+   "sources": [
+    "R17"
+   ],
+   "narration": "Today, that guide hands out stars to restaurants. So why would a tyre company tell you where to eat?",
+   "scene": {
+    "type": "cold_open",
+    "kicker": "EP.11  ·  MICHELIN",
+    "text": "Tyres or food?"
+   }
+  },
+  {
+   "id": "s02b",
+   "sources": [],
+   "narration": "Today on Brand Chapter One, we open the very first page of Michelin.",
+   "scene": {
+    "type": "photo",
+    "search": "Michelin early tyre",
+    "file": "File:Michelin early rubber and cotton tyre 5205.JPG",
+    "tag": "MICHELIN",
+    "caption": "An early Michelin tyre on display"
+   }
+  },
+  {
+   "id": "s03",
+   "sources": [
+    "R1"
+   ],
+   "narration": "The story starts in Clermont-Ferrand, France, at a factory that was already fifty-seven years old when the brothers arrived.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 1",
+    "title": "An old factory",
+    "subtitle": "1832 to 1889"
+   }
+  },
+  {
+   "id": "s04",
+   "sources": [
+    "R1"
+   ],
+   "narration": "In 1832, Aristide Barbier and Edouard Daubrée set it up, to make rubber goods and farm machinery.",
+   "scene": {
+    "type": "year",
+    "year": 1832,
+    "from_year": 1810,
+    "tag": "CLERMONT-FERRAND",
+    "caption": "Rubber goods and farm machinery"
+   }
+  },
+  {
+   "id": "s05",
+   "sources": [
+    "R3"
+   ],
+   "narration": "In 1889, two brothers took it over, and renamed it Michelin and Company.",
+   "scene": {
+    "type": "photo",
+    "search": "Clermont-Ferrand Usines Michelin",
+    "file": "File:ETH-BIB-Clermont-Ferrand, Usines Michelin-Dia 247-05533.tif",
+    "tag": "CLERMONT-FERRAND",
+    "caption": "Michelin factories in Clermont-Ferrand"
+   }
+  },
+  {
+   "id": "s06",
+   "sources": [
+    "R3"
+   ],
+   "narration": "The older brother was André, born in 1853.",
+   "scene": {
+    "type": "photo",
+    "search": "André Michelin",
+    "file": "File:André Michelin 1920.jpg",
+    "tag": "ANDRÉ",
+    "caption": "André Michelin"
+   }
+  },
+  {
+   "id": "s07",
+   "sources": [
+    "R3",
+    "R6"
+   ],
+   "narration": "The younger one was Édouard, born in 1859. And it was Édouard who met the cyclist.",
+   "scene": {
+    "type": "photo",
+    "search": "Edouard Michelin",
+    "file": "File:Edouard Michelin.jpg",
+    "tag": "ÉDOUARD",
+    "caption": "Édouard Michelin"
+   }
+  },
+  {
+   "id": "s08",
+   "sources": [
+    "R4"
+   ],
+   "narration": "Because at the time, Michelin says, there were fewer than three thousand cars in the whole of France.",
+   "scene": {
+    "type": "stat",
+    "value": "< 3,000",
+    "label": "Cars in France at the time, by Michelin's count"
+   }
+  },
+  {
+   "id": "s09",
+   "sources": [
+    "R5",
+    "R7"
+   ],
+   "narration": "So the turning point did not come from cars. It came from a bicycle.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 2",
+    "title": "A flat tyre",
+    "subtitle": "1891"
+   }
+  },
+  {
+   "id": "s10",
+   "sources": [
+    "R5"
+   ],
+   "narration": "One day, a cyclist with a flat tyre turned up at the factory, and asked for a repair.",
+   "scene": {
+    "type": "fact",
+    "label": "THE VISIT",
+    "headline": "A cyclist with a flat",
+    "body": "He came to the factory for a repair",
+    "note": "As Michelin tells it"
+   }
+  },
+  {
+   "id": "s11",
+   "sources": [
+    "R6"
+   ],
+   "narration": "That meeting gave Édouard an idea: a tyre that a rider could take off, and repair.",
+   "scene": {
+    "type": "fact",
+    "label": "THE IDEA",
+    "headline": "A tyre you can take off",
+    "body": "Remove it, repair it, put it back",
+    "note": "Édouard Michelin's idea"
+   }
+  },
+  {
+   "id": "s12",
+   "sources": [
+    "R7"
+   ],
+   "narration": "In 1891, Michelin made its first removable bicycle tyre, and took out a patent for it.",
+   "scene": {
+    "type": "stat",
+    "value": "1891",
+    "label": "Michelin's first removable bicycle tyre, patented"
+   }
+  },
+  {
+   "id": "s13",
+   "sources": [
+    "R8"
+   ],
+   "narration": "Then came the test. A rider named Charles Terront entered a new race: Paris to Brest, and back.",
+   "scene": {
+    "type": "photo",
+    "search": "Charles Terront bicycle",
+    "file": "File:Vélo de Charles Terront - L'Aventure Michelin.jpg",
+    "tag": "PARIS–BREST–PARIS",
+    "caption": "Charles Terront's bicycle at L'Aventure Michelin"
+   }
+  },
+  {
+   "id": "s13b",
+   "sources": [
+    "R8"
+   ],
+   "narration": "He rode on Michelin's removable tyres. And on the sixth of September, 1891, he won.",
+   "scene": {
+    "type": "photo",
+    "search": "Charles Terront",
+    "file": "File:Terront.jpg",
+    "tag": "TERRONT",
+    "caption": "Charles Terront"
+   }
+  },
+  {
+   "id": "s14",
+   "sources": [
+    "R8"
+   ],
+   "narration": "The race was about twelve hundred kilometres. Michelin calls it the company's first win in competition.",
+   "scene": {
+    "type": "stat",
+    "value": "1,200 km",
+    "label": "Paris to Brest and back, roughly"
+   }
+  },
+  {
+   "id": "s15",
+   "sources": [
+    "R10"
+   ],
+   "narration": "Next, the brothers turned to cars.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 3",
+    "title": "From bikes to cars",
+    "subtitle": "1895 to 1898"
+   }
+  },
+  {
+   "id": "s16",
+   "sources": [
+    "R10"
+   ],
+   "narration": "In 1895, they put air-filled tyres on a car called L'Éclair, and raced it from Paris to Bordeaux, and back.",
+   "scene": {
+    "type": "photo",
+    "search": "Michelin L'Eclair",
+    "file": "File:Michelin 1895 L'Eclair 5203.JPG",
+    "tag": "L'ÉCLAIR",
+    "caption": "The car called L'Éclair"
+   }
+  },
+  {
+   "id": "s17",
+   "sources": [
+    "R15"
+   ],
+   "narration": "Tyres were the business. To sell more of them, the brothers needed more people on the road.",
+   "scene": {
+    "type": "photo",
+    "search": "Michelin leather tyre protector",
+    "file": "File:Michelin 1900-5 leather tyre protector 5207.JPG",
+    "tag": "TYRES",
+    "caption": "An early Michelin leather tyre protector"
+   }
+  },
+  {
+   "id": "s18",
+   "sources": [
+    "R11"
+   ],
+   "narration": "The story goes that Édouard once looked at a stack of tyres and said: with arms, it would make a man.",
+   "scene": {
+    "type": "quote",
+    "quote": "With arms, it would make a man.",
+    "by": "Édouard Michelin, as the legend goes"
+   }
+  },
+  {
+   "id": "s18b",
+   "sources": [
+    "R12"
+   ],
+   "narration": "In 1898, a figure made of tyres appeared on a poster titled Nunc est bibendum: now is the time to drink.",
+   "scene": {
+    "type": "fact",
+    "label": "1898",
+    "headline": "A man made of tyres",
+    "body": "Nunc est bibendum",
+    "note": "Now is the time to drink"
+   }
+  },
+  {
+   "id": "s19",
+   "sources": [
+    "R13"
+   ],
+   "narration": "And that brings us back to the guide.",
+   "scene": {
+    "type": "chapter",
+    "number": "CHAPTER 4",
+    "title": "A free guide",
+    "subtitle": "1900 to 1931"
+   }
+  },
+  {
+   "id": "s20",
+   "sources": [
+    "R13"
+   ],
+   "narration": "In 1900, the brothers published the first MICHELIN Guide, and gave it to drivers for free.",
+   "scene": {
+    "type": "photo",
+    "search": "Guide Michelin 1900",
+    "file": "File:Guidem michelin 1900.jpg",
+    "tag": "GUIDE",
+    "caption": "An early MICHELIN Guide"
+   }
+  },
+  {
+   "id": "s21",
+   "sources": [
+    "R15"
+   ],
+   "narration": "Inside were hotels, restaurants, mechanics and fuel stations, plus maps and city plans. The aim: more road travel, and more tyre sales.",
+   "scene": {
+    "type": "fact",
+    "label": "INSIDE",
+    "headline": "Hotels, food, mechanics",
+    "body": "Fuel stations, maps and city plans",
+    "note": "Made to get people driving"
+   }
+  },
+  {
+   "id": "s22",
+   "sources": [
+    "R14",
+    "R4"
+   ],
+   "narration": "Thirty-five thousand free copies, from a company that started when France had fewer than three thousand cars.",
+   "scene": {
+    "type": "stat",
+    "value": "35,000",
+    "label": "Copies of the first guide, given away free"
+   }
+  },
+  {
+   "id": "s23",
+   "sources": [
+    "R16"
+   ],
+   "narration": "Then, as Michelin tells it, André saw copies of the guide propping up a workbench.",
+   "scene": {
+    "type": "photo",
+    "search": "1924 André Michelin",
+    "file": "File:1924 André Michelin.jpg",
+    "tag": "ANDRÉ",
+    "caption": "André Michelin"
+   }
+  },
+  {
+   "id": "s24",
+   "sources": [
+    "R16"
+   ],
+   "narration": "His verdict: man only truly respects what he pays for. From 1920, the guide was sold, for seven francs.",
+   "scene": {
+    "type": "quote",
+    "quote": "Man only truly respects what he pays for.",
+    "by": "André Michelin, as Michelin tells it"
+   }
+  },
+  {
+   "id": "s25",
+   "sources": [
+    "R17"
+   ],
+   "narration": "In 1926, the guide began giving restaurants a star.",
+   "scene": {
+    "type": "year",
+    "year": 1926,
+    "from_year": 1920,
+    "tag": "STARS",
+    "caption": "The first restaurant stars"
+   }
+  },
+  {
+   "id": "s26",
+   "sources": [
+    "R17"
+   ],
+   "narration": "In 1931, that grew to three stars. Three meant exceptional cuisine, worth a special journey.",
+   "scene": {
+    "type": "fact",
+    "label": "1931",
+    "headline": "Three stars",
+    "body": "Exceptional cuisine",
+    "note": "Worth a special journey"
+   }
+  },
+  {
+   "id": "s27",
+   "sources": [
+    "R18"
+   ],
+   "narration": "And since 1933, Michelin says, anonymous inspectors have judged its restaurants and hotels.",
+   "scene": {
+    "type": "stat",
+    "value": "1933",
+    "label": "Anonymous inspectors, by Michelin's account"
+   }
+  },
+  {
+   "id": "s28",
+   "sources": [
+    "R13",
+    "R15"
+   ],
+   "narration": "So, why does a tyre company tell you where to eat? Because the guide was made to get people driving.",
+   "scene": {
+    "type": "timeline",
+    "title": "MICHELIN'S FIRST PAGES",
+    "items": [
+     {
+      "year": 1832,
+      "label": "Factory"
+     },
+     {
+      "year": 1889,
+      "label": "Brothers"
+     },
+     {
+      "year": 1891,
+      "label": "Tyre"
+     },
+     {
+      "year": 1898,
+      "label": "Poster"
+     },
+     {
+      "year": 1900,
+      "label": "Guide"
+     },
+     {
+      "year": 1926,
+      "label": "Star"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s29",
+   "sources": [
+    "R5",
+    "R1"
+   ],
+   "narration": "So next time you see a Michelin star, think of a cyclist with a flat tyre, at a factory in Clermont-Ferrand.",
+   "scene": {
+    "type": "photo",
+    "search": "Michelin early tyre",
+    "file": "File:Michelin early rubber and cotton tyre 5205.JPG",
+    "tag": "MICHELIN",
+    "caption": "An early Michelin tyre on display"
+   }
+  },
+  {
+   "id": "s30",
+   "sources": [],
+   "narration": "Thanks for watching Brand Chapter One. Subscribe, and we'll open another brand's first page next time.",
+   "scene": {
+    "type": "outro",
+    "cta": "Subscribe to Brand Chapter One",
+    "next": "Next: another famous brand, and a first page you may never have heard"
+   }
+  }
+ ]
+}

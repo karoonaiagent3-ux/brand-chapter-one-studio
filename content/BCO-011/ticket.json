@@ -1,0 +1,215 @@
+{
+  "content_id": "BCO-011",
+  "title": "Michelin: a tyre company that rates restaurants",
+  "created_at": "2026-12-15T03:33:17+07:00",
+  "status": "active",
+  "hold_reason": null,
+  "brief": {
+    "brand": "Michelin",
+    "format": "long_16x9",
+    "target_seconds": "180-240",
+    "audience": "Global, English-speaking, ages 15-55 (config/studio.json)",
+    "goal": "เล่าจุดเริ่มต้น Michelin: พี่น้อง André และ Édouard รับช่วงโรงงานยาง Barbier-Daubrée (ก่อตั้ง 1832) ที่ Clermont-Ferrand ปี 1889 · นักปั่นจักรยานยางรั่วมาที่โรงงาน → ยางถอดได้ สิทธิบัตร 1891 · Charles Terront ชนะ Paris–Brest–Paris 1891 · L'Éclair 1895 · Bibendum 1898 · คู่มือฟรี 1900 (35,000 เล่ม) เพื่อให้คนขับรถมากขึ้น → ขายยางมากขึ้น · 1920 เริ่มขาย · ดาว 1926/1931 ให้คนดูอยากดูจนจบ (โหมด Draft รอเจ้าของอนุมัติ)",
+    "deadline": "2026-12-15 19:00 Asia/Bangkok (เผยแพร่เมื่อเจ้าของอนุมัติเท่านั้น)",
+    "budget_cap_thb": 0,
+    "owners": {
+      "research": "researcher",
+      "script": "scriptwriter",
+      "graphics": "art_director",
+      "voice": "voice_producer",
+      "edit": "video_editor"
+    },
+    "why_this_topic": "EP เลือก Michelin จากตัวเลือกใน backlog: ยังไม่เคยทำ · มีแหล่งต้นทางจากแบรนด์ (Michelin UK news history, guide.michelin.com history, michelin.co.uk guide history, Michelin Middle East: Michelin Man origins) · คำถามขัดความเชื่อชัด (ทำไมบริษัทยางให้ดาวร้านอาหาร?) · มีรูป Commons: คู่มือ 1900, André/Édouard Michelin, จักรยาน Terront, L'Éclair 1895, ยางยุคแรก"
+  },
+  "versions": {
+    "script": 1,
+    "render": 0
+  },
+  "stages": {
+    "brief": {
+      "status": "done",
+      "owner": "executive_producer",
+      "updated_at": "2026-12-15T03:33:17+07:00",
+      "note": "EP เปิดใบงาน BCO-011 Michelin (ตัวเลือกใน backlog) ส่งต่อ Researcher",
+      "outputs": {}
+    },
+    "research": {
+      "status": "done",
+      "owner": "researcher",
+      "updated_at": "2026-12-15T03:37:13+07:00",
+      "note": "R1–R20 จากต้นทาง Michelin 6 แหล่ง + รอง 3 · lateral check: R8 R5/R6 ผ่าน (พบแหล่ง Michelin) R9 R20 ไม่ผ่าน (ไม่ใช้) · ขัดกัน: ปีก่อตั้ง 1832/1889, ปีนักปั่นยางรั่ว · ติด: ไม่มีรูปโรงงานยุคแรก ห้ามใช้ Bibendum",
+      "outputs": {
+        "file": "content/BCO-011/research.md"
+      }
+    },
+    "story": {
+      "status": "done",
+      "owner": "story_analyst",
+      "updated_at": "2026-12-15T03:37:13+07:00",
+      "note": "มุม A ทำไมบริษัทยางให้ดาวร้านอาหาร + B ยางรั่วเส้นเดียว · playbook 12: โครงฉากทั้งคลิปเหมือน BCO-010 = 0.438 (<0.5; ร่างแรก 0.594)",
+      "outputs": {
+        "file": "content/BCO-011/story.md"
+      }
+    },
+    "script": {
+      "status": "done",
+      "owner": "scriptwriter",
+      "updated_at": "2026-12-15T03:37:13+07:00",
+      "note": "อังกฤษ 529 คำ 33 ช่วง ฉากรูป 12/33 (36%) · playbook 9: ตาราง claim→R# + ค้นคำขยาย แก้ก่อนส่ง 2 คำ (all, long) ตรวจรอบแรกแก้ 1 จุด (s22 ผูกตัวเลข 3,000 คันกับปีผิด)",
+      "outputs": {
+        "file": "content/BCO-011/script.json"
+      }
+    },
+    "script_review": {
+      "status": "done",
+      "owner": "fact_rights_reviewer",
+      "updated_at": "2026-12-15T03:37:13+07:00",
+      "note": null,
+      "outputs": {
+        "evidence": "content/BCO-011/script_review.md"
+      }
+    },
+    "graphics": {
+      "status": "pending",
+      "owner": "art_director",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "voice": {
+      "status": "pending",
+      "owner": "voice_producer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "edit": {
+      "status": "pending",
+      "owner": "video_editor",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "final_factcheck": {
+      "status": "pending",
+      "owner": "fact_rights_reviewer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "final_qc": {
+      "status": "pending",
+      "owner": "final_qc",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "approval": {
+      "status": "pending",
+      "owner": "executive_producer",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "publish": {
+      "status": "pending",
+      "owner": "publisher",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "analytics_24h": {
+      "status": "pending",
+      "owner": "growth_analyst",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    },
+    "analytics_7d": {
+      "status": "pending",
+      "owner": "growth_analyst",
+      "updated_at": null,
+      "note": null,
+      "outputs": {}
+    }
+  },
+  "approvals": [
+    {
+      "at": "2026-12-15T03:37:13+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "script_review",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 0,
+      "evidence": "content/BCO-011/script_review.md",
+      "notes": []
+    }
+  ],
+  "budget": {
+    "cap_thb": 0,
+    "spent_thb": 0.0,
+    "lines": []
+  },
+  "usage": {},
+  "rights": [],
+  "publish": {
+    "platforms": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-15T03:33:17+07:00",
+      "actor": "executive_producer",
+      "event": "ticket_created",
+      "detail": "เปิดใบงาน BCO-011: Michelin: a tyre company that rates restaurants"
+    },
+    {
+      "at": "2026-12-15T03:33:17+07:00",
+      "actor": "executive_producer",
+      "event": "stage_done",
+      "detail": "brief",
+      "note": "EP เปิดใบงาน BCO-011 Michelin (ตัวเลือกใน backlog) ส่งต่อ Researcher",
+      "handoff_to": "researcher"
+    },
+    {
+      "at": "2026-12-15T03:37:13+07:00",
+      "actor": "researcher",
+      "event": "stage_done",
+      "detail": "research",
+      "note": "R1–R20 จากต้นทาง Michelin 6 แหล่ง + รอง 3 · lateral check: R8 R5/R6 ผ่าน (พบแหล่ง Michelin) R9 R20 ไม่ผ่าน (ไม่ใช้) · ขัดกัน: ปีก่อตั้ง 1832/1889, ปีนักปั่นยางรั่ว · ติด: ไม่มีรูปโรงงานยุคแรก ห้ามใช้ Bibendum",
+      "handoff_to": "story_analyst"
+    },
+    {
+      "at": "2026-12-15T03:37:13+07:00",
+      "actor": "story_analyst",
+      "event": "stage_done",
+      "detail": "story",
+      "note": "มุม A ทำไมบริษัทยางให้ดาวร้านอาหาร + B ยางรั่วเส้นเดียว · playbook 12: โครงฉากทั้งคลิปเหมือน BCO-010 = 0.438 (<0.5; ร่างแรก 0.594)",
+      "handoff_to": "scriptwriter"
+    },
+    {
+      "at": "2026-12-15T03:37:13+07:00",
+      "actor": "scriptwriter",
+      "event": "stage_done",
+      "detail": "script",
+      "note": "อังกฤษ 529 คำ 33 ช่วง ฉากรูป 12/33 (36%) · playbook 9: ตาราง claim→R# + ค้นคำขยาย แก้ก่อนส่ง 2 คำ (all, long) ตรวจรอบแรกแก้ 1 จุด (s22 ผูกตัวเลข 3,000 คันกับปีผิด)",
+      "handoff_to": "fact_rights_reviewer"
+    },
+    {
+      "at": "2026-12-15T03:37:13+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "script_review: PASS",
+      "script_version": 1,
+      "render_version": 0
+    },
+    {
+      "at": "2026-12-15T03:37:13+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "stage_done",
+      "detail": "script_review",
+      "note": null,
+      "handoff_to": "art_director, voice_producer"
+    }
+  ],
+  "updated_at": "2026-12-15T03:37:13+07:00"
+}

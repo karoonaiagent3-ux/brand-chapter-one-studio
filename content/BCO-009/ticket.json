@@ -2,7 +2,7 @@
   "content_id": "BCO-009",
   "title": "Nokia: a paper mill, not rubber boots",
   "created_at": "2026-12-13T03:36:54+07:00",
-  "status": "approved",
+  "status": "queued",
   "hold_reason": null,
   "brief": {
     "brand": "Nokia",
@@ -137,11 +137,26 @@
       }
     },
     "publish": {
-      "status": "in_progress",
+      "status": "done",
       "owner": "publisher",
-      "updated_at": "2026-12-14T18:14:35+07:00",
+      "updated_at": "2026-12-14T19:00:07+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "platforms": {
+          "youtube": {
+            "post_id": "nzsz0V6bc0g",
+            "status": "scheduled",
+            "url": "https://youtu.be/nzsz0V6bc0g",
+            "simulated": false
+          },
+          "facebook": {
+            "post_id": "1547465454099557",
+            "status": "public",
+            "url": "https://www.facebook.com/1547465454099557",
+            "simulated": false
+          }
+        }
+      }
     },
     "analytics_24h": {
       "status": "pending",
@@ -264,8 +279,21 @@
         }
       },
       "facebook": {
-        "attempts": [],
-        "waiting_for_slot": "2026-12-14T19:00:00+07:00"
+        "attempts": [
+          {
+            "at": "2026-12-14T19:00:01+07:00",
+            "render_version": 1,
+            "marker": "#BCO-009r1",
+            "outcome": "accepted"
+          }
+        ],
+        "post_id": "1547465454099557",
+        "status": "public",
+        "url": "https://www.facebook.com/1547465454099557",
+        "publish_at": null,
+        "render_version": 1,
+        "simulated": false,
+        "confirmed_at": "2026-12-14T19:00:07+07:00"
       }
     },
     "slot": "2026-12-14T19:00:00+07:00",
@@ -581,9 +609,23 @@
       "actor": "publisher",
       "event": "stage_started",
       "detail": "publish"
+    },
+    {
+      "at": "2026-12-14T19:00:01+07:00",
+      "actor": "publisher",
+      "event": "stage_started",
+      "detail": "publish"
+    },
+    {
+      "at": "2026-12-14T19:00:07+07:00",
+      "actor": "publisher",
+      "event": "stage_done",
+      "detail": "publish",
+      "note": null,
+      "handoff_to": "growth_analyst"
     }
   ],
-  "updated_at": "2026-12-14T18:14:35+07:00",
+  "updated_at": "2026-12-14T19:00:07+07:00",
   "owner_approval_request": {
     "message_id": "<179713288030.2240.15657152737629383557.BCO-009-r1@bco.studio>",
     "message_ids": [

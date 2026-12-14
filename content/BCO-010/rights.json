@@ -54,17 +54,9 @@
    ]
   },
   {
-   "asset": "เสียงบรรยาย",
-   "source": "Microsoft Edge TTS en-US-AndrewNeural",
-   "license": "บริการฟรี ไม่มีสัญญาเชิงพาณิชย์อย่างเป็นทางการ (บันทึกความเสี่ยงไว้)",
-   "used_in": [
-    "video"
-   ]
-  },
-  {
-   "asset": "ชื่อ Nokia, Mobira, Nokian (เป็นข้อความ)",
+   "asset": "ชื่อ Peugeot (เป็นข้อความ)",
    "source": "อ้างถึงในบริบทเล่าประวัติ",
-   "license": "nominative editorial use; ไม่ใช้ไฟล์โลโก้ Nokia เป็นภาพ ชื่อบนตัวเครื่องโทรศัพท์ปรากฏเล็กๆ ในรูปสินค้า (s02b s19b Nokia 1011, s16b Mobira Cityman) เท่านั้น",
+   "license": "nominative editorial use; ไม่ใช้ไฟล์โลโก้ Peugeot/สิงโตเป็นภาพ ชื่อ/ตราปรากฏเล็กๆ บนตัวสินค้าในรูป (s06 s22) เท่านั้น",
    "used_in": [
     "video",
     "thumbnails",
@@ -72,9 +64,9 @@
    ]
   },
   {
-   "asset": "รูปบุคคล s18b (Harri Holkeri, 1981)",
-   "source": "Wikimedia Commons (Kuvasiskot)",
-   "license": "CC BY 4.0 ตาม credits.json",
+   "asset": "เสียงบรรยาย",
+   "source": "Microsoft Edge TTS en-US-AndrewNeural",
+   "license": "บริการฟรี ไม่มีสัญญาเชิงพาณิชย์อย่างเป็นทางการ (บันทึกความเสี่ยงไว้)",
    "used_in": [
     "video"
    ]

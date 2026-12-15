@@ -140,7 +140,7 @@
     "publish": {
       "status": "in_progress",
       "owner": "publisher",
-      "updated_at": "2026-12-15T15:17:41+07:00",
+      "updated_at": "2026-12-15T18:00:51+07:00",
       "note": null,
       "outputs": {}
     },
@@ -453,9 +453,15 @@
       "actor": "publisher",
       "event": "stage_started",
       "detail": "publish"
+    },
+    {
+      "at": "2026-12-15T18:00:51+07:00",
+      "actor": "publisher",
+      "event": "stage_started",
+      "detail": "publish"
     }
   ],
-  "updated_at": "2026-12-15T15:17:49+07:00",
+  "updated_at": "2026-12-15T18:00:51+07:00",
   "owner_approval_request": {
     "message_id": "<179730563563.2231.8306148252047912264.BCO-011-r1@bco.studio>",
     "message_ids": [

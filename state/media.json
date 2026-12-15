@@ -15,22 +15,6 @@
     "size": 116386,
     "sha": "0f4ff7087d0a475a"
   },
-  "content/BCO-001/renders/BCO-001-long-v5.mp4": {
-    "size": 8953760,
-    "sha": "3d83418b3db666b0"
-  },
-  "content/BCO-001/renders/BCO-001-vertical-v5.mp4": {
-    "size": 8950191,
-    "sha": "603e6c5ec3f9abfb"
-  },
-  "content/BCO-002/renders/BCO-002-long-v4.mp4": {
-    "size": 24245639,
-    "sha": "4b3d7a0b93204a0d"
-  },
-  "content/BCO-002/renders/BCO-002-vertical-v4.mp4": {
-    "size": 22085505,
-    "sha": "2bf6e287c57d8725"
-  },
   "content/BCO-003/thumbnails/BCO-003-thumb-A.jpg": {
     "size": 119949,
     "sha": "8679910ac9598286"
@@ -38,14 +22,6 @@
   "content/BCO-003/thumbnails/BCO-003-thumb-B.jpg": {
     "size": 111615,
     "sha": "1bb6a1333e3cee66"
-  },
-  "content/BCO-003/renders/BCO-003-long-v2.mp4": {
-    "size": 28463203,
-    "sha": "fdfddd927b19f0a4"
-  },
-  "content/BCO-003/renders/BCO-003-vertical-v2.mp4": {
-    "size": 25667031,
-    "sha": "8fa98e1fc6480230"
   },
   "content/BCO-004/thumbnails/BCO-004-thumb-A.jpg": {
     "size": 106065,
@@ -55,14 +31,6 @@
     "size": 104510,
     "sha": "b4fd93f931797657"
   },
-  "content/BCO-004/renders/BCO-004-long-v3.mp4": {
-    "size": 27239633,
-    "sha": "b7f1a7c5e6c3ddd7"
-  },
-  "content/BCO-004/renders/BCO-004-vertical-v3.mp4": {
-    "size": 24723737,
-    "sha": "a3ccfb7c60c493b6"
-  },
   "content/BCO-005/thumbnails/BCO-005-thumb-A.jpg": {
     "size": 110757,
     "sha": "634a75309fe8cc82"
@@ -70,14 +38,6 @@
   "content/BCO-005/thumbnails/BCO-005-thumb-B.jpg": {
     "size": 109754,
     "sha": "43888a7d366034c8"
-  },
-  "content/BCO-005/renders/BCO-005-long-v3.mp4": {
-    "size": 34735534,
-    "sha": "a0ad4cfc6596898d"
-  },
-  "content/BCO-005/renders/BCO-005-vertical-v3.mp4": {
-    "size": 31322194,
-    "sha": "003b812ad2175dad"
   },
   "content/BCO-006/thumbnails/BCO-006-thumb-A.jpg": {
     "size": 108912,
@@ -87,14 +47,6 @@
     "size": 103159,
     "sha": "fa70fdde93e17f1d"
   },
-  "content/BCO-006/renders/BCO-006-long-v1.mp4": {
-    "size": 31490878,
-    "sha": "34247f9e1e6f44b1"
-  },
-  "content/BCO-006/renders/BCO-006-vertical-v1.mp4": {
-    "size": 28700929,
-    "sha": "41c62f321dc66442"
-  },
   "content/BCO-007/thumbnails/BCO-007-thumb-A.jpg": {
     "size": 105739,
     "sha": "f9a3d82743c086af"
@@ -102,14 +54,6 @@
   "content/BCO-007/thumbnails/BCO-007-thumb-B.jpg": {
     "size": 109694,
     "sha": "a2b3b412d216ffa3"
-  },
-  "content/BCO-007/renders/BCO-007-long-v2.mp4": {
-    "size": 35707707,
-    "sha": "35ae934bffc09abb"
-  },
-  "content/BCO-007/renders/BCO-007-vertical-v2.mp4": {
-    "size": 32254331,
-    "sha": "4bbe283844d74547"
   },
   "content/BCO-008/thumbnails/BCO-008-thumb-A.jpg": {
     "size": 108692,
@@ -119,12 +63,44 @@
     "size": 105689,
     "sha": "42e04a64a815110c"
   },
-  "content/BCO-008/renders/BCO-008-long-v1.mp4": {
-    "size": 41188771,
-    "sha": "0101dba55d324dad"
+  "content/BCO-009/thumbnails/BCO-009-thumb-A.jpg": {
+    "size": 104570,
+    "sha": "8e863f302df8f5a8"
   },
-  "content/BCO-008/renders/BCO-008-vertical-v1.mp4": {
-    "size": 36546949,
-    "sha": "7258dc0f08abfa9d"
+  "content/BCO-009/thumbnails/BCO-009-thumb-B.jpg": {
+    "size": 107138,
+    "sha": "779fe46789a68217"
+  },
+  "content/BCO-010/thumbnails/BCO-010-thumb-A.jpg": {
+    "size": 113191,
+    "sha": "4bb60f5df0bcf748"
+  },
+  "content/BCO-010/thumbnails/BCO-010-thumb-B.jpg": {
+    "size": 113157,
+    "sha": "22e141a834cba325"
+  },
+  "content/BCO-010/renders/BCO-010-long-v1.mp4": {
+    "size": 30410632,
+    "sha": "4b6e0f0fe6c98e76"
+  },
+  "content/BCO-010/renders/BCO-010-vertical-v1.mp4": {
+    "size": 14425948,
+    "sha": "e0b4bfc9a1f00e71"
+  },
+  "content/BCO-011/thumbnails/BCO-011-thumb-A.jpg": {
+    "size": 107560,
+    "sha": "0acad84073f87291"
+  },
+  "content/BCO-011/thumbnails/BCO-011-thumb-B.jpg": {
+    "size": 109280,
+    "sha": "9e334c982fed58b1"
+  },
+  "content/BCO-011/renders/BCO-011-long-v1.mp4": {
+    "size": 36664277,
+    "sha": "f273216956d59939"
+  },
+  "content/BCO-011/renders/BCO-011-vertical-v1.mp4": {
+    "size": 17279496,
+    "sha": "5ed367405feaef2d"
   }
 }

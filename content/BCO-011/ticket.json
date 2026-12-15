@@ -368,7 +368,25 @@
       "detail": "approval",
       "note": null,
       "handoff_to": "publisher"
+    },
+    {
+      "at": "2026-12-15T10:33:56+07:00",
+      "actor": "publisher",
+      "event": "approval_email_sent",
+      "detail": "ส่งอีเมลขออนุมัติถึง karoonaiagent3@gmail.com รหัส BCO-011r1-5a867c"
     }
   ],
-  "updated_at": "2026-12-15T10:33:23+07:00"
+  "updated_at": "2026-12-15T10:33:56+07:00",
+  "owner_approval_request": {
+    "message_id": "<179730563563.2231.8306148252047912264.BCO-011-r1@bco.studio>",
+    "message_ids": [
+      "<179730563563.2231.8306148252047912264.BCO-011-r1@bco.studio>"
+    ],
+    "code": "BCO-011r1-5a867c",
+    "script_version": 1,
+    "render_version": 1,
+    "sent_at": "2026-12-15T10:33:56+07:00",
+    "to": "karoonaiagent3@gmail.com",
+    "answered": null
+  }
 }

@@ -70,11 +70,19 @@
       }
     },
     "graphics": {
-      "status": "pending",
+      "status": "done",
       "owner": "art_director",
-      "updated_at": null,
-      "note": null,
-      "outputs": {}
+      "updated_at": "2026-12-16T03:44:28+07:00",
+      "note": "ปก A (1806 SOAP & CANDLES) B (1873 TOOTHPASTE IN A JAR) เปิดไฟล์ -phone แล้วอ่านได้ · EXP-012 (ปก B รูปจริง) ยังพักตาม playbook 13 (รอ IMP-023) · ดึงรูป 2 รอบ เปิด review.jpg: s01/s28 ไฟล์เล็ก→MET, s23 ใบอนุญาตใช้ไม่ได้→โฆษณา 1923, s16 เป็นใบประกาศ→แก้ caption · ฉากรูป 14/41 (34%) · toon.json ตัวละคร 7 คน --check ผ่าน เปิด stills แล้ว เอา Samuel ออกจากฉากปี 1900 (เสียชีวิต 1897 ตาม WC)",
+      "outputs": {
+        "thumbnails": [
+          "content/BCO-012/thumbnails/BCO-012-thumb-A.jpg",
+          "content/BCO-012/thumbnails/BCO-012-thumb-B.jpg"
+        ],
+        "rights": "content/BCO-012/rights.json",
+        "toon": "content/BCO-012/toon.json",
+        "images_review": "content/BCO-012/images/review.jpg"
+      }
     },
     "voice": {
       "status": "pending",
@@ -209,7 +217,15 @@
       "detail": "script_review",
       "note": null,
       "handoff_to": "art_director, voice_producer"
+    },
+    {
+      "at": "2026-12-16T03:44:28+07:00",
+      "actor": "art_director",
+      "event": "stage_done",
+      "detail": "graphics",
+      "note": "ปก A (1806 SOAP & CANDLES) B (1873 TOOTHPASTE IN A JAR) เปิดไฟล์ -phone แล้วอ่านได้ · EXP-012 (ปก B รูปจริง) ยังพักตาม playbook 13 (รอ IMP-023) · ดึงรูป 2 รอบ เปิด review.jpg: s01/s28 ไฟล์เล็ก→MET, s23 ใบอนุญาตใช้ไม่ได้→โฆษณา 1923, s16 เป็นใบประกาศ→แก้ caption · ฉากรูป 14/41 (34%) · toon.json ตัวละคร 7 คน --check ผ่าน เปิด stills แล้ว เอา Samuel ออกจากฉากปี 1900 (เสียชีวิต 1897 ตาม WC)",
+      "handoff_to": "video_editor"
     }
   ],
-  "updated_at": "2026-12-16T03:42:48+07:00"
+  "updated_at": "2026-12-16T03:44:28+07:00"
 }

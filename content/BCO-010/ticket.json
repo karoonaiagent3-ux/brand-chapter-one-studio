@@ -199,6 +199,16 @@
       "render_version": 1,
       "evidence": "QC และ Fact-check ผ่านครบในเวอร์ชันเดียวกัน",
       "notes": []
+    },
+    {
+      "at": "2026-12-15T19:09:16+07:00",
+      "role": "owner",
+      "gate": "owner_approval",
+      "verdict": "APPROVE",
+      "script_version": 1,
+      "render_version": 1,
+      "evidence": "owner approved in the BCO chat thread 2026-12-15 19:09 Bangkok: \"อนุมัติ\" (reply to the question about BCO-010r1-8c0d5d, script v1 / render v1)",
+      "notes": []
     }
   ],
   "budget": {
@@ -374,9 +384,17 @@
       "actor": "publisher",
       "event": "approval_email_sent",
       "detail": "ส่งอีเมลขออนุมัติถึง karoonaiagent3@gmail.com รหัส BCO-010r1-8c0d5d"
+    },
+    {
+      "at": "2026-12-15T19:09:16+07:00",
+      "actor": "owner",
+      "event": "verdict",
+      "detail": "owner_approval: APPROVE",
+      "script_version": 1,
+      "render_version": 1
     }
   ],
-  "updated_at": "2026-12-14T10:34:26+07:00",
+  "updated_at": "2026-12-15T19:09:16+07:00",
   "owner_approval_request": {
     "message_id": "<179721926574.2147.10936298500657475880.BCO-010-r1@bco.studio>",
     "message_ids": [
@@ -387,6 +405,10 @@
     "render_version": 1,
     "sent_at": "2026-12-14T10:34:26+07:00",
     "to": "karoonaiagent3@gmail.com",
-    "answered": null
+    "answered": {
+      "at": "2026-12-15T19:09:16+07:00",
+      "decision": "approve",
+      "evidence": "owner approved in the BCO chat thread 2026-12-15 19:09 Bangkok: \"อนุมัติ\" (reply to the question about BCO-010r1-8c0d5d, script v1 / render v1)"
+    }
   }
 }

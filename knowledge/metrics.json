@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T16:53:53+00:00",
+ "generated_at": "2026-12-15T17:48:17+00:00",
  "rubric": [
   {
    "key": "script_fixes_le_2",
@@ -27,7 +27,7 @@
    "source": "renders/<ID>-long-v1.srt"
   }
  ],
- "performance_note": "จาก YouTube Analytics API v2 (yt-analytics.readonly) ดึงเมื่อ 2026-12-15T00:54:24+07:00 · YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ · ห้ามใช้ยอดวิวอย่างเดียวตัดสินคุณภาพ ข้อมูลยังน้อยเกินจะสรุปว่าอะไรได้ผล",
+ "performance_note": "จาก YouTube Analytics API v2 (yt-analytics.readonly) ดึงเมื่อ 2026-12-16T00:48:13+07:00 · YouTube ประมวลผลข้อมูลช้าประมาณ 1-2 วัน ตัวเลขของวันล่าสุดอาจยังไม่ครบ · ห้ามใช้ยอดวิวอย่างเดียวตัดสินคุณภาพ ข้อมูลยังน้อยเกินจะสรุปว่าอะไรได้ผล",
  "clips": [
   {
    "content_id": "BCO-001",
@@ -89,8 +89,8 @@
     "url": "https://youtu.be/tpyOEXDFu6A"
    },
    "performance": {
-    "as_of": "2026-12-15",
-    "age_hours": 197.9,
+    "as_of": "2026-12-16",
+    "age_hours": 221.8,
     "watch_ratio_at_30s": null,
     "views": 2,
     "averageViewDuration": 13,
@@ -100,7 +100,7 @@
     "shares": 0,
     "subscribersGained": 0,
     "live": {
-     "as_of": "2026-12-15T00:54+07:00",
+     "as_of": "2026-12-16T00:48+07:00",
      "views": 2,
      "likes": 0,
      "comments": 0
@@ -167,8 +167,8 @@
     "url": "https://youtu.be/QdFZwaMTHaQ"
    },
    "performance": {
-    "as_of": "2026-12-15",
-    "age_hours": 197.9,
+    "as_of": "2026-12-16",
+    "age_hours": 221.8,
     "watch_ratio_at_30s": null,
     "views": 5,
     "averageViewDuration": 39,
@@ -178,7 +178,7 @@
     "shares": 0,
     "subscribersGained": 0,
     "live": {
-     "as_of": "2026-12-15T00:54+07:00",
+     "as_of": "2026-12-16T00:48+07:00",
      "views": 5,
      "likes": 0,
      "comments": 0
@@ -245,8 +245,8 @@
     "url": "https://youtu.be/vdep0yCKs7M"
    },
    "performance": {
-    "as_of": "2026-12-15",
-    "age_hours": 173.9,
+    "as_of": "2026-12-16",
+    "age_hours": 197.8,
     "watch_ratio_at_30s": null,
     "views": 3,
     "averageViewDuration": 7,
@@ -256,7 +256,7 @@
     "shares": 0,
     "subscribersGained": 0,
     "live": {
-     "as_of": "2026-12-15T00:54+07:00",
+     "as_of": "2026-12-16T00:48+07:00",
      "views": 3,
      "likes": 0,
      "comments": 0
@@ -323,8 +323,8 @@
     "url": "https://youtu.be/xh-liVddV8A"
    },
    "performance": {
-    "as_of": "2026-12-15",
-    "age_hours": 146.9,
+    "as_of": "2026-12-16",
+    "age_hours": 170.8,
     "watch_ratio_at_30s": null,
     "views": 0,
     "averageViewDuration": 0,
@@ -334,7 +334,7 @@
     "shares": 0,
     "subscribersGained": 0,
     "live": {
-     "as_of": "2026-12-15T00:54+07:00",
+     "as_of": "2026-12-16T00:48+07:00",
      "views": 0,
      "likes": 0,
      "comments": 0
@@ -401,8 +401,8 @@
     "url": "https://youtu.be/lv6KV59DWRw"
    },
    "performance": {
-    "as_of": "2026-12-15",
-    "age_hours": 125.9,
+    "as_of": "2026-12-16",
+    "age_hours": 149.8,
     "watch_ratio_at_30s": null,
     "views": 1,
     "averageViewDuration": 25,
@@ -412,7 +412,7 @@
     "shares": 0,
     "subscribersGained": 0,
     "live": {
-     "as_of": "2026-12-15T00:54+07:00",
+     "as_of": "2026-12-16T00:48+07:00",
      "views": 1,
      "likes": 0,
      "comments": 0
@@ -479,8 +479,8 @@
     "url": "https://youtu.be/qOZXDkmkR8o"
    },
    "performance": {
-    "as_of": "2026-12-15",
-    "age_hours": 85.4,
+    "as_of": "2026-12-16",
+    "age_hours": 109.3,
     "watch_ratio_at_30s": null,
     "views": 0,
     "averageViewDuration": 0,
@@ -490,7 +490,7 @@
     "shares": 0,
     "subscribersGained": 0,
     "live": {
-     "as_of": "2026-12-15T00:54+07:00",
+     "as_of": "2026-12-16T00:48+07:00",
      "views": 0,
      "likes": 0,
      "comments": 0
@@ -546,11 +546,22 @@
     "url": "https://youtu.be/MFJrS9D38F4"
    },
    "performance": {
-    "as_of": "2026-12-15T00:54+07:00",
+    "as_of": "2026-12-16",
+    "age_hours": 77.8,
+    "watch_ratio_at_30s": null,
     "views": 1,
+    "averageViewDuration": 13,
+    "averageViewPercentage": 7.91,
     "likes": 0,
     "comments": 0,
-    "source": "public counters (Data API)"
+    "shares": 0,
+    "subscribersGained": 0,
+    "live": {
+     "as_of": "2026-12-16T00:48+07:00",
+     "views": 1,
+     "likes": 0,
+     "comments": 0
+    }
    }
   },
   {
@@ -613,7 +624,7 @@
     "url": "https://youtu.be/GCYMm5v54no"
    },
    "performance": {
-    "as_of": "2026-12-15T00:54+07:00",
+    "as_of": "2026-12-16T00:48+07:00",
     "views": 0,
     "likes": 0,
     "comments": 0,
@@ -680,8 +691,8 @@
     "url": "https://youtu.be/nzsz0V6bc0g"
    },
    "performance": {
-    "as_of": "2026-12-15T00:54+07:00",
-    "views": 1,
+    "as_of": "2026-12-16T00:48+07:00",
+    "views": 4,
     "likes": 0,
     "comments": 0,
     "source": "public counters (Data API)"
@@ -807,7 +818,13 @@
     "status": "public",
     "url": "https://youtu.be/Ub-KnTH5bKA"
    },
-   "performance": null
+   "performance": {
+    "as_of": "2026-12-16T00:48+07:00",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "source": "public counters (Data API)"
+   }
   }
  ]
 }

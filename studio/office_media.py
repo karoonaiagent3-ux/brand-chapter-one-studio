@@ -59,7 +59,8 @@ def upload(path: Path, name: str) -> dict:
     return {"size": len(data), "sha": hashlib.sha256(data).hexdigest()[:16]}
 
 
-KEEP_DAYS_AFTER_LIVE = 7   # owner's choice (5 Dec 2026): originals stay in the GitHub release for good
+KEEP_DAYS_AFTER_LIVE = 0   # owner's choice (15 Dec 2026): drop videos as soon as the clip is live everywhere;
+                           # studio.release_cleanup then deletes the originals from the GitHub release too
 
 
 def live_since(t: Ticket):
@@ -79,17 +80,17 @@ def live_since(t: Ticket):
 
 
 def wanted(t: Ticket) -> list:
-    """Office copies this clip still needs: the current version's videos until 7 days after it went live."""
+    """Office copies this clip still needs: the current version's videos until it is live everywhere."""
     files = list((t.stage("graphics")["outputs"] or {}).get("thumbnails", []))
     ls = live_since(t)
-    if ls and datetime.now(timezone.utc) - ls > timedelta(days=KEEP_DAYS_AFTER_LIVE):
+    if ls and datetime.now(timezone.utc) - ls >= timedelta(days=KEEP_DAYS_AFTER_LIVE):
         return files
     eo = t.stage("edit")["outputs"] or {}
     return files + [eo[k] for k in ("video", "video_vertical") if eo.get(k)]
 
 
 def prune() -> list:
-    """Delete office videos nobody needs any more (old versions; clips live for 7+ days)."""
+    """Delete office videos nobody needs any more (old versions; clips that are live)."""
     done = json.loads(DONE.read_text()) if DONE.exists() else {}
     keep = {n for t in Ticket.all() for n in wanted(t)}
     gone = []
@@ -128,6 +129,8 @@ def verify() -> dict:
     """Open each clip's signed link the way a phone would (range request) and report what came back."""
     res = {}
     for t in Ticket.all():
+        if live_since(t):   # live clips have no office copy any more
+            continue
         eo = t.stage("edit")["outputs"] or {}
         for key in ("video", "video_vertical"):
             video = eo.get(key)
@@ -146,7 +149,8 @@ def verify() -> dict:
 if __name__ == "__main__":
     if not os.environ.get("OWNER_PASSWORD"):
         print("OWNER_PASSWORD not set: media sync skipped"); sys.exit(0)
-    out = {"uploaded": sync(), "removed": prune(), "check": verify()}
+    removed = prune()   # first, so a failed upload never keeps old videos in the office
+    out = {"removed": removed, "uploaded": sync(), "check": verify()}
     print(json.dumps(out, ensure_ascii=False))
     if out["check"] and all(v["video"] == 206 and v["mp4"] for v in out["check"].values()):
         Path("/tmp/media_ok").write_text("1")

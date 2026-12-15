@@ -85,6 +85,9 @@ jobs:
       - name: Upload preview videos and thumbnails to the office
         env: {GH_TOKEN: "${{ github.token }}"}
         run: python -m studio.office_media || echo "::warning::media upload failed"
+      - name: Delete videos of clips that are live (GitHub release storage)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: python -m studio.release_cleanup || echo "::warning::release cleanup failed"
       - name: Email approvals (read the owner's replies, then ask about newly ready clips)
         run: |
           [ "${{ inputs.mail_test }}" = "true" ] && python -m studio.mailer test

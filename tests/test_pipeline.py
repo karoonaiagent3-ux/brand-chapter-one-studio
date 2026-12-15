@@ -229,8 +229,28 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class TestReleaseCleanup(unittest.TestCase):
+    def test_only_live_clips_at_posted_version(self):
+        from studio import release_cleanup as rc
+        now = datetime.now(BKK).isoformat()
+
+        class T:
+            def __init__(self, tid, status, live, posted, current):
+                self.id = tid
+                pub = {p: {"status": "public" if live else "scheduled", "publish_at": now, "render_version": posted}
+                       for p in ("youtube", "facebook")}
+                self.data = {"status": status, "versions": {"render": current}, "publish": {"platforms": pub}}
+
+        self.assertTrue(rc.eligible(T("A", "published", True, 2, 2)))
+        self.assertFalse(rc.eligible(T("B", "approved", False, 1, 1)))    # scheduled, not live
+        self.assertFalse(rc.eligible(T("C", "published", True, 1, 2)))    # newer render waiting
+        half = T("D", "published", True, 1, 1)
+        half.data["publish"]["platforms"]["facebook"]["status"] = "scheduled"
+        self.assertFalse(rc.eligible(half))                                # live on one platform only
+
+
 class TestOfficeMediaCleanup(unittest.TestCase):
-    def test_old_version_and_week_old_clip_removed(self):
+    def test_old_version_and_live_clip_removed(self):
         from studio import office_media as om
         tmp = Path(tempfile.mkdtemp())
         orig = (om.DONE, om.Ticket, om._req)
@@ -266,11 +286,13 @@ class TestOfficeMediaCleanup(unittest.TestCase):
             gone = set(om.prune())
             self.assertEqual(gone, {"content/A-001/renders/A-001-long-v1.mp4",
                                     "content/B-001/renders/B-001-long-v2.mp4",
-                                    "content/B-001/renders/B-001-vertical-v2.mp4"})
+                                    "content/B-001/renders/B-001-vertical-v2.mp4",
+                                    "content/C-001/renders/C-001-long-v2.mp4",
+                                    "content/C-001/renders/C-001-vertical-v2.mp4"})
             self.assertTrue(all(m == "DELETE" for m, _ in calls))
             left = json.loads(om.DONE.read_text())
             self.assertIn("content/B-001/thumbnails/a.jpg", left)
-            self.assertIn("content/C-001/renders/C-001-long-v2.mp4", left)
+            self.assertIn("content/A-001/renders/A-001-long-v2.mp4", left)   # not live yet: kept
         finally:
             om.DONE, om.Ticket, om._req = orig
             shutil.rmtree(tmp)

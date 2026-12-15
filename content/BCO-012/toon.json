@@ -610,8 +610,7 @@
    "bg": "town",
    "segments": [
     "s23",
-    "s24",
-    "s25"
+    "s24"
    ],
    "title": "Into schools",
    "actors": [
@@ -661,11 +660,6 @@
      "scale": 0.7,
      "face": -1,
      "at": "s24"
-    },
-    {
-     "type": "chip",
-     "text": "MAGAZINE ADS",
-     "at": "s25"
     }
    ]
   },

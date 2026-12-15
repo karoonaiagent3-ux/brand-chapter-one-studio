@@ -67,8 +67,8 @@
       "narration": "1806. New York City. A twenty-three-year-old opens a small shop on Dutch Street.",
       "scene": {
         "type": "photo",
-        "search": "Wall Street New York engraving",
-        "file": "File:New York, Wall Street 1825.jpg",
+        "search": "Wall Street New York MET",
+        "file": "File:Wall Street, New York MET 190910.jpg",
         "tag": "NEW YORK",
         "caption": "Wall Street, New York, in an old print"
       }
@@ -175,11 +175,9 @@
       ],
       "narration": "The address: six Dutch Street, a few steps from Wall Street.",
       "scene": {
-        "type": "photo",
-        "search": "Wall Street New York MET",
-        "file": "File:Wall Street, New York MET 190910.jpg",
-        "tag": "WALL STREET",
-        "caption": "Wall Street, New York"
+        "type": "stat",
+        "value": "6",
+        "label": "Dutch Street, New York: the first shop"
       }
     },
     {
@@ -239,7 +237,7 @@
     {
       "id": "s13",
       "sources": [],
-      "narration": "Jersey City sits right across the Hudson River from lower Manhattan.",
+      "narration": "Jersey City sits right across the Hudson River from lower Manhattan, where the shop was.",
       "scene": {
         "type": "photo",
         "search": "Colgate Clock Jersey City",
@@ -280,13 +278,13 @@
     {
       "id": "s16",
       "sources": [],
-      "narration": "Here is an old soap advertisement from Colgate and Company.",
+      "narration": "Here is an old printed notice from Colgate and Company, about its soap.",
       "scene": {
         "type": "photo",
         "search": "Colgate & Co soap advertisement",
         "file": "File:Colgate & Co's \"New\" Soap - the \"New\" Soap in oval cakes unequalled for laundry use. - DPLA - 4efdc0a7c45d4fffe6bc5280dd66910f (page 2).jpg",
         "tag": "SOAP",
-        "caption": "An old Colgate & Co soap advertisement"
+        "caption": "An old Colgate & Co printed notice about its soap"
       }
     },
     {
@@ -381,7 +379,7 @@
         "search": "Colgate Dental Cream tube",
         "file": "File:Colgate Dental Cream ca 1950s.jpg",
         "tag": "THE TUBE",
-        "caption": "A later Colgate Dental Cream tube and box"
+        "caption": "A later Colgate Dental Cream box"
       }
     },
     {
@@ -391,9 +389,11 @@
       ],
       "narration": "The company calls itself one of the first to do it.",
       "scene": {
-        "type": "stat",
-        "value": "1896",
-        "label": "One of the first in a metal tube, Colgate-Palmolive says"
+        "type": "photo",
+        "search": "Colgate toothpaste tube",
+        "file": "File:Colgate tandpasta tube.JPG",
+        "tag": "ONE OF THE FIRST",
+        "caption": "A Colgate toothpaste tube"
       }
     },
     {
@@ -437,10 +437,10 @@
       "narration": "Ads like this one sold it as Colgate's Ribbon Dental Cream.",
       "scene": {
         "type": "photo",
-        "search": "Colgate Ribbon Dental Cream advertisement",
-        "file": "File:Good Teeth Good Health, Colgate's Ribbon Dental Cream, 1913.jpg",
+        "search": "Colgate Ribbon Dental Cream Red Book",
+        "file": "File:Colgate's Ribbon Dental Cream, Protect your teeth from grit. Red Book Magazine 1923-03.jpg",
         "tag": "RIBBON",
-        "caption": "A Colgate's Ribbon Dental Cream advertisement"
+        "caption": "A Colgate's Ribbon Dental Cream magazine advertisement"
       }
     },
     {
@@ -456,18 +456,6 @@
       }
     },
     {
-      "id": "s25",
-      "sources": [],
-      "narration": "And the toothpaste ads kept coming, in magazines too.",
-      "scene": {
-        "type": "photo",
-        "search": "Colgate Ribbon Dental Cream Red Book",
-        "file": "File:Colgate's Ribbon Dental Cream, Protect your teeth from grit. Red Book Magazine 1923-03.jpg",
-        "tag": "MAGAZINE",
-        "caption": "A Colgate's Ribbon Dental Cream magazine advertisement"
-      }
-    },
-    {
       "id": "s25b",
       "sources": [
         "R26"
@@ -478,7 +466,7 @@
         "search": "Colgate-Palmolive Canada 1919",
         "file": "File:Colgate-Palmolive Canada 1919.jpg",
         "tag": "CANADA",
-        "caption": "Colgate in Canada"
+        "caption": "Workers packing goods at Colgate in Canada"
       }
     },
     {
@@ -544,8 +532,8 @@
       "narration": "By 1930, the company was listed on the New York Stock Exchange.",
       "scene": {
         "type": "photo",
-        "search": "Wall Street New York engraving",
-        "file": "File:New York, Wall Street 1825.jpg",
+        "search": "Wall Street New York MET",
+        "file": "File:Wall Street, New York MET 190910.jpg",
         "tag": "WALL STREET",
         "caption": "Wall Street, New York, in an old print"
       }

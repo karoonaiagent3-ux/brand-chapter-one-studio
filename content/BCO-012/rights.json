@@ -12,7 +12,7 @@
    ]
   },
   {
-   "asset": "รูปถ่ายในฉาก photo (s01 s02b s04 s07 s08 s13 s14 s16 s21 s23 s25 s25b s28 s29 s31)",
+   "asset": "รูปถ่ายในฉาก photo (s01 s02b s04 s07 s13 s14 s16 s21 s21b s23 s25b s28 s29 s31)",
    "source": "Wikimedia Commons ผ่าน studio/images.py (ผู้สร้าง/ใบอนุญาตรายรูปใน images/credits.json)",
    "license": "Public domain / CC BY / CC BY-SA เท่านั้น ต้องใส่เครดิตบนจอและในคำอธิบาย",
    "used_in": [
@@ -82,9 +82,9 @@
  ],
  "notes": [
   "ไม่ใช้โลโก้ Colgate / Colgate-Palmolive เป็นภาพหลัก · s13 Colgate Clock เป็นภาพสถานที่ถ่ายไกล",
-  "s01/s28 Wall Street (ภาพพิมพ์เก่า) และ s07/s31 William Colgate ใช้ไฟล์ละ 2 ฉาก (ไม่เกิน 2)",
+  "s01/s28 Wall Street (ภาพพิมพ์ MET, CC0) · s07/s31 William Colgate · s02b/s21b หลอด Colgate ใช้ไฟล์ละ 2 ฉาก (ไม่เกิน 2)",
   "s14 ภาพวาด Oertel \"The Colgate Family\" (Museum of Fine Arts) caption บอกแค่ชื่อภาพ",
-  "s21 s29 สินค้า/โฆษณายุคหลัง caption ไม่อ้างปีจากชื่อไฟล์ · s25b ไฟล์ Canada 1919 ต้องเปิด review.jpg ยืนยัน",
+  "s21 s29 สินค้า/โฆษณายุคหลัง caption ไม่อ้างปีจากชื่อไฟล์ · s25b รูปคนงานโรงงานแคนาดา (Pringle & Booth, PD) · s23 ไฟล์ 1913 ใบอนุญาตใช้ไม่ได้ จึงใช้โฆษณา 1923 (PD)",
   "รายผู้สร้าง/ใบอนุญาตรายรูปดูใน images/credits.json หลังดึง"
  ]
 }

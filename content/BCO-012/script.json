@@ -1,0 +1,660 @@
+{
+  "content_id": "BCO-012",
+  "script_version": 1,
+  "episode_label": "EP.12 · COLGATE",
+  "brand": "Colgate",
+  "language": "en",
+  "hooks": [
+    {
+      "id": "A",
+      "text": "1806. New York City. A twenty-three-year-old opens a small shop on Dutch Street.",
+      "why": "เปิดด้วยเหตุการณ์+ปีบนรูปจริง (playbook 6) คำถามขัดความเชื่อ s02 (ร้านสบู่/เทียนมาอยู่บนหลอดยาสีฟันได้อย่างไร) ตอบใน s30 (R1 R13 R16)",
+      "chosen": true
+    },
+    {
+      "id": "B",
+      "text": "Colgate didn't sell toothpaste for its first sixty-seven years.",
+      "why": "สั้นและขัดความเชื่อ แต่ไม่มีรูป+วันที่ในฉากแรก (EXP-004)",
+      "chosen": false
+    },
+    {
+      "id": "C",
+      "text": "The world's most famous toothpaste started as a candle shop.",
+      "why": "มีคำเกินแหล่ง (most famous) และ candle shop อย่างเดียวไม่ตรง R1",
+      "chosen": false
+    }
+  ],
+  "title_options": [
+    "Colgate Sold Soap and Candles for 67 Years Before Toothpaste",
+    "How a Candle Shop Ended Up on Your Toothbrush",
+    "Colgate's First Page: 6 Dutch Street, 1806"
+  ],
+  "thumbnails": [
+    {
+      "id": "A",
+      "style": "year",
+      "year": 1806,
+      "big": "SOAP & CANDLES",
+      "small": "67 years before toothpaste"
+    },
+    {
+      "id": "B",
+      "style": "year",
+      "year": 1873,
+      "big": "TOOTHPASTE IN A JAR",
+      "small": "The tube came in 1896"
+    }
+  ],
+  "description": "New York, 1806: William Colgate, then 23, opened a small starch, soap and candle shop at 6 Dutch Street, a few steps from Wall Street. Born in 1783 in Hollingbourne, Kent, he had helped his father make soap and candles in Maryland. Colgate ran its first newspaper ad in 1817, opened a starch factory in Jersey City in 1820, and became Colgate & Company under his son Samuel after his death in 1857. Perfumed soaps came in 1866 and Cashmere Bouquet in 1872. In 1873 Colgate began selling aromatic toothpaste in jars; in 1896 it moved to a collapsible tube (Washington Sheffield had unveiled a toothpaste tube in 1892). The ribbon opening came in 1906, two million tubes and toothbrushes went to schools in 1911, and in 1928 Colgate merged with Palmolive-Peet. Sources: Colgate-Palmolive history timeline, Colgate-Palmolive 220 years of innovation, ConnecticutHistory.org, Encyclopedia.com (International Directory of Company Histories), Wikipedia.",
+  "tags": [
+    "Colgate",
+    "Colgate history",
+    "Colgate-Palmolive",
+    "William Colgate",
+    "toothpaste history",
+    "Ribbon Dental Cream",
+    "Palmolive",
+    "brand history",
+    "Brand Chapter One"
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "sources": [
+        "R1",
+        "R3"
+      ],
+      "narration": "1806. New York City. A twenty-three-year-old opens a small shop on Dutch Street.",
+      "scene": {
+        "type": "photo",
+        "search": "Wall Street New York engraving",
+        "file": "File:New York, Wall Street 1825.jpg",
+        "tag": "NEW YORK",
+        "caption": "Wall Street, New York, in an old print"
+      }
+    },
+    {
+      "id": "s02",
+      "sources": [
+        "R1",
+        "R13"
+      ],
+      "narration": "He sells soap, starch and candles. So how did his name end up on your toothpaste?",
+      "scene": {
+        "type": "cold_open",
+        "kicker": "EP.12  ·  COLGATE",
+        "text": "Candles or toothpaste?"
+      }
+    },
+    {
+      "id": "s02b",
+      "sources": [],
+      "narration": "Today on Brand Chapter One, we open the very first page of Colgate.",
+      "scene": {
+        "type": "photo",
+        "search": "Colgate toothpaste tube",
+        "file": "File:Colgate tandpasta tube.JPG",
+        "tag": "COLGATE",
+        "caption": "A Colgate toothpaste tube"
+      }
+    },
+    {
+      "id": "s03",
+      "sources": [
+        "R3"
+      ],
+      "narration": "Chapter one. A boy from Kent.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 1",
+        "title": "A boy from Kent",
+        "subtitle": "1783 to 1806"
+      }
+    },
+    {
+      "id": "s04",
+      "sources": [
+        "R3"
+      ],
+      "narration": "His name was William Colgate. He was born in 1783, in Hollingbourne, a village in Kent.",
+      "scene": {
+        "type": "photo",
+        "search": "Hollingbourne Kent",
+        "file": "File:Hollingbourne view.JPG",
+        "tag": "KENT",
+        "caption": "Hollingbourne, a village in Kent"
+      }
+    },
+    {
+      "id": "s05",
+      "sources": [
+        "R4"
+      ],
+      "narration": "In 1798, when he was fifteen, his family crossed the Atlantic, to Maryland.",
+      "scene": {
+        "type": "year",
+        "year": 1798,
+        "from_year": 1783,
+        "tag": "MARYLAND",
+        "caption": "The Colgate family moves to America"
+      }
+    },
+    {
+      "id": "s06",
+      "sources": [
+        "R5"
+      ],
+      "narration": "There, as a teenager, William helped his father make soap and candles.",
+      "scene": {
+        "type": "fact",
+        "label": "FIRST TRADE",
+        "headline": "Soap and candles",
+        "body": "William helps his father in Maryland",
+        "note": "Before New York"
+      }
+    },
+    {
+      "id": "s07",
+      "sources": [
+        "R1",
+        "R3"
+      ],
+      "narration": "Then, in 1806, at twenty-three, he started a business of his own in New York.",
+      "scene": {
+        "type": "photo",
+        "search": "William Colgate portrait",
+        "file": "File:William Colgate.jpeg",
+        "tag": "WILLIAM COLGATE",
+        "caption": "William Colgate"
+      }
+    },
+    {
+      "id": "s08",
+      "sources": [
+        "R2"
+      ],
+      "narration": "The address: six Dutch Street, a few steps from Wall Street.",
+      "scene": {
+        "type": "photo",
+        "search": "Wall Street New York MET",
+        "file": "File:Wall Street, New York MET 190910.jpg",
+        "tag": "WALL STREET",
+        "caption": "Wall Street, New York"
+      }
+    },
+    {
+      "id": "s09",
+      "sources": [
+        "R6"
+      ],
+      "narration": "Back then, Colgate-Palmolive says, soap was either a luxury, or made at home from household scraps.",
+      "scene": {
+        "type": "quote",
+        "quote": "Either a luxury item or handmade from household scraps.",
+        "by": "Colgate-Palmolive, on soap before 1806"
+      }
+    },
+    {
+      "id": "s10",
+      "sources": [
+        "R1"
+      ],
+      "narration": "Chapter two. Soap first.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 2",
+        "title": "Soap first",
+        "subtitle": "1806 to 1872"
+      }
+    },
+    {
+      "id": "s11",
+      "sources": [
+        "R7",
+        "R13"
+      ],
+      "narration": "Toothpaste was still sixty-seven years away. In 1817, Colgate ran its first newspaper advertisement.",
+      "scene": {
+        "type": "year",
+        "year": 1817,
+        "from_year": 1806,
+        "tag": "NEW YORK",
+        "caption": "Colgate's first newspaper ad"
+      }
+    },
+    {
+      "id": "s12",
+      "sources": [
+        "R8"
+      ],
+      "narration": "In 1820, he opened a starch factory across the Hudson River, in Jersey City.",
+      "scene": {
+        "type": "year",
+        "year": 1820,
+        "from_year": 1817,
+        "tag": "JERSEY CITY",
+        "caption": "A starch factory across the Hudson"
+      }
+    },
+    {
+      "id": "s13",
+      "sources": [],
+      "narration": "Jersey City sits right across the Hudson River from lower Manhattan.",
+      "scene": {
+        "type": "photo",
+        "search": "Colgate Clock Jersey City",
+        "file": "File:Colgate Clock Jersey City from Battery Park City.jpg",
+        "tag": "JERSEY CITY",
+        "caption": "The Colgate Clock in Jersey City, seen from across the river"
+      }
+    },
+    {
+      "id": "s14",
+      "sources": [
+        "R9",
+        "R10"
+      ],
+      "narration": "William Colgate died in 1857. The company became Colgate and Company, run by his son, Samuel.",
+      "scene": {
+        "type": "photo",
+        "search": "Oertel The Colgate Family",
+        "file": "File:Johannes Adam Simon Oertel - The Colgate Family - 2002.20 - Museum of Fine Arts.jpg",
+        "tag": "THE COLGATES",
+        "caption": "A painting titled The Colgate Family"
+      }
+    },
+    {
+      "id": "s15",
+      "sources": [
+        "R11"
+      ],
+      "narration": "In 1866, Colgate added perfumed soaps, and perfumes.",
+      "scene": {
+        "type": "year",
+        "year": 1866,
+        "from_year": 1857,
+        "tag": "NEW YORK",
+        "caption": "Perfumed soaps and perfumes"
+      }
+    },
+    {
+      "id": "s16",
+      "sources": [],
+      "narration": "Here is an old soap advertisement from Colgate and Company.",
+      "scene": {
+        "type": "photo",
+        "search": "Colgate & Co soap advertisement",
+        "file": "File:Colgate & Co's \"New\" Soap - the \"New\" Soap in oval cakes unequalled for laundry use. - DPLA - 4efdc0a7c45d4fffe6bc5280dd66910f (page 2).jpg",
+        "tag": "SOAP",
+        "caption": "An old Colgate & Co soap advertisement"
+      }
+    },
+    {
+      "id": "s17",
+      "sources": [
+        "R12"
+      ],
+      "narration": "In 1872, Colgate registered a trademark for Cashmere Bouquet, a perfumed toilet soap.",
+      "scene": {
+        "type": "fact",
+        "label": "1872",
+        "headline": "Cashmere Bouquet",
+        "body": "A milled, perfumed toilet soap",
+        "note": "Registered as a Colgate trademark"
+      }
+    },
+    {
+      "id": "s18",
+      "sources": [
+        "R13"
+      ],
+      "narration": "Chapter three. A jar, then a tube.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 3",
+        "title": "A jar, then a tube",
+        "subtitle": "1873 to 1911"
+      }
+    },
+    {
+      "id": "s18b",
+      "sources": [
+        "R13"
+      ],
+      "narration": "In 1873, sixty-seven years after the shop opened, Colgate began selling an aromatic toothpaste.",
+      "scene": {
+        "type": "year",
+        "year": 1873,
+        "from_year": 1866,
+        "tag": "NEW YORK",
+        "caption": "Aromatic toothpaste, sold in jars"
+      }
+    },
+    {
+      "id": "s19",
+      "sources": [
+        "R14"
+      ],
+      "narration": "Not in a tube. Colgate-Palmolive says toothpaste was mainly sold in fragile glass jars.",
+      "scene": {
+        "type": "quote",
+        "quote": "Mainly sold in fragile glass jars.",
+        "by": "Colgate-Palmolive, on toothpaste before the tube"
+      }
+    },
+    {
+      "id": "s20",
+      "sources": [
+        "R15"
+      ],
+      "narration": "In 1892, a Connecticut dentist, Washington Sheffield, unveiled what is often called America's first toothpaste tube.",
+      "scene": {
+        "type": "year",
+        "year": 1892,
+        "from_year": 1873,
+        "tag": "CONNECTICUT",
+        "caption": "A dentist's toothpaste tube"
+      }
+    },
+    {
+      "id": "s20b",
+      "sources": [
+        "R15"
+      ],
+      "narration": "The idea came from Paris, where his son saw artists using metal tubes for their paints.",
+      "scene": {
+        "type": "fact",
+        "label": "THE IDEA",
+        "headline": "Painters' tubes",
+        "body": "Metal tubes for paint, seen in Paris",
+        "note": "Sheffield's son passed the idea on"
+      }
+    },
+    {
+      "id": "s21",
+      "sources": [
+        "R16"
+      ],
+      "narration": "In 1896, Colgate began selling its toothpaste in a squeezable metal tube.",
+      "scene": {
+        "type": "photo",
+        "search": "Colgate Dental Cream tube",
+        "file": "File:Colgate Dental Cream ca 1950s.jpg",
+        "tag": "THE TUBE",
+        "caption": "A later Colgate Dental Cream tube and box"
+      }
+    },
+    {
+      "id": "s21b",
+      "sources": [
+        "R16"
+      ],
+      "narration": "The company calls itself one of the first to do it.",
+      "scene": {
+        "type": "stat",
+        "value": "1896",
+        "label": "One of the first in a metal tube, Colgate-Palmolive says"
+      }
+    },
+    {
+      "id": "s21c",
+      "sources": [
+        "R25"
+      ],
+      "narration": "In 1900, Colgate won top honours for soaps and perfumes at the Paris World's Fair.",
+      "scene": {
+        "type": "fact",
+        "label": "1900",
+        "headline": "Paris World's Fair",
+        "body": "Top honours for soaps and perfumes",
+        "note": "Colgate-Palmolive timeline"
+      }
+    },
+    {
+      "id": "s22",
+      "sources": [
+        "R17"
+      ],
+      "narration": "In 1906, the tube got a ribbon-shaped opening. Samuel's five sons also incorporated the company.",
+      "scene": {
+        "type": "timeline",
+        "title": "1906",
+        "items": [
+          {
+            "year": 1906,
+            "label": "Ribbon opening"
+          },
+          {
+            "year": 1906,
+            "label": "Incorporated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s23",
+      "sources": [],
+      "narration": "Ads like this one sold it as Colgate's Ribbon Dental Cream.",
+      "scene": {
+        "type": "photo",
+        "search": "Colgate Ribbon Dental Cream advertisement",
+        "file": "File:Good Teeth Good Health, Colgate's Ribbon Dental Cream, 1913.jpg",
+        "tag": "RIBBON",
+        "caption": "A Colgate's Ribbon Dental Cream advertisement"
+      }
+    },
+    {
+      "id": "s24",
+      "sources": [
+        "R18"
+      ],
+      "narration": "In 1911, Colgate handed out two million tubes of toothpaste and toothbrushes, to schools and hygienists.",
+      "scene": {
+        "type": "stat",
+        "value": "2,000,000",
+        "label": "Tubes and toothbrushes handed out in 1911"
+      }
+    },
+    {
+      "id": "s25",
+      "sources": [],
+      "narration": "And the toothpaste ads kept coming, in magazines too.",
+      "scene": {
+        "type": "photo",
+        "search": "Colgate Ribbon Dental Cream Red Book",
+        "file": "File:Colgate's Ribbon Dental Cream, Protect your teeth from grit. Red Book Magazine 1923-03.jpg",
+        "tag": "MAGAZINE",
+        "caption": "A Colgate's Ribbon Dental Cream magazine advertisement"
+      }
+    },
+    {
+      "id": "s25b",
+      "sources": [
+        "R26"
+      ],
+      "narration": "In 1914, Colgate set up its first company outside the United States, in Canada.",
+      "scene": {
+        "type": "photo",
+        "search": "Colgate-Palmolive Canada 1919",
+        "file": "File:Colgate-Palmolive Canada 1919.jpg",
+        "tag": "CANADA",
+        "caption": "Colgate in Canada"
+      }
+    },
+    {
+      "id": "s25c",
+      "sources": [
+        "R27"
+      ],
+      "narration": "By 1920, Colgate was working in Europe, Asia, Latin America and Africa.",
+      "scene": {
+        "type": "year",
+        "year": 1920,
+        "from_year": 1914,
+        "tag": "WORLDWIDE",
+        "caption": "Europe, Asia, Latin America, Africa"
+      }
+    },
+    {
+      "id": "s26",
+      "sources": [
+        "R19"
+      ],
+      "narration": "Chapter four. Soap meets soap.",
+      "scene": {
+        "type": "chapter",
+        "number": "CHAPTER 4",
+        "title": "Soap meets soap",
+        "subtitle": "1898 to 1953"
+      }
+    },
+    {
+      "id": "s26b",
+      "sources": [
+        "R22"
+      ],
+      "narration": "Back in 1898, a Milwaukee soap company had launched a soap called Palmolive.",
+      "scene": {
+        "type": "fact",
+        "label": "1898",
+        "headline": "Palmolive soap",
+        "body": "Launched by B.J. Johnson Soap Co., Milwaukee",
+        "note": "Later part of Palmolive-Peet"
+      }
+    },
+    {
+      "id": "s27",
+      "sources": [
+        "R19"
+      ],
+      "narration": "In 1928, Colgate merged with Palmolive-Peet, a leading soap and detergent company. The new name: Colgate-Palmolive-Peet.",
+      "scene": {
+        "type": "fact",
+        "label": "1928",
+        "headline": "Colgate + Palmolive-Peet",
+        "body": "A leading soap and detergent company",
+        "note": "New name: Colgate-Palmolive-Peet"
+      }
+    },
+    {
+      "id": "s28",
+      "sources": [
+        "R20"
+      ],
+      "narration": "By 1930, the company was listed on the New York Stock Exchange.",
+      "scene": {
+        "type": "photo",
+        "search": "Wall Street New York engraving",
+        "file": "File:New York, Wall Street 1825.jpg",
+        "tag": "WALL STREET",
+        "caption": "Wall Street, New York, in an old print"
+      }
+    },
+    {
+      "id": "s28b",
+      "sources": [
+        "R20"
+      ],
+      "narration": "Just steps, Colgate-Palmolive says, from where it all began.",
+      "scene": {
+        "type": "quote",
+        "quote": "Just steps from where it all began.",
+        "by": "Colgate-Palmolive, on its 1930 stock listing"
+      }
+    },
+    {
+      "id": "s29",
+      "sources": [
+        "R21"
+      ],
+      "narration": "In 1953, the official name became Colgate-Palmolive.",
+      "scene": {
+        "type": "photo",
+        "search": "Colgate Dental Cream Gardol",
+        "file": "File:New Colgate Dental Cream with Gardol, 1954.jpg",
+        "tag": "COLGATE-PALMOLIVE",
+        "caption": "A Colgate Dental Cream advertisement"
+      }
+    },
+    {
+      "id": "s30",
+      "sources": [
+        "R1",
+        "R13",
+        "R16",
+        "R18",
+        "R19"
+      ],
+      "narration": "So, how did a soap and candle shop end up on your toothbrush?",
+      "scene": {
+        "type": "timeline",
+        "title": "COLGATE'S FIRST PAGES",
+        "items": [
+          {
+            "year": 1806,
+            "label": "Shop"
+          },
+          {
+            "year": 1820,
+            "label": "Factory"
+          },
+          {
+            "year": 1873,
+            "label": "Jar"
+          },
+          {
+            "year": 1896,
+            "label": "Tube"
+          },
+          {
+            "year": 1911,
+            "label": "Schools"
+          },
+          {
+            "year": 1928,
+            "label": "Merger"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s30b",
+      "sources": [
+        "R1",
+        "R13",
+        "R16"
+      ],
+      "narration": "Slowly. Sixty-seven years of soap, starch and candles. Then a jar. Then a tube.",
+      "scene": {
+        "type": "stat",
+        "value": "67",
+        "label": "Years of soap, starch and candles before toothpaste"
+      }
+    },
+    {
+      "id": "s31",
+      "sources": [
+        "R1",
+        "R3"
+      ],
+      "narration": "And it all began with a twenty-three-year-old, and a small shop on Dutch Street.",
+      "scene": {
+        "type": "photo",
+        "search": "William Colgate portrait",
+        "file": "File:William Colgate.jpeg",
+        "tag": "WILLIAM COLGATE",
+        "caption": "William Colgate"
+      }
+    },
+    {
+      "id": "s32",
+      "sources": [],
+      "narration": "Thanks for watching Brand Chapter One. Subscribe, and we'll open another brand's first page next time.",
+      "scene": {
+        "type": "outro",
+        "cta": "Subscribe to Brand Chapter One",
+        "next": "Next: another famous brand, and a first page you may never have heard"
+      }
+    }
+  ]
+}

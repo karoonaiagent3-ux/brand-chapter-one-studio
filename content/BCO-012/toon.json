@@ -1,0 +1,845 @@
+{
+ "version": 1,
+ "drop": [
+  "s02b",
+  "s32"
+ ],
+ "cast": {
+  "william": {
+   "preset": "man_vest",
+   "label": "William Colgate",
+   "hairstyle": "side"
+  },
+  "boy": {
+   "preset": "towny",
+   "label": "William, age 15"
+  },
+  "father": {
+   "preset": "old_man",
+   "label": "His father"
+  },
+  "samuel": {
+   "preset": "man_suit",
+   "label": "Samuel Colgate",
+   "mustache": true
+  },
+  "sheffield": {
+   "preset": "boss_gray",
+   "label": "Washington Sheffield",
+   "glasses": true,
+   "beard": true
+  },
+  "son": {
+   "preset": "man_vest",
+   "label": "His son"
+  },
+  "kid": {
+   "preset": "towny",
+   "label": "Pupil"
+  }
+ },
+ "shots": [
+  {
+   "bg": "shop",
+   "segments": [
+    "s01",
+    "s02"
+   ],
+   "title": "A shop on Dutch Street",
+   "actors": [
+    {
+     "who": "william",
+     "x": 760,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s01",
+       "pose": "work"
+      },
+      {
+       "at": "s02",
+       "pose": "hold_up",
+       "hold": "box"
+      }
+     ],
+     "enter": "right"
+    },
+    {
+     "who": "chap",
+     "x": 300,
+     "track": [
+      {
+       "at": "s01",
+       "pose": "talk"
+      },
+      {
+       "at": "s02",
+       "pose": "shrug",
+       "mood": "shock"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "NEW YORK, 1806",
+     "at": "s01"
+    },
+    {
+     "type": "board",
+     "text": "SOAP · STARCH · CANDLES",
+     "x": 540,
+     "y": 700,
+     "at": "s01+0.8",
+     "scale": 0.8
+    },
+    {
+     "type": "hook",
+     "lines": [
+      "Candles or toothpaste?"
+     ],
+     "at": "s02"
+    }
+   ]
+  },
+  {
+   "bg": "field",
+   "segments": [
+    "s03",
+    "s04"
+   ],
+   "title": "A boy from Kent",
+   "actors": [
+    {
+     "who": "boy",
+     "x": 760,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s04",
+       "pose": "wave"
+      }
+     ],
+     "enter": "right"
+    },
+    {
+     "who": "chap",
+     "x": 300,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ],
+     "peek": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "CHAPTER 1",
+     "at": "s03"
+    },
+    {
+     "type": "chip",
+     "text": "1783 · HOLLINGBOURNE, KENT",
+     "at": "s04"
+    }
+   ]
+  },
+  {
+   "bg": "town",
+   "segments": [
+    "s05",
+    "s06"
+   ],
+   "title": "Across the Atlantic",
+   "actors": [
+    {
+     "who": "father",
+     "x": 320,
+     "face": 1,
+     "label": true,
+     "track": [
+      {
+       "at": "s06",
+       "pose": "work"
+      }
+     ],
+     "enter": "left"
+    },
+    {
+     "who": "boy",
+     "x": 760,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s05",
+       "pose": "walk"
+      },
+      {
+       "at": "s06",
+       "pose": "hold_up",
+       "hold": "box"
+      }
+     ],
+     "enter": "right"
+    },
+    {
+     "who": "chap",
+     "x": 540,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ],
+     "peek": true,
+     "scale": 0.8
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1798 · MARYLAND",
+     "at": "s05"
+    },
+    {
+     "type": "chip",
+     "text": "SOAP AND CANDLES",
+     "at": "s06"
+    }
+   ]
+  },
+  {
+   "bg": "shop",
+   "segments": [
+    "s07",
+    "s08",
+    "s09"
+   ],
+   "title": "His own business",
+   "actors": [
+    {
+     "who": "william",
+     "x": 720,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s07",
+       "pose": "wave"
+      },
+      {
+       "at": "s08",
+       "pose": "point_left"
+      },
+      {
+       "at": "s09",
+       "pose": "hold_up",
+       "hold": "box"
+      }
+     ],
+     "enter": "right"
+    },
+    {
+     "who": "chap",
+     "x": 300,
+     "track": [
+      {
+       "at": "s07",
+       "pose": "talk"
+      },
+      {
+       "at": "s09",
+       "pose": "think"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1806 · AGE 23",
+     "at": "s07"
+    },
+    {
+     "type": "chip",
+     "text": "6 DUTCH STREET",
+     "at": "s08"
+    },
+    {
+     "type": "board",
+     "text": "6 DUTCH STREET",
+     "sub": "a few steps from Wall Street",
+     "x": 540,
+     "y": 700,
+     "at": "s08",
+     "scale": 0.8
+    },
+    {
+     "type": "chip",
+     "text": "A LUXURY, OR HOMEMADE",
+     "at": "s09"
+    }
+   ]
+  },
+  {
+   "bg": "city",
+   "segments": [
+    "s10",
+    "s11",
+    "s12",
+    "s13"
+   ],
+   "title": "Soap first",
+   "actors": [
+    {
+     "who": "william",
+     "x": 720,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s11",
+       "pose": "hold_up",
+       "hold": "paper"
+      },
+      {
+       "at": "s12",
+       "pose": "point_right"
+      }
+     ],
+     "enter": "right"
+    },
+    {
+     "who": "chap",
+     "x": 300,
+     "track": [
+      {
+       "at": "s10",
+       "pose": "talk"
+      },
+      {
+       "at": "s12",
+       "pose": "point_right"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "CHAPTER 2",
+     "at": "s10"
+    },
+    {
+     "type": "chip",
+     "text": "1817 · FIRST NEWSPAPER AD",
+     "at": "s11"
+    },
+    {
+     "type": "chip",
+     "text": "1820 · JERSEY CITY",
+     "at": "s12"
+    },
+    {
+     "type": "chip",
+     "text": "ACROSS THE HUDSON",
+     "at": "s13"
+    }
+   ]
+  },
+  {
+   "bg": "office",
+   "segments": [
+    "s14",
+    "s15",
+    "s16",
+    "s17"
+   ],
+   "title": "Colgate & Company",
+   "actors": [
+    {
+     "who": "samuel",
+     "x": 740,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s14",
+       "pose": "wave"
+      },
+      {
+       "at": "s15",
+       "pose": "hold_up",
+       "hold": "box"
+      },
+      {
+       "at": "s17",
+       "pose": "offer_left",
+       "hold": "box"
+      }
+     ],
+     "enter": "right"
+    },
+    {
+     "who": "chap",
+     "x": 300,
+     "track": [
+      {
+       "at": "s14",
+       "pose": "talk",
+       "mood": "sad"
+      },
+      {
+       "at": "s15",
+       "pose": "talk"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1857 · COLGATE & COMPANY",
+     "at": "s14"
+    },
+    {
+     "type": "chip",
+     "text": "1866 · PERFUMED SOAPS",
+     "at": "s15"
+    },
+    {
+     "type": "chip",
+     "text": "OLD SOAP ADS",
+     "at": "s16"
+    },
+    {
+     "type": "chip",
+     "text": "1872 · CASHMERE BOUQUET",
+     "at": "s17"
+    },
+    {
+     "type": "board",
+     "text": "CASHMERE BOUQUET",
+     "sub": "perfumed toilet soap",
+     "x": 540,
+     "y": 700,
+     "at": "s17",
+     "scale": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "shop",
+   "segments": [
+    "s18",
+    "s18b",
+    "s19"
+   ],
+   "title": "A jar, then a tube",
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "track": [
+      {
+       "at": "s18",
+       "pose": "talk"
+      },
+      {
+       "at": "s18b",
+       "pose": "hold_up",
+       "hold": "box"
+      },
+      {
+       "at": "s19",
+       "pose": "shrug"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "CHAPTER 3",
+     "at": "s18"
+    },
+    {
+     "type": "chip",
+     "text": "1873 · TOOTHPASTE",
+     "at": "s18b"
+    },
+    {
+     "type": "board",
+     "text": "TOOTHPASTE",
+     "sub": "in jars, 67 years after the shop",
+     "x": 540,
+     "y": 700,
+     "at": "s18b",
+     "scale": 0.8
+    },
+    {
+     "type": "chip",
+     "text": "FRAGILE GLASS JARS",
+     "at": "s19"
+    }
+   ]
+  },
+  {
+   "bg": "study",
+   "segments": [
+    "s20",
+    "s20b"
+   ],
+   "title": "The tube idea",
+   "actors": [
+    {
+     "who": "sheffield",
+     "x": 320,
+     "face": 1,
+     "label": true,
+     "track": [
+      {
+       "at": "s20",
+       "pose": "hold_up",
+       "hold": "box"
+      }
+     ],
+     "enter": "left"
+    },
+    {
+     "who": "son",
+     "x": 760,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s20b",
+       "pose": "offer_left",
+       "hold": "paper"
+      }
+     ],
+     "enter": "right",
+     "from": "s20b"
+    },
+    {
+     "who": "chap",
+     "x": 540,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "talk"
+      }
+     ],
+     "peek": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1892 · CONNECTICUT",
+     "at": "s20"
+    },
+    {
+     "type": "chip",
+     "text": "PARIS · PAINT TUBES",
+     "at": "s20b"
+    }
+   ]
+  },
+  {
+   "bg": "factory",
+   "segments": [
+    "s21",
+    "s21b",
+    "s21c",
+    "s22"
+   ],
+   "title": "Colgate's tube",
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "track": [
+      {
+       "at": "s21",
+       "pose": "hold_up",
+       "hold": "box"
+      },
+      {
+       "at": "s21c",
+       "pose": "cheer"
+      },
+      {
+       "at": "s22",
+       "pose": "talk"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1896 · A METAL TUBE",
+     "at": "s21"
+    },
+    {
+     "type": "chip",
+     "text": "ONE OF THE FIRST",
+     "at": "s21b"
+    },
+    {
+     "type": "chip",
+     "text": "1900 · PARIS WORLD'S FAIR",
+     "at": "s21c"
+    },
+    {
+     "type": "chip",
+     "text": "1906 · RIBBON OPENING",
+     "at": "s22"
+    }
+   ]
+  },
+  {
+   "bg": "town",
+   "segments": [
+    "s23",
+    "s24",
+    "s25"
+   ],
+   "title": "Into schools",
+   "actors": [
+    {
+     "who": "chap",
+     "x": 300,
+     "track": [
+      {
+       "at": "s23",
+       "pose": "talk"
+      },
+      {
+       "at": "s24",
+       "pose": "offer",
+       "hold": "box"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "RIBBON DENTAL CREAM",
+     "at": "s23"
+    },
+    {
+     "type": "chip",
+     "text": "1911 · SCHOOLS",
+     "at": "s24"
+    },
+    {
+     "type": "board",
+     "text": "2,000,000",
+     "sub": "tubes and toothbrushes",
+     "x": 700,
+     "y": 700,
+     "at": "s24",
+     "scale": 0.8
+    },
+    {
+     "type": "crowd",
+     "who": "kid",
+     "n": 3,
+     "x": 620,
+     "dx": 150,
+     "y": 1600,
+     "scale": 0.7,
+     "face": -1,
+     "at": "s24"
+    },
+    {
+     "type": "chip",
+     "text": "MAGAZINE ADS",
+     "at": "s25"
+    }
+   ]
+  },
+  {
+   "bg": "city",
+   "segments": [
+    "s25b",
+    "s25c"
+   ],
+   "title": "Beyond the US",
+   "actors": [
+    {
+     "who": "chap",
+     "x": 540,
+     "track": [
+      {
+       "at": "shot",
+       "pose": "point_right"
+      }
+     ],
+     "peek": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "1914 · CANADA",
+     "at": "s25b"
+    },
+    {
+     "type": "chip",
+     "text": "1920 · EUROPE · ASIA|LATIN AMERICA · AFRICA",
+     "at": "s25c"
+    }
+   ]
+  },
+  {
+   "bg": "office",
+   "segments": [
+    "s26",
+    "s26b",
+    "s27",
+    "s28",
+    "s28b",
+    "s29"
+   ],
+   "title": "Soap meets soap",
+   "actors": [
+    {
+     "who": "chap",
+     "x": 300,
+     "track": [
+      {
+       "at": "s26",
+       "pose": "talk"
+      },
+      {
+       "at": "s27",
+       "pose": "cheer"
+      },
+      {
+       "at": "s28",
+       "pose": "point_right"
+      }
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "CHAPTER 4",
+     "at": "s26"
+    },
+    {
+     "type": "chip",
+     "text": "1898 · PALMOLIVE SOAP",
+     "at": "s26b"
+    },
+    {
+     "type": "chip",
+     "text": "1928 · MERGER",
+     "at": "s27"
+    },
+    {
+     "type": "board",
+     "text": "COLGATE",
+     "new": "COLGATE-PALMOLIVE-PEET",
+     "x": 620,
+     "y": 760,
+     "at": "s27",
+     "strike": "s27+40%",
+     "reveal": "s27+60%",
+     "scale": 0.7
+    },
+    {
+     "type": "chip",
+     "text": "1930 · NEW YORK STOCK EXCHANGE",
+     "at": "s28"
+    },
+    {
+     "type": "chip",
+     "text": "WHERE IT ALL BEGAN",
+     "at": "s28b"
+    },
+    {
+     "type": "chip",
+     "text": "1953 · COLGATE-PALMOLIVE",
+     "at": "s29"
+    }
+   ]
+  },
+  {
+   "bg": "shop",
+   "segments": [
+    "s30",
+    "s30b",
+    "s31"
+   ],
+   "title": "From candles to tubes",
+   "actors": [
+    {
+     "who": "chap",
+     "x": 300,
+     "track": [
+      {
+       "at": "s30",
+       "pose": "think"
+      },
+      {
+       "at": "s30b",
+       "pose": "talk"
+      },
+      {
+       "at": "s31",
+       "pose": "wave"
+      }
+     ]
+    },
+    {
+     "who": "william",
+     "x": 760,
+     "face": -1,
+     "label": true,
+     "track": [
+      {
+       "at": "s31",
+       "pose": "wave"
+      }
+     ],
+     "enter": "right",
+     "from": "s31"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "chip",
+     "text": "SOAP · JAR · TUBE",
+     "at": "s30"
+    },
+    {
+     "type": "board",
+     "text": "67 YEARS",
+     "sub": "soap, starch and candles",
+     "x": 700,
+     "y": 700,
+     "at": "s30b",
+     "scale": 0.8
+    },
+    {
+     "type": "chip",
+     "text": "6 DUTCH STREET, 1806",
+     "at": "s31"
+    }
+   ]
+  }
+ ]
+}

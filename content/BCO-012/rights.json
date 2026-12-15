@@ -1,0 +1,90 @@
+{
+ "content_id": "BCO-012",
+ "items": [
+  {
+   "asset": "กราฟิกโมชั่นทุกฉาก (ตัวอักษร ปี ตัวเลข ไทม์ไลน์)",
+   "source": "สร้างด้วยโค้ด studio/design.py, studio/scenes.py",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "video",
+    "thumbnail A",
+    "thumbnail B"
+   ]
+  },
+  {
+   "asset": "รูปถ่ายในฉาก photo (s01 s02b s04 s07 s08 s13 s14 s16 s21 s23 s25 s25b s28 s29 s31)",
+   "source": "Wikimedia Commons ผ่าน studio/images.py (ผู้สร้าง/ใบอนุญาตรายรูปใน images/credits.json)",
+   "license": "Public domain / CC BY / CC BY-SA เท่านั้น ต้องใส่เครดิตบนจอและในคำอธิบาย",
+   "used_in": [
+    "video"
+   ]
+  },
+  {
+   "asset": "โลโก้ Brand Chapter One",
+   "source": "เจ้าของช่องส่งมา (brand/logo.png)",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "video outro",
+    "thumbnails"
+   ]
+  },
+  {
+   "asset": "ฟอนต์ Kanit",
+   "source": "Google Fonts / Cadson Demak",
+   "license": "SIL OFL 1.1",
+   "used_in": [
+    "video",
+    "thumbnails"
+   ]
+  },
+  {
+   "asset": "ฟอนต์ IBM Plex Sans Thai, IBM Plex Mono",
+   "source": "Google Fonts / IBM",
+   "license": "SIL OFL 1.1",
+   "used_in": [
+    "video captions/labels"
+   ]
+  },
+  {
+   "asset": "ดนตรีประกอบ",
+   "source": "สร้างด้วยโค้ด studio/music.py",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "video"
+   ]
+  },
+  {
+   "asset": "ชื่อ Colgate, Colgate-Palmolive, Palmolive, Cashmere Bouquet, Ribbon Dental Cream (เป็นข้อความ)",
+   "source": "อ้างถึงในบริบทเล่าประวัติ",
+   "license": "nominative editorial use; ไม่ใช้ไฟล์โลโก้ Colgate/Colgate-Palmolive เป็นภาพ ชื่อปรากฏบนตัวสินค้า โฆษณาเก่า และหน้าปัด Colgate Clock ในรูปตามจริงเท่านั้น (s02b s13 s21 s23 s25 s29)",
+   "used_in": [
+    "video",
+    "thumbnails",
+    "title"
+   ]
+  },
+  {
+   "asset": "เสียงบรรยาย",
+   "source": "Microsoft Edge TTS en-US-AndrewNeural",
+   "license": "บริการฟรี ไม่มีสัญญาเชิงพาณิชย์อย่างเป็นทางการ (บันทึกความเสี่ยงไว้)",
+   "used_in": [
+    "video"
+   ]
+  },
+  {
+   "asset": "ตัวการ์ตูน Chap และตัวละคร (William Colgate วัยเด็ก/ผู้ใหญ่, พ่อ, Samuel Colgate, Washington Sheffield, ลูกชาย Sheffield, นักเรียน เป็นตัวการ์ตูนทั่วไป ไม่เลียนหน้า)",
+   "source": "วาดด้วยโค้ด studio/toon (content/BCO-012/toon.json)",
+   "license": "เป็นของช่อง",
+   "used_in": [
+    "vertical 9:16"
+   ]
+  }
+ ],
+ "notes": [
+  "ไม่ใช้โลโก้ Colgate / Colgate-Palmolive เป็นภาพหลัก · s13 Colgate Clock เป็นภาพสถานที่ถ่ายไกล",
+  "s01/s28 Wall Street (ภาพพิมพ์เก่า) และ s07/s31 William Colgate ใช้ไฟล์ละ 2 ฉาก (ไม่เกิน 2)",
+  "s14 ภาพวาด Oertel \"The Colgate Family\" (Museum of Fine Arts) caption บอกแค่ชื่อภาพ",
+  "s21 s29 สินค้า/โฆษณายุคหลัง caption ไม่อ้างปีจากชื่อไฟล์ · s25b ไฟล์ Canada 1919 ต้องเปิด review.jpg ยืนยัน",
+  "รายผู้สร้าง/ใบอนุญาตรายรูปดูใน images/credits.json หลังดึง"
+ ]
+}

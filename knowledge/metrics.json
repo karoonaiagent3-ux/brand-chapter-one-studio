@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T17:54:28+00:00",
+ "generated_at": "2026-12-15T16:53:53+00:00",
  "rubric": [
   {
    "key": "script_fixes_le_2",
@@ -742,7 +742,71 @@
     "known": 5,
     "of": 5
    },
-   "youtube": null,
+   "youtube": {
+    "status": "scheduled",
+    "url": "https://youtu.be/FNPsczrHnHE"
+   },
+   "performance": null
+  },
+  {
+   "content_id": "BCO-011",
+   "title": "Michelin: a tyre company that rates restaurants",
+   "status": "published",
+   "created_at": "2026-12-15T03:33:17+07:00",
+   "language": "en",
+   "segments": 33,
+   "words": 529,
+   "photo_share": 0.333,
+   "script_versions": 1,
+   "render_versions": 1,
+   "script_review_round1_fixes": 1,
+   "qc_runs": 1,
+   "qc_runs_not_pass": 0,
+   "gate_revise_or_hold": 0,
+   "qc_v1": {
+    "verdict": "PASS",
+    "issues": 0,
+    "speech": 0.934
+   },
+   "qc_latest": {
+    "render": 1,
+    "verdict": "PASS",
+    "speech": 0.934,
+    "lufs": -14.0
+   },
+   "captions_v1": {
+    "events": 108,
+    "over_20cps": 18,
+    "over_20cps_share": 0.167,
+    "max_cps": 24.9,
+    "lines_over_42": 0,
+    "events_over_2_lines": 0
+   },
+   "captions_latest": {
+    "events": 108,
+    "over_20cps": 18,
+    "over_20cps_share": 0.167,
+    "max_cps": 24.9,
+    "lines_over_42": 0,
+    "events_over_2_lines": 0
+   },
+   "structure_similarity_to_previous": 0.469,
+   "first_pass": {
+    "checks": {
+     "script_fixes_le_2": true,
+     "qc_v1_pass": true,
+     "speech_v1_ge_092": true,
+     "photo_share_ge_033": true,
+     "captions_v1_le_5pct_fast": false
+    },
+    "passed": 4,
+    "known": 5,
+    "of": 5
+   },
+   "youtube": {
+    "status": "public",
+    "url": "https://youtu.be/Ub-KnTH5bKA"
+   },
    "performance": null
   }
  ]

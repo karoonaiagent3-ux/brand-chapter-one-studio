@@ -23,7 +23,7 @@
   },
   "versions": {
     "script": 1,
-    "render": 0
+    "render": 1
   },
   "stages": {
     "brief": {
@@ -85,18 +85,29 @@
       }
     },
     "voice": {
-      "status": "pending",
+      "status": "done",
       "owner": "voice_producer",
-      "updated_at": null,
+      "updated_at": "2026-12-16T03:47:24+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "engine": "en-US-AndrewNeural",
+        "segments": 41,
+        "seconds": 181.53
+      }
     },
     "edit": {
-      "status": "pending",
+      "status": "done",
       "owner": "video_editor",
-      "updated_at": null,
+      "updated_at": "2026-12-16T04:11:23+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "render_version": 1,
+        "video": "content/BCO-012/renders/BCO-012-long-v1.mp4",
+        "srt": "content/BCO-012/renders/BCO-012-long-v1.srt",
+        "seconds": 195.57,
+        "video_vertical": "content/BCO-012/renders/BCO-012-vertical-v1.mp4",
+        "video_youtube_upload": "content/BCO-012/renders/BCO-012-long-v1-yt.mp4"
+      }
     },
     "final_factcheck": {
       "status": "pending",
@@ -106,11 +117,14 @@
       "outputs": {}
     },
     "final_qc": {
-      "status": "pending",
+      "status": "in_progress",
       "owner": "final_qc",
-      "updated_at": null,
+      "updated_at": "2026-12-16T04:11:23+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "automated_report": "content/BCO-012/renders/BCO-012-long-v1-qc.json",
+        "automated_verdict": "REVISE"
+      }
     },
     "approval": {
       "status": "pending",
@@ -225,7 +239,48 @@
       "detail": "graphics",
       "note": "ปก A (1806 SOAP & CANDLES) B (1873 TOOTHPASTE IN A JAR) เปิดไฟล์ -phone แล้วอ่านได้ · EXP-012 (ปก B รูปจริง) ยังพักตาม playbook 13 (รอ IMP-023) · ดึงรูป 2 รอบ เปิด review.jpg: s01/s28 ไฟล์เล็ก→MET, s23 ใบอนุญาตใช้ไม่ได้→โฆษณา 1923, s16 เป็นใบประกาศ→แก้ caption · ฉากรูป 14/41 (34%) · toon.json ตัวละคร 7 คน --check ผ่าน เปิด stills แล้ว เอา Samuel ออกจากฉากปี 1900 (เสียชีวิต 1897 ตาม WC)",
       "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-16T03:46:00+07:00",
+      "actor": "voice_producer",
+      "event": "stage_started",
+      "detail": "voice"
+    },
+    {
+      "at": "2026-12-16T03:47:24+07:00",
+      "actor": "voice_producer",
+      "event": "stage_done",
+      "detail": "voice",
+      "note": null,
+      "handoff_to": "video_editor"
+    },
+    {
+      "at": "2026-12-16T03:47:24+07:00",
+      "actor": "video_editor",
+      "event": "stage_started",
+      "detail": "edit"
+    },
+    {
+      "at": "2026-12-16T03:47:24+07:00",
+      "actor": "system",
+      "event": "version_bumped",
+      "detail": "render",
+      "version": 1
+    },
+    {
+      "at": "2026-12-16T04:11:23+07:00",
+      "actor": "video_editor",
+      "event": "stage_done",
+      "detail": "edit",
+      "note": null,
+      "handoff_to": "fact_rights_reviewer, final_qc"
+    },
+    {
+      "at": "2026-12-16T04:11:23+07:00",
+      "actor": "final_qc",
+      "event": "stage_started",
+      "detail": "final_qc"
     }
   ],
-  "updated_at": "2026-12-16T03:44:28+07:00"
+  "updated_at": "2026-12-16T04:18:51+07:00"
 }

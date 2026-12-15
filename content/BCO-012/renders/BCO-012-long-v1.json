@@ -1,0 +1,2117 @@
+{
+  "content_id": "BCO-012",
+  "render_version": 1,
+  "script_version": 1,
+  "format": "long_16x9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "seconds": 195.57,
+  "placeholder_voice": false,
+  "segments": [
+    {
+      "id": "s01",
+      "start": 0.35,
+      "end": 5.344
+    },
+    {
+      "id": "s02",
+      "start": 5.664,
+      "end": 10.109
+    },
+    {
+      "id": "s02b",
+      "start": 10.429,
+      "end": 14.099
+    },
+    {
+      "id": "s03",
+      "start": 14.419,
+      "end": 16.181
+    },
+    {
+      "id": "s04",
+      "start": 16.501,
+      "end": 22.189
+    },
+    {
+      "id": "s05",
+      "start": 22.509,
+      "end": 27.382
+    },
+    {
+      "id": "s06",
+      "start": 27.702,
+      "end": 31.808
+    },
+    {
+      "id": "s07",
+      "start": 32.128,
+      "end": 36.816
+    },
+    {
+      "id": "s08",
+      "start": 37.136,
+      "end": 40.723
+    },
+    {
+      "id": "s09",
+      "start": 41.043,
+      "end": 46.597
+    },
+    {
+      "id": "s10",
+      "start": 46.917,
+      "end": 48.686
+    },
+    {
+      "id": "s11",
+      "start": 49.006,
+      "end": 55.246
+    },
+    {
+      "id": "s12",
+      "start": 55.566,
+      "end": 60.091
+    },
+    {
+      "id": "s13",
+      "start": 60.411,
+      "end": 64.74
+    },
+    {
+      "id": "s14",
+      "start": 65.06,
+      "end": 71.57
+    },
+    {
+      "id": "s15",
+      "start": 71.89,
+      "end": 75.901
+    },
+    {
+      "id": "s16",
+      "start": 76.221,
+      "end": 79.695
+    },
+    {
+      "id": "s17",
+      "start": 80.015,
+      "end": 85.216
+    },
+    {
+      "id": "s18",
+      "start": 85.536,
+      "end": 88.033
+    },
+    {
+      "id": "s18b",
+      "start": 88.353,
+      "end": 94.467
+    },
+    {
+      "id": "s19",
+      "start": 94.787,
+      "end": 99.58
+    },
+    {
+      "id": "s20",
+      "start": 99.9,
+      "end": 106.625
+    },
+    {
+      "id": "s20b",
+      "start": 106.945,
+      "end": 111.451
+    },
+    {
+      "id": "s21",
+      "start": 111.771,
+      "end": 116.169
+    },
+    {
+      "id": "s21b",
+      "start": 116.489,
+      "end": 118.523
+    },
+    {
+      "id": "s21c",
+      "start": 118.843,
+      "end": 123.57
+    },
+    {
+      "id": "s22",
+      "start": 123.89,
+      "end": 129.962
+    },
+    {
+      "id": "s23",
+      "start": 130.282,
+      "end": 132.891
+    },
+    {
+      "id": "s24",
+      "start": 133.211,
+      "end": 139.557
+    },
+    {
+      "id": "s25b",
+      "start": 139.877,
+      "end": 144.971
+    },
+    {
+      "id": "s25c",
+      "start": 145.291,
+      "end": 150.024
+    },
+    {
+      "id": "s26",
+      "start": 150.344,
+      "end": 152.269
+    },
+    {
+      "id": "s26b",
+      "start": 152.589,
+      "end": 157.073
+    },
+    {
+      "id": "s27",
+      "start": 157.393,
+      "end": 164.861
+    },
+    {
+      "id": "s28",
+      "start": 165.181,
+      "end": 168.887
+    },
+    {
+      "id": "s28b",
+      "start": 169.207,
+      "end": 172.403
+    },
+    {
+      "id": "s29",
+      "start": 172.723,
+      "end": 176.131
+    },
+    {
+      "id": "s30",
+      "start": 176.451,
+      "end": 179.276
+    },
+    {
+      "id": "s30b",
+      "start": 179.596,
+      "end": 185.21
+    },
+    {
+      "id": "s31",
+      "start": 185.53,
+      "end": 189.169
+    },
+    {
+      "id": "s32",
+      "start": 189.489,
+      "end": 194.675
+    }
+  ],
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 5.66,
+      "segment": "s01",
+      "type": "photo",
+      "onscreen": [
+        "NEW YORK",
+        "Wall Street, New York, in an old print"
+      ]
+    },
+    {
+      "start": 5.66,
+      "end": 10.43,
+      "segment": "s02",
+      "type": "cold_open",
+      "onscreen": [
+        "EP.12  ·  COLGATE",
+        "Candles or toothpaste?"
+      ]
+    },
+    {
+      "start": 10.43,
+      "end": 14.42,
+      "segment": "s02b",
+      "type": "photo",
+      "onscreen": [
+        "COLGATE",
+        "A Colgate toothpaste tube"
+      ]
+    },
+    {
+      "start": 14.42,
+      "end": 16.5,
+      "segment": "s03",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 1",
+        "A boy from Kent",
+        "1783 to 1806"
+      ]
+    },
+    {
+      "start": 16.5,
+      "end": 22.51,
+      "segment": "s04",
+      "type": "photo",
+      "onscreen": [
+        "KENT",
+        "Hollingbourne, a village in Kent"
+      ]
+    },
+    {
+      "start": 22.51,
+      "end": 27.7,
+      "segment": "s05",
+      "type": "year",
+      "onscreen": [
+        1798,
+        "MARYLAND",
+        "The Colgate family moves to America"
+      ]
+    },
+    {
+      "start": 27.7,
+      "end": 32.13,
+      "segment": "s06",
+      "type": "fact",
+      "onscreen": [
+        "FIRST TRADE",
+        "Soap and candles",
+        "William helps his father in Maryland",
+        "Before New York"
+      ]
+    },
+    {
+      "start": 32.13,
+      "end": 37.14,
+      "segment": "s07",
+      "type": "photo",
+      "onscreen": [
+        "WILLIAM COLGATE",
+        "William Colgate"
+      ]
+    },
+    {
+      "start": 37.14,
+      "end": 41.04,
+      "segment": "s08",
+      "type": "stat",
+      "onscreen": [
+        "6",
+        "Dutch Street, New York: the first shop"
+      ]
+    },
+    {
+      "start": 41.04,
+      "end": 46.92,
+      "segment": "s09",
+      "type": "quote",
+      "onscreen": [
+        "Either a luxury item or handmade from household scraps.",
+        "Colgate-Palmolive, on soap before 1806"
+      ]
+    },
+    {
+      "start": 46.92,
+      "end": 49.01,
+      "segment": "s10",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 2",
+        "Soap first",
+        "1806 to 1872"
+      ]
+    },
+    {
+      "start": 49.01,
+      "end": 55.57,
+      "segment": "s11",
+      "type": "year",
+      "onscreen": [
+        1817,
+        "NEW YORK",
+        "Colgate's first newspaper ad"
+      ]
+    },
+    {
+      "start": 55.57,
+      "end": 60.41,
+      "segment": "s12",
+      "type": "year",
+      "onscreen": [
+        1820,
+        "JERSEY CITY",
+        "A starch factory across the Hudson"
+      ]
+    },
+    {
+      "start": 60.41,
+      "end": 65.06,
+      "segment": "s13",
+      "type": "photo",
+      "onscreen": [
+        "JERSEY CITY",
+        "The Colgate Clock in Jersey City, seen from across the river"
+      ]
+    },
+    {
+      "start": 65.06,
+      "end": 71.89,
+      "segment": "s14",
+      "type": "photo",
+      "onscreen": [
+        "THE COLGATES",
+        "A painting titled The Colgate Family"
+      ]
+    },
+    {
+      "start": 71.89,
+      "end": 76.22,
+      "segment": "s15",
+      "type": "year",
+      "onscreen": [
+        1866,
+        "NEW YORK",
+        "Perfumed soaps and perfumes"
+      ]
+    },
+    {
+      "start": 76.22,
+      "end": 80.01,
+      "segment": "s16",
+      "type": "photo",
+      "onscreen": [
+        "SOAP",
+        "An old Colgate & Co printed notice about its soap"
+      ]
+    },
+    {
+      "start": 80.01,
+      "end": 85.54,
+      "segment": "s17",
+      "type": "fact",
+      "onscreen": [
+        "1872",
+        "Cashmere Bouquet",
+        "A milled, perfumed toilet soap",
+        "Registered as a Colgate trademark"
+      ]
+    },
+    {
+      "start": 85.54,
+      "end": 88.35,
+      "segment": "s18",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 3",
+        "A jar, then a tube",
+        "1873 to 1911"
+      ]
+    },
+    {
+      "start": 88.35,
+      "end": 94.79,
+      "segment": "s18b",
+      "type": "year",
+      "onscreen": [
+        1873,
+        "NEW YORK",
+        "Aromatic toothpaste, sold in jars"
+      ]
+    },
+    {
+      "start": 94.79,
+      "end": 99.9,
+      "segment": "s19",
+      "type": "quote",
+      "onscreen": [
+        "Mainly sold in fragile glass jars.",
+        "Colgate-Palmolive, on toothpaste before the tube"
+      ]
+    },
+    {
+      "start": 99.9,
+      "end": 106.95,
+      "segment": "s20",
+      "type": "year",
+      "onscreen": [
+        1892,
+        "CONNECTICUT",
+        "A dentist's toothpaste tube"
+      ]
+    },
+    {
+      "start": 106.95,
+      "end": 111.77,
+      "segment": "s20b",
+      "type": "fact",
+      "onscreen": [
+        "THE IDEA",
+        "Painters' tubes",
+        "Metal tubes for paint, seen in Paris",
+        "Sheffield's son passed the idea on"
+      ]
+    },
+    {
+      "start": 111.77,
+      "end": 116.49,
+      "segment": "s21",
+      "type": "photo",
+      "onscreen": [
+        "THE TUBE",
+        "A later Colgate Dental Cream box"
+      ]
+    },
+    {
+      "start": 116.49,
+      "end": 118.84,
+      "segment": "s21b",
+      "type": "photo",
+      "onscreen": [
+        "ONE OF THE FIRST",
+        "A Colgate toothpaste tube"
+      ]
+    },
+    {
+      "start": 118.84,
+      "end": 123.89,
+      "segment": "s21c",
+      "type": "fact",
+      "onscreen": [
+        "1900",
+        "Paris World's Fair",
+        "Top honours for soaps and perfumes",
+        "Colgate-Palmolive timeline"
+      ]
+    },
+    {
+      "start": 123.89,
+      "end": 130.28,
+      "segment": "s22",
+      "type": "timeline",
+      "onscreen": [
+        "1906",
+        "1906",
+        "Ribbon opening",
+        "1906",
+        "Incorporated"
+      ]
+    },
+    {
+      "start": 130.28,
+      "end": 133.21,
+      "segment": "s23",
+      "type": "photo",
+      "onscreen": [
+        "RIBBON",
+        "A Colgate's Ribbon Dental Cream magazine advertisement"
+      ]
+    },
+    {
+      "start": 133.21,
+      "end": 139.88,
+      "segment": "s24",
+      "type": "stat",
+      "onscreen": [
+        "2,000,000",
+        "Tubes and toothbrushes handed out in 1911"
+      ]
+    },
+    {
+      "start": 139.88,
+      "end": 145.29,
+      "segment": "s25b",
+      "type": "photo",
+      "onscreen": [
+        "CANADA",
+        "Workers packing goods at Colgate in Canada"
+      ]
+    },
+    {
+      "start": 145.29,
+      "end": 150.34,
+      "segment": "s25c",
+      "type": "year",
+      "onscreen": [
+        1920,
+        "WORLDWIDE",
+        "Europe, Asia, Latin America, Africa"
+      ]
+    },
+    {
+      "start": 150.34,
+      "end": 152.59,
+      "segment": "s26",
+      "type": "chapter",
+      "onscreen": [
+        "CHAPTER 4",
+        "Soap meets soap",
+        "1898 to 1953"
+      ]
+    },
+    {
+      "start": 152.59,
+      "end": 157.39,
+      "segment": "s26b",
+      "type": "fact",
+      "onscreen": [
+        "1898",
+        "Palmolive soap",
+        "Launched by B.J. Johnson Soap Co., Milwaukee",
+        "Later part of Palmolive-Peet"
+      ]
+    },
+    {
+      "start": 157.39,
+      "end": 165.18,
+      "segment": "s27",
+      "type": "fact",
+      "onscreen": [
+        "1928",
+        "Colgate + Palmolive-Peet",
+        "A leading soap and detergent company",
+        "New name: Colgate-Palmolive-Peet"
+      ]
+    },
+    {
+      "start": 165.18,
+      "end": 169.21,
+      "segment": "s28",
+      "type": "photo",
+      "onscreen": [
+        "WALL STREET",
+        "Wall Street, New York, in an old print"
+      ]
+    },
+    {
+      "start": 169.21,
+      "end": 172.72,
+      "segment": "s28b",
+      "type": "quote",
+      "onscreen": [
+        "Just steps from where it all began.",
+        "Colgate-Palmolive, on its 1930 stock listing"
+      ]
+    },
+    {
+      "start": 172.72,
+      "end": 176.45,
+      "segment": "s29",
+      "type": "photo",
+      "onscreen": [
+        "COLGATE-PALMOLIVE",
+        "A Colgate Dental Cream advertisement"
+      ]
+    },
+    {
+      "start": 176.45,
+      "end": 179.6,
+      "segment": "s30",
+      "type": "timeline",
+      "onscreen": [
+        "COLGATE'S FIRST PAGES",
+        "1806",
+        "Shop",
+        "1820",
+        "Factory",
+        "1873",
+        "Jar",
+        "1896",
+        "Tube",
+        "1911",
+        "Schools",
+        "1928",
+        "Merger"
+      ]
+    },
+    {
+      "start": 179.6,
+      "end": 185.53,
+      "segment": "s30b",
+      "type": "stat",
+      "onscreen": [
+        "67",
+        "Years of soap, starch and candles before toothpaste"
+      ]
+    },
+    {
+      "start": 185.53,
+      "end": 189.49,
+      "segment": "s31",
+      "type": "photo",
+      "onscreen": [
+        "WILLIAM COLGATE",
+        "William Colgate"
+      ]
+    },
+    {
+      "start": 189.49,
+      "end": 195.6,
+      "segment": "s32",
+      "type": "outro",
+      "onscreen": [
+        "Subscribe to Brand Chapter One",
+        "Next: another famous brand, and a first page you may never have heard"
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.35,
+      "end": 1.759,
+      "text": "1806. New York City. A",
+      "segment": "s01"
+    },
+    {
+      "start": 1.759,
+      "end": 3.615,
+      "text": "twenty-three-year-old opens a",
+      "segment": "s01"
+    },
+    {
+      "start": 3.615,
+      "end": 5.344,
+      "text": "small shop on Dutch Street.",
+      "segment": "s01"
+    },
+    {
+      "start": 5.664,
+      "end": 7.577,
+      "text": "He sells soap, starch and candles.",
+      "segment": "s02"
+    },
+    {
+      "start": 7.577,
+      "end": 9.49,
+      "text": "So how did his name end up on your",
+      "segment": "s02"
+    },
+    {
+      "start": 9.49,
+      "end": 10.109,
+      "text": "toothpaste?",
+      "segment": "s02"
+    },
+    {
+      "start": 10.429,
+      "end": 12.123,
+      "text": "Today on Brand Chapter One, we",
+      "segment": "s02b"
+    },
+    {
+      "start": 12.123,
+      "end": 13.647,
+      "text": "open the very first page of",
+      "segment": "s02b"
+    },
+    {
+      "start": 13.647,
+      "end": 14.099,
+      "text": "Colgate.",
+      "segment": "s02b"
+    },
+    {
+      "start": 14.419,
+      "end": 16.181,
+      "text": "Chapter one. A boy from Kent.",
+      "segment": "s03"
+    },
+    {
+      "start": 16.501,
+      "end": 18.643,
+      "text": "His name was William Colgate. He",
+      "segment": "s04"
+    },
+    {
+      "start": 18.643,
+      "end": 19.981,
+      "text": "was born in 1783, in",
+      "segment": "s04"
+    },
+    {
+      "start": 19.981,
+      "end": 22.189,
+      "text": "Hollingbourne, a village in Kent.",
+      "segment": "s04"
+    },
+    {
+      "start": 22.509,
+      "end": 24.712,
+      "text": "In 1798, when he was fifteen, his",
+      "segment": "s05"
+    },
+    {
+      "start": 24.712,
+      "end": 26.781,
+      "text": "family crossed the Atlantic, to",
+      "segment": "s05"
+    },
+    {
+      "start": 26.781,
+      "end": 27.382,
+      "text": "Maryland.",
+      "segment": "s05"
+    },
+    {
+      "start": 27.702,
+      "end": 29.453,
+      "text": "There, as a teenager, William",
+      "segment": "s06"
+    },
+    {
+      "start": 29.453,
+      "end": 31.324,
+      "text": "helped his father make soap and",
+      "segment": "s06"
+    },
+    {
+      "start": 31.324,
+      "end": 31.808,
+      "text": "candles.",
+      "segment": "s06"
+    },
+    {
+      "start": 32.128,
+      "end": 34.253,
+      "text": "Then, in 1806, at twenty-three, he",
+      "segment": "s07"
+    },
+    {
+      "start": 34.253,
+      "end": 36.253,
+      "text": "started a business of his own in",
+      "segment": "s07"
+    },
+    {
+      "start": 36.253,
+      "end": 36.816,
+      "text": "New York.",
+      "segment": "s07"
+    },
+    {
+      "start": 37.136,
+      "end": 39.081,
+      "text": "The address: six Dutch Street, a",
+      "segment": "s08"
+    },
+    {
+      "start": 39.081,
+      "end": 40.723,
+      "text": "few steps from Wall Street.",
+      "segment": "s08"
+    },
+    {
+      "start": 41.043,
+      "end": 42.989,
+      "text": "Back then, Colgate-Palmolive says,",
+      "segment": "s09"
+    },
+    {
+      "start": 42.989,
+      "end": 44.879,
+      "text": "soap was either a luxury, or made",
+      "segment": "s09"
+    },
+    {
+      "start": 44.879,
+      "end": 46.597,
+      "text": "at home from household scraps.",
+      "segment": "s09"
+    },
+    {
+      "start": 46.917,
+      "end": 48.686,
+      "text": "Chapter two. Soap first.",
+      "segment": "s10"
+    },
+    {
+      "start": 49.006,
+      "end": 51.043,
+      "text": "Toothpaste was still sixty-seven",
+      "segment": "s11"
+    },
+    {
+      "start": 51.043,
+      "end": 53.081,
+      "text": "years away. In 1817, Colgate ran",
+      "segment": "s11"
+    },
+    {
+      "start": 53.081,
+      "end": 55.246,
+      "text": "its first newspaper advertisement.",
+      "segment": "s11"
+    },
+    {
+      "start": 55.566,
+      "end": 57.217,
+      "text": "In 1820, he opened a starch",
+      "segment": "s12"
+    },
+    {
+      "start": 57.217,
+      "end": 59.174,
+      "text": "factory across the Hudson River,",
+      "segment": "s12"
+    },
+    {
+      "start": 59.174,
+      "end": 60.091,
+      "text": "in Jersey City.",
+      "segment": "s12"
+    },
+    {
+      "start": 60.411,
+      "end": 62.072,
+      "text": "Jersey City sits right across the",
+      "segment": "s13"
+    },
+    {
+      "start": 62.072,
+      "end": 63.784,
+      "text": "Hudson River from lower Manhattan,",
+      "segment": "s13"
+    },
+    {
+      "start": 63.784,
+      "end": 64.74,
+      "text": "where the shop was.",
+      "segment": "s13"
+    },
+    {
+      "start": 65.06,
+      "end": 67.421,
+      "text": "William Colgate died in 1857. The",
+      "segment": "s14"
+    },
+    {
+      "start": 67.421,
+      "end": 69.281,
+      "text": "company became Colgate and",
+      "segment": "s14"
+    },
+    {
+      "start": 69.281,
+      "end": 71.57,
+      "text": "Company, run by his son, Samuel.",
+      "segment": "s14"
+    },
+    {
+      "start": 71.89,
+      "end": 74.328,
+      "text": "In 1866, Colgate added perfumed",
+      "segment": "s15"
+    },
+    {
+      "start": 74.328,
+      "end": 75.901,
+      "text": "soaps, and perfumes.",
+      "segment": "s15"
+    },
+    {
+      "start": 76.221,
+      "end": 77.933,
+      "text": "Here is an old printed notice from",
+      "segment": "s16"
+    },
+    {
+      "start": 77.933,
+      "end": 79.443,
+      "text": "Colgate and Company, about its",
+      "segment": "s16"
+    },
+    {
+      "start": 79.443,
+      "end": 79.695,
+      "text": "soap.",
+      "segment": "s16"
+    },
+    {
+      "start": 80.015,
+      "end": 81.832,
+      "text": "In 1872, Colgate registered a",
+      "segment": "s17"
+    },
+    {
+      "start": 81.832,
+      "end": 83.9,
+      "text": "trademark for Cashmere Bouquet, a",
+      "segment": "s17"
+    },
+    {
+      "start": 83.9,
+      "end": 85.216,
+      "text": "perfumed toilet soap.",
+      "segment": "s17"
+    },
+    {
+      "start": 85.536,
+      "end": 88.033,
+      "text": "Chapter three. A jar, then a tube.",
+      "segment": "s18"
+    },
+    {
+      "start": 88.353,
+      "end": 90.457,
+      "text": "In 1873, sixty-seven years after",
+      "segment": "s18b"
+    },
+    {
+      "start": 90.457,
+      "end": 92.429,
+      "text": "the shop opened, Colgate began",
+      "segment": "s18b"
+    },
+    {
+      "start": 92.429,
+      "end": 94.467,
+      "text": "selling an aromatic toothpaste.",
+      "segment": "s18b"
+    },
+    {
+      "start": 94.787,
+      "end": 96.591,
+      "text": "Not in a tube. Colgate-Palmolive",
+      "segment": "s19"
+    },
+    {
+      "start": 96.591,
+      "end": 98.508,
+      "text": "says toothpaste was mainly sold in",
+      "segment": "s19"
+    },
+    {
+      "start": 98.508,
+      "end": 99.58,
+      "text": "fragile glass jars.",
+      "segment": "s19"
+    },
+    {
+      "start": 99.9,
+      "end": 101.745,
+      "text": "In 1892, a Connecticut dentist,",
+      "segment": "s20"
+    },
+    {
+      "start": 101.745,
+      "end": 103.53,
+      "text": "Washington Sheffield, unveiled",
+      "segment": "s20"
+    },
+    {
+      "start": 103.53,
+      "end": 105.316,
+      "text": "what is often called America's",
+      "segment": "s20"
+    },
+    {
+      "start": 105.316,
+      "end": 106.625,
+      "text": "first toothpaste tube.",
+      "segment": "s20"
+    },
+    {
+      "start": 106.945,
+      "end": 108.589,
+      "text": "The idea came from Paris, where",
+      "segment": "s20b"
+    },
+    {
+      "start": 108.589,
+      "end": 110.232,
+      "text": "his son saw artists using metal",
+      "segment": "s20b"
+    },
+    {
+      "start": 110.232,
+      "end": 111.451,
+      "text": "tubes for their paints.",
+      "segment": "s20b"
+    },
+    {
+      "start": 111.771,
+      "end": 113.877,
+      "text": "In 1896, Colgate began selling its",
+      "segment": "s21"
+    },
+    {
+      "start": 113.877,
+      "end": 115.86,
+      "text": "toothpaste in a squeezable metal",
+      "segment": "s21"
+    },
+    {
+      "start": 115.86,
+      "end": 116.169,
+      "text": "tube.",
+      "segment": "s21"
+    },
+    {
+      "start": 116.489,
+      "end": 117.75,
+      "text": "The company calls itself one of",
+      "segment": "s21b"
+    },
+    {
+      "start": 117.75,
+      "end": 118.523,
+      "text": "the first to do it.",
+      "segment": "s21b"
+    },
+    {
+      "start": 118.843,
+      "end": 120.734,
+      "text": "In 1900, Colgate won top honours",
+      "segment": "s21c"
+    },
+    {
+      "start": 120.734,
+      "end": 122.447,
+      "text": "for soaps and perfumes at the",
+      "segment": "s21c"
+    },
+    {
+      "start": 122.447,
+      "end": 123.57,
+      "text": "Paris World's Fair.",
+      "segment": "s21c"
+    },
+    {
+      "start": 123.89,
+      "end": 125.392,
+      "text": "In 1906, the tube got a",
+      "segment": "s22"
+    },
+    {
+      "start": 125.392,
+      "end": 127.416,
+      "text": "ribbon-shaped opening. Samuel's",
+      "segment": "s22"
+    },
+    {
+      "start": 127.416,
+      "end": 129.439,
+      "text": "five sons also incorporated the",
+      "segment": "s22"
+    },
+    {
+      "start": 129.439,
+      "end": 129.962,
+      "text": "company.",
+      "segment": "s22"
+    },
+    {
+      "start": 130.282,
+      "end": 131.542,
+      "text": "Ads like this one sold it as",
+      "segment": "s23"
+    },
+    {
+      "start": 131.542,
+      "end": 132.891,
+      "text": "Colgate's Ribbon Dental Cream.",
+      "segment": "s23"
+    },
+    {
+      "start": 133.211,
+      "end": 135.159,
+      "text": "In 1911, Colgate handed out two",
+      "segment": "s24"
+    },
+    {
+      "start": 135.159,
+      "end": 137.107,
+      "text": "million tubes of toothpaste and",
+      "segment": "s24"
+    },
+    {
+      "start": 137.107,
+      "end": 138.866,
+      "text": "toothbrushes, to schools and",
+      "segment": "s24"
+    },
+    {
+      "start": 138.866,
+      "end": 139.557,
+      "text": "hygienists.",
+      "segment": "s24"
+    },
+    {
+      "start": 139.877,
+      "end": 142.06,
+      "text": "In 1914, Colgate set up its first",
+      "segment": "s25b"
+    },
+    {
+      "start": 142.06,
+      "end": 144.309,
+      "text": "company outside the United States,",
+      "segment": "s25b"
+    },
+    {
+      "start": 144.309,
+      "end": 144.971,
+      "text": "in Canada.",
+      "segment": "s25b"
+    },
+    {
+      "start": 145.291,
+      "end": 147.417,
+      "text": "By 1920, Colgate was working in",
+      "segment": "s25c"
+    },
+    {
+      "start": 147.417,
+      "end": 149.544,
+      "text": "Europe, Asia, Latin America and",
+      "segment": "s25c"
+    },
+    {
+      "start": 149.544,
+      "end": 150.024,
+      "text": "Africa.",
+      "segment": "s25c"
+    },
+    {
+      "start": 150.344,
+      "end": 152.269,
+      "text": "Chapter four. Soap meets soap.",
+      "segment": "s26"
+    },
+    {
+      "start": 152.589,
+      "end": 154.407,
+      "text": "Back in 1898, a Milwaukee soap",
+      "segment": "s26b"
+    },
+    {
+      "start": 154.407,
+      "end": 156.467,
+      "text": "company had launched a soap called",
+      "segment": "s26b"
+    },
+    {
+      "start": 156.467,
+      "end": 157.073,
+      "text": "Palmolive.",
+      "segment": "s26b"
+    },
+    {
+      "start": 157.393,
+      "end": 159.18,
+      "text": "In 1928, Colgate merged with",
+      "segment": "s27"
+    },
+    {
+      "start": 159.18,
+      "end": 161.351,
+      "text": "Palmolive-Peet, a leading soap and",
+      "segment": "s27"
+    },
+    {
+      "start": 161.351,
+      "end": 163.393,
+      "text": "detergent company. The new name:",
+      "segment": "s27"
+    },
+    {
+      "start": 163.393,
+      "end": 164.861,
+      "text": "Colgate-Palmolive-Peet.",
+      "segment": "s27"
+    },
+    {
+      "start": 165.181,
+      "end": 167.213,
+      "text": "By 1930, the company was listed on",
+      "segment": "s28"
+    },
+    {
+      "start": 167.213,
+      "end": 168.887,
+      "text": "the New York Stock Exchange.",
+      "segment": "s28"
+    },
+    {
+      "start": 169.207,
+      "end": 170.778,
+      "text": "Just steps, Colgate-Palmolive",
+      "segment": "s28b"
+    },
+    {
+      "start": 170.778,
+      "end": 172.403,
+      "text": "says, from where it all began.",
+      "segment": "s28b"
+    },
+    {
+      "start": 172.723,
+      "end": 174.928,
+      "text": "In 1953, the official name became",
+      "segment": "s29"
+    },
+    {
+      "start": 174.928,
+      "end": 176.131,
+      "text": "Colgate-Palmolive.",
+      "segment": "s29"
+    },
+    {
+      "start": 176.451,
+      "end": 178.052,
+      "text": "So, how did a soap and candle shop",
+      "segment": "s30"
+    },
+    {
+      "start": 178.052,
+      "end": 179.276,
+      "text": "end up on your toothbrush?",
+      "segment": "s30"
+    },
+    {
+      "start": 179.596,
+      "end": 182.075,
+      "text": "Slowly. Sixty-seven years of soap,",
+      "segment": "s30b"
+    },
+    {
+      "start": 182.075,
+      "end": 184.335,
+      "text": "starch and candles. Then a jar.",
+      "segment": "s30b"
+    },
+    {
+      "start": 184.335,
+      "end": 185.21,
+      "text": "Then a tube.",
+      "segment": "s30b"
+    },
+    {
+      "start": 185.53,
+      "end": 186.603,
+      "text": "And it all began with a",
+      "segment": "s31"
+    },
+    {
+      "start": 186.603,
+      "end": 188.189,
+      "text": "twenty-three-year-old, and a small",
+      "segment": "s31"
+    },
+    {
+      "start": 188.189,
+      "end": 189.169,
+      "text": "shop on Dutch Street.",
+      "segment": "s31"
+    },
+    {
+      "start": 189.489,
+      "end": 191.217,
+      "text": "Thanks for watching Brand Chapter",
+      "segment": "s32"
+    },
+    {
+      "start": 191.217,
+      "end": 192.789,
+      "text": "One. Subscribe, and we'll open",
+      "segment": "s32"
+    },
+    {
+      "start": 192.789,
+      "end": 194.413,
+      "text": "another brand's first page next",
+      "segment": "s32"
+    },
+    {
+      "start": 194.413,
+      "end": 194.675,
+      "text": "time.",
+      "segment": "s32"
+    }
+  ],
+  "files": {
+    "video": "content/BCO-012/renders/BCO-012-long-v1.mp4",
+    "srt": "content/BCO-012/renders/BCO-012-long-v1.srt",
+    "video_vertical": "content/BCO-012/renders/BCO-012-vertical-v1.mp4",
+    "video_youtube_upload": "content/BCO-012/renders/BCO-012-long-v1-yt.mp4"
+  },
+  "upload_copy": {
+    "key": "video_youtube_upload",
+    "video": "content/BCO-012/renders/BCO-012-long-v1-yt.mp4",
+    "video_kbps": 114,
+    "bytes": 4577469,
+    "height": 720,
+    "ssim": 0.9843
+  },
+  "variants": {
+    "vertical_9x16": {
+      "format": "vertical_9x16",
+      "style": "toon",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "platforms": [
+        "facebook"
+      ],
+      "video": "content/BCO-012/renders/BCO-012-vertical-v1.mp4",
+      "seconds": 178.33,
+      "toon": {
+        "style": "toon",
+        "shotlist": "toon.json",
+        "warnings": [],
+        "dropped_segments": [
+          "s02b",
+          "s32"
+        ],
+        "voice_speedup": 1.053,
+        "seconds_planned": 178.35,
+        "shots": [
+          {
+            "bg": "shop",
+            "start": 0.0,
+            "end": 9.82,
+            "segments": [
+              "s01",
+              "s02"
+            ]
+          },
+          {
+            "bg": "field",
+            "start": 9.82,
+            "end": 17.75,
+            "segments": [
+              "s03",
+              "s04"
+            ]
+          },
+          {
+            "bg": "town",
+            "start": 17.75,
+            "end": 27.14,
+            "segments": [
+              "s05",
+              "s06"
+            ]
+          },
+          {
+            "bg": "shop",
+            "start": 27.14,
+            "end": 41.29,
+            "segments": [
+              "s07",
+              "s08",
+              "s09"
+            ]
+          },
+          {
+            "bg": "city",
+            "start": 41.29,
+            "end": 58.51,
+            "segments": [
+              "s10",
+              "s11",
+              "s12",
+              "s13"
+            ]
+          },
+          {
+            "bg": "office",
+            "start": 58.51,
+            "end": 77.93,
+            "segments": [
+              "s14",
+              "s15",
+              "s16",
+              "s17"
+            ]
+          },
+          {
+            "bg": "shop",
+            "start": 77.93,
+            "end": 91.69,
+            "segments": [
+              "s18",
+              "s18b",
+              "s19"
+            ]
+          },
+          {
+            "bg": "study",
+            "start": 91.69,
+            "end": 103.21,
+            "segments": [
+              "s20",
+              "s20b"
+            ]
+          },
+          {
+            "bg": "factory",
+            "start": 103.21,
+            "end": 120.75,
+            "segments": [
+              "s21",
+              "s21b",
+              "s21c",
+              "s22"
+            ]
+          },
+          {
+            "bg": "town",
+            "start": 120.75,
+            "end": 130.12,
+            "segments": [
+              "s23",
+              "s24"
+            ]
+          },
+          {
+            "bg": "city",
+            "start": 130.12,
+            "end": 140.32,
+            "segments": [
+              "s25b",
+              "s25c"
+            ]
+          },
+          {
+            "bg": "office",
+            "start": 140.32,
+            "end": 164.83,
+            "segments": [
+              "s26",
+              "s26b",
+              "s27",
+              "s28",
+              "s28b",
+              "s29"
+            ]
+          },
+          {
+            "bg": "shop",
+            "start": 164.83,
+            "end": 178.35,
+            "segments": [
+              "s30",
+              "s30b",
+              "s31"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "id": "s01",
+            "start": 0.3,
+            "end": 5.051
+          },
+          {
+            "id": "s02",
+            "start": 5.211,
+            "end": 9.437
+          },
+          {
+            "id": "s03",
+            "start": 10.117,
+            "end": 11.798
+          },
+          {
+            "id": "s04",
+            "start": 11.958,
+            "end": 17.367
+          },
+          {
+            "id": "s05",
+            "start": 18.047,
+            "end": 22.685
+          },
+          {
+            "id": "s06",
+            "start": 22.845,
+            "end": 26.756
+          },
+          {
+            "id": "s07",
+            "start": 27.436,
+            "end": 31.898
+          },
+          {
+            "id": "s08",
+            "start": 32.058,
+            "end": 35.46
+          },
+          {
+            "id": "s09",
+            "start": 35.62,
+            "end": 40.91
+          },
+          {
+            "id": "s10",
+            "start": 41.59,
+            "end": 43.283
+          },
+          {
+            "id": "s11",
+            "start": 43.443,
+            "end": 49.374
+          },
+          {
+            "id": "s12",
+            "start": 49.534,
+            "end": 53.842
+          },
+          {
+            "id": "s13",
+            "start": 54.002,
+            "end": 58.128
+          },
+          {
+            "id": "s14",
+            "start": 58.808,
+            "end": 65.006
+          },
+          {
+            "id": "s15",
+            "start": 65.166,
+            "end": 68.986
+          },
+          {
+            "id": "s16",
+            "start": 69.146,
+            "end": 72.446
+          },
+          {
+            "id": "s17",
+            "start": 72.606,
+            "end": 77.548
+          },
+          {
+            "id": "s18",
+            "start": 78.228,
+            "end": 80.604
+          },
+          {
+            "id": "s18b",
+            "start": 80.764,
+            "end": 86.587
+          },
+          {
+            "id": "s19",
+            "start": 86.747,
+            "end": 91.307
+          },
+          {
+            "id": "s20",
+            "start": 91.987,
+            "end": 98.382
+          },
+          {
+            "id": "s20b",
+            "start": 98.542,
+            "end": 102.832
+          },
+          {
+            "id": "s21",
+            "start": 103.512,
+            "end": 107.688
+          },
+          {
+            "id": "s21b",
+            "start": 107.848,
+            "end": 109.781
+          },
+          {
+            "id": "s21c",
+            "start": 109.941,
+            "end": 114.439
+          },
+          {
+            "id": "s22",
+            "start": 114.599,
+            "end": 120.372
+          },
+          {
+            "id": "s23",
+            "start": 121.052,
+            "end": 123.545
+          },
+          {
+            "id": "s24",
+            "start": 123.705,
+            "end": 129.742
+          },
+          {
+            "id": "s25b",
+            "start": 130.422,
+            "end": 135.273
+          },
+          {
+            "id": "s25c",
+            "start": 135.433,
+            "end": 139.94
+          },
+          {
+            "id": "s26",
+            "start": 140.62,
+            "end": 142.44
+          },
+          {
+            "id": "s26b",
+            "start": 142.6,
+            "end": 146.876
+          },
+          {
+            "id": "s27",
+            "start": 147.036,
+            "end": 154.137
+          },
+          {
+            "id": "s28",
+            "start": 154.297,
+            "end": 157.83
+          },
+          {
+            "id": "s28b",
+            "start": 157.99,
+            "end": 161.04
+          },
+          {
+            "id": "s29",
+            "start": 161.2,
+            "end": 164.453
+          },
+          {
+            "id": "s30",
+            "start": 165.133,
+            "end": 167.834
+          },
+          {
+            "id": "s30b",
+            "start": 167.994,
+            "end": 173.337
+          },
+          {
+            "id": "s31",
+            "start": 173.497,
+            "end": 176.965
+          }
+        ],
+        "captions": [
+          {
+            "start": 0.3,
+            "end": 3.427,
+            "text": "1806. New York City. A twenty-three-year-old opens a",
+            "segment": "s01"
+          },
+          {
+            "start": 3.427,
+            "end": 5.211,
+            "text": "small shop on Dutch Street.",
+            "segment": "s01"
+          },
+          {
+            "start": 5.211,
+            "end": 8.856,
+            "text": "He sells soap, starch and candles. So how did his name end up on your",
+            "segment": "s02"
+          },
+          {
+            "start": 8.856,
+            "end": 9.437,
+            "text": "toothpaste?",
+            "segment": "s02"
+          },
+          {
+            "start": 10.117,
+            "end": 11.958,
+            "text": "Chapter one. A boy from Kent.",
+            "segment": "s03"
+          },
+          {
+            "start": 11.958,
+            "end": 15.291,
+            "text": "His name was William Colgate. He was born in 1783, in",
+            "segment": "s04"
+          },
+          {
+            "start": 15.291,
+            "end": 17.367,
+            "text": "Hollingbourne, a village in Kent.",
+            "segment": "s04"
+          },
+          {
+            "start": 18.047,
+            "end": 22.121,
+            "text": "In 1798, when he was fifteen, his family crossed the Atlantic, to",
+            "segment": "s05"
+          },
+          {
+            "start": 22.121,
+            "end": 22.845,
+            "text": "Maryland.",
+            "segment": "s05"
+          },
+          {
+            "start": 22.845,
+            "end": 26.303,
+            "text": "There, as a teenager, William helped his father make soap and",
+            "segment": "s06"
+          },
+          {
+            "start": 26.303,
+            "end": 26.756,
+            "text": "candles.",
+            "segment": "s06"
+          },
+          {
+            "start": 27.436,
+            "end": 31.37,
+            "text": "Then, in 1806, at twenty-three, he started a business of his own in",
+            "segment": "s07"
+          },
+          {
+            "start": 31.37,
+            "end": 32.058,
+            "text": "New York.",
+            "segment": "s07"
+          },
+          {
+            "start": 32.058,
+            "end": 35.62,
+            "text": "The address: six Dutch Street, a few steps from Wall Street.",
+            "segment": "s08"
+          },
+          {
+            "start": 35.62,
+            "end": 39.29,
+            "text": "Back then, Colgate-Palmolive says, soap was either a luxury, or made",
+            "segment": "s09"
+          },
+          {
+            "start": 39.29,
+            "end": 40.91,
+            "text": "at home from household scraps.",
+            "segment": "s09"
+          },
+          {
+            "start": 41.59,
+            "end": 43.443,
+            "text": "Chapter two. Soap first.",
+            "segment": "s10"
+          },
+          {
+            "start": 43.443,
+            "end": 47.337,
+            "text": "Toothpaste was still sixty-seven years away. In 1817, Colgate ran",
+            "segment": "s11"
+          },
+          {
+            "start": 47.337,
+            "end": 49.534,
+            "text": "its first newspaper advertisement.",
+            "segment": "s11"
+          },
+          {
+            "start": 49.534,
+            "end": 52.981,
+            "text": "In 1820, he opened a starch factory across the Hudson River,",
+            "segment": "s12"
+          },
+          {
+            "start": 52.981,
+            "end": 54.002,
+            "text": "in Jersey City.",
+            "segment": "s12"
+          },
+          {
+            "start": 54.002,
+            "end": 57.227,
+            "text": "Jersey City sits right across the Hudson River from lower Manhattan,",
+            "segment": "s13"
+          },
+          {
+            "start": 57.227,
+            "end": 58.128,
+            "text": "where the shop was.",
+            "segment": "s13"
+          },
+          {
+            "start": 58.808,
+            "end": 62.85,
+            "text": "William Colgate died in 1857. The company became Colgate and",
+            "segment": "s14"
+          },
+          {
+            "start": 62.85,
+            "end": 65.166,
+            "text": "Company, run by his son, Samuel.",
+            "segment": "s14"
+          },
+          {
+            "start": 65.166,
+            "end": 69.146,
+            "text": "In 1866, Colgate added perfumed soaps, and perfumes.",
+            "segment": "s15"
+          },
+          {
+            "start": 69.146,
+            "end": 72.21,
+            "text": "Here is an old printed notice from Colgate and Company, about its",
+            "segment": "s16"
+          },
+          {
+            "start": 72.21,
+            "end": 72.606,
+            "text": "soap.",
+            "segment": "s16"
+          },
+          {
+            "start": 72.606,
+            "end": 76.312,
+            "text": "In 1872, Colgate registered a trademark for Cashmere Bouquet, a",
+            "segment": "s17"
+          },
+          {
+            "start": 76.312,
+            "end": 77.548,
+            "text": "perfumed toilet soap.",
+            "segment": "s17"
+          },
+          {
+            "start": 78.228,
+            "end": 80.764,
+            "text": "Chapter three. A jar, then a tube.",
+            "segment": "s18"
+          },
+          {
+            "start": 80.764,
+            "end": 84.667,
+            "text": "In 1873, sixty-seven years after the shop opened, Colgate began",
+            "segment": "s18b"
+          },
+          {
+            "start": 84.667,
+            "end": 86.747,
+            "text": "selling an aromatic toothpaste.",
+            "segment": "s18b"
+          },
+          {
+            "start": 86.747,
+            "end": 90.3,
+            "text": "Not in a tube. Colgate-Palmolive says toothpaste was mainly sold in",
+            "segment": "s19"
+          },
+          {
+            "start": 90.3,
+            "end": 91.307,
+            "text": "fragile glass jars.",
+            "segment": "s19"
+          },
+          {
+            "start": 91.987,
+            "end": 95.434,
+            "text": "In 1892, a Connecticut dentist, Washington Sheffield, unveiled",
+            "segment": "s20"
+          },
+          {
+            "start": 95.434,
+            "end": 98.542,
+            "text": "what is often called America's first toothpaste tube.",
+            "segment": "s20"
+          },
+          {
+            "start": 98.542,
+            "end": 101.684,
+            "text": "The idea came from Paris, where his son saw artists using metal",
+            "segment": "s20b"
+          },
+          {
+            "start": 101.684,
+            "end": 102.832,
+            "text": "tubes for their paints.",
+            "segment": "s20b"
+          },
+          {
+            "start": 103.512,
+            "end": 107.398,
+            "text": "In 1896, Colgate began selling its toothpaste in a squeezable metal",
+            "segment": "s21"
+          },
+          {
+            "start": 107.398,
+            "end": 107.848,
+            "text": "tube.",
+            "segment": "s21"
+          },
+          {
+            "start": 107.848,
+            "end": 109.941,
+            "text": "The company calls itself one of the first to do it.",
+            "segment": "s21b"
+          },
+          {
+            "start": 109.941,
+            "end": 113.384,
+            "text": "In 1900, Colgate won top honours for soaps and perfumes at the",
+            "segment": "s21c"
+          },
+          {
+            "start": 113.384,
+            "end": 114.599,
+            "text": "Paris World's Fair.",
+            "segment": "s21c"
+          },
+          {
+            "start": 114.599,
+            "end": 117.941,
+            "text": "In 1906, the tube got a ribbon-shaped opening. Samuel's",
+            "segment": "s22"
+          },
+          {
+            "start": 117.941,
+            "end": 120.372,
+            "text": "five sons also incorporated the company.",
+            "segment": "s22"
+          },
+          {
+            "start": 121.052,
+            "end": 123.705,
+            "text": "Ads like this one sold it as Colgate's Ribbon Dental Cream.",
+            "segment": "s23"
+          },
+          {
+            "start": 123.705,
+            "end": 127.398,
+            "text": "In 1911, Colgate handed out two million tubes of toothpaste and",
+            "segment": "s24"
+          },
+          {
+            "start": 127.398,
+            "end": 129.742,
+            "text": "toothbrushes, to schools and hygienists.",
+            "segment": "s24"
+          },
+          {
+            "start": 130.422,
+            "end": 134.651,
+            "text": "In 1914, Colgate set up its first company outside the United States,",
+            "segment": "s25b"
+          },
+          {
+            "start": 134.651,
+            "end": 135.433,
+            "text": "in Canada.",
+            "segment": "s25b"
+          },
+          {
+            "start": 135.433,
+            "end": 139.489,
+            "text": "By 1920, Colgate was working in Europe, Asia, Latin America and",
+            "segment": "s25c"
+          },
+          {
+            "start": 139.489,
+            "end": 139.94,
+            "text": "Africa.",
+            "segment": "s25c"
+          },
+          {
+            "start": 140.62,
+            "end": 142.6,
+            "text": "Chapter four. Soap meets soap.",
+            "segment": "s26"
+          },
+          {
+            "start": 142.6,
+            "end": 146.306,
+            "text": "Back in 1898, a Milwaukee soap company had launched a soap called",
+            "segment": "s26b"
+          },
+          {
+            "start": 146.306,
+            "end": 147.036,
+            "text": "Palmolive.",
+            "segment": "s26b"
+          },
+          {
+            "start": 147.036,
+            "end": 150.795,
+            "text": "In 1928, Colgate merged with Palmolive-Peet, a leading soap and",
+            "segment": "s27"
+          },
+          {
+            "start": 150.795,
+            "end": 154.297,
+            "text": "detergent company. The new name: Colgate-Palmolive-Peet.",
+            "segment": "s27"
+          },
+          {
+            "start": 154.297,
+            "end": 157.99,
+            "text": "By 1930, the company was listed on the New York Stock Exchange.",
+            "segment": "s28"
+          },
+          {
+            "start": 157.99,
+            "end": 161.2,
+            "text": "Just steps, Colgate-Palmolive says, from where it all began.",
+            "segment": "s28b"
+          },
+          {
+            "start": 161.2,
+            "end": 164.453,
+            "text": "In 1953, the official name became Colgate-Palmolive.",
+            "segment": "s29"
+          },
+          {
+            "start": 165.133,
+            "end": 167.994,
+            "text": "So, how did a soap and candle shop end up on your toothbrush?",
+            "segment": "s30"
+          },
+          {
+            "start": 167.994,
+            "end": 172.515,
+            "text": "Slowly. Sixty-seven years of soap, starch and candles. Then a jar.",
+            "segment": "s30b"
+          },
+          {
+            "start": 172.515,
+            "end": 173.497,
+            "text": "Then a tube.",
+            "segment": "s30b"
+          },
+          {
+            "start": 173.497,
+            "end": 176.043,
+            "text": "And it all began with a twenty-three-year-old, and a small",
+            "segment": "s31"
+          },
+          {
+            "start": 176.043,
+            "end": 177.165,
+            "text": "shop on Dutch Street.",
+            "segment": "s31"
+          }
+        ],
+        "seconds": 178.33
+      }
+    }
+  },
+  "music": {
+    "source": "studio.music (generated in-house)",
+    "license": "owned by channel"
+  },
+  "fonts": [
+    "Kanit (OFL-1.1)",
+    "IBM Plex Sans Thai (OFL-1.1)",
+    "IBM Plex Mono (OFL-1.1)"
+  ]
+}

@@ -94,5 +94,37 @@
     "license_url": "",
     "artist": "William Wallace Everts (1814-1890)",
     "wanted": "File:William Colgate.jpeg"
+  },
+  "s01": {
+    "file": "File:Wall Street, New York MET 190910.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Wall_Street,_New_York_MET_190910.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "Anonymous Unknown author",
+    "wanted": "File:Wall Street, New York MET 190910.jpg"
+  },
+  "s21b": {
+    "file": "File:Colgate tandpasta tube.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Colgate_tandpasta_tube.JPG",
+    "license": "Public domain",
+    "license_url": "",
+    "artist": "Alf van Beem",
+    "wanted": "File:Colgate tandpasta tube.JPG"
+  },
+  "s23": {
+    "file": "File:Colgate's Ribbon Dental Cream, Protect your teeth from grit. Red Book Magazine 1923-03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Colgate%27s_Ribbon_Dental_Cream,_Protect_your_teeth_from_grit._Red_Book_Magazine_1923-03.jpg",
+    "license": "Public domain",
+    "license_url": "",
+    "artist": "Colgate's",
+    "wanted": "File:Colgate's Ribbon Dental Cream, Protect your teeth from grit. Red Book Magazine 1923-03.jpg"
+  },
+  "s28": {
+    "file": "File:Wall Street, New York MET 190910.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Wall_Street,_New_York_MET_190910.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "Anonymous Unknown author",
+    "wanted": "File:Wall Street, New York MET 190910.jpg"
   }
 }

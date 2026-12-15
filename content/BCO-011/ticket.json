@@ -2,7 +2,7 @@
   "content_id": "BCO-011",
   "title": "Michelin: a tyre company that rates restaurants",
   "created_at": "2026-12-15T03:33:17+07:00",
-  "status": "active",
+  "status": "approved",
   "hold_reason": null,
   "brief": {
     "brand": "Michelin",
@@ -109,28 +109,33 @@
       }
     },
     "final_factcheck": {
-      "status": "pending",
+      "status": "done",
       "owner": "fact_rights_reviewer",
-      "updated_at": null,
+      "updated_at": "2026-12-15T10:33:23+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "evidence": "content/BCO-011/final_factcheck.md"
+      }
     },
     "final_qc": {
-      "status": "in_progress",
+      "status": "done",
       "owner": "final_qc",
-      "updated_at": "2026-12-15T04:11:39+07:00",
+      "updated_at": "2026-12-15T10:33:23+07:00",
       "note": null,
       "outputs": {
         "automated_report": "content/BCO-011/renders/BCO-011-long-v1-qc.json",
-        "automated_verdict": "PASS"
+        "automated_verdict": "PASS",
+        "evidence": "content/BCO-011/final_qc.md"
       }
     },
     "approval": {
-      "status": "pending",
+      "status": "done",
       "owner": "executive_producer",
-      "updated_at": null,
+      "updated_at": "2026-12-15T10:33:23+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "render_version": 1
+      }
     },
     "publish": {
       "status": "pending",
@@ -163,6 +168,36 @@
       "script_version": 1,
       "render_version": 0,
       "evidence": "content/BCO-011/script_review.md",
+      "notes": []
+    },
+    {
+      "at": "2026-12-15T10:33:23+07:00",
+      "role": "final_qc",
+      "gate": "final_qc",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 1,
+      "evidence": "content/BCO-011/final_qc.md",
+      "notes": []
+    },
+    {
+      "at": "2026-12-15T10:33:23+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "final_factcheck",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 1,
+      "evidence": "content/BCO-011/final_factcheck.md",
+      "notes": []
+    },
+    {
+      "at": "2026-12-15T10:33:23+07:00",
+      "role": "executive_producer",
+      "gate": "approval",
+      "verdict": "APPROVE",
+      "script_version": 1,
+      "render_version": 1,
+      "evidence": "QC และ Fact-check ผ่านครบในเวอร์ชันเดียวกัน",
       "notes": []
     }
   ],
@@ -279,7 +314,61 @@
       "actor": "final_qc",
       "event": "stage_started",
       "detail": "final_qc"
+    },
+    {
+      "at": "2026-12-15T10:33:23+07:00",
+      "actor": "final_qc",
+      "event": "verdict",
+      "detail": "final_qc: PASS",
+      "script_version": 1,
+      "render_version": 1
+    },
+    {
+      "at": "2026-12-15T10:33:23+07:00",
+      "actor": "final_qc",
+      "event": "stage_done",
+      "detail": "final_qc",
+      "note": null,
+      "handoff_to": "executive_producer"
+    },
+    {
+      "at": "2026-12-15T10:33:23+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "final_factcheck: PASS",
+      "script_version": 1,
+      "render_version": 1
+    },
+    {
+      "at": "2026-12-15T10:33:23+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "stage_done",
+      "detail": "final_factcheck",
+      "note": null,
+      "handoff_to": "executive_producer"
+    },
+    {
+      "at": "2026-12-15T10:33:23+07:00",
+      "actor": "executive_producer",
+      "event": "stage_started",
+      "detail": "approval"
+    },
+    {
+      "at": "2026-12-15T10:33:23+07:00",
+      "actor": "executive_producer",
+      "event": "verdict",
+      "detail": "approval: APPROVE",
+      "script_version": 1,
+      "render_version": 1
+    },
+    {
+      "at": "2026-12-15T10:33:23+07:00",
+      "actor": "executive_producer",
+      "event": "stage_done",
+      "detail": "approval",
+      "note": null,
+      "handoff_to": "publisher"
     }
   ],
-  "updated_at": "2026-12-15T04:18:22+07:00"
+  "updated_at": "2026-12-15T10:33:23+07:00"
 }

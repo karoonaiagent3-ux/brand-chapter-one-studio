@@ -139,7 +139,7 @@
     "publish": {
       "status": "done",
       "owner": "publisher",
-      "updated_at": "2026-12-15T19:00:01+07:00",
+      "updated_at": "2026-12-15T19:09:50+07:00",
       "note": null,
       "outputs": {
         "platforms": {
@@ -1177,9 +1177,23 @@
       "detail": "publish",
       "note": null,
       "handoff_to": "growth_analyst"
+    },
+    {
+      "at": "2026-12-15T19:09:50+07:00",
+      "actor": "publisher",
+      "event": "stage_started",
+      "detail": "publish"
+    },
+    {
+      "at": "2026-12-15T19:09:50+07:00",
+      "actor": "publisher",
+      "event": "stage_done",
+      "detail": "publish",
+      "note": null,
+      "handoff_to": "growth_analyst"
     }
   ],
-  "updated_at": "2026-12-15T19:00:01+07:00",
+  "updated_at": "2026-12-15T19:09:50+07:00",
   "owner_approval_request": {
     "message_id": "<BCO-007-r4-chat-approval@bco.local>",
     "message_ids": [

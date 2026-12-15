@@ -94,5 +94,21 @@
   "content/BCO-011/thumbnails/BCO-011-thumb-B.jpg": {
     "size": 109280,
     "sha": "9e334c982fed58b1"
+  },
+  "content/BCO-012/thumbnails/BCO-012-thumb-A.jpg": {
+    "size": 111607,
+    "sha": "8c2effc5ea8c124c"
+  },
+  "content/BCO-012/thumbnails/BCO-012-thumb-B.jpg": {
+    "size": 110625,
+    "sha": "6ed8ddce9b2ca7e1"
+  },
+  "content/BCO-012/renders/BCO-012-long-v1.mp4": {
+    "size": 42535685,
+    "sha": "c01d77c29ce5c826"
+  },
+  "content/BCO-012/renders/BCO-012-vertical-v1.mp4": {
+    "size": 16806067,
+    "sha": "46c6286ec79ccd64"
   }
 }

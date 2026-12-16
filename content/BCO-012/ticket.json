@@ -2,7 +2,7 @@
   "content_id": "BCO-012",
   "title": "Colgate: soap and candles for 67 years before toothpaste",
   "created_at": "2026-12-16T03:34:36+07:00",
-  "status": "active",
+  "status": "revise",
   "hold_reason": null,
   "brief": {
     "brand": "Colgate",
@@ -110,17 +110,19 @@
       }
     },
     "final_factcheck": {
-      "status": "pending",
+      "status": "done",
       "owner": "fact_rights_reviewer",
-      "updated_at": null,
+      "updated_at": "2026-12-16T10:32:51+07:00",
       "note": null,
-      "outputs": {}
+      "outputs": {
+        "evidence": "content/BCO-012/final_factcheck.md"
+      }
     },
     "final_qc": {
-      "status": "in_progress",
+      "status": "revise",
       "owner": "final_qc",
-      "updated_at": "2026-12-16T04:11:23+07:00",
-      "note": null,
+      "updated_at": "2026-12-16T10:32:51+07:00",
+      "note": "Automated QC REVISE 00:00: YouTube upload copy SSIM 0.9843 < 0.985; re-make upload copy only",
       "outputs": {
         "automated_report": "content/BCO-012/renders/BCO-012-long-v1-qc.json",
         "automated_verdict": "REVISE"
@@ -164,6 +166,28 @@
       "script_version": 1,
       "render_version": 0,
       "evidence": "content/BCO-012/script_review.md",
+      "notes": []
+    },
+    {
+      "at": "2026-12-16T10:32:51+07:00",
+      "role": "final_qc",
+      "gate": "final_qc",
+      "verdict": "REVISE",
+      "script_version": 1,
+      "render_version": 1,
+      "evidence": "content/BCO-012/final_qc.md",
+      "notes": [
+        "Automated QC REVISE 00:00: YouTube upload copy SSIM 0.9843 < 0.985; re-make upload copy only"
+      ]
+    },
+    {
+      "at": "2026-12-16T10:32:51+07:00",
+      "role": "fact_rights_reviewer",
+      "gate": "final_factcheck",
+      "verdict": "PASS",
+      "script_version": 1,
+      "render_version": 1,
+      "evidence": "content/BCO-012/final_factcheck.md",
       "notes": []
     }
   ],
@@ -280,7 +304,39 @@
       "actor": "final_qc",
       "event": "stage_started",
       "detail": "final_qc"
+    },
+    {
+      "at": "2026-12-16T10:32:51+07:00",
+      "actor": "final_qc",
+      "event": "verdict",
+      "detail": "final_qc: REVISE",
+      "script_version": 1,
+      "render_version": 1
+    },
+    {
+      "at": "2026-12-16T10:32:51+07:00",
+      "actor": "final_qc",
+      "event": "stage_revise",
+      "detail": "final_qc",
+      "reason": "Automated QC REVISE 00:00: YouTube upload copy SSIM 0.9843 < 0.985; re-make upload copy only",
+      "options": null
+    },
+    {
+      "at": "2026-12-16T10:32:51+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "verdict",
+      "detail": "final_factcheck: PASS",
+      "script_version": 1,
+      "render_version": 1
+    },
+    {
+      "at": "2026-12-16T10:32:51+07:00",
+      "actor": "fact_rights_reviewer",
+      "event": "stage_done",
+      "detail": "final_factcheck",
+      "note": null,
+      "handoff_to": "executive_producer"
     }
   ],
-  "updated_at": "2026-12-16T04:18:51+07:00"
+  "updated_at": "2026-12-16T10:32:51+07:00"
 }
